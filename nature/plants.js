@@ -289,7 +289,7 @@ export function flora(
         ),
       );
       const lit = normalWorldGeometry
-        .dot(vec3(-0.347, 0.403, -0.847))
+        .dot(light.direction ?? vec3(-0.347, 0.403, -0.847))
         .abs()
         .mul(0.66)
         .add(0.38);

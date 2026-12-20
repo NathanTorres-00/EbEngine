@@ -1,4 +1,4 @@
-# EB Engine 2.0 · Alpha 04
+# EB Engine 2.0 · Alpha 08
 
 Local Three.js WebGPU studio for landscapes, single-object lighting studies, stills, short camera moves and comparisons on Apple silicon.
 
@@ -9,6 +9,21 @@ Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, the
 ## River Valley
 
 Open [River Valley](http://127.0.0.1:5176/valley.html) from Studio. Photoreal is the default. Anime preserves the softer 1.2 Photoreal treatment, and Cel keeps the original saturated Anime look. They share the river path, sky and camera. Photoreal has a different planting layout, denser terrain and more detailed ridges. Drag to look around, scroll to zoom and use Recenter to return to the opening frame.
+
+### Phase II · River Valley in Alpha 08
+
+[Compare Alpha 04 and 08](http://127.0.0.1:5176/renders/PhaseII.html) · [Watch the valley pan](renders/ValleyPhaseII.mp4) · [Read the M1 Pro measurements](benchmarks/PHASE-II.md)
+
+In Photoreal, open any of the four groups below the camera controls. Command-K searches the same settings. Each of the 43 additions has its own slider and can be included in an undoable proposal. Try these views first.
+
+- **Grove · Light transport**. Vary Vertical probes, Secondary bounce and Sky fill to see what reaches the lower canopy. Leak rejection attenuates samples across height discontinuities. Edge-aware GI, Trace radius and Backface light shape nearby color transfer. Surface thickness affects both diffuse and glossy screen traces. Water screen rays need Temporal frames above one.
+- **Grove · Vegetation & surfaces**. Compare Canopy absorption with Leaf normal detail and Shadow softness. Switch Roots and Leaf litter & twigs off individually. In Meadow try Dry grass patches and Blade translucency.
+- **Shoreline · River dynamics**. Shift-click on the near water or press Drop a stone to disturb the current. Try Show currents in Riverbed. Wave solver controls wave history, silt, foam and impacts. Submerged looks up through the surface. Drag to rotate, including up to 70° above the horizon.
+- **Valley · Daylight & landscape**. Set Solar hour to 7, Overcast to 0.15 and Valley mist to 0.9 for the [dawn study](renders/PhaseII-Dawn.jpg). Restore 10.5, 0.05 and 0.35 for morning. Try Slope erosion, Rock strata and Snow line coverage from Bluff.
+
+The light probes trace a height field with ground and canopy coverage. Three layers follow the terrain. The renderer reuses a bounded fraction of prior irradiance and combines it with screen-space tracing. Water reflections fall back to the planar camera when glossy rays miss. Some forest shadows and cloud lighting data remain baked. Solar hour is an artistic daylight arc. The wave solver advects a height field at 30 Hz over a fixed bed and current map. Its detailed domain covers 64 × 96 world units. Impacts are interactive and the droplets are omitted from offline export. The underwater view approximates the sky window and absorption. Expect differences from path tracing and a full fluid simulation.
+
+The local Blender folder provided EEVEE manual references on ray tracing and probe volumes and Cycles source references on microfacet shading and volume integration. The neighboring Ocean experiment informed the wake history design. The studio runs independently of those folders.
 
 ### Performance architecture in 2.0 Alpha 04
 

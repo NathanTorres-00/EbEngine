@@ -1,3 +1,4 @@
+import { forestFloor } from "./floor.js";
 import { partitionSurface, partitionInstances } from "../engine/partition.js";
 import { sunMask, outcrops } from "./field.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
@@ -129,6 +130,10 @@ export function naturalValley({
     ...light.maps.soil(soilUV),
     ...light.maps.rock(stoneUV),
     light.scanned,
+    light.soilOcclusion,
+    light.direction,
+    light.strata,
+    light.snowpack,
   ];
   const relief = displace(terrain, groundMat, light.displacement, (x, y, z) => {
     if (y <= 0.015) return 0;
@@ -159,6 +164,7 @@ export function naturalValley({
     stride,
     Float32Array.from(relief.h, (_, i) => terrain.attributes.position.getY(i)),
   );
+  forestFloor(scene, near, light, shade);
   const surfaceNormal = refineBanks(
     terrain,
     groundMat,
@@ -204,9 +210,32 @@ export function naturalValley({
         );
       },
     );
+    const pos = mesh.geometry.attributes.position;
+    const endpoint = new T.BufferGeometry(),
+      adjusted = pos.clone();
+    const delta = Float32Array.from(
+      mesh.material.userData.eroded,
+      (y, i) => y - pos.getY(i),
+    );
+    delta.forEach((v, i) => adjusted.setY(i, pos.getY(i) + v));
+    endpoint.setAttribute("position", adjusted);
+    endpoint.setIndex(mesh.geometry.index);
+    endpoint.computeVertexNormals();
+    mesh.geometry.setAttribute(
+      "erosionOffset",
+      new T.BufferAttribute(delta, 1),
+    );
+    mesh.geometry.setAttribute("sedimentNormal", endpoint.attributes.normal);
+    mesh.material.positionNode = mesh.material.positionNode.add(
+      vec3(0, attribute("erosionOffset", "float").mul(light.erosion), 0),
+    );
     mesh.material.colorNode = soil(
       positionWorld,
-      raised.normal,
+      mix(
+        raised.normal,
+        attribute("sedimentNormal", "vec3"),
+        light.erosion,
+      ).normalize(),
       1,
       light.sun,
       light.texture,
@@ -238,6 +267,7 @@ export function naturalValley({
     if (ground(x, d) > -0.06) contacts.stamp(x, d, r * 1.46, r * 0.81, 0.91);
     stones.push([x, ground(x, d) - 0.03, -d, r]);
   }
+  light.stones = stones;
   flora(scene, ground, bank, noise, light, shade, time, wind, near, stones);
   // Reserve the finer mesh for large stones near the camera path.
   const groups = [[], []];
@@ -295,7 +325,7 @@ export function naturalValley({
       vec3(0, attribute("bedLift", "float").mul(light.displacement), 0),
     );
     const lit = normalWorldGeometry
-      .dot(vec3(-0.81, 0.53, 0.27))
+      .dot(light.direction)
       .max(0)
       .mul(light.direct);
     mat.colorNode = vec3(0.29, 0.24, 0.18)
@@ -304,13 +334,13 @@ export function naturalValley({
       .mul(positionWorld.y.mul(6).add(0.19).clamp(0.15, 1));
     const rockSurface = wgslFn(
       `
-fn rockSurface(p:vec3f,eye:vec3f,n:vec3f,texel:vec4f,wet:f32,rough:f32,l:f32,b:vec3f,tone:f32,color:vec4f,relief:vec4f,arm:vec4f,scan:f32)->vec3f{
+fn rockSurface(p:vec3f,eye:vec3f,n:vec3f,texel:vec4f,wet:f32,rough:f32,l:f32,b:vec3f,tone:f32,color:vec4f,relief:vec4f,arm:vec4f,scan:f32,solar:vec3f)->vec3f{
  let k=wet*(1.-smoothstep(.035,.265,p.y));
  let N=normalize(n+(texel.rgb-.5)*.73);
  let stone=mix(vec3f(.087,.084,.086),vec3f(.42,.357,.275),tone)*(.48+texel.b)*(1.-.54*k);
  let bump=normalize(N+vec3f(relief.x-.5,0.,relief.y-.5)*scan*1.38);
  let granite=color.rgb*(.58+tone)*arm.r*(1.-.61*k);
- return dielectric(mix(stone,granite,scan),bump,normalize(eye-p),rough*mix(.74,arm.g,scan)-k*.46,l,(b+vec3f(.22,.29,.41))*clamp(p.y*5.+.29,.2,1.));
+ return dielectric(mix(stone,granite,scan),bump,normalize(eye-p),rough*mix(.74,arm.g,scan)-k*.46,l,(b+vec3f(.22,.29,.41))*clamp(p.y*5.+.29,.2,1.),solar);
 }` + surfaceSource,
     )(
       positionWorld,
@@ -324,6 +354,7 @@ fn rockSurface(p:vec3f,eye:vec3f,n:vec3f,texel:vec4f,wet:f32,rough:f32,l:f32,b:v
       attribute("tone", "float"),
       ...light.maps.rock(stoneUV),
       light.scanned,
+      light.direction,
     );
     mat.colorNode = mix(mat.colorNode, rockSurface, light.pbr);
     scene.add(rocks);

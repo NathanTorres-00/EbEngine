@@ -27,12 +27,12 @@ fn weatherLayer(uv:vec2f,clouds:texture_2d<f32>,filtering:sampler)->vec4f{
 }`);
 // Project each sample down the same sun vector, in world units.
 const projection = `
-fn beam(p:vec3f,t:f32,scale:f32,clouds:texture_2d<f32>,filtering:sampler)->f32{
- let q=(p.xz+vec2f(.86,2.1)*p.y+vec2f(sin(t*.008)*16.,0.))/scale;
+fn beam(p:vec3f,t:f32,scale:f32,clouds:texture_2d<f32>,filtering:sampler,solar:vec3f)->f32{
+ let q=(p.xz-solar.xz*p.y/max(.16,solar.y)+vec2f(sin(t*.008)*16.,0.))/scale;
  let flux=textureSampleLevel(clouds,filtering,fract(q/vec2f(320.,288.)+.5),0.).x;
  return .127+1.83*flux;
 }`;
-export function daylight(renderer, field, dims, controls, time) {
+export function daylight(renderer, field, dims, controls, time, light) {
   const map = new T.RenderTarget(512, 512, { depthBuffer: false });
   const layer = new T.RenderTarget(1536, 1536, { depthBuffer: false });
   const mat = new T.NodeMaterial();
@@ -42,6 +42,7 @@ export function daylight(renderer, field, dims, controls, time) {
     sampler(field),
     dims,
     controls,
+    light.direction,
   );
   const quad = new T.QuadMesh(mat);
   const composite = new T.NodeMaterial();
@@ -55,7 +56,10 @@ export function daylight(renderer, field, dims, controls, time) {
     controls.y,
     weather,
     sampler(weather),
-  );
+    light.direction,
+  )
+    .mul(light.weather.mul(-0.72).add(1))
+    .mul(light.direction.y.mul(2.4).clamp(0.32, 1));
   return {
     direct,
     weather,
@@ -80,6 +84,9 @@ export function daylight(renderer, field, dims, controls, time) {
         light.mist,
         light.sun,
         light.steps,
+        light.direction,
+        light.fogBank,
+        light.weather,
       );
       return rtt(scatter, null, null, {
         resolutionScale: 0.4,

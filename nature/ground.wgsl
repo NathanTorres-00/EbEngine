@@ -1,4 +1,4 @@
-fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLight:vec3f,openness:f32,eye:vec3f,texel:vec4f,blendPBR:f32,wetness:f32,roughness:f32,base:vec4f,fiber:vec4f,soilArm:vec4f,granite:vec4f,ridge:vec4f,rockArm:vec4f,scan:f32)->vec3f{
+fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLight:vec3f,openness:f32,eye:vec3f,texel:vec4f,blendPBR:f32,wetness:f32,roughness:f32,base:vec4f,fiber:vec4f,soilArm:vec4f,granite:vec4f,ridge:vec4f,rockArm:vec4f,scan:f32,soilShade:f32,sun:vec3f,bedding:f32,snowfall:f32)->vec3f{
  let q=p.xz+vec2f(.38,.7)*p.y;
  let dist=length(p);
  let fieldLarge=field(q*.047);
@@ -10,7 +10,7 @@ fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLig
  let breakup=detailN*detail*(1.-smoothstep(80.,220.,dist));
  let normal=normalize(n+vec3f(breakup*.51,0.,.26*breakup));
  let slope=1.-max(normal.y,0.);
- let sun=normalize(vec3f(-.86,1.,-2.1));
+
  let diffuse=max(0.,dot(normal,sun));
  let cloud=smoothstep(.24,.62,field(q*.026+vec2f(.25,.18))+.12*m);
  let key=power*visibility*mix(1.,.36+.53*cloud,alpine);
@@ -25,10 +25,11 @@ fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLig
  var material=mix(gravel,mix(herb,shale,stone),smoothstep(.12,.5,p.y+.25*breakup));
  if(alpine>.5){
    let h=p.y/dist;
-   let strata=field(vec2f(p.x*.19,p.y*.13)+m);
+   let beds=sin(.93*p.y+.105*p.x+.46*sin(.13*p.x)+.52*m);
+   let strata=mix(.52,.67*field(vec2f(p.x*.19,p.y*.13)+m)+.33*smoothstep(-.7,.43,beds),bedding);
    let fir=vec3f(.024,.055,.038)*(.4+tuft);
    let ridgeColor=mix(fir,shale*(.35+.65*strata),smoothstep(.073,.17,h+slope*.023+m*.013));
-   let snow=smoothstep(.157,.184,h+.032*(m-.5)+.024*(tuft-.5)-slope*.046);
+   let snow=smoothstep(.191,.218,h+.065*snowfall+.032*(m-.5)+.024*(tuft-.5)-slope*.046);
    material=mix(ridgeColor,vec3f(.88,.91,.96),snow);
  }
  let old=material*irradiance*(1.+breakup*.95);
@@ -37,7 +38,7 @@ fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLig
  let gritN=vec3f(texel.x-.5,0.,texel.y-.5);
  let perturbed=normalize(normal+(gritN-normal*dot(normal,gritN))*(.75+.38*stoneMix)*detail);
  let cavity=smoothstep(.14,.77,texel.b);
- let occlusion=.69+.43*cavity;
+ let occlusion=(.69+.43*cavity)*(1.-soilShade*(1.-cavity)*.55*(1.-alpine));
  let variation=1.+.69*(texel.a-.5)+.42*(texel.b-.5)+breakup*.64;
  let baseMaterial=mix(material,herb,(1.-alpine)*smoothstep(.04,.2,p.y)*(1.-stone));
  let pigment=baseMaterial*variation*mix(1.,.43,damp);
@@ -52,7 +53,7 @@ fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLig
  let grass=base.rgb*mix(vec3f(.39,.81,.27),vec3f(.9,1.3,.63),tuft);
  let scanned=mix(grass,granite.rgb*.78,mineral)*mix(1.,.41,damp);
  let surface=mix(pigment,scanned,amount*.82);
- let result=dielectric(surface,mapped,normalize(eye-p),mix(micro,roughness*arm.g-damp*.54,amount),key,ambient*mix(1.,arm.r,amount));
+ let result=dielectric(surface,mapped,normalize(eye-p),mix(micro,roughness*arm.g-damp*.54,amount),key,ambient*mix(1.,arm.r,amount),sun);
  return max(vec3f(.001),mix(old,result,blendPBR*(1.-.73*alpine)));
 }
 fn field(p:vec2f)->f32{

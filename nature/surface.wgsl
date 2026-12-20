@@ -1,6 +1,6 @@
 // Dielectric Cook-Torrance with GGX, correlated Smith masking, Schlick Fresnel.
-fn dielectric(albedo:vec3f,n:vec3f,V:vec3f,rough:f32,key:f32,ambient:vec3f)->vec3f{
- let L=normalize(vec3f(-.86,1.,-2.1));
+fn dielectric(albedo:vec3f,n:vec3f,V:vec3f,rough:f32,key:f32,ambient:vec3f,L:vec3f)->vec3f{
+
  let H=normalize(L+V);
  let nv=max(.02,dot(n,V));let nl=max(0.,dot(n,L));
  let nh=max(0.,dot(n,H));let vh=clamp(dot(V,H),0.,1.);

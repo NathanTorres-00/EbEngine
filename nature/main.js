@@ -1,3 +1,5 @@
+import { solar } from "./erosion.js";
+import { installPhase, phaseDefaults, groups } from "./phase.js";
 import { graph } from "../engine/runtime.js";
 import { parameters } from "./parameters.js";
 import { attachCommands } from "../engine/agent.js";
@@ -30,6 +32,10 @@ const $ = (id) => document.getElementById(id);
 const landscape = new T.Group(),
   original = new T.Group();
 const light = {
+  direction: uniform(new T.Vector3(...solar(10.5))),
+  ...Object.fromEntries(
+    Object.entries(phaseDefaults).map(([k, v]) => [k, uniform(v)]),
+  ),
   specimens: uniform(1),
   leafDetail: uniform(1),
   ssgi: uniform(1.25),
@@ -79,6 +85,7 @@ const light = {
 let lens, benchmark, renderPhoto;
 const aperture = uniform(3);
 const defaults = {
+  ...phaseDefaults,
   blur: 3,
   anime: 0,
   specimens: 1,
@@ -196,13 +203,29 @@ function resize() {
 }
 function setValue(key, value) {
   state[key] = +value;
-  if (["rays", "cover", "bounce"].includes(key)) refreshGI = true;
+  if (
+    Object.hasOwn(groups[0][1], key) ||
+    ["rays", "cover", "bounce"].includes(key)
+  )
+    refreshGI = true;
   const el = $(key);
   if (el) {
     el.value = value;
-    $(key + "Val").value = key === "haze" ? Math.round(value * 100000) / 10 : value;
+    $(key + "Val").value =
+      key === "haze" ? Math.round(value * 100000) / 10 : value;
   }
-  if (key === "cloudSize" || key === "density") {
+  if (key === "hour") light.direction.value.set(...solar(+value));
+  if (
+    [
+      "cloudSize",
+      "density",
+      "hour",
+      "cloudBounce",
+      "silver",
+      "skyBlue",
+      "weather",
+    ].includes(key)
+  ) {
     dirty = true;
     settle = performance.now() + 110;
   }
@@ -249,6 +272,7 @@ function mode(name) {
   landscape.visible = photo;
   original.visible = !photo;
   $("species").hidden = !photo;
+  $("phase").hidden = !photo;
   $("materials").hidden = !photo;
   $("treesSettings").hidden = !photo;
   $("finishSettings").hidden = !photo;
@@ -263,6 +287,7 @@ function mode(name) {
   dirty = changed = true;
 }
 function bind() {
+  installPhase();
   for (const [k, label, min, max, step, container] of parameters) {
     $(container).insertAdjacentHTML(
       "beforeend",
@@ -288,6 +313,7 @@ function bind() {
     grove: [-9.22, 2.03, -21.42, -0.165, 2, 38, 0],
     flowers: [-1.67, 4.79, -0.74, 0.12, -2, 36, 0],
     river: [-0.6, 1.3, -20, 0.1, -51, 54, 0],
+    submerged: [2.8, -0.34, -22, 0, 36, 76, 0],
     shore: [-1.45, 1.17, -20, 0.44, -21, 47, 0],
   };
   $("shotView").onchange = () => {
@@ -320,7 +346,25 @@ function bind() {
     mode("photo");
   };
   const canvas = renderer.domElement;
+  $("splashTest").onclick = () => light.splashAt(0.6, -23);
   canvas.onpointerdown = (e) => {
+    if (e.shiftKey && landscape.visible) {
+      const box = canvas.getBoundingClientRect();
+      const ray = new T.Raycaster();
+      ray.setFromCamera(
+        new T.Vector2(
+          ((e.clientX - box.left) * 2) / box.width - 1,
+          1 - ((e.clientY - box.top) * 2) / box.height,
+        ),
+        camera,
+      );
+      const hit = ray.ray.intersectPlane(
+        new T.Plane(new T.Vector3(0, 1, 0), 0),
+        new T.Vector3(),
+      );
+      if (hit) light.splashAt(hit.x, hit.z);
+      return;
+    }
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove = (e) => {
@@ -329,7 +373,7 @@ function bind() {
     setValue(
       "tilt",
       Math.round(
-        T.MathUtils.clamp(state.tilt + e.movementY * 0.1, -63, 25) * 10,
+        T.MathUtils.clamp(state.tilt + e.movementY * 0.1, -63, 70) * 10,
       ) / 10,
     );
   };
@@ -428,6 +472,7 @@ const pipeline = graph([
       light.showTrees(state.foliage > 0);
       light.showPlants?.(state.plants);
       light.showCliffs();
+      light.floor();
     },
   },
   {
@@ -444,6 +489,11 @@ const pipeline = graph([
       light.updateGI(renderer, refreshGI);
       refreshGI = false;
     },
+  },
+  {
+    id: "river",
+    enabled: photo,
+    run: ({ exporting }) => light.updateWater(renderer, exporting),
   },
   {
     id: "reflection",
@@ -486,6 +536,12 @@ function render(t) {
     const timings = benchmark.frame(t);
     output.beforeRender();
     time.value = output.exportTime() ?? t / 1000;
+    wind.value =
+      state.wind *
+      (1 +
+        (state.photo ? state.gusts : 0) *
+          (0.28 * Math.sin(time.value * 0.79) +
+            0.24 * Math.sin(time.value * 1.8)));
     renderer.info.reset();
     timer?.begin(profile.enabled());
     if (dirty && (t >= settle || output.isRendering())) {
@@ -638,6 +694,10 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32)->
         inverse,
         light.atmosphere,
         light.sun,
+        light.waterBelow,
+        light.direction,
+        light.hour,
+        light.weather,
       ),
     ),
     screen,
@@ -667,14 +727,23 @@ async function start() {
     loadRelief(),
     fieldAssets(),
   ]);
-  sky = skyWorld(renderer, scene, cloudFile, time);
+  sky = skyWorld(renderer, scene, cloudFile, time, light);
   volumeInfo("wdas_cloud.vdb", cloudFile.byteLength);
   light.sky = sky.sun;
   light.beam = sky.sun.direct;
   scene.add(original, landscape);
   buildValley(original, anime, time, wind);
   const bed = buildValley(landscape, anime, time, wind, light);
-  mirror = river(scene, time, anime, wind, landscape, bed, light);
+  mirror = river(
+    scene,
+    time,
+    anime,
+    wind,
+    landscape,
+    bed,
+    light,
+    sky.environment,
+  );
   benchmark = measureSweep({
     view,
     renderer,

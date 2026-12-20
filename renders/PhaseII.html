@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>River Valley • Phase II</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101714;
+      color: #f2f5ec;
+      font: 15px/1.5 system-ui;
+      margin: 0 auto;
+      width: min(1180px, 93%);
+      padding: 28px 0 80px;
+    }
+    header,
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    header span,
+    small {
+      font:
+        600 12px ui-monospace,
+        monospace;
+      letter-spacing: 0.12em;
+      color: #aec7b2;
+      text-transform: uppercase;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(44px, 6vw, 80px)/1.08 Georgia,
+        serif;
+      letter-spacing: -0.045em;
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 36px;
+      margin-top: 44px;
+    }
+    p {
+      max-width: 76ch;
+      color: #bed0c6;
+    }
+    button,
+    a {
+      color: inherit;
+      font: inherit;
+      text-underline-offset: 4px;
+    }
+    button {
+      cursor: pointer;
+      background: #222f29;
+      border: 1px solid transparent;
+      border-radius: 24px;
+      padding: 7px 15px;
+    }
+    button:hover {
+      border-color: #a4c7b6;
+    }
+    button[aria-pressed="true"] {
+      background: #c9f0cd;
+      color: #142519;
+    }
+    figure {
+      position: relative;
+      aspect-ratio: 16/9;
+      margin: 16px 0;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #24352d;
+    }
+    figure img,
+    figure input,
+    #old {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+    figure input {
+      opacity: 0;
+      cursor: ew-resize;
+    }
+    figure:focus-within {
+      outline: 2px solid white;
+    }
+    #old {
+      clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+    }
+    #line {
+      position: absolute;
+      left: var(--cut);
+      height: 100%;
+      border-left: 2px solid white;
+    }
+    #line span {
+      position: absolute;
+      top: 50%;
+      left: -20px;
+      background: white;
+      color: black;
+      width: 38px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 38px;
+    }
+    #old b,
+    #new {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      background: #101714d9;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    #new {
+      left: auto;
+      right: 12px;
+    }
+    section {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 12px 8px;
+      white-space: nowrap;
+      text-align: right;
+      border-bottom: 1px solid #354138;
+    }
+    th {
+      color: #aec7b2;
+      font-weight: 500;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      text-transform: capitalize;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      margin-top: 28px;
+    }
+  </style>
+  <header>
+    <span>EB Engine &nbsp; / &nbsp; 2.0 Alpha 08</span>
+    <nav>
+      <a href="ValleyPhaseII.mp4">Watch pan</a> &nbsp;
+      <a href="/valley.html">Open studio ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>River Valley</h1>
+    <nav id="views" aria-label="View"></nav>
+    <figure style="--cut: 46%">
+      <img id="after" alt="River Valley, Alpha 08" /><b id="new">08</b>
+      <div id="old">
+        <img id="before" alt="River Valley, Alpha 04" /><b>04</b>
+      </div>
+      <div id="line"><span>↔</span></div>
+      <input type="range" aria-label="Alpha 04 share" value="46" />
+    </figure>
+    <p id="caption"></p>
+    <h2>Frame budget</h2>
+    <small
+      >Apple M1 Pro &nbsp; / &nbsp; Metal 3 &nbsp; / &nbsp; 1920 × 1080</small
+    >
+    <p id="hold" aria-live="polite"></p>
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>Camera</th>
+            <th>Fixed FPS</th>
+            <th>Pan FPS</th>
+            <th>04 pan p95</th>
+            <th>08 pan p95</th>
+            <th>Frames &gt;25 ms</th>
+          </tr>
+        </thead>
+        <tbody id="runs"></tbody>
+      </table>
+    </section>
+    <p>
+      Each camera ran for five seconds still and five seconds panning after
+      warmup. GPU columns show the 95th percentile of timed GPU work. The 60 FPS
+      frame budget is 16.67 ms. Balanced can vary internal resolution from 75%
+      to 85%. Median scene scale was 75% for all nine final pan samples. The baseline used 80% at Shoreline and 85% at Bluff. A dash means the baseline camera was outside this comparison.
+    </p>
+    <details>
+      <summary>Individual control measurements</summary>
+      <p>
+        One second per setting with adaptive quality off. Compare each change
+        with the reference for that camera. These short samples include timing
+        noise. Splash, sediment and drop tests also trigger an impact.
+      </p>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Camera · control</th>
+              <th>Change</th>
+              <th>FPS</th>
+              <th>Median GPU</th>
+              <th>GPU p95</th>
+            </tr>
+          </thead>
+          <tbody id="controls"></tbody>
+        </table>
+      </section>
+    </details>
+  </main>
+  <script type="module">
+    const el = (id) => document.getElementById(id),
+      figure = document.querySelector("figure"),
+      slider = document.querySelector("input");
+    slider.oninput = () =>
+      figure.style.setProperty("--cut", slider.value + "%");
+    const views = {
+      Valley:
+        "Drag to compare the same camera in Alpha 04 and 08. Cloud motion and adaptive resolution vary between runs.",
+      Shore: "Drag to compare the water surface, wet stones and bank grasses.",
+      Grove:
+        "Look for light passing through the leaves and exposed roots on the forest floor.",
+      Splash:
+        "In Shoreline, shift-click the water or choose Drop a stone under River dynamics.",
+      Flow: "Show currents maps horizontal flow to red and blue and water depth to green.",
+      Underwater:
+        "The Submerged camera looks through the moving surface at the live sky.",
+      Dawn: "Solar hour 7 with extra valley mist.",
+      Overcast: "Overcast at 90% with the morning sun.",
+      Bluff:
+        "Inspect the erosion channels, strata and snow line along the ridge.",
+    };
+    for (const [name, caption] of Object.entries(views)) {
+      const b = document.createElement("button");
+      b.textContent = name;
+      el("views").append(b);
+      b.onclick = () => {
+        for (const other of el("views").children)
+          other.setAttribute("aria-pressed", String(other === b));
+        const id = name.toLowerCase(),
+          compare = ["valley", "shore"].includes(id);
+        for (const item of [slider, el("old"), el("new"), el("line")])
+          item.hidden = !compare;
+        if (compare) el("before").src = "phaseBase-" + id + ".jpg";
+        el("after").src = compare
+          ? "phaseMeasured-" + id + ".jpg"
+          : "PhaseII-" + name + ".jpg";
+        el("after").alt = "River Valley, " + name;
+        el("caption").textContent = caption;
+      };
+    }
+    el("views").firstChild.click();
+    const read = (name) =>
+      fetch("../measurements/phase" + name + ".json").then((r) => r.json());
+    const [base, next, route, hold, fx] = await Promise.all(
+      ["Base", "II", "Route", "Hold", "Effects"].map(read),
+    );
+    const fps = (n) => n.toFixed(2),
+      ms = (n) => (n == null ? "—" : n.toFixed(2) + " ms");
+    const row = (id, values) => {
+      const tr = el(id).insertRow();
+      for (const v of values) tr.insertCell().textContent = v;
+    };
+    for (const {
+      settings,
+      runs: [a, b],
+    } of next.results) {
+      const prev = base.results.find(
+        (r) => r.settings.camera === settings.camera,
+      );
+      row("runs", [
+        settings.camera,
+        fps(a.fps),
+        fps(b.fps),
+        ms(prev?.runs[1].gpuMs.p95),
+        ms(b.gpuMs.p95),
+        a.over25ms + b.over25ms,
+      ]);
+    }
+    el("hold").textContent = [hold, route]
+      .map(
+        ({ hold: h }, i) =>
+          (i ? "Valley to Grove and back" : "Stationary valley") +
+          " averaged " +
+          fps(h.fps) +
+          " FPS over " +
+          Math.round(h.duration / 1000) +
+          " seconds with " +
+          h.over25 +
+          " frames above 25 ms.",
+      )
+      .join(" ");
+    for (const [key, v] of Object.entries(fx.samples))
+      row("controls", [
+        key.replace(".", " · "),
+        v.from == null ? "—" : v.from + " → " + v.to,
+        fps(v.fps),
+        ms(v.gpu?.median),
+        ms(v.gpu?.p95),
+      ]);
+  </script>
+</html>

@@ -41,13 +41,28 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
     wind,
     light.displacement,
   );
-  const pigment = attribute("bladeColor", "vec3");
+  const patch = attribute("bladeAge", "float");
+  const tint = attribute("bladeColor", "vec3");
+  const pigment = mix(
+    tint,
+    vec3(0.29, 0.184, 0.048),
+    patch.mul(light.senescence ?? 0),
+  );
+  const grade = attribute("gradient", "float");
+  const glint = shape.x
+    .cos()
+    .mul(0.33)
+    .add(0.67)
+    .mul(grade)
+    .mul(light.bladeLight ?? 0);
+  const rim = vec3(0.055, 0.051, 0.006).mul(glint).mul(shade).mul(light.direct);
   material.colorNode = pigment.mul(attribute("gradient", "float")).mul(
     vec3(0.18, 0.28, 0.42)
       .mul(light.openness)
       .add(light.irradiance)
       .add(vec3(1.33, 1.26, 0.81).mul(light.direct).mul(shade)),
   );
+  material.colorNode = material.colorNode.add(rim);
   light.debugGrass = uniform(0);
   const distance = root.xyz.distance(cameraPosition);
   const debug = mix(
@@ -74,8 +89,9 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
       h = 0.094 + 0.24 * patch + 0.06 * random();
     const dry = 0.42 * noise(x * 0.4, d * 0.4) + 0.31 * random() + 0.19 * patch;
     const key = Math.floor(x / 6) + 64 * Math.floor(d / 6);
-    if (!tiles.has(key)) tiles.set(key, { roots: [], shapes: [], colors: [] });
-    const { roots, shapes, colors } = tiles.get(key);
+    if (!tiles.has(key))
+      tiles.set(key, { roots: [], shapes: [], colors: [], ages: [] });
+    const { roots, shapes, colors, ages } = tiles.get(key);
     const n = 4 + Math.floor(4 * patch);
     for (let j = 0; j < n; j++) {
       const a = random() * Math.PI * 2,
@@ -91,6 +107,7 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
         0.09 + 0.54 * random(),
         light.liftAt(u, v),
       );
+      ages.push(T.MathUtils.smoothstep(dry + 0.19 * patch, 0.53, 1.03));
       const tone = 0.77 + 0.73 * random();
       colors.push(
         (0.024 + 0.27 * dry * dry) * tone,
@@ -100,7 +117,7 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
     }
   }
   const patches = [];
-  for (const { roots, shapes, colors } of tiles.values()) {
+  for (const { roots, shapes, colors, ages } of tiles.values()) {
     if (!roots.length) continue;
     const g = new T.InstancedBufferGeometry();
     g.setAttribute(
@@ -117,6 +134,7 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
     g.setIndex([0, 1, 2, 2, 1, 3, 2, 3, 4]);
     for (const [name, data, size] of [
       ["bladeRoot", roots, 4],
+      ["bladeAge", ages, 1],
       ["bladeShape", shapes, 4],
       ["bladeColor", colors, 3],
     ])

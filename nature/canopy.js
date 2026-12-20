@@ -276,7 +276,9 @@ export function growTrees(scene, trees, light, time, wind, cards) {
         tones[j] *= shade;
     }
     const bark = new T.MeshBasicNodeMaterial({ side: T.DoubleSide });
-    const sun = normalWorldGeometry.dot(vec3(-0.347, 0.403, -0.847));
+    const sun = normalWorldGeometry.dot(
+      light.direction ?? vec3(-0.347, 0.403, -0.847),
+    );
     const grain = positionLocal.x
       .mul(128)
       .add(positionLocal.z.mul(79))
@@ -309,6 +311,8 @@ export function growTrees(scene, trees, light, time, wind, cards) {
       bark.colorNode,
       ...light.maps.wood(coords),
       light.willow,
+      light.direction,
+      light.patina,
     );
     const foliage = new T.MeshBasicNodeMaterial({ side: T.DoubleSide });
     const sway = positionLocal.x
@@ -334,7 +338,7 @@ export function growTrees(scene, trees, light, time, wind, cards) {
     const towardSun = positionLocal
       .sub(cameraPosition)
       .normalize()
-      .dot(vec3(-0.347, 0.403, -0.847))
+      .dot(light.direction ?? vec3(-0.347, 0.403, -0.847))
       .max(0);
     const scatter = transmittance
       .mul(towardSun.pow(6).mul(3.1).add(0.48))

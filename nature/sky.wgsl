@@ -1,21 +1,25 @@
-fn atmosphere(uv:vec2f, field:texture_3d<f32>, filtering:sampler, dim:vec3f, params:vec4f,hdr:f32)->vec4f{
+fn atmosphere(uv:vec2f, field:texture_3d<f32>, filtering:sampler, dim:vec3f, params:vec4f,hdr:f32,solar:vec3f,style:vec4f)->vec4f{
  let theta=(uv.x-.5)*3.6;
  let h=1.28-uv.y*1.44;
  let ray=vec3f(sin(theta)*cos(h),sin(h),-cos(theta)*cos(h));
- let sun=normalize(vec3f(-.86,.66,.22));
+ let sun=mix(normalize(vec3f(-.86,.66,.22)),solar,hdr);
  let mu=dot(ray,sun);
  let anime=params.x;
  let up=max(0.,ray.y);
  let airmass=1./(up+.055);
  let transmit=exp(-vec3f(.058,.118,.225)*airmass);
  let rayleigh=(1.+mu*mu)*.5;
- let mie=.07/pow(1.64-1.6*mu,1.5);
+ let mie=.07/pow(1.64-1.6*min(mu,.91),1.5);
  let zenith=mix(vec3f(.017,.232,.519),vec3f(.003,.30,.722),anime);
  let horizon=mix(vec3f(.91,.95,.99),vec3f(.81,1.,1.),anime);
  var sky=mix(horizon,zenith,exp(-.121/(.009+up)));
  sky+=transmit*vec3f(.16,.31,.52)*rayleigh*.31+mie*vec3f(1.,.87,.75)*.33;
  let wisps=skyNoise(vec2f(theta*4.,h*44.)+3.*skyNoise(vec2f(theta,h)*5.))*.68+skyNoise(vec2f(theta*9.,h*105.))*.32;
  sky=mix(sky,vec3f(.95,.99,1.),smoothstep(.55,.94,wisps)*.115);
+ let low=1.-smoothstep(.05,.37,solar.y);
+ sky*=mix(vec3f(1.),vec3f(.55,.86,1.08),style.z*hdr*smoothstep(.02,.51,up));
+ sky+=hdr*vec3f(1.,.72,.36)*smoothstep(.9996,.99996,mu)*1.9;
+ sky=mix(sky,vec3f(.58,.65,.74),style.w*hdr*.8);
  // Ray-box intersections in the individual cloud's rotated local frame.
  // Centers: azimuth, elevation, projected extent and orientation.
  let cells=array<vec4f,13>(
@@ -56,7 +60,11 @@ fn atmosphere(uv:vec2f, field:texture_3d<f32>, filtering:sampler, dim:vec3f, par
      let lit=mix(pow(brightness,.85),band,anime);
      let shade=mix(vec3f(.485,.565,.68),vec3f(.335,.54,.84),anime);
      let white=mix(vec3f(1.025,1.017,1.01),vec3f(1.043,1.054,1.07),anime);
-     color+=trans*opacity*(mix(shade,white,lit)+hdr*.16*pow(lit,7.));
+     let multi=style.x*hdr*vec3f(.095,.114,.135)*(1.-lit)*(.45+.55*pos.y);
+     let edge=pow(max(mu,0.),8.)*pow(sampleRG.y,3.)*(1.-sampleRG.x);
+     let rim=style.y*hdr*vec3f(1.,.89,.76)*edge*.69;
+     let sunlight=mix(shade,white,lit)+multi+rim+hdr*.08*pow(lit,7.);
+     color+=trans*opacity*sunlight*(1.-style.w*hdr*.31);
      trans*=1.-opacity;
      if(trans<.009){break;}
    }
@@ -65,6 +73,7 @@ fn atmosphere(uv:vec2f, field:texture_3d<f32>, filtering:sampler, dim:vec3f, par
    let grouped=floor(v*8.)/8.+smoothstep(vec3f(.26),vec3f(.74),fract(v*8.))/8.;
    sky=mix(sky,sky*trans+mix(v,grouped,anime*.62)*(1.-trans),1.-haze);
  }
+ sky=mix(sky,sky*vec3f(1.09,.73,.59)+vec3f(.15,.04,.006)*pow(max(0.,mu),3.),hdr*low);
  return vec4f(clamp(sky,vec3f(0.),vec3f(1.+hdr)),1.);
 }
 fn skyHash(p:vec2f)->f32{

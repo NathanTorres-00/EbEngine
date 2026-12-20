@@ -233,3 +233,17 @@ output {
 #performance output {
   font-size: 10px;
 }
+#phase details {
+  border-bottom: 1px solid #353a3c;
+}
+#phase summary {
+  color: #c5ded4;
+  cursor: pointer;
+  padding: 11px 0;
+  font-weight: 550;
+  font-size: 13px;
+}
+#phase details[open] summary {
+  color: #a5e1c1;
+  margin-bottom: 6px;
+}

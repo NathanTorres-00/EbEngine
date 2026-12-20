@@ -1,3 +1,4 @@
+import { erode } from "./erosion.js";
 import { naturalValley } from "./natural.js";
 import { forest } from "./woods.js";
 import * as T from "three/webgpu";
@@ -267,6 +268,13 @@ export function buildValley(scene, anime, time, wind, light) {
       }
     }
     const mat = new T.MeshBasicNodeMaterial({ side: T.DoubleSide });
+    if (light) {
+      const heights = Float32Array.from(
+        { length: pos.length / 3 },
+        (_, i) => pos[3 * i + 1],
+      );
+      mat.userData.eroded = erode(heights, N + 1);
+    }
     const cosine = normalWorldGeometry
       .dot(vec3(-0.74, 0.71, 0.21))
       .clamp(-0.45, 1);

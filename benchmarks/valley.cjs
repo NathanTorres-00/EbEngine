@@ -62,7 +62,57 @@ if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
         document.querySelector("#performance").open = true;
         document.querySelector("#profile").click();
       });
-    if (suite === "effects") {
+    if (suite === "phaseEffects") {
+      report.samples = await p.evaluate(async () => {
+        const { commands: c, hold } = window.eb;
+        const original = c.snapshot();
+        c.apply({ adaptive: false });
+        const groups = { valley: [], grove: [], shore: [], submerged: [] };
+        for (const input of document.querySelectorAll("#phase input")) {
+          const id = input.id;
+          const camera =
+            id === "waterBelow"
+              ? "submerged"
+              : input.closest("#phase2") ||
+                  ["tracedGloss", "glossSteps"].includes(id)
+                ? "shore"
+                : input.closest("#phase1")
+                  ? "grove"
+                  : "valley";
+          groups[camera].push(id);
+        }
+        const samples = {};
+        for (const [camera, keys] of Object.entries(groups)) {
+          const menu = document.querySelector("#shotView");
+          menu.value = camera;
+          menu.dispatchEvent(new Event("change"));
+          await new Promise((r) => setTimeout(r, 1200));
+          for (const key of ["reference", ...keys]) {
+            const control = c.search().find((x) => x.id === key);
+            const to =
+              control &&
+              (control.value === control.min ? control.max : control.min);
+            if (control) c.apply({ [key]: to });
+            await new Promise((r) => setTimeout(r, 600));
+            if (["splash", "drops", "sediment"].includes(key))
+              document.querySelector("#splashTest").click();
+            const { fps, frame, over25 } = await hold(1000);
+            samples[camera + "." + key] = {
+              from: control?.value,
+              to,
+              fps,
+              over25,
+              gpu: frame.gpu,
+              cpu: frame.cpu,
+            };
+            if (control) c.undo();
+          }
+        }
+        c.apply(original);
+        return samples;
+      });
+      save();
+    } else if (suite === "effects") {
       report.samples = await p.evaluate(async () => {
         const { commands: c, hold } = window.eb;
         const original = c.snapshot();
@@ -117,7 +167,8 @@ if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
     } else if (suite === "smoke") {
       report.checks = await p.evaluate(async () => {
         const { commands: c } = window.eb;
-        const snapshot = c.snapshot(); c.preview(snapshot);
+        const snapshot = c.snapshot();
+        c.preview(snapshot);
         const proposal = { bounce: 1.45, caustic: 0.65, lockGI: true };
         c.apply(proposal);
         c.undo();
@@ -168,8 +219,11 @@ if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
     } else if (suite === "route") {
       report.hold = await p.evaluate(() => window.eb.traverse());
       save();
-    } else if (suite === "hold") {
-      report.hold = await p.evaluate(() => window.eb.hold(300000));
+    } else if (suite === "hold" || suite === "sixty") {
+      report.hold = await p.evaluate(
+        (ms) => window.eb.hold(ms),
+        suite === "hold" ? 300000 : 60000,
+      );
       save();
       console.log(report.hold.fps);
     } else {

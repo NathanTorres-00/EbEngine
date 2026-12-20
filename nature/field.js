@@ -93,7 +93,7 @@ export function sunMask(light) {
   );
   const clip = uniform(matrix).mul(vec4(positionWorld, 1));
   const st = clip.xy.mul(vec2(0.5, -0.5)).add(0.5);
-  const shade = texture(target.texture, st).r;
+  const shade = texture(target.texture, st).bias(light.softMask.mul(2.5)).r;
   const edge = st.sub(0.5).abs();
   const fade = float(0.5).sub(edge.x.max(edge.y)).mul(28).clamp();
   const entries = [];
@@ -117,6 +117,10 @@ export function sunMask(light) {
   light.renderMask = (renderer, t, force, size = 768) => {
     if (!light.moving.value || !light.foliage.value) return;
     if (!force && Math.abs(t - last) < 1 / 30 - 0.001) return;
+    cam.position.copy(center).addScaledVector(light.direction.value, 55);
+    cam.lookAt(center);
+    cam.updateMatrixWorld();
+    matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     target.setSize(size, size);
     last = t;
     for (const { mesh, owner, copy } of entries) {
@@ -232,17 +236,23 @@ function surface(part, light, leaf = false) {
   const bump =
     maps.length > 1 ? texture(maps.at(-1), uv()).rgb.sub(0.5) : vec3(0);
   const sun = n
-    .add(bump.mul(0.67))
+    .add(bump.mul(leaf ? light.leafNormals.mul(0.84) : 0.67))
     .normalize()
-    .dot(vec3(-0.347, 0.403, -0.847));
+    .dot(light.direction ?? vec3(-0.347, 0.403, -0.847));
   const sky = vec3(0.28, 0.35, 0.49).mul(light.openness).add(light.irradiance);
   if (leaf) {
     mat.alphaTest = 0.43;
     mat.opacityNode = texture(maps[1], uv()).r;
+    const access = attribute("sunAccess", "float").clamp();
+    const thickness = access.oneMinus().mul(0.85).add(0.2);
+    const extinction = vec3(-1.15, -0.43, -1.8)
+      .mul(thickness)
+      .mul(light.leafVeil)
+      .exp();
     const forward = positionWorld
       .sub(cameraPosition)
       .normalize()
-      .dot(vec3(-0.347, 0.403, -0.847))
+      .dot(light.direction ?? vec3(-0.347, 0.403, -0.847))
       .max(0)
       .pow(5);
     const scatter = vec3(1.7, 2.3, 0.64)
@@ -258,10 +268,26 @@ function surface(part, light, leaf = false) {
     mat.colorNode = mix(vec3(0.105, 0.215, 0.034), diffuse, light.leafDetail)
       .mul(attribute("sunAccess", "float"))
       .mul(vec3(1.31, 1.47, 1.24))
-      .mul(sky.add(direct.add(scatter).mul(light.direct)));
+      .mul(sky.add(direct.add(scatter).mul(light.direct)))
+      .mul(extinction);
+    mat.colorNode = mat.colorNode.mul(
+      mix(1, bump.y.mul(0.8).add(1), light.leafNormals),
+    );
   } else {
     mat.colorNode = diffuse.mul(
       sky.add(vec3(2.32, 1.98, 1.53).mul(sun.max(0)).mul(light.direct)),
+    );
+  }
+  if (!leaf && maps.length > 1) {
+    const moss = bump.y
+      .add(diffuse.g.sub(diffuse.r))
+      .smoothstep(-0.14, 0.24)
+      .mul(n.y.mul(0.4).add(0.52))
+      .mul(light.patina);
+    mat.colorNode = mix(
+      mat.colorNode,
+      mat.colorNode.mul(vec3(0.65, 1.53, 0.6)).add(vec3(0.013, 0.03, 0.005)),
+      moss,
     );
   }
   return mat;

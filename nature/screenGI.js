@@ -5,22 +5,24 @@ import { ssgi } from "three/addons/tsl/display/SSGINode.js";
 // Keep the bounce in linear HDR. Reproject into last frame's jittered camera,
 // rejecting off-screen samples and occlusion changes via the stored view depth.
 const denoise = wgslFn(`
-fn filterBounce(st:vec2f,z:f32,gi:texture_2d<f32>,previous:texture_2d<f32>,s:sampler,inv:mat4x4f,reproject:mat4x4f,history:f32)->vec4f{
+fn filterBounce(st:vec2f,z:f32,gi:texture_2d<f32>,previous:texture_2d<f32>,s:sampler,inv:mat4x4f,reproject:mat4x4f,history:f32,edgeWeight:f32)->vec4f{
  let d=-z;
  if(d>100.){return vec4f(0.,0.,0.,d);}
  let size=vec2i(textureDimensions(gi));
  let p=vec2i(st*vec2f(size));
  var sum=vec3f(0.);
- var upper=vec3f(0.);
+ var upper=vec3f(0.);var weights=0.;
+ let center=textureLoad(gi,p,0).rgb;
  for(var i=-1;i<=1;i++){
    for(var j=-1;j<=1;j++){
     let q=clamp(p+vec2i(i,j),vec2i(0),size-1);
     let c=min(textureLoad(gi,q,0).rgb,vec3f(.68));
-    sum+=c*select(1.,4.,i==0&&j==0);
+    let w=select(1.,4.,i==0&&j==0)/(1.+edgeWeight*28.*length(c-center));
+    sum+=c*w;weights+=w;
     upper=max(upper,c);
    }
  }
- let current=sum/12.;
+ let current=sum/weights;
  let view=inv*vec4f(st*vec2f(2.,-2.)+vec2f(-1.,1.),1.,1.);
  let clip=reproject*vec4f(view.xyz*(z/view.z),1.);
  let lastUV=clip.xy/max(.0001,clip.w)*vec2f(.5,-.5)+.5;
@@ -71,6 +73,7 @@ export function screenGI(renderer, camera, source, light) {
       uniform(camera.projectionMatrixInverse),
       transform,
       weight,
+      light.spatialGI,
     ),
     null,
     null,
@@ -92,6 +95,9 @@ export function screenGI(renderer, camera, source, light) {
         renderer.initRenderTarget(history);
         valid = false;
       }
+      trace.radius.value = state.traceRadius;
+      trace.thickness.value = state.thickness;
+      trace.backfaceLighting.value = state.backs;
       trace.stepCount.value = state.giSteps;
       trace.useTemporalFiltering = state.giHistory > 1;
       transform.value.multiplyMatrices(last, camera.matrixWorld);

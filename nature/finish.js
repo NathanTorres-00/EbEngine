@@ -141,6 +141,10 @@ export function finish(renderer, camera, light, sourceColors, screen, depth) {
         (2 * jitter.y) / (height * q.scale);
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     }
+    light.radianceCache.value = history.texture;
+    if (!result && history.width === 1) renderer.initRenderTarget(history);
+    light.priorView.value.copy(lastVP);
+    light.rayWeight.value = result && !reset ? state.tracedGloss : 0;
     previous.value.multiplyMatrices(lastVP, camera.matrixWorld);
     lastVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     screen.prepare(state, light.resetGI || lastExport !== exporting);

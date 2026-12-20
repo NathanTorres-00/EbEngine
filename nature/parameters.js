@@ -1,4 +1,6 @@
+import { phaseParameters } from "./phase.js";
 export const parameters = [
+  ...phaseParameters,
   ["specimens", "Scan trees", 0, 1, 1, "materials"],
   ["leafDetail", "Leaf textures", 0, 1, 0.05, "materials"],
   ["ssgi", "Screen-space GI", 0, 3, 0.05, "materials"],
@@ -47,7 +49,7 @@ export const parameters = [
   ["cloudSize", "Cloud scale", 0.55, 1.42, 0.01, "skySettings"],
   ["density", "Cloud density", 0.2, 2.5, 0.05, "skySettings"],
   ["haze", "Valley haze", 0.001, 0.007, 0.00005, "skySettings"],
-  ["tilt", "Camera tilt °", -63, 25, 0.1, "landSettings"],
+  ["tilt", "Camera tilt °", -63, 70, 0.1, "landSettings"],
   ["blur", "Near focus blur", 0, 6, 0.25, "landSettings"],
   ["wind", "Breeze", 0, 2, 0.05, "landSettings"],
 ];

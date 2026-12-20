@@ -9,6 +9,7 @@ import {
   texture,
   positionWorldDirection,
   vec2,
+  vec4,
   atan,
   asin,
 } from "three/tsl";
@@ -29,7 +30,7 @@ export function decodeVolume(buffer) {
   field.needsUpdate = true;
   return { field, dims };
 }
-export function skyWorld(renderer, scene, buffer, time) {
+export function skyWorld(renderer, scene, buffer, time, light) {
   let volume = decodeVolume(buffer);
   const map = new T.RenderTarget(3584, 1440, {
     depthBuffer: false,
@@ -48,8 +49,10 @@ export function skyWorld(renderer, scene, buffer, time) {
     dims,
     controls,
     hdr,
+    light.direction,
+    vec4(light.cloudBounce, light.silver, light.skyBlue, light.weather),
   );
-  const sun = daylight(renderer, density, dims, controls, time);
+  const sun = daylight(renderer, density, dims, controls, time, light);
   const quad = new T.QuadMesh(material);
   const direction = positionWorldDirection;
   const coord = vec2(
@@ -79,6 +82,7 @@ export function skyWorld(renderer, scene, buffer, time) {
   }
   return {
     sun,
+    environment: map.texture,
     bake,
     info: () => volume.dims.join(" × "),
     replace(data) {
