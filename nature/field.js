@@ -113,9 +113,11 @@ export function sunMask(light) {
     entries.push({ mesh, owner, copy });
   };
   let last = -Infinity;
-  light.renderMask = (renderer, t, force) => {
+  target.texture.name = "Wind mask";
+  light.renderMask = (renderer, t, force, size = 768) => {
     if (!light.moving.value || !light.foliage.value) return;
     if (!force && Math.abs(t - last) < 1 / 30 - 0.001) return;
+    target.setSize(size, size);
     last = t;
     for (const { mesh, owner, copy } of entries) {
       copy.visible = owner.visible;

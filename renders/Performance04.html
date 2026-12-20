@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>River Valley · Apple M1 Pro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1120px;
+      margin: auto;
+      padding: 4vw 20px;
+      background: #131819;
+      color: #e9efee;
+      font: 15px/1.55 system-ui;
+    }
+    header,
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      color: #99afa8;
+      border-bottom: 1px solid #36413e;
+      padding-bottom: 16px;
+      font-size: 13px;
+    }
+    a,
+    strong {
+      color: #a6e8c5;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1.05;
+      font-weight: 580;
+      letter-spacing: -0.05em;
+      margin: 30px 0 12px;
+    }
+    p {
+      max-width: 780px;
+      color: #b6c5c3;
+      margin: 12px 0 24px;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: #242d2b;
+      border: 0;
+      border-radius: 7px;
+      padding: 6px 15px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: #a6e8c5;
+      color: #131819;
+    }
+    figure {
+      margin: 14px 0;
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      border-radius: 12px;
+      --split: 50%;
+    }
+    figure img,
+    figure input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+    #old {
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    }
+    figure:after {
+      content: "";
+      position: absolute;
+      left: var(--split);
+      top: 0;
+      height: 100%;
+      border-left: 2px solid white;
+      pointer-events: none;
+    }
+    figure input {
+      opacity: 0;
+      cursor: ew-resize;
+    }
+    label {
+      display: flex;
+      gap: 8px;
+    }
+    table {
+      font-variant-numeric: tabular-nums;
+      border-collapse: collapse;
+      width: 100%;
+      white-space: nowrap;
+      text-align: right;
+    }
+    td,
+    th {
+      border-bottom: 1px solid #2c3836;
+      padding: 11px 8px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    th {
+      font-size: 12px;
+      color: #a5bab5;
+    }
+    td:last-child {
+      width: 24%;
+    }
+    i {
+      display: block;
+      height: 5px;
+      background: #7f918d;
+      border-radius: 4px;
+      margin: 4px 0;
+    }
+    i + i {
+      background: #a6e8c5;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    small {
+      color: #a9bfbc;
+    }
+
+    select,
+    input[type="search"] {
+      font: inherit;
+      background: #222b29;
+      color: inherit;
+      padding: 8px 12px;
+      border: 1px solid #414f49;
+      border-radius: 6px;
+      max-width: 100%;
+    }
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #0b0d0d;
+    }
+    section {
+      margin: 42px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: #a6e8c5;
+    }
+    #soak {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    #soak section {
+      margin: 0;
+      padding: 15px 0;
+      border-block: 1px solid #35423e;
+    }
+    #soak strong {
+      font-size: 26px;
+      display: block;
+      font-weight: 500;
+    }
+    #effectTable tr[hidden] {
+      display: none;
+    }
+  </style>
+  <header>
+    <b>EB ENGINE　 /　 PERFORMANCE LAB</b
+    ><a href="/valley.html">Open River Valley ↗</a>
+  </header>
+  <h1>River Valley on M1 Pro</h1>
+  <p>
+    1920 × 1080 output · Photoreal · High clouds · Chromium 158 on Metal<br />Drag
+    across either view to compare 1.9 on the left with 2.0 Balanced on the
+    right. The frames use the same camera preset. Wind and water phases vary.
+  </p>
+  <nav>
+    <div>
+      <button id="valley" aria-pressed="true">Valley</button>
+      <button id="shore" aria-pressed="false">Shoreline</button>
+    </div>
+    <strong>1.9　 /　 2.0 Alpha</strong>
+  </nav>
+  <figure>
+    <img id="new" alt="Adaptive rendering" /><img
+      id="old"
+      alt="Original full resolution"
+    /><input type="range" value="50" aria-label="Reveal original render" />
+  </figure>
+  <nav>
+    <h2>GPU time at the 95th percentile</h2>
+    <div>
+      <button id="fixed" aria-pressed="false">Fixed</button>
+      <button id="pan" aria-pressed="true">Pan</button>
+    </div>
+  </nav>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>View</th>
+          <th>1.9 ms</th>
+          <th>2.0 ms</th>
+          <th>2.0 FPS</th>
+          <th>Frames &gt;25 ms</th>
+          <th>GPU time · lower is better</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p>
+    Each shot runs for five seconds after warmup. Gray shows native 1.9. Green
+    shows 2.0 with adjustable 75–85% scene resolution, temporal reconstruction,
+    and a full-size output. Short runs reflect GPU clock and system load. Frame
+    rate includes scheduling. GPU time excludes presentation.
+  </p>
+  <a href="../measurements/baseline19.json">Baseline JSON</a
+  >　<a href="../measurements/final04.json">Balanced JSON</a>
+
+  <section>
+    <h2>Five minutes in the valley</h2>
+    <div id="soak"></div>
+    <p>
+      Stationary opening view with profiling enabled. The duration test records
+      every frame after warmup, including slow frames.
+    </p>
+    <a href="../measurements/sustain04.json">Full recording data</a>
+  </section>
+  <section>
+    <nav>
+      <h2>GPU passes during a pan</h2>
+      <select id="detail" aria-label="Choose a view"></select>
+    </nav>
+    <p>
+      These are overlapping Metal intervals. A pass that runs every few frames
+      has fewer samples. The longest interval is not necessarily the largest
+      optimization opportunity.
+    </p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Render pass</th>
+            <th>Samples</th>
+            <th>Median ms</th>
+            <th>p95 ms</th>
+          </tr>
+        </thead>
+        <tbody id="passes"></tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <nav>
+      <h2>Individual effect checks</h2>
+      <input
+        type="search"
+        id="filter"
+        aria-label="Search effects"
+        placeholder="Filter by control"
+      />
+    </nav>
+    <p>
+      One-second spot checks of a single change at a time with adaptation
+      disabled. These are whole-frame readings and are sensitive to GPU clocks.
+      Use the profiler above to see pass-level timings.
+    </p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>Change</th>
+            <th>FPS</th>
+            <th>GPU median ms</th>
+            <th>GPU p95 ms</th>
+            <th>Draws</th>
+          </tr>
+        </thead>
+        <tbody id="effectTable"></tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>Production preview</h2>
+    <video
+      preload="none"
+      controls
+      playsinline
+      src="./Valley20-Pan.mp4"
+      poster="./final04-valley.jpg"
+    ></video>
+    <p>
+      Eight seconds at 24 fps · 1080p export. The export uses full scene
+      resolution and 4× multisampling.
+    </p>
+  </section>
+  <script type="module">
+    import { parameters } from "../nature/parameters.js";
+    import { specs } from "../engine/controls.js";
+
+    const $ = (id) => document.getElementById(id);
+    function view(id) {
+      for (const k of ["valley", "shore"])
+        $(k).setAttribute("aria-pressed", k === id);
+      $("old").src = "baseline19-" + id + ".jpg";
+      $("new").src = "final04-" + id + ".jpg";
+    }
+    for (const k of ["valley", "shore"]) $(k).onclick = () => view(k);
+    view("valley");
+    const split = document.querySelector("figure input");
+    split.oninput = () =>
+      split.parentNode.style.setProperty("--split", split.value + "%");
+    const [base, next] = await Promise.all(
+      ["baseline19", "final04"].map(
+        async (id) =>
+          (await (await fetch("../measurements/" + id + ".json")).json())
+            .results,
+      ),
+    );
+    function show(i) {
+      $("fixed").setAttribute("aria-pressed", i === 0);
+      $("pan").setAttribute("aria-pressed", i === 1);
+      const body = document.querySelector("tbody");
+      body.replaceChildren();
+      for (const {
+        settings: { camera },
+        runs,
+      } of next) {
+        const before = base.find((s) => s.settings.camera === camera).runs[i]
+          .gpuMs.p95;
+        const now = runs[i].gpuMs.p95;
+        const row = body.insertRow();
+        for (const text of [
+          camera[0].toUpperCase() + camera.slice(1),
+          before.toFixed(2),
+          now.toFixed(2),
+          runs[i].fps.toFixed(1),
+          runs[i].over25ms,
+        ])
+          row.insertCell().textContent = text;
+        const bars = row.insertCell();
+        for (const value of [before, now]) {
+          const bar = document.createElement("i");
+          bar.style.width = Math.min(100, value * 5) + "%";
+          bars.append(bar);
+        }
+      }
+    }
+    $("fixed").onclick = () => show(0);
+    $("pan").onclick = () => show(1);
+    show(1);
+    function addRow(target, cells) {
+      const row = $(target).insertRow();
+      for (const cell of cells) row.insertCell().textContent = cell;
+    }
+    const friendly = {
+      "SSGI.AO": "Screen-space GI",
+      "GTAONode.AO": "Contact shading",
+    };
+    for (const { settings } of next)
+      $("detail").add(new Option(settings.camera, settings.camera));
+    $("detail").onchange = () => {
+      const current = next.find((x) => x.settings.camera === $("detail").value);
+      $("passes").replaceChildren();
+      for (const [pass, values] of Object.entries(current.profile.passes).sort(
+        (a, b) => b[1].median - a[1].median,
+      ))
+        addRow("passes", [
+          friendly[pass] || pass,
+          values.samples,
+          values.median?.toFixed(2) ?? "—",
+          values.p95?.toFixed(2) ?? "—",
+        ]);
+    };
+    $("detail").onchange();
+    const { samples } = await (
+      await fetch("../measurements/effects04.json")
+    ).json();
+    for (const [key, r] of Object.entries(samples)) {
+      const name =
+        parameters.find(([id]) => id === key)?.[1] || specs[key]?.[0] || key;
+      addRow("effectTable", [
+        name,
+        key === "reference" ? "Baseline" : r.from + " → " + r.to,
+        r.fps.toFixed(1),
+        r.gpu?.median?.toFixed(2) ?? "—",
+        r.gpu?.p95?.toFixed(2) ?? "—",
+        r.draws,
+      ]);
+    }
+    $("filter").oninput = () => {
+      for (const row of $("effectTable").rows)
+        row.hidden = !row.cells[0].textContent
+          .toLowerCase()
+          .includes($("filter").value.trim().toLowerCase());
+    };
+    const { hold } = await (
+      await fetch("../measurements/sustain04.json")
+    ).json();
+    for (const [label, value] of [
+      ["Average FPS", hold.fps.toFixed(2)],
+      ["GPU p95", hold.frame.gpu.p95.toFixed(2) + " ms"],
+      ["Frame p95", hold.frame.ms.p95.toFixed(2) + " ms"],
+      ["Frames over 25 ms", hold.over25],
+    ]) {
+      const cell = document.createElement("section"),
+        v = document.createElement("strong");
+      v.textContent = value;
+      cell.append(v, label);
+      $("soak").append(cell);
+    }
+  </script>
+</html>

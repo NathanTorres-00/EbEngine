@@ -1,0 +1,223 @@
+const { chromium } = require(process.env.EB_PLAYWRIGHT || "playwright");
+const fs = require("node:fs");
+const [label = "current", suite = "suite", port = "5198"] =
+  process.argv.slice(2);
+if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
+(async () => {
+  const b = await chromium.launch({
+    ...(suite === "video"
+      ? { channel: "chrome" }
+      : { executablePath: process.env.EB_CHROME }),
+    args: ["--enable-gpu"],
+  });
+  try {
+    const p = await b.newPage({ viewport: { width: 2240, height: 1200 } });
+    const errors = [];
+    p.on("pageerror", (e) => {
+      errors.push(e.message);
+      console.log(e.message.slice(0, 400));
+    });
+    p.on("console", (m) => {
+      if (["error", "warning"].includes(m.type()) && errors.length < 6) {
+        console.log(m.text().slice(0, 400));
+        if (m.type() === "error") errors.push(m.text().slice(0, 400));
+      }
+    });
+    await p.goto("http://127.0.0.1:" + port + "/valley.html");
+    await p.addStyleTag({
+      content:
+        "#view{width:1920px!important;height:1080px!important;flex:none!important}",
+    });
+    await p.waitForFunction(
+      () =>
+        document.querySelector("#loading").hidden &&
+        document.querySelector("canvas")?.width === 1920,
+    );
+    const adapter = await p.evaluate(async () => {
+      let a = await navigator.gpu.requestAdapter();
+      return [
+        a.info.vendor,
+        a.info.architecture,
+        a.info.description,
+        a.features.has("timestamp-query"),
+      ];
+    });
+    console.log(adapter, b.version());
+    if (adapter[0] !== "apple") throw Error("Expected Metal on Apple hardware");
+    const report = {
+      adapter,
+      browser: b.version(),
+      label,
+      errors,
+      results: [],
+    };
+    const save = () =>
+      fs.writeFileSync(
+        "measurements/" + label + ".json",
+        JSON.stringify(report, null, 2),
+      );
+    await p.waitForTimeout(2000);
+    if (!label.startsWith("baseline"))
+      await p.evaluate(() => {
+        document.querySelector("#performance").open = true;
+        document.querySelector("#profile").click();
+      });
+    if (suite === "effects") {
+      report.samples = await p.evaluate(async () => {
+        const { commands: c, hold } = window.eb;
+        const original = c.snapshot();
+        const measure = async () => {
+          await new Promise((resolve) => setTimeout(resolve, 550));
+          const { fps, frame, over25 } = await hold(1000);
+          return {
+            fps,
+            over25,
+            gpu: frame.gpu,
+            cpu: frame.cpu,
+            draws: frame.draws?.median,
+            triangles: frame.triangles?.median,
+          };
+        };
+        c.apply({ adaptive: false });
+        const results = { reference: await measure() };
+        for (const control of c.search()) {
+          const { id, type, value, min, max } = control;
+          if (
+            [
+              "adaptive",
+              "floor",
+              "budget",
+              "refine",
+              "lockGI",
+              "lockMask",
+              "lockScale",
+              "occlusion",
+            ].includes(id)
+          )
+            continue;
+          const next = type === "boolean" ? !value : value === min ? max : min;
+          c.apply({ [id]: next });
+          results[id] = { from: value, to: next, ...(await measure()) };
+          c.undo();
+        }
+        c.apply(original);
+        return results;
+      });
+      save();
+    } else if (suite === "video") {
+      await p.click("#output");
+      await p.selectOption("#format", "MP4");
+      await p.selectOption("#shot", "Pan");
+      const file = p.waitForEvent("download", { timeout: 60000 });
+      await p.click("#renderFile");
+      await (await file).saveAs("renders/" + label + ".mp4");
+      await p.waitForTimeout(1000);
+      if (await p.locator("#loading").isVisible())
+        throw Error(await p.innerText("#loading"));
+    } else if (suite === "smoke") {
+      report.checks = await p.evaluate(async () => {
+        const { commands: c } = window.eb;
+        const snapshot = c.snapshot(); c.preview(snapshot);
+        const proposal = { bounce: 1.45, caustic: 0.65, lockGI: true };
+        c.apply(proposal);
+        c.undo();
+        if (JSON.stringify(snapshot) !== JSON.stringify(c.snapshot()))
+          throw Error("Undo drift");
+        c.redo();
+        if (c.snapshot().bounce !== 1.45) throw Error("Redo drift");
+        c.undo();
+        document.querySelector("#agent").open = true;
+        document.querySelector("#previewPatch").click();
+        document.querySelector("#acceptPatch").click();
+        document.querySelector("#undo").click();
+        if (c.snapshot().bounce !== snapshot.bounce)
+          throw Error("Agent preview undo");
+        return { controls: c.search().length, stages: window.eb.stages };
+      });
+      for (const name of [
+        "depth",
+        "gpu",
+        "cpu",
+        "economy",
+        "interactive",
+        "cinematic",
+        "production",
+        "original",
+        "native",
+        "balanced",
+      ]) {
+        await p.evaluate((name) => window.eb.preset(name), name);
+        await p.waitForTimeout(1600);
+        if (await p.locator("#loading").isVisible())
+          throw Error(await p.innerText("#loading"));
+      }
+      for (const id of ["cel", "anime", "photo"]) {
+        await p.click("#" + id);
+        await p.waitForTimeout(850);
+      }
+      await p.setViewportSize({ width: 1500, height: 945 });
+      await p.evaluate(() => {
+        document.querySelector("#view").style.cssText =
+          "width:100%!important;height:100%!important";
+        document.querySelector("#agent").open = false;
+      });
+      await p.waitForTimeout(900);
+      await p.screenshot({ path: "renders/Inspector04.jpg", quality: 92 });
+      report.profile = await p.evaluate(() => window.eb.report());
+      save();
+    } else if (suite === "route") {
+      report.hold = await p.evaluate(() => window.eb.traverse());
+      save();
+    } else if (suite === "hold") {
+      report.hold = await p.evaluate(() => window.eb.hold(300000));
+      save();
+      console.log(report.hold.fps);
+    } else {
+      for (const shot of suite === "suite"
+        ? [
+            "valley",
+            "bluff",
+            "meadow",
+            "crown",
+            "river",
+            "grove",
+            "flowers",
+            "shore",
+          ]
+        : suite.split(",")) {
+        const [camera, profile] = shot.split(":");
+        await p.selectOption("#shotView", camera);
+        if (profile)
+          await p.evaluate((name) => window.eb.preset(name), profile);
+        await p.waitForTimeout(750);
+        const done = p.waitForEvent("console", {
+          timeout: 40000,
+          predicate: (m) => m.text().startsWith("EB Valley "),
+        });
+        await p.click("#measure");
+        const data = JSON.parse((await done).text().slice(10));
+        if (data.size.join() !== "1920,1080") throw Error(data.size);
+        data.tuning = await p.evaluate(() => window.eb?.commands?.snapshot());
+        data.profile = await p.evaluate(() => window.eb?.report());
+        report.results.push(data);
+        save();
+        console.log(
+          shot,
+          data.runs.map((r) => [r.fps.toFixed(1), r.gpuMs.p95?.toFixed(2)]),
+        );
+        if (camera === "valley" || camera === "shore")
+          await p.screenshot({
+            path: "renders/" + label + "-" + shot.replace(":", "-") + ".jpg",
+            quality: 94,
+            clip: await p.locator("#view").boundingBox(),
+          });
+      }
+    }
+    if (errors.length) throw Error(errors[0]);
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

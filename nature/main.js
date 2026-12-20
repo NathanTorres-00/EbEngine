@@ -1,3 +1,9 @@
+import { graph } from "../engine/runtime.js";
+import { parameters } from "./parameters.js";
+import { attachCommands } from "../engine/agent.js";
+import { adaptiveQuality } from "../engine/quality.js";
+import { specs, bindSettings } from "../engine/controls.js";
+import { profiler } from "../engine/profiler.js";
 import { fieldAssets } from "./field.js";
 import { screenGI } from "./screenGI.js";
 import { loadRelief } from "./relief.js";
@@ -136,10 +142,19 @@ const time = uniform(0),
   wind = uniform(1);
 const renderer = new T.WebGPURenderer({
   trackTimestamp: true,
-  antialias: true,
+  antialias: false,
 });
 const view = $("view");
-let output,
+const governor = adaptiveQuality();
+let lastTilt = 0,
+  route,
+  source,
+  latestGPU = 0,
+  lastHeading = 0,
+  qualityLabel = "",
+  tuning,
+  profile,
+  output,
   sky,
   mirror,
   timer,
@@ -185,7 +200,7 @@ function setValue(key, value) {
   const el = $(key);
   if (el) {
     el.value = value;
-    $(key + "Val").value = key === "haze" ? Math.round(value * 10000) : value;
+    $(key + "Val").value = key === "haze" ? Math.round(value * 100000) / 10 : value;
   }
   if (key === "cloudSize" || key === "density") {
     dirty = true;
@@ -225,7 +240,7 @@ function setValue(key, value) {
   wind.value = state.wind;
   if (scene.fog)
     scene.fog.density = state.haze * (landscape.visible ? 0.91 : 1);
-  changed = true;
+  if (key !== "tilt") changed = true;
 }
 function mode(name) {
   const photo = name === "photo",
@@ -248,59 +263,7 @@ function mode(name) {
   dirty = changed = true;
 }
 function bind() {
-  for (const [k, label, min, max, step, container] of [
-    ["specimens", "Scan trees", 0, 1, 1, "materials"],
-    ["leafDetail", "Leaf textures", 0, 1, 0.05, "materials"],
-    ["ssgi", "Screen-space GI", 0, 3, 0.05, "materials"],
-    ["giSteps", "GI steps", 4, 16, 1, "materials"],
-    ["giHistory", "GI history", 1, 16, 1, "materials"],
-    ["giOnly", "Show GI only", 0, 1, 1, "materials"],
-    ["cliffs", "Exposed cliffs", 0, 1, 1, "materials"],
-    ["micro", "Microdisplacement", 0, 1.5, 0.05, "materials"],
-    ["moving", "Wind shadows", 0, 1.25, 0.05, "materials"],
-    ["displacement", "Mesh displacement", 0, 1.5, 0.05, "materials"],
-    ["blades", "Dense grass", 0, 1, 0.05, "materials"],
-    ["atmosphere", "Air scattering", 0, 1.5, 0.05, "materials"],
-    ["subsurface", "Leaf scattering", 0, 2, 0.05, "materials"],
-    ["scanned", "Scanned ground", 0, 1, 0.01, "materials"],
-    ["willow", "Scanned bark", 0, 1, 0.05, "materials"],
-    ["branching", "Natural branching", 0, 1, 1, "materials"],
-    ["habitat", "Habitat placement", 0, 1, 1, "materials"],
-    ["footprint", "Ground shadows", 0, 1.5, 0.05, "materials"],
-    ["pbr", "PBR terrain", 0, 1, 0.05, "materials"],
-    ["rough", "Roughness", 0.4, 1.4, 0.05, "materials"],
-    ["wet", "Wet banks", 0, 1, 0.05, "materials"],
-    ["bark", "Bark relief", 0, 1, 0.05, "materials"],
-    ["plants", "Plant density", 0, 1, 0.05, "materials"],
-    ["caustic", "Water caustics", 0, 3, 0.05, "materials"],
-    ["lupines", "Lupines", 0, 1, 0.05, "species"],
-    ["daisies", "Oxeye daisies", 0, 1, 0.05, "species"],
-    ["ferns", "Ferns", 0, 1, 0.05, "species"],
-    ["reeds", "Cattails", 0, 1, 0.05, "species"],
-    ["bounce", "Indirect light", 0, 3, 0.05, "treesSettings"],
-    ["rays", "Rays per probe", 4, 32, 4, "treesSettings"],
-    ["foliage", "3D foliage", 0, 1, 1, "treesSettings"],
-    ["transmission", "Leaf transmission", 0, 2, 0.05, "treesSettings"],
-    ["history", "Temporal frames", 1, 12, 1, "finishSettings"],
-    ["film", "Filmic curve", 0, 1, 0.05, "finishSettings"],
-    ["ev", "Exposure · EV", -2, 2, 0.01, "finishSettings"],
-    ["knee", "Highlight knee", 0.25, 0.95, 0.01, "finishSettings"],
-    ["mist", "Volumetric light", 0, 2.5, 0.05, "sunSettings"],
-    ["steps", "Volume samples", 16, 80, 8, "sunSettings"],
-    ["cover", "Cloud projection", 0, 1, 0.05, "sunSettings"],
-    ["trace", "Traced refraction", 0, 1, 0.05, "sunSettings"],
-    ["sun", "Sunlight", 0, 2, 0.05, "sunSettings"],
-    ["canopy", "Tree shadows", 0, 1.4, 0.05, "sunSettings"],
-    ["contact", "Contact shading", 0, 1, 0.02, "sunSettings"],
-    ["texture", "Terrain detail", 0, 1.6, 0.05, "sunSettings"],
-    ["reflection", "River reflections", 0, 1.4, 0.05, "sunSettings"],
-    ["cloudSize", "Cloud scale", 0.55, 1.42, 0.01, "skySettings"],
-    ["density", "Cloud density", 0.2, 2.5, 0.05, "skySettings"],
-    ["haze", "Valley haze", 0.001, 0.007, 0.0001, "skySettings"],
-    ["tilt", "Camera tilt °", -63, 25, 0.1, "landSettings"],
-    ["blur", "Near focus blur", 0, 6, 0.25, "landSettings"],
-    ["wind", "Breeze", 0, 2, 0.05, "landSettings"],
-  ]) {
+  for (const [k, label, min, max, step, container] of parameters) {
     $(container).insertAdjacentHTML(
       "beforeend",
       `<label class="slider">${label}<output id="${k}Val"></output><input type="range" id="${k}" min="${min}" max="${max}" step="${step}"></label>`,
@@ -341,6 +304,7 @@ function bind() {
     $("shotView").onchange();
   };
   $("reset").onclick = () => {
+    tuning.reset();
     for (const key of [
       "cloudSize",
       "density",
@@ -442,38 +406,139 @@ async function load(file) {
     $("open").disabled = $("restore").disabled = false;
   }
 }
+const photo = () => landscape.visible;
+const pipeline = graph([
+  {
+    id: "visibility",
+    enabled: photo,
+    run: (ctx) => {
+      const { opts, exporting } = ctx;
+      const stationary =
+        !changed && !ctx.moved && !exporting && state.history > 1;
+      light.debugGrass.value = Number(opts.debugLOD);
+      light.spatial(opts.terrainTiles, opts.rockTiles);
+      ctx.visibility = light.updateMeadow(
+        camera,
+        state.blades,
+        renderer,
+        opts,
+        stationary ? light.historyDepth : null,
+      );
+      light.updateStones(state.displacement);
+      light.showTrees(state.foliage > 0);
+      light.showPlants?.(state.plants);
+      light.showCliffs();
+    },
+  },
+  {
+    id: "illumination",
+    after: ["visibility"],
+    enabled: photo,
+    run: ({ q, opts, exporting }) => {
+      light.renderMask(
+        renderer,
+        time.value,
+        changed || exporting,
+        Math.round(opts.maskSize * q.mask),
+      );
+      light.updateGI(renderer, refreshGI);
+      refreshGI = false;
+    },
+  },
+  {
+    id: "reflection",
+    after: ["visibility"],
+    run: ({ opts, exporting }) =>
+      mirror(
+        renderer,
+        camera,
+        changed,
+        exporting,
+        photo() ? opts.mirrorScale : 1,
+      ),
+  },
+  {
+    id: "beauty",
+    after: ["reflection", "illumination"],
+    run: ({ opts, q, steps, exporting }) => {
+      if (photo())
+        renderPhoto({ ...state, giSteps: steps }, changed, exporting, {
+          ...opts,
+          ...q,
+        });
+      else if (!state.anime && state.blur > 0) lens.render();
+      else renderer.render(scene, camera);
+    },
+  },
+]);
 function render(t) {
   try {
+    const startCPU = performance.now();
+    if (route) {
+      route.start ??= t;
+      const u = Math.min(1, (t - route.start) / route.duration);
+      const k = 0.5 - 0.5 * Math.cos(Math.PI * 2 * u);
+      camera.position.set(-8.43 * k, 4.7 - 2.67 * k, -20.3 * k);
+      heading = 0.33 * k;
+      orient();
+      if (u >= 1) route = null;
+    }
     const timings = benchmark.frame(t);
     output.beforeRender();
     time.value = output.exportTime() ?? t / 1000;
     renderer.info.reset();
+    timer?.begin(profile.enabled());
     if (dirty && (t >= settle || output.isRendering())) {
       sky.bake(state);
       refreshGI = true;
       dirty = false;
       changed = true;
     }
-    timer?.begin();
-    if (landscape.visible) {
-      light.updateMeadow(camera, state.blades);
-      light.updateStones(state.displacement);
-      light.showTrees(state.foliage > 0);
-      light.showPlants?.(state.plants);
-      light.showCliffs();
-      light.renderMask(renderer, time.value, changed || output.isRendering());
-      light.updateGI(renderer, refreshGI);
-      refreshGI = false;
+
+    const opts = tuning.state;
+    const moved = !!route || lastHeading !== heading || lastTilt !== state.tilt;
+    lastTilt = state.tilt;
+    const live = landscape.visible && !output.isRendering();
+    const q = governor(opts, t - last, latestGPU, moved, live);
+    lastHeading = heading;
+    // Fullscreen passes never need MSAA. Keep multisampling independent
+    // on the beauty pass and preserve it for stills and alternate styles.
+    const samples = !live || opts.msaa ? 4 : 0;
+    if (source?.options.samples !== samples) {
+      if (!cameras.has(samples)) cameras.set(samples, makePipeline(samples));
+      const current = cameras.get(samples);
+      ({ source, lens, renderPhoto } = current);
+      light.historyDepth = current.history;
+      changed = light.resetGI = true;
     }
-    mirror(renderer, camera, changed, output.isRendering());
-    if (landscape.visible) renderPhoto(state, changed, output.isRendering());
-    else if (!state.anime && state.blur > 0) lens.render();
-    else renderer.render(scene, camera);
+    source.setResolutionScale(q.scale);
+    const steps = Math.max(2, Math.round(state.giSteps * q.gi));
+    const label =
+      Math.round(q.scale * 100) +
+      "% scene · " +
+      steps +
+      " GI steps · " +
+      Math.round(opts.maskSize * q.mask) +
+      "px mask";
+    if (qualityLabel !== label)
+      $("qualityStatus").textContent = qualityLabel = label;
+    const context = { moved, opts, q, steps, exporting: output.isRendering() };
+    pipeline.run(context);
+    const visibility = context.visibility;
     changed = false;
+    const row = profile.frame(t, startCPU, {
+      ...visibility,
+      scale: q.scale,
+      steps,
+    });
     timer
-      ?.end()
+      ?.end((passes) => {
+        if (row) row.passes = passes;
+      })
       .then((ms) => {
         if (Number.isFinite(ms) && ms > 0) {
+          latestGPU = ms;
+          if (row) row.gpu = ms;
           gpu.push(ms);
           timings?.push(ms);
         }
@@ -509,34 +574,13 @@ function fail(e) {
   $("loading").hidden = false;
   $("loading").textContent = e.message;
 }
-async function start() {
-  if (!navigator.gpu) throw Error("Open in a WebGPU browser on localhost.");
-  const cloud = fetch("/volumes/cumulus.ebv").then((r) => r.arrayBuffer());
-  await renderer.init();
-  if (!renderer.backend.isWebGPUBackend) throw Error("WebGPU unavailable.");
-  renderer.info.autoReset = false;
-  timer = frameTimer(renderer.backend);
-  view.append(renderer.domElement);
-  camera.layers.enable(1);
-  camera.position.set(0, 4.7, 0);
-  scene.fog = new T.FogExp2(0x94cbed, state.haze);
-  [cloudFile, light.maps, light.height, light.assets] = await Promise.all([
-    cloud,
-    loadScans(),
-    loadRelief(),
-    fieldAssets(),
-  ]);
-  sky = skyWorld(renderer, scene, cloudFile, time);
-  volumeInfo("wdas_cloud.vdb", cloudFile.byteLength);
-  light.sky = sky.sun;
-  light.beam = sky.sun.direct;
-  scene.add(original, landscape);
-  buildValley(original, anime, time, wind);
-  const bed = buildValley(landscape, anime, time, wind, light);
-  mirror = river(scene, time, anime, wind, landscape, bed, light);
+// Multisampled depth has a distinct WGSL binding type. Never switch
+// the sample count on a live resource shared by compiled pipelines.
+const cameras = new Map();
+function makePipeline(samples) {
   // Focus at the hyperfocal distance, keeping everything beyond it sharp.
-  const source = pass(scene, camera);
-  lens = new T.RenderPipeline(renderer);
+  const source = pass(scene, camera, { samples });
+  const lens = new T.RenderPipeline(renderer);
   lens.outputNode = dof(
     source.getTextureNode(),
     source.getViewZNode().max(-10),
@@ -555,6 +599,8 @@ async function start() {
     .mul(light.contact)
     .oneMinus();
   const volume = sky.sun.volume(source, camera, light);
+  volume.value.name = "Volumetrics";
+  source.renderTarget.texture.name = "Scene";
   // The Photoreal lens focuses from 10 units to infinity. Avoid blurring
   // the entire sky and mountains for the small strip of foreground flowers.
   const beauty = source.getTextureNode();
@@ -579,7 +625,7 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32)->
   const world = uniform(camera.matrixWorld),
     inverse = uniform(camera.projectionMatrixInverse);
   const screen = screenGI(renderer, camera, source, light);
-  renderPhoto = finish(
+  const renderPhoto = finish(
     renderer,
     camera,
     light,
@@ -595,7 +641,40 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32)->
       ),
     ),
     screen,
+    source.getViewZNode(),
   );
+  return { source, lens, renderPhoto, history: light.historyDepth };
+}
+async function start() {
+  if (!navigator.gpu) throw Error("Open in a WebGPU browser on localhost.");
+  const cloud = fetch("/volumes/cumulus.ebv").then((r) => r.arrayBuffer());
+  await renderer.init();
+  if (!renderer.backend.isWebGPUBackend) throw Error("WebGPU unavailable.");
+  renderer.info.autoReset = false;
+  timer = frameTimer(renderer.backend);
+  profile = profiler(renderer);
+  tuning = bindSettings(() => {
+    changed = true;
+  });
+  window.eb = { ...profile, preset: tuning.preset, stages: pipeline.order };
+  view.append(renderer.domElement);
+  camera.layers.enable(1);
+  camera.position.set(0, 4.7, 0);
+  scene.fog = new T.FogExp2(0x94cbed, state.haze);
+  [cloudFile, light.maps, light.height, light.assets] = await Promise.all([
+    cloud,
+    loadScans(),
+    loadRelief(),
+    fieldAssets(),
+  ]);
+  sky = skyWorld(renderer, scene, cloudFile, time);
+  volumeInfo("wdas_cloud.vdb", cloudFile.byteLength);
+  light.sky = sky.sun;
+  light.beam = sky.sun.direct;
+  scene.add(original, landscape);
+  buildValley(original, anime, time, wind);
+  const bed = buildValley(landscape, anime, time, wind, light);
+  mirror = river(scene, time, anime, wind, landscape, bed, light);
   benchmark = measureSweep({
     view,
     renderer,
@@ -618,6 +697,48 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32)->
     landscape: true,
     blocked: () => loading,
   });
+  const schema = parameters.map(([id, label, min, max, step, group]) => ({
+    id,
+    label,
+    min,
+    max,
+    step,
+    group,
+    type: "number",
+    default: defaults[id],
+  }));
+  for (const [id, [label, value, min, max, step]] of Object.entries(specs))
+    schema.push({
+      id,
+      label,
+      min,
+      max,
+      step,
+      group: "Performance",
+      type: typeof value,
+      default: value,
+    });
+  window.eb.commands = attachCommands(
+    schema,
+    (id) => (Object.hasOwn(specs, id) ? tuning.state[id] : state[id]),
+    (id, value) =>
+      Object.hasOwn(specs, id)
+        ? tuning.apply({ [id]: value })
+        : setValue(id, value),
+    () => benchmark.active() || output.isRendering(),
+  );
+  window.eb.traverse = async (duration = 20000) => {
+    if (route || benchmark.active() || output.isRendering())
+      throw Error("Busy");
+    $("home").click();
+    route = { duration };
+    try {
+      return await profile.hold(duration);
+    } finally {
+      route = null;
+      $("home").click();
+    }
+  };
   $("output").disabled = false;
   $("status").className = "ok";
   new ResizeObserver(resize).observe(view);

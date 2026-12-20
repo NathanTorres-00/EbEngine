@@ -1,0 +1,564 @@
+{
+  "adapter": [
+    "apple",
+    "metal-3",
+    "",
+    true
+  ],
+  "browser": "158.0.8127.18",
+  "label": "sustain04",
+  "errors": [],
+  "results": [],
+  "hold": {
+    "duration": 300121.30000000005,
+    "fps": 53.06521063316731,
+    "over25": 576,
+    "frame": {
+      "ms": {
+        "samples": 15926,
+        "median": 16.69999999999709,
+        "p95": 16.80000000000291,
+        "iqr": 0.10000000000582077
+      },
+      "cpu": {
+        "samples": 15926,
+        "median": 1.100000023841858,
+        "p95": 1.5,
+        "iqr": 0.20000004768371582
+      },
+      "draws": {
+        "samples": 15926,
+        "median": 104,
+        "p95": 105,
+        "iqr": 3
+      },
+      "triangles": {
+        "samples": 15926,
+        "median": 3652593,
+        "p95": 3652594,
+        "iqr": 284894
+      },
+      "blades": {
+        "samples": 15926,
+        "median": 194461,
+        "p95": 194461,
+        "iqr": 0
+      },
+      "tiles": {
+        "samples": 15926,
+        "median": 47,
+        "p95": 47,
+        "iqr": 0
+      },
+      "culled": {
+        "samples": 15926,
+        "median": 8,
+        "p95": 8,
+        "iqr": 0
+      },
+      "scale": {
+        "samples": 15926,
+        "median": 0.75,
+        "p95": 0.8,
+        "iqr": 0
+      },
+      "steps": {
+        "samples": 15926,
+        "median": 4,
+        "p95": 7,
+        "iqr": 1
+      },
+      "gpu": {
+        "samples": 15916,
+        "median": 9.043968,
+        "p95": 14.09024,
+        "iqr": 3.211264
+      }
+    },
+    "passes": {
+      "Wind mask": {
+        "samples": 8224,
+        "median": 0.65536,
+        "p95": 1.507328,
+        "iqr": 0.786432
+      },
+      "Presentation": {
+        "samples": 15916,
+        "median": 2.752512,
+        "p95": 5.046272,
+        "iqr": 1.5073280000000002
+      },
+      "Temporal + composite": {
+        "samples": 15916,
+        "median": 2.555904,
+        "p95": 4.784128,
+        "iqr": 1.441792
+      },
+      "Scene": {
+        "samples": 15916,
+        "median": 5.767168,
+        "p95": 10.15808,
+        "iqr": 2.883584
+      },
+      "GTAONode.AO": {
+        "samples": 15916,
+        "median": 1.507328,
+        "p95": 3.080192,
+        "iqr": 0.393216
+      },
+      "Volumetrics": {
+        "samples": 15916,
+        "median": 1.703936,
+        "p95": 3.473408,
+        "iqr": 0.7864319999999998
+      },
+      "GI filter": {
+        "samples": 15911,
+        "median": 2.031616,
+        "p95": 4.128768,
+        "iqr": 1.0485760000000002
+      },
+      "SSGI.AO": {
+        "samples": 15916,
+        "median": 1.96608,
+        "p95": 3.93216,
+        "iqr": 0.9830400000000001
+      },
+      "World bounce": {
+        "samples": 806,
+        "median": 0.950272,
+        "p95": 1.835008,
+        "iqr": 0.8519680000000001
+      },
+      "Reflection": {
+        "samples": 584,
+        "median": 1.441792,
+        "p95": 8.388608,
+        "iqr": 0.6062079999999999
+      }
+    },
+    "longFrames": [
+      {
+        "index": 1356,
+        "ms": 33.20000000000073,
+        "priorGPU": 13.369344,
+        "priorCPU": 1.2000000476837158,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 6230,
+        "ms": 100,
+        "priorGPU": 8.978432,
+        "priorCPU": 1,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14907,
+        "ms": 50,
+        "priorGPU": 13.828096,
+        "priorCPU": 10,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14908,
+        "ms": 149.89999999999418,
+        "priorGPU": 16.252928,
+        "priorCPU": 82.69999992847443,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14909,
+        "ms": 33.39999999999418,
+        "priorGPU": 13.565952,
+        "priorCPU": 18.100000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14910,
+        "ms": 183.29999999998836,
+        "priorGPU": 14.7456,
+        "priorCPU": 56,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14911,
+        "ms": 66.70000000001164,
+        "priorGPU": 12.45184,
+        "priorCPU": 29.899999976158142,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14912,
+        "ms": 50,
+        "priorGPU": 15.269888,
+        "priorCPU": 12,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14913,
+        "ms": 350,
+        "priorGPU": 7.602176,
+        "priorCPU": 282.10000002384186,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14914,
+        "ms": 250,
+        "priorGPU": 11.993088,
+        "priorCPU": 14.199999928474426,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14915,
+        "ms": 333.29999999998836,
+        "priorGPU": 12.45184,
+        "priorCPU": 10.600000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14917,
+        "ms": 166.60000000000582,
+        "priorGPU": 5.963776,
+        "priorCPU": 7.899999976158142,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 14918,
+        "ms": 100.10000000000582,
+        "priorGPU": 6.356992,
+        "priorCPU": 12.100000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15014,
+        "ms": 983.3000000000175,
+        "priorGPU": 6.619136,
+        "priorCPU": 1,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15227,
+        "ms": 66.69999999998254,
+        "priorGPU": 12.845056,
+        "priorCPU": 10.5,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15229,
+        "ms": 66.59999999997672,
+        "priorGPU": 10.551296,
+        "priorCPU": 37.800000071525574,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15230,
+        "ms": 66.70000000001164,
+        "priorGPU": 14.483456,
+        "priorCPU": 56,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15231,
+        "ms": 66.70000000001164,
+        "priorGPU": 15.466496,
+        "priorCPU": 28.100000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15232,
+        "ms": 350,
+        "priorGPU": 14.614528,
+        "priorCPU": 9.599999904632568,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15233,
+        "ms": 266.5999999999767,
+        "priorGPU": 14.680064,
+        "priorCPU": 104.60000002384186,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15234,
+        "ms": 50,
+        "priorGPU": 14.876672,
+        "priorCPU": 21.100000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15235,
+        "ms": 133.29999999998836,
+        "priorGPU": 14.614528,
+        "priorCPU": 58.5,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15236,
+        "ms": 33.40000000002328,
+        "priorGPU": 14.614528,
+        "priorCPU": 33.5,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15237,
+        "ms": 50,
+        "priorGPU": 9.633792,
+        "priorCPU": 38.299999952316284,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15238,
+        "ms": 66.59999999997672,
+        "priorGPU": 19.136512,
+        "priorCPU": 52.799999952316284,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15239,
+        "ms": 100,
+        "priorGPU": 17.170432,
+        "priorCPU": 28.699999928474426,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15240,
+        "ms": 100,
+        "priorGPU": 15.859712,
+        "priorCPU": 9.100000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15241,
+        "ms": 466.70000000001164,
+        "priorGPU": 13.238272,
+        "priorCPU": 147.80000007152557,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15242,
+        "ms": 200,
+        "priorGPU": 18.808832,
+        "priorCPU": 48.60000002384186,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15243,
+        "ms": 100,
+        "priorGPU": 14.614528,
+        "priorCPU": 91.20000004768372,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15244,
+        "ms": 116.60000000003492,
+        "priorGPU": 11.206656,
+        "priorCPU": 15.099999904632568,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15245,
+        "ms": 316.69999999995343,
+        "priorGPU": 9.764864,
+        "priorCPU": 229.5,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15246,
+        "ms": 50,
+        "priorGPU": 10.15808,
+        "priorCPU": 10.600000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15247,
+        "ms": 66.70000000001164,
+        "priorGPU": 9.240576,
+        "priorCPU": 7.5,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15250,
+        "ms": 50,
+        "priorGPU": 8.716288,
+        "priorCPU": 5.5,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15251,
+        "ms": 50,
+        "priorGPU": 9.961472,
+        "priorCPU": 7.199999928474426,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15252,
+        "ms": 33.300000000046566,
+        "priorGPU": 13.238272,
+        "priorCPU": 7.699999928474426,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15253,
+        "ms": 33.399999999965075,
+        "priorGPU": 11.79648,
+        "priorCPU": 5.899999976158142,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15255,
+        "ms": 33.399999999965075,
+        "priorGPU": 9.50272,
+        "priorCPU": 6.200000047683716,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15256,
+        "ms": 33.20000000001164,
+        "priorGPU": 13.369344,
+        "priorCPU": 8.799999952316284,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15259,
+        "ms": 33.399999999965075,
+        "priorGPU": 9.306112,
+        "priorCPU": 7.799999952316284,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15260,
+        "ms": 33.29999999998836,
+        "priorGPU": 9.043968,
+        "priorCPU": 7.400000095367432,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15263,
+        "ms": 33.29999999998836,
+        "priorGPU": 16.252928,
+        "priorCPU": 3.600000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15265,
+        "ms": 33.29999999998836,
+        "priorGPU": 7.929856,
+        "priorCPU": 7.399999976158142,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15266,
+        "ms": 33.29999999998836,
+        "priorGPU": 9.371648,
+        "priorCPU": 14.100000023841858,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15268,
+        "ms": 33.29999999998836,
+        "priorGPU": 8.585216,
+        "priorCPU": 4,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15269,
+        "ms": 33.300000000046566,
+        "priorGPU": 11.272192,
+        "priorCPU": 6.299999952316284,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15271,
+        "ms": 33.300000000046566,
+        "priorGPU": 9.371648,
+        "priorCPU": 7.099999904632568,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15272,
+        "ms": 50,
+        "priorGPU": 14.286848,
+        "priorCPU": 13.899999976158142,
+        "priorScale": 0.75,
+        "scale": 0.75
+      },
+      {
+        "index": 15273,
+        "ms": 50,
+        "priorGPU": 11.14112,
+        "priorCPU": 10.5,
+        "priorScale": 0.75,
+        "scale": 0.75
+      }
+    ],
+    "memoryBytes": {
+      "attributes": 394,
+      "attributesSize": 104571856,
+      "geometries": 96,
+      "indexAttributes": 71,
+      "indexAttributesSize": 22383750,
+      "indirectStorageAttributes": 0,
+      "indirectStorageAttributesSize": 0,
+      "programs": 49,
+      "programsSize": 197487,
+      "readbackBuffers": 0,
+      "readbackBuffersSize": 0,
+      "renderTargets": 14,
+      "storageAttributes": 0,
+      "storageAttributesSize": 0,
+      "textures": 50,
+      "texturesSize": 321529245,
+      "uniformBuffers": 156,
+      "uniformBuffersSize": 29232,
+      "total": 448711570
+    }
+  }
+}

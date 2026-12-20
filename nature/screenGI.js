@@ -76,6 +76,7 @@ export function screenGI(renderer, camera, source, light) {
     null,
     { resolutionScale: scale, depthBuffer: false },
   );
+  filtered.value.name = "GI filter";
   let valid = false;
   return {
     apply: (c) => composite(c, z, filtered, light.ssgi, light.giOnly),

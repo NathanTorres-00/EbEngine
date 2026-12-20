@@ -1,0 +1,977 @@
+{
+  "adapter": [
+    "apple",
+    "metal-3",
+    "",
+    true
+  ],
+  "browser": "158.0.8127.18",
+  "label": "visibility02",
+  "errors": [],
+  "results": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "syncGPU": false,
+      "look": "photo",
+      "settings": {
+        "blur": 3,
+        "anime": 0,
+        "specimens": 1,
+        "leafDetail": 1,
+        "ssgi": 1.25,
+        "giSteps": 8,
+        "giHistory": 8,
+        "giOnly": 0,
+        "cliffs": 1,
+        "micro": 1,
+        "moving": 1,
+        "displacement": 1,
+        "blades": 0.85,
+        "atmosphere": 0.6,
+        "subsurface": 1,
+        "scanned": 0.93,
+        "willow": 1,
+        "branching": 1,
+        "habitat": 1,
+        "footprint": 1,
+        "lupines": 0.7,
+        "daisies": 0.8,
+        "ferns": 0.8,
+        "reeds": 0.75,
+        "pbr": 1,
+        "rough": 1,
+        "wet": 0.9,
+        "bark": 1,
+        "plants": 1,
+        "caustic": 1.2,
+        "history": 6,
+        "film": 1,
+        "ev": 0.12,
+        "knee": 0.61,
+        "bounce": 1.2,
+        "rays": 16,
+        "transmission": 1,
+        "foliage": 1,
+        "mist": 1,
+        "steps": 40,
+        "cover": 1,
+        "trace": 1,
+        "sun": 1,
+        "contact": 0.76,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": 10.8,
+        "wind": 1,
+        "haze": 0.00215,
+        "photo": true,
+        "camera": "valley"
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.00360021601296,
+          "frameMs": {
+            "samples": 300,
+            "median": 16.69999999999891,
+            "p95": 16.700000000000728,
+            "iqr": 0.1000000000003638
+          },
+          "gpuMs": {
+            "samples": 300,
+            "median": 8.912896,
+            "p95": 11.868569600000002,
+            "iqr": 1.5073279999999993
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 60.00120002400046,
+          "frameMs": {
+            "samples": 300,
+            "median": 16.69999999999891,
+            "p95": 16.700000000000728,
+            "iqr": 0.1000000000003638
+          },
+          "gpuMs": {
+            "samples": 300,
+            "median": 9.863168,
+            "p95": 12.189696,
+            "iqr": 1.5728639999999992
+          },
+          "over25ms": 0
+        }
+      ],
+      "profile": {
+        "frame": {
+          "ms": {
+            "samples": 300,
+            "median": 16.69999999999891,
+            "p95": 16.700000000000728,
+            "iqr": 0.1000000000003638
+          },
+          "cpu": {
+            "samples": 300,
+            "median": 1.2000000476837158,
+            "p95": 1.5,
+            "iqr": 0.20000004768371582
+          },
+          "draws": {
+            "samples": 300,
+            "median": 94,
+            "p95": 97,
+            "iqr": 3
+          },
+          "triangles": {
+            "samples": 300,
+            "median": 5298454,
+            "p95": 5582726,
+            "iqr": 284894
+          },
+          "blades": {
+            "samples": 300,
+            "median": 192710,
+            "p95": 194461,
+            "iqr": 1588
+          },
+          "tiles": {
+            "samples": 300,
+            "median": 46,
+            "p95": 47,
+            "iqr": 2
+          },
+          "culled": {
+            "samples": 300,
+            "median": 9,
+            "p95": 11,
+            "iqr": 2
+          },
+          "gpu": {
+            "samples": 299,
+            "median": 9.8304,
+            "p95": 12.189696,
+            "iqr": 1.5728639999999992
+          }
+        },
+        "passes": {
+          "Reflection": {
+            "samples": 299,
+            "median": 1.441792,
+            "p95": 1.835008,
+            "iqr": 0.45875200000000005
+          },
+          "Presentation": {
+            "samples": 299,
+            "median": 4.063232,
+            "p95": 6.3635455999999975,
+            "iqr": 2.162688
+          },
+          "Temporal + composite": {
+            "samples": 299,
+            "median": 3.93216,
+            "p95": 6.042419199999996,
+            "iqr": 2.195456
+          },
+          "Scene": {
+            "samples": 299,
+            "median": 5.111808,
+            "p95": 7.20896,
+            "iqr": 0.8519680000000003
+          },
+          "GTAONode.AO": {
+            "samples": 299,
+            "median": 2.818048,
+            "p95": 4.128768,
+            "iqr": 0.45875200000000005
+          },
+          "Volumetrics": {
+            "samples": 299,
+            "median": 2.883584,
+            "p95": 4.4630015999999975,
+            "iqr": 2.162688
+          },
+          "GI filter": {
+            "samples": 299,
+            "median": 3.538944,
+            "p95": 5.380505599999998,
+            "iqr": 2.228224
+          },
+          "SSGI.AO": {
+            "samples": 299,
+            "median": 3.473408,
+            "p95": 5.249433599999998,
+            "iqr": 2.2609920000000003
+          },
+          "Wind mask": {
+            "samples": 149,
+            "median": 1.048576,
+            "p95": 1.572864,
+            "iqr": 0.5242880000000001
+          },
+          "World bounce": {
+            "samples": 13,
+            "median": 1.245184,
+            "p95": 1.6515071999999997,
+            "iqr": 0.32767999999999997
+          }
+        },
+        "memoryBytes": {
+          "attributes": 352,
+          "attributesSize": 104615844,
+          "geometries": 78,
+          "indexAttributes": 77,
+          "indexAttributesSize": 22383858,
+          "indirectStorageAttributes": 0,
+          "indirectStorageAttributesSize": 0,
+          "programs": 49,
+          "programsSize": 197856,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 14,
+          "storageAttributes": 0,
+          "storageAttributesSize": 0,
+          "textures": 50,
+          "texturesSize": 333463959,
+          "uniformBuffers": 114,
+          "uniformBuffersSize": 21184,
+          "total": 460682701
+        },
+        "startupMs": 3972,
+        "programChanges": 1
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "syncGPU": false,
+      "look": "photo",
+      "settings": {
+        "blur": 3,
+        "anime": 0,
+        "specimens": 1,
+        "leafDetail": 1,
+        "ssgi": 1.25,
+        "giSteps": 8,
+        "giHistory": 8,
+        "giOnly": 0,
+        "cliffs": 1,
+        "micro": 1,
+        "moving": 1,
+        "displacement": 1,
+        "blades": 0.85,
+        "atmosphere": 0.6,
+        "subsurface": 1,
+        "scanned": 0.93,
+        "willow": 1,
+        "branching": 1,
+        "habitat": 1,
+        "footprint": 1,
+        "lupines": 0.7,
+        "daisies": 0.8,
+        "ferns": 0.8,
+        "reeds": 0.75,
+        "pbr": 1,
+        "rough": 1,
+        "wet": 0.9,
+        "bark": 1,
+        "plants": 1,
+        "caustic": 1.2,
+        "history": 6,
+        "film": 1,
+        "ev": 0.12,
+        "knee": 0.61,
+        "bounce": 1.2,
+        "rays": 16,
+        "transmission": 1,
+        "foliage": 1,
+        "mist": 1,
+        "steps": 40,
+        "cover": 1,
+        "trace": 1,
+        "sun": 1,
+        "contact": 0.76,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": 10.8,
+        "wind": 1,
+        "haze": 0.00215,
+        "photo": true,
+        "camera": "valley"
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.00318953831431,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.69999999999709,
+            "p95": 16.700000000000728,
+            "iqr": 0.09999999999854481
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 9.8304,
+            "p95": 13.041664,
+            "iqr": 1.900544
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 60.00318953831435,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.700000000000728,
+            "p95": 16.700000000000728,
+            "iqr": 0.10000000000218279
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 10.420224,
+            "p95": 14.155776,
+            "iqr": 2.228224000000001
+          },
+          "over25ms": 0
+        }
+      ],
+      "profile": {
+        "frame": {
+          "ms": {
+            "samples": 300,
+            "median": 16.700000000000728,
+            "p95": 16.700000000000728,
+            "iqr": 0.10000000000218279
+          },
+          "cpu": {
+            "samples": 300,
+            "median": 1.399999976158142,
+            "p95": 1.7999999523162842,
+            "iqr": 0.20000004768371582
+          },
+          "draws": {
+            "samples": 300,
+            "median": 48,
+            "p95": 50,
+            "iqr": 3
+          },
+          "triangles": {
+            "samples": 300,
+            "median": 4849767.5,
+            "p95": 4999964,
+            "iqr": 284894
+          },
+          "blades": {
+            "samples": 300,
+            "median": 192710,
+            "p95": 194461,
+            "iqr": 1588
+          },
+          "tiles": {
+            "samples": 300,
+            "median": 46,
+            "p95": 47,
+            "iqr": 2
+          },
+          "culled": {
+            "samples": 300,
+            "median": 9,
+            "p95": 11,
+            "iqr": 2
+          },
+          "gpu": {
+            "samples": 299,
+            "median": 10.420224,
+            "p95": 14.162329599999998,
+            "iqr": 2.260992
+          }
+        },
+        "passes": {
+          "Visibility": {
+            "samples": 46,
+            "median": 0.065536,
+            "p95": 0.6062080000000001,
+            "iqr": 0
+          },
+          "Reflection": {
+            "samples": 299,
+            "median": 1.507328,
+            "p95": 2.555904,
+            "iqr": 0.5898239999999999
+          },
+          "Presentation": {
+            "samples": 299,
+            "median": 4.521984,
+            "p95": 6.166937599999997,
+            "iqr": 1.0485760000000002
+          },
+          "Temporal + composite": {
+            "samples": 299,
+            "median": 4.325376,
+            "p95": 5.839257599999997,
+            "iqr": 0.9830399999999999
+          },
+          "Scene": {
+            "samples": 299,
+            "median": 5.963776,
+            "p95": 9.181593599999998,
+            "iqr": 1.5073279999999993
+          },
+          "GTAONode.AO": {
+            "samples": 299,
+            "median": 2.818048,
+            "p95": 3.676569599999998,
+            "iqr": 0.5242879999999999
+          },
+          "Volumetrics": {
+            "samples": 299,
+            "median": 3.080192,
+            "p95": 4.069785599999998,
+            "iqr": 0.6553599999999999
+          },
+          "GI filter": {
+            "samples": 299,
+            "median": 3.93216,
+            "p95": 5.314969599999998,
+            "iqr": 0.9175040000000001
+          },
+          "SSGI.AO": {
+            "samples": 299,
+            "median": 3.801088,
+            "p95": 4.9152,
+            "iqr": 0.8191999999999995
+          },
+          "Wind mask": {
+            "samples": 149,
+            "median": 0.851968,
+            "p95": 1.7825791999999991,
+            "iqr": 0.7208960000000001
+          },
+          "World bounce": {
+            "samples": 14,
+            "median": 1.081344,
+            "p95": 1.7727487999999998,
+            "iqr": 0.5570560000000002
+          }
+        },
+        "memoryBytes": {
+          "attributes": 362,
+          "attributesSize": 104678616,
+          "geometries": 80,
+          "indexAttributes": 79,
+          "indexAttributesSize": 22383894,
+          "indirectStorageAttributes": 1,
+          "indirectStorageAttributesSize": 1100,
+          "programs": 50,
+          "programsSize": 200937,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 14,
+          "storageAttributes": 2,
+          "storageAttributesSize": 1100,
+          "textures": 50,
+          "texturesSize": 333463959,
+          "uniformBuffers": 117,
+          "uniformBuffersSize": 21728,
+          "total": 460751334
+        },
+        "startupMs": 3972,
+        "programChanges": 2
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "syncGPU": false,
+      "look": "photo",
+      "settings": {
+        "blur": 0,
+        "anime": 0,
+        "specimens": 1,
+        "leafDetail": 1,
+        "ssgi": 1.25,
+        "giSteps": 8,
+        "giHistory": 8,
+        "giOnly": 0,
+        "cliffs": 1,
+        "micro": 1,
+        "moving": 1,
+        "displacement": 1,
+        "blades": 0.85,
+        "atmosphere": 0.6,
+        "subsurface": 1,
+        "scanned": 0.93,
+        "willow": 1,
+        "branching": 1,
+        "habitat": 1,
+        "footprint": 1,
+        "lupines": 0.7,
+        "daisies": 0.8,
+        "ferns": 0.8,
+        "reeds": 0.75,
+        "pbr": 1,
+        "rough": 1,
+        "wet": 0.9,
+        "bark": 1,
+        "plants": 1,
+        "caustic": 1.2,
+        "history": 6,
+        "film": 1,
+        "ev": 0.12,
+        "knee": 0.61,
+        "bounce": 1.2,
+        "rays": 16,
+        "transmission": 1,
+        "foliage": 1,
+        "mist": 1,
+        "steps": 40,
+        "cover": 1,
+        "trace": 1,
+        "sun": 1,
+        "contact": 0.76,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": -4,
+        "wind": 1,
+        "haze": 0.00215,
+        "photo": true,
+        "camera": "meadow"
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.002400096003804,
+          "frameMs": {
+            "samples": 300,
+            "median": 16.69999999999709,
+            "p95": 16.700000000004366,
+            "iqr": 0.10000000000582077
+          },
+          "gpuMs": {
+            "samples": 300,
+            "median": 10.027008,
+            "p95": 12.7172608,
+            "iqr": 1.4417919999999995
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 60.00318953831431,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.69999999999709,
+            "p95": 16.700000000004366,
+            "iqr": 0.10000000000582077
+          },
+          "gpuMs": {
+            "samples": 300,
+            "median": 11.206656,
+            "p95": 15.269888,
+            "iqr": 2.2937600000000007
+          },
+          "over25ms": 0
+        }
+      ],
+      "profile": {
+        "frame": {
+          "ms": {
+            "samples": 300,
+            "median": 16.69999999999709,
+            "p95": 16.700000000004366,
+            "iqr": 0.10000000000582077
+          },
+          "cpu": {
+            "samples": 300,
+            "median": 1.2999999523162842,
+            "p95": 1.5,
+            "iqr": 0.19999992847442627
+          },
+          "draws": {
+            "samples": 300,
+            "median": 42,
+            "p95": 46,
+            "iqr": 3
+          },
+          "triangles": {
+            "samples": 300,
+            "median": 4710560.5,
+            "p95": 4934220,
+            "iqr": 284894
+          },
+          "blades": {
+            "samples": 300,
+            "median": 142293,
+            "p95": 153521,
+            "iqr": 10935
+          },
+          "tiles": {
+            "samples": 300,
+            "median": 22,
+            "p95": 24,
+            "iqr": 1
+          },
+          "culled": {
+            "samples": 300,
+            "median": 33,
+            "p95": 35,
+            "iqr": 1
+          },
+          "gpu": {
+            "samples": 299,
+            "median": 11.206656,
+            "p95": 15.269888,
+            "iqr": 2.2937600000000007
+          }
+        },
+        "passes": {
+          "Visibility": {
+            "samples": 46,
+            "median": 0.065536,
+            "p95": 0.622592,
+            "iqr": 0
+          },
+          "Reflection": {
+            "samples": 299,
+            "median": 1.31072,
+            "p95": 2.031616,
+            "iqr": 0.5242880000000001
+          },
+          "Presentation": {
+            "samples": 299,
+            "median": 6.029312,
+            "p95": 8.51968,
+            "iqr": 1.4417920000000004
+          },
+          "Temporal + composite": {
+            "samples": 299,
+            "median": 5.832704,
+            "p95": 8.126464,
+            "iqr": 1.277952
+          },
+          "Scene": {
+            "samples": 299,
+            "median": 4.653056,
+            "p95": 7.149977599999998,
+            "iqr": 0.9830399999999999
+          },
+          "GTAONode.AO": {
+            "samples": 299,
+            "median": 3.93216,
+            "p95": 5.505024,
+            "iqr": 1.1468800000000003
+          },
+          "Volumetrics": {
+            "samples": 299,
+            "median": 4.128768,
+            "p95": 5.773721599999997,
+            "iqr": 0.8519680000000003
+          },
+          "GI filter": {
+            "samples": 299,
+            "median": 5.373952,
+            "p95": 7.602176,
+            "iqr": 1.1796480000000003
+          },
+          "SSGI.AO": {
+            "samples": 299,
+            "median": 5.24288,
+            "p95": 7.163084799999994,
+            "iqr": 1.1141120000000004
+          },
+          "Wind mask": {
+            "samples": 149,
+            "median": 0.786432,
+            "p95": 1.6121855999999997,
+            "iqr": 0.786432
+          },
+          "World bounce": {
+            "samples": 14,
+            "median": 0.393216,
+            "p95": 1.8776063999999995,
+            "iqr": 0.5898239999999999
+          }
+        },
+        "memoryBytes": {
+          "attributes": 362,
+          "attributesSize": 104678616,
+          "geometries": 80,
+          "indexAttributes": 79,
+          "indexAttributesSize": 22383894,
+          "indirectStorageAttributes": 1,
+          "indirectStorageAttributesSize": 1100,
+          "programs": 51,
+          "programsSize": 205753,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 15,
+          "storageAttributes": 2,
+          "storageAttributesSize": 1100,
+          "textures": 51,
+          "texturesSize": 350052759,
+          "uniformBuffers": 119,
+          "uniformBuffersSize": 21968,
+          "total": 477345190
+        },
+        "startupMs": 3972,
+        "programChanges": 3
+      }
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "syncGPU": false,
+      "look": "photo",
+      "settings": {
+        "blur": 0,
+        "anime": 0,
+        "specimens": 1,
+        "leafDetail": 1,
+        "ssgi": 1.25,
+        "giSteps": 8,
+        "giHistory": 8,
+        "giOnly": 0,
+        "cliffs": 1,
+        "micro": 1,
+        "moving": 1,
+        "displacement": 1,
+        "blades": 0.85,
+        "atmosphere": 0.6,
+        "subsurface": 1,
+        "scanned": 0.93,
+        "willow": 1,
+        "branching": 1,
+        "habitat": 1,
+        "footprint": 1,
+        "lupines": 0.7,
+        "daisies": 0.8,
+        "ferns": 0.8,
+        "reeds": 0.75,
+        "pbr": 1,
+        "rough": 1,
+        "wet": 0.9,
+        "bark": 1,
+        "plants": 1,
+        "caustic": 1.2,
+        "history": 6,
+        "film": 1,
+        "ev": 0.12,
+        "knee": 0.61,
+        "bounce": 1.2,
+        "rays": 16,
+        "transmission": 1,
+        "foliage": 1,
+        "mist": 1,
+        "steps": 40,
+        "cover": 1,
+        "trace": 1,
+        "sun": 1,
+        "contact": 0.76,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": -4,
+        "wind": 1,
+        "haze": 0.00215,
+        "photo": true,
+        "camera": "meadow"
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.002400096003804,
+          "frameMs": {
+            "samples": 300,
+            "median": 16.69999999999709,
+            "p95": 16.70500000000393,
+            "iqr": 0.10000000000582077
+          },
+          "gpuMs": {
+            "samples": 300,
+            "median": 10.682368,
+            "p95": 13.913292800000004,
+            "iqr": 1.8513920000000006
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 59.60449724902319,
+          "frameMs": {
+            "samples": 299,
+            "median": 16.69999999999709,
+            "p95": 16.700000000004366,
+            "iqr": 0.10000000000582077
+          },
+          "gpuMs": {
+            "samples": 298,
+            "median": 11.14112,
+            "p95": 14.699724799999997,
+            "iqr": 1.753088
+          },
+          "over25ms": 1
+        }
+      ],
+      "profile": {
+        "frame": {
+          "ms": {
+            "samples": 300,
+            "median": 16.69999999999709,
+            "p95": 16.700000000004366,
+            "iqr": 0.10000000000582077
+          },
+          "cpu": {
+            "samples": 300,
+            "median": 1.0999999046325684,
+            "p95": 1.399999976158142,
+            "iqr": 0.19999992847442627
+          },
+          "draws": {
+            "samples": 300,
+            "median": 63,
+            "p95": 70,
+            "iqr": 3
+          },
+          "triangles": {
+            "samples": 300,
+            "median": 5132216.5,
+            "p95": 5361099,
+            "iqr": 284894
+          },
+          "blades": {
+            "samples": 300,
+            "median": 142293,
+            "p95": 153521,
+            "iqr": 10935
+          },
+          "tiles": {
+            "samples": 300,
+            "median": 22,
+            "p95": 24,
+            "iqr": 1
+          },
+          "culled": {
+            "samples": 300,
+            "median": 33,
+            "p95": 35,
+            "iqr": 1
+          },
+          "gpu": {
+            "samples": 299,
+            "median": 11.14112,
+            "p95": 14.811136,
+            "iqr": 1.7694719999999986
+          }
+        },
+        "passes": {
+          "Reflection": {
+            "samples": 299,
+            "median": 1.441792,
+            "p95": 2.359296,
+            "iqr": 0.5242880000000001
+          },
+          "Presentation": {
+            "samples": 299,
+            "median": 6.291456,
+            "p95": 8.978432,
+            "iqr": 1.8350080000000002
+          },
+          "Temporal + composite": {
+            "samples": 299,
+            "median": 6.094848,
+            "p95": 8.657305599999999,
+            "iqr": 1.7039359999999997
+          },
+          "Scene": {
+            "samples": 299,
+            "median": 4.390912,
+            "p95": 7.674265599999997,
+            "iqr": 0.950272
+          },
+          "GTAONode.AO": {
+            "samples": 299,
+            "median": 4.325376,
+            "p95": 5.89824,
+            "iqr": 1.1796479999999994
+          },
+          "Volumetrics": {
+            "samples": 299,
+            "median": 4.390912,
+            "p95": 6.029312,
+            "iqr": 1.3762559999999997
+          },
+          "GI filter": {
+            "samples": 299,
+            "median": 5.636096,
+            "p95": 7.7463551999999956,
+            "iqr": 1.572864
+          },
+          "SSGI.AO": {
+            "samples": 299,
+            "median": 5.505024,
+            "p95": 7.274496,
+            "iqr": 1.5073280000000002
+          },
+          "Wind mask": {
+            "samples": 150,
+            "median": 0.786432,
+            "p95": 1.572864,
+            "iqr": 0.786432
+          },
+          "World bounce": {
+            "samples": 14,
+            "median": 1.081344,
+            "p95": 1.8874367999999997,
+            "iqr": 0.7372799999999999
+          }
+        },
+        "memoryBytes": {
+          "attributes": 362,
+          "attributesSize": 104678616,
+          "geometries": 80,
+          "indexAttributes": 79,
+          "indexAttributesSize": 22383894,
+          "indirectStorageAttributes": 1,
+          "indirectStorageAttributesSize": 1100,
+          "programs": 51,
+          "programsSize": 205753,
+          "readbackBuffers": 0,
+          "readbackBuffersSize": 0,
+          "renderTargets": 15,
+          "storageAttributes": 2,
+          "storageAttributesSize": 1100,
+          "textures": 51,
+          "texturesSize": 350052759,
+          "uniformBuffers": 119,
+          "uniformBuffersSize": 21968,
+          "total": 477345190
+        },
+        "startupMs": 3972,
+        "programChanges": 3
+      }
+    }
+  ]
+}

@@ -1,14 +1,25 @@
-# EB Engine 1.9
+# EB Engine 2.0 · Alpha 04
 
 Local Three.js WebGPU studio for landscapes, single-object lighting studies, stills, short camera moves and comparisons on Apple silicon.
 
 ## Start
 
-Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5176`. Open http://127.0.0.1:5176/. The studio needs WebGPU and a secure context such as localhost. Project files and renders stay on this computer. Run `node --test` for timing and benchmark tests and `npm run build` for the production bundle.
+Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5176`. Open http://127.0.0.1:5176/. The studio needs WebGPU and a secure context such as localhost. Project files and renders stay on this computer. Run `npm test` for timing and benchmark tests and `npm run build` for the production bundle.
 
 ## River Valley
 
 Open [River Valley](http://127.0.0.1:5176/valley.html) from Studio. Photoreal is the default. Anime preserves the softer 1.2 Photoreal treatment, and Cel keeps the original saturated Anime look. They share the river path, sky and camera. Photoreal has a different planting layout, denser terrain and more detailed ridges. Drag to look around, scroll to zoom and use Recenter to return to the opening frame.
+
+### Performance architecture in 2.0 Alpha 04
+
+[Compare captured views and measurements](http://127.0.0.1:5176/renders/Performance04.html) · [Watch the 1080p pan](renders/Valley20-Pan.mp4) · [Recorded results](benchmarks/RESULTS.md) · [Reproduce benchmarks](benchmarks/README.md)
+
+Open **Performance** above the camera selector. Balanced defaults to 75–85% internal scene resolution, CPU grass visibility and clustered rocks. It leaves the canvas at the selected output size. Native renders the scene at 100% with 4× MSAA. The 1.9 settings option approximates the old switches in the new renderer. Check out the local Git tag `valley-1.9` separately for the original implementation.
+
+- Adaptive & temporal exposes the resolution floor and ceiling, GPU budget, camera reprojection, rejection strength, refinement and individual quality locks. The governor samples 45-frame windows, waits between reductions and requires sustained spare capacity to restore quality. The existing Temporal frames control sets accumulation length. One disables accumulation and depth-based culling. Camera motion uses reprojection from depth. Animated leaves and water use color and depth rejection, without per-object velocity buffers. Thin moving details can still soften or leave trails.
+- Geometry & shadows exposes screen-space density, tile range, grass detail, rock and terrain batching, wind mask size, reflection scale and a grass distance visualization. GPU grass culling submits indirect counts. The optional depth test uses a conservative 96 × 54 maximum-depth grid on stationary frames. It bypasses cuts and camera motion. Distant trees retain the existing billboard atlas. The shared scene graph schedules visibility, lighting, reflection and beauty in order.
+- Per-pass profiler plots frame intervals and records overlapping GPU intervals, CPU submission time, estimated grass counts, draws, triangles, pipeline submissions and tracked memory. Save JSON downloads the latest 300 samples. For comparable shots use Measure. The graph's horizontal marker is 16.67 ms.
+- Agent lab exposes local structured proposals and grouped undo. Press Command-K to search. This is a prototype without a hosted model. The Electron prototype opens the same local app using `npm run desktop` after `npm ci --prefix desktop`. See the benchmark guide for limitations.
 
 ### Trees and screen-space lighting in 1.9
 

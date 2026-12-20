@@ -44,6 +44,7 @@ export function makeIndirect(ground, trees, light, time) {
   light.irradiance = sample.rgb.mul(gain).mul(light.sun);
   light.openness = sample.a.mul(gain).mul(0.44).clamp(0, 0.72).oneMinus();
   let last = -100;
+  target.texture.name = "World bounce";
   light.updateGI = (renderer, force) => {
     if (light.bounce.value === 0 && last !== -100) return;
     if (!force && Math.abs(time.value - last) < 0.36) return;

@@ -1,14 +1,23 @@
 import * as T from "three/webgpu";
-import { uniform, texture, wgslFn, rtt } from "three/tsl";
+import { uniform, texture, wgslFn, rtt, uv, sampler } from "three/tsl";
 
 // A static camera gets a new subpixel sample each frame. Reject fast local
 // changes (river glints, leaf silhouettes) even when the camera is stationary.
+// Reconstruct the previous UV from linear view depth. Alpha holds linear
+// depth so newly revealed banks and leaf edges reject stale color.
 const resolve = wgslFn(`
-fn resolveHistory(rgb:vec3f,prior:vec3f,weight:f32)->vec4f{
- let change=abs(rgb-prior);
- let motion=max(change.r,max(change.g,change.b));
- let useHistory=weight*(1.-smoothstep(.085,.44,motion));
- return vec4f(mix(rgb,prior,useHistory),1.);
+fn resolveHistory(rgb:vec3f,z:f32,st:vec2f,prior:texture_2d<f32>,s:sampler,inv:mat4x4f,prev:mat4x4f,weight:f32,reject:f32)->vec4f{
+ let ray=inv*vec4f(st*vec2f(2.,-2.)+vec2f(-1.,1.),1.,1.);
+ let clip=prev*vec4f(ray.xyz*(z/ray.z),1.);
+ let old=clip.xy/max(.0001,clip.w)*vec2f(.5,-.5)+.5;
+ if(weight<=0.||clip.w<=0.||any(old<=vec2f(0.))||any(old>=vec2f(1.))){return vec4f(rgb,-z);}
+ let sample=textureSampleLevel(prior,s,old,0.);
+ let dz=abs(sample.a-clip.w)/max(1.,-z);
+ let delta=abs(rgb-sample.rgb);
+ let change=max(delta.r,max(delta.g,delta.b))*reject;
+ let trust=(1.-smoothstep(.012,.05,dz))*(1.-smoothstep(.055,.31,change));
+ let limit=vec3f(.14);
+ return vec4f(mix(rgb,clamp(sample.rgb,rgb-limit,rgb+limit),weight*trust),-z);
 }`);
 
 const grade = wgslFn(`
@@ -46,13 +55,19 @@ export function temporalStep(index, frames, reset) {
   };
 }
 
-export function finish(renderer, camera, light, sourceColors, screen) {
+export function finish(renderer, camera, light, sourceColors, screen, depth) {
   const history = new T.RenderTarget(1, 1, {
     depthBuffer: false,
     type: T.HalfFloatType,
   });
+  light.historyDepth = history.texture;
   const weight = uniform(0);
   const prior = texture(history.texture);
+  const inverse = uniform(camera.projectionMatrixInverse),
+    previous = uniform(new T.Matrix4()),
+    lastVP = new T.Matrix4(),
+    reject = uniform(1);
+  let angle = "";
   const pipelines = new Map();
   let lastExport,
     last = "",
@@ -65,10 +80,26 @@ export function finish(renderer, camera, light, sourceColors, screen) {
         ? screen.apply(sourceColors[id])
         : sourceColors[id];
       const result = accumulate
-        ? rtt(resolve(source, prior.rgb, weight), null, null, {
-            depthBuffer: false,
-          })
+        ? rtt(
+            resolve(
+              source,
+              depth,
+              uv(),
+              prior,
+              sampler(prior),
+              inverse,
+              previous,
+              weight,
+              reject,
+            ),
+            null,
+            null,
+            {
+              depthBuffer: false,
+            },
+          )
         : null;
+      if (result) result.value.name = "Temporal + composite";
       pipeline.outputNode = grade(
         result ? result.rgb : source,
         light.film,
@@ -79,17 +110,17 @@ export function finish(renderer, camera, light, sourceColors, screen) {
     }
     return pipelines.get(key);
   }
-  return (state, changed, exporting) => {
+  return (state, changed, exporting, q) => {
     const width = renderer.domElement.width,
       height = renderer.domElement.height;
-    const key = [
+    const key = [q.scale, camera.fov, width, height, exporting].join();
+    const turn = [
+      ...camera.position.toArray(),
       ...camera.quaternion.toArray(),
-      camera.fov,
-      width,
-      height,
-      exporting,
     ].join();
-    const reset = changed || last !== key;
+    const reset = changed || last !== key || (!q.reproject && turn !== angle);
+    angle = turn;
+    reject.value = q.rejection;
     last = key;
     const jitter = temporalStep(index, state.history, reset);
     index = jitter.index;
@@ -105,10 +136,13 @@ export function finish(renderer, camera, light, sourceColors, screen) {
     }
     camera.updateMatrixWorld();
     if (jitter.weight) {
-      camera.projectionMatrix.elements[8] += (2 * jitter.x) / width;
-      camera.projectionMatrix.elements[9] += (2 * jitter.y) / height;
+      camera.projectionMatrix.elements[8] += (2 * jitter.x) / (width * q.scale);
+      camera.projectionMatrix.elements[9] +=
+        (2 * jitter.y) / (height * q.scale);
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     }
+    previous.value.multiplyMatrices(lastVP, camera.matrixWorld);
+    lastVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     screen.prepare(state, light.resetGI || lastExport !== exporting);
     lastExport = exporting;
     light.resetGI = false;

@@ -1,0 +1,229 @@
+{
+  "adapter": [
+    "apple",
+    "metal-3",
+    "",
+    true
+  ],
+  "browser": "158.0.8127.18",
+  "label": "checks04",
+  "errors": [],
+  "results": [],
+  "checks": {
+    "controls": 72,
+    "stages": [
+      "visibility",
+      "illumination",
+      "reflection",
+      "beauty"
+    ]
+  },
+  "profile": {
+    "frame": {
+      "ms": {
+        "samples": 300,
+        "median": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "iqr": 0.09999999999854481
+      },
+      "cpu": {
+        "samples": 300,
+        "median": 1.1999999284744263,
+        "p95": 1.6999999284744263,
+        "iqr": 0.5000001192092896
+      },
+      "draws": {
+        "samples": 300,
+        "median": 98,
+        "p95": 104,
+        "iqr": 84
+      },
+      "triangles": {
+        "samples": 300,
+        "median": 3367699,
+        "p95": 3652593,
+        "iqr": 2933933
+      },
+      "blades": {
+        "samples": 201,
+        "median": 194461,
+        "p95": 194461,
+        "iqr": 47110
+      },
+      "tiles": {
+        "samples": 201,
+        "median": 47,
+        "p95": 47,
+        "iqr": 6
+      },
+      "culled": {
+        "samples": 201,
+        "median": 8,
+        "p95": 14,
+        "iqr": 6
+      },
+      "scale": {
+        "samples": 300,
+        "median": 0.85,
+        "p95": 1,
+        "iqr": 0.15000000000000002
+      },
+      "steps": {
+        "samples": 300,
+        "median": 8,
+        "p95": 8,
+        "iqr": 0
+      },
+      "gpu": {
+        "samples": 299,
+        "median": 6.815744,
+        "p95": 10.426777599999998,
+        "iqr": 5.177344
+      }
+    },
+    "passes": {
+      "Wind mask": {
+        "samples": 101,
+        "median": 0.458752,
+        "p95": 1.114112,
+        "iqr": 0.39321599999999995
+      },
+      "Presentation": {
+        "samples": 299,
+        "median": 1.96608,
+        "p95": 3.60448,
+        "iqr": 1.3434879999999998
+      },
+      "Temporal + composite": {
+        "samples": 200,
+        "median": 2.031616,
+        "p95": 3.538944,
+        "iqr": 1.2615679999999998
+      },
+      "Scene": {
+        "samples": 252,
+        "median": 4.849664,
+        "p95": 7.995392,
+        "iqr": 1.3762560000000001
+      },
+      "GTAONode.AO": {
+        "samples": 200,
+        "median": 1.572864,
+        "p95": 2.1004287999999987,
+        "iqr": 0.6553599999999999
+      },
+      "Volumetrics": {
+        "samples": 200,
+        "median": 1.441792,
+        "p95": 2.493644799999999,
+        "iqr": 1.0485760000000002
+      },
+      "GI filter": {
+        "samples": 200,
+        "median": 1.769472,
+        "p95": 3.014656,
+        "iqr": 1.179648
+      },
+      "SSGI.AO": {
+        "samples": 200,
+        "median": 1.769472,
+        "p95": 2.952396799999999,
+        "iqr": 1.196032
+      },
+      "World bounce": {
+        "samples": 10,
+        "median": 0.8191999999999999,
+        "p95": 1.2812288,
+        "iqr": 0.49152000000000007
+      },
+      "Reflection": {
+        "samples": 12,
+        "median": 1.114112,
+        "p95": 7.78239999999999,
+        "iqr": 0.5242880000000002
+      },
+      "Cloud bake": {
+        "samples": 3,
+        "median": 15.335424,
+        "p95": 15.512371199999999,
+        "iqr": 1.9988479999999988
+      },
+      "DepthOfField.NearField": {
+        "samples": 52,
+        "median": 0.65536,
+        "p95": 1.114112,
+        "iqr": 0.06553599999999993
+      },
+      "DepthOfField.NearFieldBlurred": {
+        "samples": 52,
+        "median": 0.851968,
+        "p95": 1.31072,
+        "iqr": 0.13107200000000008
+      },
+      "GaussianBlurNode.horizontal": {
+        "samples": 52,
+        "median": 0.65536,
+        "p95": 1.0125311999999997,
+        "iqr": 0.08191999999999988
+      },
+      "GaussianBlurNode.vertical": {
+        "samples": 52,
+        "median": 0.851968,
+        "p95": 1.2746752,
+        "iqr": 0.13107200000000008
+      },
+      "DepthOfField.Blur64": {
+        "samples": 52,
+        "median": 1.736704,
+        "p95": 2.185625599999999,
+        "iqr": 0.26214399999999993
+      },
+      "DepthOfField.Blur16Near": {
+        "samples": 52,
+        "median": 1.245184,
+        "p95": 1.769472,
+        "iqr": 0.1966079999999999
+      },
+      "DepthOfField.Blur16Far": {
+        "samples": 52,
+        "median": 1.769472,
+        "p95": 2.3822335999999993,
+        "iqr": 0.32767999999999997
+      },
+      "DepthOfField.Composite": {
+        "samples": 52,
+        "median": 1.835008,
+        "p95": 2.447769599999999,
+        "iqr": 0.2785280000000001
+      }
+    },
+    "memoryBytes": {
+      "attributes": 474,
+      "attributesSize": 128393920,
+      "geometries": 114,
+      "indexAttributes": 86,
+      "indexAttributesSize": 29189370,
+      "indirectStorageAttributes": 1,
+      "indirectStorageAttributesSize": 1100,
+      "programs": 80,
+      "programsSize": 311224,
+      "readbackBuffers": 0,
+      "readbackBuffersSize": 0,
+      "renderTargets": 31,
+      "storageAttributes": 2,
+      "storageAttributesSize": 1100,
+      "textures": 75,
+      "texturesSize": 490826509,
+      "uniformBuffers": 310,
+      "uniformBuffersSize": 57520,
+      "total": 648780743
+    },
+    "startupMs": 3762.600000023842,
+    "programChanges": 6,
+    "pipeline": {
+      "pipelines": 101,
+      "submissionMs": 5.700000047683716,
+      "slowestMs": 0.8999999761581421
+    }
+  }
+}

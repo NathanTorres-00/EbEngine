@@ -1,5 +1,8 @@
+import { visibility } from "../engine/visibility.js";
 import * as T from "three/webgpu";
 import {
+  uniform,
+  mix,
   attribute,
   positionLocal,
   vec3,
@@ -45,6 +48,14 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
       .add(light.irradiance)
       .add(vec3(1.33, 1.26, 0.81).mul(light.direct).mul(shade)),
   );
+  light.debugGrass = uniform(0);
+  const distance = root.xyz.distance(cameraPosition);
+  const debug = mix(
+    vec3(0.05, 0.82, 0.37),
+    vec3(0.96, 0.25, 0.06),
+    distance.smoothstep(10, 37),
+  );
+  material.colorNode = mix(material.colorNode, debug, light.debugGrass);
   let seed = 22771;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const tiles = new Map();
@@ -122,13 +133,5 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
     scene.add(mesh);
     patches.push({ mesh, count: roots.length / 4 });
   }
-  light.updateMeadow = (camera, density) => {
-    for (const { mesh, count } of patches) {
-      const g = mesh.geometry;
-      const distance = g.boundingSphere.distanceToPoint(camera.position);
-      const fraction = 1 - 0.83 * T.MathUtils.smoothstep(distance, 10, 37);
-      g.instanceCount = Math.floor(count * density * fraction);
-      mesh.visible = distance < 46 && g.instanceCount > 0;
-    }
-  };
+  light.updateMeadow = visibility(patches);
 }

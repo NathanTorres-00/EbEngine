@@ -1,3 +1,4 @@
+import { partitionSurface, partitionInstances } from "../engine/partition.js";
 import { sunMask, outcrops } from "./field.js";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { meadow } from "./meadow.js";
@@ -215,6 +216,14 @@ export function naturalValley({
       ...surfaceArgs,
     );
   }
+  const terrainVisibility = partitionSurface(
+    scene.children.find((m) => m.geometry === terrain),
+  );
+  const groupsVisibility = [];
+  light.spatial = (terrain, rocks) => {
+    terrainVisibility(terrain);
+    groupsVisibility.forEach((set) => set(rocks));
+  };
   const updates = [];
   light.updateStones = (amount) => {
     for (const update of updates) update(amount);
@@ -318,6 +327,7 @@ fn rockSurface(p:vec3f,eye:vec3f,n:vec3f,texel:vec4f,wet:f32,rough:f32,l:f32,b:v
     );
     mat.colorNode = mix(mat.colorNode, rockSurface, light.pbr);
     scene.add(rocks);
+    groupsVisibility.push(partitionInstances(rocks));
   }
   // Group bent blades into irregular tussocks. Width increases with distance
   // so individual blades merge into a filtered meadow at the horizon.

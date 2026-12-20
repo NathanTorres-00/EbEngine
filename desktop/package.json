@@ -1,0 +1,12 @@
+{
+  "name": "eb-desktop",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "bench": "electron . --bench"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

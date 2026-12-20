@@ -33,16 +33,22 @@ export function frameTimer(backend) {
     }),
     busy: false,
   }));
-  let slot, index;
+  let slot, index, target, labels, detailed;
+  const begin = backend.beginRender.bind(backend);
+  backend.beginRender = (context) => {
+    if (detailed) target = context.textures?.[0]?.name || "Presentation";
+    return begin(context);
+  };
   // Version-specific hook isolated here. Write directly into this frame's
   // query set so two RAFs never reuse the same pending readback promise.
   backend.initTimestampQuery = (type, uid, desc) => {
     desc.timestampWrites = undefined;
-    if (!slot || type !== "render") return;
+    if (!slot || !(type === "render" || type === "compute")) return;
     if (index >= capacity) {
       index = capacity + 1;
       return;
     }
+    if (detailed) labels.push(type === "compute" ? "Visibility" : target);
     desc.timestampWrites = {
       querySet: slot.queries,
       beginningOfPassWriteIndex: index++,
@@ -50,11 +56,15 @@ export function frameTimer(backend) {
     };
   };
   return {
-    begin() {
+    begin(detail = false) {
+      detailed = detail;
+      labels = detail ? [] : null;
       slot = slots.find((s) => !s.busy);
       index = 0;
     },
-    async end() {
+    async end(callback) {
+      const names = labels;
+      detailed = false;
       const s = slot,
         n = index;
       slot = null;
@@ -66,11 +76,26 @@ export function frameTimer(backend) {
         encoder.copyBufferToBuffer(s.resolve, 0, s.read, 0, n * 8);
         device.queue.submit([encoder.finish()]);
         await s.read.mapAsync(GPUMapMode.READ, 0, n * 8);
-        return coveredMs(new BigUint64Array(s.read.getMappedRange(0, n * 8)));
+        const ticks = new BigUint64Array(s.read.getMappedRange(0, n * 8));
+        const ms = coveredMs(ticks);
+        if (names && callback && Number.isFinite(ms))
+          callback(passTimes(ticks, names));
+        return ms;
       } finally {
         if (s.read.mapState === "mapped") s.read.unmap();
         s.busy = false;
       }
     },
   };
+}
+
+export function passTimes(ticks, names) {
+  const groups = new Map();
+  names.forEach((name, i) => {
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(ticks[i * 2], ticks[i * 2 + 1]);
+  });
+  return Object.fromEntries(
+    [...groups].map(([name, times]) => [name, coveredMs(times)]),
+  );
 }

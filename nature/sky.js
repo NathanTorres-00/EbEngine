@@ -35,6 +35,7 @@ export function skyWorld(renderer, scene, buffer, time) {
     depthBuffer: false,
     type: T.HalfFloatType,
   });
+  map.texture.name = "Cloud bake";
   const density = texture3D(volume.field);
   const dims = uniform(new T.Vector3());
   const controls = uniform(new T.Vector4());

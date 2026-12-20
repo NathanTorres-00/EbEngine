@@ -46,6 +46,47 @@
           ><button id="anime" aria-pressed="false">Anime</button
           ><button id="photo" aria-pressed="true">Photoreal</button>
         </nav>
+        <details id="performance">
+          <summary>Performance</summary>
+          <div id="tuning"></div>
+          <label class="line"
+            >Per-pass profiler<input type="checkbox" id="profile"
+          /></label>
+          <div id="metrics" hidden>
+            <canvas width="480" height="100" id="historyPlot"></canvas>
+            <pre id="readout"></pre>
+            <button id="downloadStats">Save JSON</button>
+          </div>
+        </details>
+        <details id="agent">
+          <summary>Agent lab · Local</summary>
+          <input
+            type="search"
+            id="findControl"
+            aria-label="Search controls"
+            placeholder="Search controls   ⌘K"
+          />
+          <div id="foundControls"></div>
+          <p>
+            Preview a settings proposal. Runs locally without a model or
+            network.
+          </p>
+          <textarea
+            id="agentInput"
+            spellcheck="false"
+            aria-label="Settings proposal"
+          >
+{"bounce":1.35,"caustic":0.85}</textarea
+          >
+          <output id="proposal" aria-live="polite"></output>
+          <div>
+            <button id="previewPatch">Preview</button>
+            <button disabled id="acceptPatch">Apply</button>
+          </div>
+          <div>
+            <button id="undo">Undo</button> <button id="redo">Redo</button>
+          </div>
+        </details>
         <section id="materials">
           <div class="line">
             <label for="shotView">Camera</label

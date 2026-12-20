@@ -26,6 +26,7 @@ fn ripple(p:vec3f,t:f32,anime:f32)->vec3f{
 }`);
 export function river(scene, time, anime, wind, landscape, bed, light) {
   const target = new T.RenderTarget(1120, 630, { type: T.HalfFloatType });
+  target.texture.name = "Reflection";
   const mirror = new T.PerspectiveCamera();
   const surface = new T.MeshBasicNodeMaterial();
   const r = chop(positionWorld, time, anime).mul(wind);
@@ -74,9 +75,11 @@ export function river(scene, time, anime, wind, landscape, bed, light) {
   scene.add(water);
   let old = "",
     last = -99;
-  return function reflect(renderer, cam, force, exporting) {
+  return function reflect(renderer, cam, force, exporting, scale = 1) {
+    target.setSize(Math.round(1120 * scale), Math.round(630 * scale));
     water.material = landscape.visible ? physical : surface;
     const key = [
+      scale,
       ...cam.position.toArray(),
       ...cam.quaternion.toArray(),
       cam.aspect,
