@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Valley · Relief & meadow study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101315;color:#eff5f2;font:15px system-ui,sans-serif;display:grid;place-content:center;min-height:100svh}
+main{width:min(94vw,143vh,1640px)}
+header,footer{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(19px,3vw,30px);letter-spacing:-.035em;margin:.6em 0}
+span,a{font:12px ui-monospace,monospace;color:#b4dbcc}
+figure{position:relative;margin:0;aspect-ratio:16/9;overflow:hidden;border-radius:8px;--split:46%}
+img,input{width:100%;height:100%;position:absolute;inset:0;margin:0}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+i{position:absolute;left:var(--split);background:white;width:2px;height:100%;box-shadow:0 0 6px #0008}
+i:after{content:'‹ ›';position:absolute;top:50%;left:1px;transform:translate(-50%,-50%);width:38px;text-align:center;font:20px/38px system-ui;background:white;color:#13191f;border-radius:50%}
+input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:2px solid #b4dbcc}
+b{position:absolute;top:3%;left:2%;padding:.48em .8em;font-size:clamp(10px,1.1vw,14px);font-weight:550;border-radius:5px;background:#101315cf}
+b+b{left:auto;right:2%}
+footer{margin-top:14px;color:#c5cac8;font-size:13px}
+select{font:inherit;padding:6px 12px;border-radius:7px;background:#232826;color:#fff;border:1px solid #59615c}
+</style>
+<main>
+<header><h1>River Valley &nbsp; / &nbsp; Relief & meadow study</h1><span>EB ENGINE 1.8 &nbsp; 1920 × 1080</span></header>
+<figure>
+<img id="right" src="Valley18-Photoreal.png" alt="Photoreal valley with all materials enabled.">
+<img id="left" src="Valley18-Previous.png" alt="Reference shot with selected effects disabled.">
+<i></i><b><span id="label">All four off</span></b><b>All four on</b>
+<input aria-label="Reveal reference frame" type="range" min="0" max="100" value="46" step=".1" oninput="this.parentNode.style.setProperty('--split',this.value+'%')">
+</figure>
+<footer><label>Left side &nbsp; <select id="choice">
+<option data-view="Photoreal" value="Previous">All four off</option>
+<option data-view="Shore" value="No-ground">Shore displacement off</option>
+<option data-view="Photoreal" value="No-ridges">Ridge displacement off</option>
+<option data-view="Meadow" value="No-grass">Dense grass off</option>
+<option data-view="Photoreal" value="No-air">Air scattering off</option>
+<option data-view="Crown" value="No-scatter">Leaf scattering off</option></select></label>Drag across the frame to compare. <a href="Valley-credits.txt">Cloud credits · CC BY-SA 3.0</a></footer>
+</main>
+<script>
+const choice=document.querySelector('#choice')
+choice.onchange=()=>{
+ document.querySelector('#right').src='Valley18-'+choice.selectedOptions[0].dataset.view+'.png'
+ document.querySelector('#left').src='Valley18-'+choice.value+'.png'
+ document.querySelector('#label').textContent=choice.selectedOptions[0].textContent
+}
+</script></html>

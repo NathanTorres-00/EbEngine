@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>EB Engine 1.9 • Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="32" height="28" viewBox="0 0 32 28" fill="#fc763e">
+          <path d="M7 2h25l-4 6H3zm-5 9h23l-4 6H0zm0 9h17l-4 6H0z" /></svg
+        >EB Engine
+      </div>
+      <span class="lab">1.9</span
+      ><a href="/valley.html" style="color: #9fdcbd; text-decoration: none"
+        >River Valley ↗</a
+      >
+      <button id="import">Open</button><button id="save">Save project</button>
+      <input type="file" id="file" hidden accept=".glb,.eb.json,.json" />
+      <div class="space"></div>
+      <span id="status">Connecting</span><button id="reset">Reset</button
+      ><button id="run" disabled>Benchmark</button
+      ><button id="output" class="primary">Export ↗</button>
+    </header>
+    <main>
+      <div class="left">
+        <div id="view">
+          <div class="overlay top">
+            <select aria-label="Camera" id="camera">
+              <option>Gallery</option>
+              <option>Close-up</option>
+              <option>Colonnade</option>
+              <option>Skyline</option></select
+            ><button id="home" title="Recenter view" aria-label="Recenter view">
+              ⌖</button
+            ><button id="full" aria-label="Fullscreen" title="Fullscreen">
+              ⛶
+            </button>
+          </div>
+          <div id="wipeBar" hidden></div>
+          <div class="overlay bottom">
+            <button id="compare">◐ &nbsp; Base view</button
+            ><button id="split" aria-pressed="false">Split</button
+            ><span id="wipeUI" hidden
+              ><input
+                id="wipe"
+                aria-label="Split position"
+                type="range"
+                min="0"
+                max="100"
+                value="50" /></span
+            ><span id="hint">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</span>
+          </div>
+          <span id="toast" role="status" hidden></span>
+          <div id="loading">Preparing gallery…</div>
+        </div>
+        <section class="telemetry">
+          <div class="meters">
+            <div><span>Frame rate</span><strong id="fps">—</strong>FPS</div>
+            <div><span>Frame time</span><strong id="ms">—</strong>ms</div>
+            <div
+              title="Median GPU render time over recent frames, counting overlaps once, excluding CPU and presentation"
+            >
+              <span>GPU render</span><strong id="gpu">—</strong>ms
+            </div>
+            <div><span>Draw calls</span><strong id="calls">—</strong></div>
+            <div><span>Triangles</span><strong id="tris">—</strong></div>
+          </div>
+          <div class="chart">
+            <canvas id="graph"></canvas><span>16.7 ms</span>
+          </div>
+          <div class="legend">
+            <span>●</span> Frame time &nbsp; <b>●</b> GPU render
+            <span class="space"></span><span id="size"></span>
+          </div>
+        </section>
+      </div>
+      <aside>
+        <nav>
+          <button id="passesTab" aria-pressed="true">Render</button
+          ><button id="styleTab" aria-pressed="false">Style</button
+          ><button id="studioTab" aria-pressed="false">Studio</button>
+        </nav>
+        <section id="style" hidden>
+          <div class="line">
+            <h1>Illustration</h1>
+            <input
+              type="checkbox"
+              id="styleEnabled"
+              aria-label="Illustration"
+              checked
+            />
+          </div>
+          <fieldset id="artSettings">
+            <div class="line">
+              <select id="palette" aria-label="Palette"></select
+              ><button id="resetStyle">Reset style</button>
+            </div>
+            <div id="swatches"></div>
+            <label class="line city"
+              >Distant skyline<input id="city" type="checkbox"
+            /></label>
+            <div id="jump"></div>
+            <div id="artControls"></div>
+            <p>
+              Double-click a slider to restore its starting value. Split
+              compares the current lighting with and without illustration.
+              Exports always use the whole frame.
+            </p>
+          </fieldset>
+        </section>
+        <section id="studio" hidden>
+          <div class="line">
+            <h1>Scene</h1>
+            <button id="original">Demo</button>
+          </div>
+          <p id="model">Copper knot</p>
+          <button id="loadModel">Import GLB</button>
+          <p>
+            Drop a self-contained GLB or saved EB project into the viewport.
+          </p>
+          <div id="params"></div>
+        </section>
+        <section id="passes">
+          <div class="line">
+            <h1>Render passes</h1>
+            <span id="count"></span>
+          </div>
+          <div id="list"></div>
+          <div class="line settings">
+            <span id="bakeTime"></span
+            ><select aria-label="Quality presets" id="preset">
+              <option value="">Presets</option>
+              <option>Draft</option>
+              <option>Balanced</option>
+              <option>Film</option>
+            </select>
+          </div>
+          <div class="line settings">
+            <label for="scale">Resolution scale</label
+            ><select id="scale">
+              <option value=".5">0.5×</option>
+              <option value=".75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="detail">
+            <div id="name"></div>
+            <p id="description"></p>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="publish">
+      <div class="line">
+        <h2>Export render</h2>
+        <button id="dismiss">✕</button>
+      </div>
+      <p>
+        Clean frame without controls. Video renders every frame at 24 fps, even
+        if preview playback is slower.
+      </p>
+      <label class="line settings"
+        >Format<select id="format">
+          <option>PNG</option>
+          <option>MP4</option>
+        </select></label
+      >
+      <label class="line settings"
+        >Output<select id="dimensions">
+          <option value="view">Viewport</option>
+          <option value="1280">1280 × 720</option>
+          <option value="1920" selected>1920 × 1080</option>
+          <option value="1080">1080 × 1920</option>
+        </select></label
+      >
+      <section id="video" hidden>
+        <label class="line settings"
+          >Motion<select id="shot">
+            <option>Arc</option>
+            <option>Push in</option>
+            <option>Turntable</option>
+          </select></label
+        >
+        <label class="line settings"
+          >Duration<select id="duration">
+            <option>4</option>
+            <option selected>8</option>
+            <option>12</option></select
+          >seconds</label
+        >
+      </section>
+      <p id="outputStatus" role="status"></p>
+      <button id="renderFile" class="primary">Render PNG</button>
+    </dialog>
+    <dialog id="bench">
+      <div class="line">
+        <h2>Pass benchmark</h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <p>
+        Each test changes one setting from your current setup, with the camera
+        fixed. Each result averages two medians after 20 warm-up frames per
+        trial. Positive deltas mean enabling the pass took longer.
+      </p>
+      <div class="line">
+        <select id="which" aria-label="Test pass">
+          <option value="all">All passes</option></select
+        ><button class="primary" id="start">Run test</button>
+      </div>
+      <progress value="0" max="1"></progress>
+      <p id="report" role="status"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Pass</th>
+            <th>Off</th>
+            <th>On</th>
+            <th>Δ GPU</th>
+            <th>Δ frame</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="note"></p>
+      <button id="export" hidden>Export samples · JSON</button>
+    </dialog>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

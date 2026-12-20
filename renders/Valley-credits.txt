@@ -1,0 +1,7 @@
+Cumulus volume derived from Walt Disney Animation Studios Cloud Data Set
+https://disneyanimation.com/resources/clouds/
+Copyright 2017 Disney Enterprises, Inc. CC BY-SA 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+Reference photograph by Kevin Udy, Colorado Clouds Blog, same license
+https://coclouds.com/436/cumulus/2012-07-26/
+EB Engine changes: downsampled the density grid, encoded density and directional light transmission in RG8 and rendered new sky compositions. The modified cloud data and cloud renderings are shared under CC BY-SA 3.0.

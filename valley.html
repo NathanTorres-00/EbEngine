@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EB Engine • River Valley</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/nature/valley.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="32" height="28" viewBox="0 0 32 28" fill="#fc763e">
+          <path d="M7 2h25l-4 6H3zm-5 9h23l-4 6H0zm0 9h17l-4 6H0z" /></svg
+        >EB Engine
+      </div>
+
+      <a href="/">Studio</a><span class="lab">River Valley</span
+      ><span class="space"></span><span id="status">WebGPU</span>
+      <button id="reset">Reset</button
+      ><button class="primary" id="output" disabled>Export ↗</button>
+    </header>
+    <main>
+      <div class="land">
+        <div id="view">
+          <div class="overlay top">
+            <button id="home">Recenter</button
+            ><button id="full" title="Fullscreen">⛶</button>
+            <button id="measure" title="Measure a fixed view and camera pan">
+              Measure</button
+            ><output id="sample" aria-live="polite"></output>
+          </div>
+          <div id="loading">Preparing the valley…</div>
+        </div>
+        <div class="stats">
+          <span id="fps">— FPS</span><span id="gpu">— ms GPU</span
+          ><span id="size"></span><span class="space"></span
+          ><span id="tri"></span>
+        </div>
+      </div>
+      <aside>
+        <h1>River Valley</h1>
+        <nav>
+          <button id="cel" aria-pressed="false">Cel</button
+          ><button id="anime" aria-pressed="false">Anime</button
+          ><button id="photo" aria-pressed="true">Photoreal</button>
+        </nav>
+        <section id="materials">
+          <div class="line">
+            <label for="shotView">Camera</label
+            ><select id="shotView">
+              <option value="valley">Valley</option>
+              <option value="grove">Grove</option>
+              <option value="bluff">Bluff</option>
+              <option value="meadow">Meadow floor</option>
+              <option value="crown">Tree canopy</option>
+              <option value="flowers">Wildflowers</option>
+              <option value="river">Riverbed</option>
+              <option value="shore">Shoreline</option>
+            </select>
+          </div>
+          <h3>Materials</h3>
+        </section>
+        <section id="species"><h3>Understory</h3></section>
+        <section id="treesSettings">
+          <h3>Indirect light &amp; foliage</h3>
+        </section>
+        <section id="finishSettings"><h3>Camera &amp; film</h3></section>
+        <section id="sunSettings"><h3>Light &amp; surface</h3></section>
+        <h3>Atmosphere</h3>
+        <div id="skySettings"></div>
+        <div class="line">
+          <label for="quality">Cloud detail</label
+          ><select id="quality">
+            <option value="96">Preview</option>
+            <option value="216" selected>High</option>
+            <option value="360">Fine</option>
+          </select>
+        </div>
+        <h3>Landscape</h3>
+        <div id="landSettings"></div>
+        <div class="line">
+          <label for="scale">Render scale</label
+          ><select id="scale">
+            <option value=".75">0.75×</option>
+            <option value="1" selected>1×</option>
+            <option value="1.5">1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+        <h3>Cloud volume</h3>
+        <div id="drop">
+          <strong id="cloudName">wdas_cloud.vdb</strong>
+          <p id="volinfo" role="status">Reading cached volume…</p>
+          <input id="file" type="file" accept=".vdb,.ebv" hidden /><button
+            id="open"
+          >
+            Load VDB
+          </button>
+          <button id="restore">Original</button>
+        </div>
+        <p>
+          Drop a Y-up density grid here. Native VDB conversion runs locally in
+          the dev server.
+          <a href="/volumes/NOTICE.txt" target="_blank">Cloud credits ↗</a>
+        </p>
+      </aside>
+    </main>
+    <dialog id="publish">
+      <div class="line">
+        <h2>Export render</h2>
+        <button id="dismiss">✕</button>
+      </div>
+      <p>
+        Clean frame without controls. Video renders every frame at 24 fps, even
+        if preview playback is slower.
+      </p>
+      <label class="line settings"
+        >Format<select id="format">
+          <option>PNG</option>
+          <option>MP4</option>
+        </select></label
+      >
+      <label class="line settings"
+        >Output<select id="dimensions">
+          <option value="view">Viewport</option>
+          <option value="1280">1280 × 720</option>
+          <option value="1920" selected>1920 × 1080</option>
+          <option value="1080">1080 × 1920</option>
+        </select></label
+      >
+      <section id="video" hidden>
+        <label class="line settings"
+          >Motion<select id="shot">
+            <option>Still breeze</option>
+            <option>Pan</option>
+          </select></label
+        >
+        <label class="line settings"
+          >Duration<select id="duration">
+            <option>4</option>
+            <option selected>8</option>
+            <option>12</option></select
+          >seconds</label
+        >
+      </section>
+      <p id="outputStatus" role="status"></p>
+      <button id="renderFile" class="primary">Render PNG</button>
+    </dialog>
+    <script type="module" src="/nature/main.js"></script>
+  </body>
+</html>

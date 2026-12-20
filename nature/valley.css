@@ -1,0 +1,140 @@
+a {
+  color: #a5e1c1;
+  text-decoration: none;
+}
+.land {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 40px;
+}
+#view {
+  background: #294f61;
+}
+#home {
+  margin: 0;
+  font-size: 12px;
+  padding: 7px 11px;
+  width: auto;
+}
+#full {
+  margin-left: 0;
+}
+.stats {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font:
+    11px Menlo,
+    monospace;
+  color: #bdc3c8;
+  gap: 20px;
+}
+.stats span:first-child {
+  color: #a5e1c1;
+}
+aside {
+  padding: 22px;
+}
+nav {
+  margin: 15px 0;
+  position: static;
+}
+aside h3 {
+  margin: 21px 0 13px;
+  border-top: 1px solid #36383b;
+  padding-top: 16px;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-bottom: 13px;
+}
+aside label {
+  font-size: 13px;
+}
+input[type="range"] {
+  grid-column: 1/-1;
+  width: 100%;
+  accent-color: #a5e1c1;
+  margin: 0;
+}
+output {
+  font:
+    11px Menlo,
+    monospace;
+  color: #abb6b9;
+}
+#drop {
+  border: 1px dashed #545e60;
+  border-radius: 9px;
+  padding: 12px;
+}
+#drop strong {
+  font:
+    13px Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+  color: #bcf0d5;
+}
+#drop p {
+  font-size: 11px;
+  margin: 7px 0 14px;
+}
+#drop.drag {
+  border-color: #a5e1c1;
+}
+#loading {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.primary {
+  background: #a5e1c1;
+}
+.primary:hover {
+  background: #d2f8e2;
+}
+#view:fullscreen {
+  width: 100vw;
+  height: 100vh;
+}
+@media (max-width: 800px) {
+  .land {
+    height: 68dvh;
+  }
+  .stats {
+    gap: 9px;
+    font-size: 10px;
+  }
+  #tri {
+    display: none;
+  }
+  header a {
+    font-size: 12px;
+  }
+}
+#sample:not(:empty) {
+  display: block;
+  position: absolute;
+  top: 40px;
+  left: 0;
+  border-radius: 6px;
+  background: #111821c9;
+  color: #f0f7fa;
+  padding: 10px;
+  line-height: 1.65;
+  white-space: pre;
+  pointer-events: auto;
+  cursor: pointer;
+}
+#measure {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+#treesSettings h3 {
+  margin-top: 12px;
+}
+
+.slider:has(input:disabled) {
+  opacity: 0.5;
+}

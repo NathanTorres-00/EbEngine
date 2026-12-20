@@ -1,0 +1,239 @@
+{
+  "chip": "Apple M1 Pro",
+  "browser": "Chrome headless, WebGPU",
+  "method": "0.9 s warmup then 5 s per shot. Default Disney volume, 1x. GPU measures render passes only. Separate samples, not paired trials.",
+  "beforeContactShading": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "look": "photo",
+      "settings": {
+        "blur": 3,
+        "anime": 0,
+        "sun": 1,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": 10.8,
+        "wind": 1,
+        "haze": 0.00215
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.00199342170835,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.69999999999891,
+            "p95": 16.799999999999272,
+            "iqr": 0.0999999999994543
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 4.456448,
+            "p95": 5.373952,
+            "iqr": 0.5242880000000003
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 60.00199342170836,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.69999999999891,
+            "p95": 16.700000000000728,
+            "iqr": 0.1000000000003638
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 5.373952,
+            "p95": 6.356992,
+            "iqr": 0.5242879999999994
+          },
+          "over25ms": 0
+        }
+      ]
+    },
+    {
+      "size": [
+        1186,
+        758
+      ],
+      "look": "photo",
+      "settings": {
+        "blur": 3,
+        "anime": 0,
+        "sun": 1,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": 10.8,
+        "wind": 1,
+        "haze": 0.00215
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.00318953831435,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.700000000000728,
+            "p95": 16.799999999999272,
+            "iqr": 0.09999999999854481
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 2.686976,
+            "p95": 4.25984,
+            "iqr": 1.114112
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 60.00318953831431,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.700000000000728,
+            "p95": 16.700000000000728,
+            "iqr": 0.09999999999854481
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 3.93216,
+            "p95": 4.58752,
+            "iqr": 1.114112
+          },
+          "over25ms": 0
+        }
+      ]
+    }
+  ],
+  "photoreal": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "look": "photo",
+      "settings": {
+        "blur": 3,
+        "anime": 0,
+        "sun": 1,
+        "contact": 0.76,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": 10.8,
+        "wind": 1,
+        "haze": 0.00215
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.00318953831433,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.69999999999891,
+            "p95": 16.700000000000728,
+            "iqr": 0.1000000000003638
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 6.029312,
+            "p95": 7.798784,
+            "iqr": 1.1796480000000003
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 60.00318953831433,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.69999999999891,
+            "p95": 16.700000000000728,
+            "iqr": 0.1000000000003638
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 7.340032,
+            "p95": 9.306112,
+            "iqr": 1.3107199999999999
+          },
+          "over25ms": 0
+        }
+      ]
+    },
+    {
+      "size": [
+        1186,
+        758
+      ],
+      "look": "photo",
+      "settings": {
+        "blur": 3,
+        "anime": 0,
+        "sun": 1,
+        "contact": 0.76,
+        "texture": 1,
+        "reflection": 1,
+        "canopy": 1,
+        "cloudSize": 1,
+        "density": 1.2,
+        "quality": 216,
+        "tilt": 10.8,
+        "wind": 1,
+        "haze": 0.00215
+      },
+      "runs": [
+        {
+          "shot": "Fixed",
+          "fps": 60.00318953831435,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.700000000000728,
+            "p95": 16.700000000000728,
+            "iqr": 0.09999999999854481
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 3.866624,
+            "p95": 5.505024,
+            "iqr": 1.5073279999999998
+          },
+          "over25ms": 0
+        },
+        {
+          "shot": "Pan",
+          "fps": 60.00199342170836,
+          "frameMs": {
+            "samples": 301,
+            "median": 16.69999999999709,
+            "p95": 16.700000000000728,
+            "iqr": 0.09999999999854481
+          },
+          "gpuMs": {
+            "samples": 301,
+            "median": 4.9152,
+            "p95": 6.029312,
+            "iqr": 1.3107199999999999
+          },
+          "over25ms": 0
+        }
+      ]
+    }
+  ]
+}
