@@ -70,6 +70,10 @@ export function commands(schema, read, write) {
         )
         .map((s) => ({ ...s, value: read(s.id) })),
     preview,
+    // Temporary scene previews never enter undo history.
+    transient(patch) {
+      run(preview(patch), "after");
+    },
     apply(patch) {
       const changes = preview(patch);
       run(changes, "after");

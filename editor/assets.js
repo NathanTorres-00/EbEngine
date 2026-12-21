@@ -20,10 +20,14 @@ export async function ingest(files, options) {
   const out = [];
   for (let file of files) {
     let type = ext(file.name);
+    const auth =
+      window.nativeEB && ["blend", "vdb"].includes(type)
+        ? { "x-eb-conversion": await window.nativeEB.conversion() }
+        : {};
     if (type === "vdb") {
       const res = await fetch("/__eb/vdb", {
         method: "POST",
-        headers: { "Content-Type": "application/x-openvdb" },
+        headers: { ...auth, "Content-Type": "application/x-openvdb" },
         body: file,
       });
       if (!res.ok)
@@ -38,7 +42,7 @@ export async function ingest(files, options) {
     if (type === "blend") {
       const r = await fetch("/__eb/blend", {
         method: "POST",
-        headers: { "Content-Type": "application/x-blender" },
+        headers: { ...auth, "Content-Type": "application/x-blender" },
         body: file,
       });
       if (!r.ok || !r.headers.get("Content-Type")?.includes("gltf"))

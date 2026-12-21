@@ -26,7 +26,7 @@ const fs = require("node:fs");
   const shot = async (name) => {
     await p.waitForTimeout(1100);
     await p.screenshot({
-      path: "renders/Studio11-" + name + ".jpg",
+      path: (process.env.EB_SHOTS || "renders/") + "Studio11-" + name + ".jpg",
       quality: 92,
     });
     assert.deepEqual(errors, []);
@@ -45,6 +45,37 @@ const fs = require("node:fs");
     );
     await p.waitForTimeout(2000);
     await shot("Valley");
+    const ask = async (request) => {
+      await click("#askAgent");
+      await p.fill("#brief", request);
+      await click("#generate");
+      await p.waitForSelector("#accept:enabled");
+    };
+    const controls = () => p.evaluate(() => eb.commands.snapshot());
+    const initial = await controls();
+    await ask("Morning mist");
+    await p.locator("#diff input").first().uncheck();
+    await click("#see");
+    assert.equal((await controls()).hour, initial.hour);
+    assert.notEqual((await controls()).fogBank, initial.fogBank);
+    await click("#director header button");
+    await p.waitForTimeout(100);
+    assert.deepEqual(await controls(), initial);
+    await ask("Camera path through the meadow");
+    const marks = () => p.evaluate(() => eb.studio.project().bookmarks);
+    const old = await marks();
+    await click("#accept");
+    assert.equal((await marks()).length, 3);
+    await click("#backEdit");
+    assert.deepEqual(await marks(), old);
+    await ask("Add a tree at sunset");
+    await click("#see");
+    assert.equal((await state()).scene.items[0].kind, "Tree");
+    await click("#accept");
+    await click("#backEdit");
+    assert.deepEqual(await controls(), initial);
+    assert.equal((await state()).scene.items.length, 0);
+
     await click('#sceneRows button:has-text("River")');
     await click("#inspect .pin");
     await click("#stars");
@@ -55,6 +86,12 @@ const fs = require("node:fs");
     await p.waitForSelector("#inspect [data-key=leafNormals]");
     await obj("Box");
     await shot("Edit");
+    await ask("metallic");
+    await click("#accept");
+    assert.equal((await state()).scene.items[0].metal, 1);
+    await click("#backEdit");
+    assert.equal((await state()).scene.items[0].metal, 0);
+
     await p.keyboard.press("Meta+d");
     assert.equal((await state()).scene.items.length, 2);
     await click("#backEdit");

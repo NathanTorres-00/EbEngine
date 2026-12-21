@@ -358,6 +358,11 @@ export function explore({
   }
   return {
     exportPath,
+    bookmarks: () => structuredClone(marks),
+    replaceBookmarks: (list) => {
+      marks = structuredClone(list);
+      refresh();
+    },
     update,
     stop,
     active,

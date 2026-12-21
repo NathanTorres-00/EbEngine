@@ -29,7 +29,7 @@ fn ripple(p:vec3f,t:f32,anime:f32)->vec3f{
  let glint=smoothstep(.8,.98,ripple)*near;
  return vec3f(near*(rippleB*.0013+rippleC*.001),ripple*.012*near,glint*(.43+anime*.4));
 }`);
-export function river(
+export async function river(
   scene,
   time,
   anime,
@@ -52,7 +52,7 @@ export function river(
   surface.colorNode = reflected.mul(0.62).add(color.mul(0.52)).add(r.z);
   const physical = new T.MeshBasicNodeMaterial();
   physical.side = T.DoubleSide;
-  const { state, atlas } = dynamics(scene, bed, light, time);
+  const { state, atlas } = await dynamics(scene, bed, light, time);
   const coord = vec2(
     positionWorld.x.div(64).add(0.5),
     positionWorld.z.div(-96),

@@ -83,8 +83,54 @@ fn evolve(st:vec2f,state:texture_2d<f32>,s:sampler,bed:texture_2d<f32>,impulse:v
  let foam=clamp(old.b*.977+.032*breakage*breakage+impact*.67,0.,1.);
  return vec4f(clamp(old.r+v,-.09,.09),v,foam,min(1.,old.a*.992+impact));
 }`);
-export function dynamics(scene, bed, light, time) {
-  const data = channel(bed.image.data, light.stones);
+export async function cachedChannel(pixels, stones) {
+  if (!window.nativeEB || !globalThis.indexedDB) return channel(pixels, stones);
+  let field;
+  try {
+    const keyBytes = new Uint8Array(
+      await new Blob([pixels, JSON.stringify(stones)]).arrayBuffer(),
+    );
+    const hash = new Uint8Array(
+      await crypto.subtle.digest("SHA-256", keyBytes),
+    );
+    const key =
+      "river-v1-" +
+      Array.from(hash, (v) => v.toString(16).padStart(2, "0")).join("");
+    // IndexedDB supports the desktop app's private origin.
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("EB river fields", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("fields");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    try {
+      const store = db.transaction("fields", "readwrite").objectStore("fields");
+      field = await new Promise((resolve, reject) => {
+        const req = store.get(key);
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          if (
+            req.result instanceof Float32Array &&
+            req.result.length === 256 * 384 * 4
+          ) {
+            resolve(req.result);
+            return;
+          }
+          const value = channel(pixels, stones);
+          store.put(value, key);
+          resolve(value);
+        };
+      });
+    } finally {
+      db.close();
+    }
+  } catch {
+    /* A cache failure must never block startup. */
+  }
+  return field || channel(pixels, stones);
+}
+export async function dynamics(scene, bed, light, time) {
+  const data = await cachedChannel(bed.image.data, light.stones);
   flotsam(scene, light, time, data);
   const map = new T.DataTexture(
     Uint16Array.from(data, T.DataUtils.toHalfFloat),

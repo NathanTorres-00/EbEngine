@@ -1,0 +1,120 @@
+#director {
+  margin: 0;
+  position: fixed;
+  inset: 62px 12px auto auto;
+  background: #1c1e21;
+  color: #eee;
+  border: 1px solid #43474b;
+  box-shadow: 0 15px 45px #0006;
+  border-radius: 15px;
+  padding: 18px;
+  width: min(350px, 92vw);
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+}
+#director::backdrop {
+  background: transparent;
+}
+#director header,
+#director footer,
+#director label,
+#ideas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#director header {
+  font-size: 16px;
+  justify-content: space-between;
+  height: auto;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+#director small {
+  color: var(--mint);
+  display: block;
+  margin: 6px 0 14px;
+}
+#director textarea {
+  background: #131517;
+  color: #f2f4f3;
+  line-height: 1.55;
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #494c50;
+  resize: vertical;
+}
+#director button,
+#bar #askAgent {
+  background: #2b2e32;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: #ddd;
+}
+#director button:hover {
+  background: #41454b;
+}
+#director button:disabled {
+  opacity: 0.4;
+}
+#director #accept,
+#director #generate {
+  background: var(--mint);
+  color: #13251d;
+  font-weight: 600;
+}
+#director #generate {
+  width: 100%;
+  padding: 10px;
+}
+#ideas {
+  margin: 10px 0 16px;
+}
+#director #ideas button {
+  font-size: 11px;
+  padding: 5px 8px;
+}
+#director label {
+  font-size: 12px;
+  border-bottom: 1px solid #323639;
+  padding: 9px 0;
+}
+#director label span {
+  margin-left: auto;
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+#director input {
+  width: auto;
+  accent-color: var(--mint);
+}
+#director #result {
+  margin: 16px 0 6px;
+  line-height: 1.45;
+}
+#director #readings {
+  white-space: pre-wrap;
+  font: 11px/1.7 monospace;
+  color: #bec6ce;
+  margin-top: 10px;
+}
+#director footer {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+#director #measureAgent {
+  margin-right: auto;
+}
+#bar #askAgent {
+  color: var(--mint);
+}
+@media (max-width: 1000px) {
+  #bar #find {
+    display: none;
+  }
+}

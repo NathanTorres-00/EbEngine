@@ -1,10 +1,25 @@
-# EB Engine 2.0 · Alpha 11
+# EB Engine 2.0 · Alpha 13
 
 Local Three.js WebGPU studio for landscapes, single-object lighting studies, stills, short camera moves and comparisons on Apple silicon.
 
 ## Start
 
 Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5176`. Open http://127.0.0.1:5176/. The studio needs WebGPU and a secure context such as localhost. Project files and renders stay on this computer. Run `npm test` for timing and benchmark tests and `npm run build` for the production bundle.
+
+## Phase V · EB Engine for macOS and EB Agent
+
+Open **desktop/dist/EB Engine.app** directly. The Apple Silicon build contains the editor, renderer, assets, decoders and a Swift language model helper. No Vite process or hosted API is needed. The local bundle is ad-hoc signed for development. Distribution signing and notarization remain separate.
+
+![Agent preview](renders/Native13-Agent.jpg)
+
+1. **⌘J** opens EB Agent. Try “Early morning with mist over the river and keep 60 FPS.” Uncheck any unwanted changes. Preview, measure again, then apply or close to revert. One **⌘Z** undoes the accepted proposal. **⌘K** finds individual controls.
+2. For precision, use a command like `set ev to 0.25` or a settings object like `{"bounce":1.35,"fogBank":0.55}`. The agent interprets natural language using the Mac's available Apple Foundation Models runtime. Browser mode and Macs without an available model use local keyword and numeric commands. The source appears in the panel. Language interpretation can miss intent. The agent can propose registered edits and a limited set of objects and camera operations. It cannot run arbitrary code or retrieve external assets.
+3. Try “Make the box metallic” with a box selected. Try “Add a tree at sunset” or “Place the Pine model” after importing Pine. A model request falls back to the last imported model when no name matches. The proposed asset name is shown. “Camera path through the meadow” replaces the path with three keyframes including a focus shift. Preview frames the first key. Play the applied shot from Timeline.
+4. **File** provides native Open, Save, Save As, Open Recent, recovery and a shared asset library. Choose a local project folder when saving. Portable project files contain assets and camera bookmarks. The desktop app checks for changes every five seconds and keeps one recovery snapshot plus a separate asset cache in `~/Library/Application Support/EB Engine`. Save a project before switching scenes. Recovery skips transient agent previews and active exports. The cache can grow across projects.
+5. Drop a trusted packed Blender file or a VDB to convert it in a local subprocess with Blender installed. The desktop app caches converted volumes and the river flow field. Live wave and splash history starts fresh. **Scene → System Monitor** shows process and memory data. The profiler controls remain available independently.
+6. In **Export → Render queue**, pick a format and size, add settings, repeat, then choose Run queue and a destination folder. Jobs use the current view and run in sequence while the app stays open. Queue entries are session-only. PNG batch export was tested. MP4 depends on local WebCodecs support.
+
+To rebuild with the macOS 26 SDK and Swift toolchain, run `npm ci`, `npm ci --prefix desktop` and `npm run desktop:build` on Apple Silicon. The bundle is local build output excluded from Git. [M1 Pro report and reproduction](benchmarks/DESKTOP.md).
 
 ## Phase IV · EB Studio · Alpha 11
 
@@ -17,7 +32,7 @@ Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, the
 - **Paint** adds editable layers. Choose vegetation to scatter trees, flowers or grass. Raise, lower, flatten and smooth work on the Valley terrain mesh. Select a layer to change its settings or hide it. The Trees inspector can turn a distant forest card into an editable tree.
 - Drop GLB, glTF, OBJ or FBX files together with their dependencies. Select an object before dropping loose textures for filename-based PBR assignment. Import HDR/EXR for environment lighting or EBV for clouds. Native VDB conversion uses the local development server and the OpenVDB setup below.
 - Drop a trusted, packed Blender file up to 1 GiB on the local dev server. Blender exports a GLB snapshot from a temporary copy. Set EB_BLENDER to override the default macOS executable. Blender-specific nodes and simulations may differ. Automatic LOD applies to compatible static indexed meshes.
-- **⌘S** downloads a portable .ebproject file including imported assets. Use the project menu to reopen it. Save before refreshing. Layout, pinned settings and camera bookmarks stay local to the browser. Large embedded assets require extra memory.
+- **⌘S** downloads a portable .ebproject file including imported assets. Use the project menu to reopen it. Save before refreshing. Layout and pinned settings stay local to the browser. Alpha 13 includes camera bookmarks in project files. Large embedded assets require extra memory.
 
 Sculpting changes the terrain surface. Existing procedural planting, baked lighting and water depth do not regenerate around a stroke. Empty projects keep the Valley resources loaded for switching scenes. The original single-object studio remains at the site root.
 
@@ -62,7 +77,7 @@ Open **Performance** above the camera selector. Balanced defaults to 75–85% in
 - Adaptive & temporal exposes the resolution floor and ceiling, GPU budget, camera reprojection, rejection strength, refinement and individual quality locks. The governor samples 45-frame windows, waits between reductions and requires sustained spare capacity to restore quality. The existing Temporal frames control sets accumulation length. One disables accumulation and depth-based culling. Camera motion uses reprojection from depth. Animated leaves and water use color and depth rejection, without per-object velocity buffers. Thin moving details can still soften or leave trails.
 - Geometry & shadows exposes screen-space density, tile range, grass detail, rock and terrain batching, wind mask size, reflection scale and a grass distance visualization. GPU grass culling submits indirect counts. The optional depth test uses a conservative 96 × 54 maximum-depth grid on stationary frames. It bypasses cuts and camera motion. Distant trees retain the existing billboard atlas. The shared scene graph schedules visibility, lighting, reflection and beauty in order.
 - Per-pass profiler plots frame intervals and records overlapping GPU intervals, CPU submission time, estimated grass counts, draws, triangles, pipeline submissions and tracked memory. Save JSON downloads the latest 300 samples. For comparable shots use Measure. The graph's horizontal marker is 16.67 ms.
-- Agent lab exposes local structured proposals and grouped undo. Press Command-K to search. This is a prototype without a hosted model. The Electron prototype opens the same local app using `npm run desktop` after `npm ci --prefix desktop`. See the benchmark guide for limitations.
+- Agent lab exposes local structured proposals and grouped undo. Press Command-K to search. The original structured editor remains available alongside the Phase V agent.
 
 ### Trees and screen-space lighting in 1.9
 

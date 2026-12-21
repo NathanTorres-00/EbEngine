@@ -1,3 +1,4 @@
+import { director } from "./director.js";
 import * as T from "three/webgpu";
 import shell from "./shell.html?raw";
 import "./studio.css";
@@ -158,10 +159,12 @@ export function studio(ctx) {
   };
   function commit(before) {
     const after = snapshot();
-    if (JSON.stringify(before.scene) !== JSON.stringify(after.scene))
+    if (JSON.stringify(before.scene) !== JSON.stringify(after.scene)) {
+      window.nativeEB?.dirty();
       api.transaction((key) =>
         applySnapshot(key === "before" ? before : after),
       );
+    }
     update();
   }
   function change(fn) {
@@ -860,17 +863,33 @@ export function studio(ctx) {
         main.classList.add(side === "Left" ? "hideRight" : "hideLeft");
     };
   }
-  function save() {
-    if (restricted()) return;
-    const doc = {
+  function project() {
+    return {
       version: 1,
       scene: data,
       assets,
       controls: api.snapshot(),
       camera: navigation.pose(),
+      bookmarks: navigation.bookmarks(),
       quality: $("quality").value,
       look: ctx.state.photo ? "photo" : ctx.state.anime ? "cel" : "anime",
     };
+  }
+  async function save(as = false) {
+    if (restricted() || agent.active()) return;
+    const doc = project();
+    if (nativeEB) {
+      try {
+        const key = fingerprint();
+        if (await nativeEB.save(JSON.stringify(doc), data.name, as === true)) {
+          saved = key;
+          notify("Project saved");
+        }
+      } catch (e) {
+        notify(e.message);
+      }
+      return;
+    }
     download(
       new Blob([JSON.stringify(doc)], { type: "application/json" }),
       data.name.replace(/[^a-z0-9 -]/gi, "") + ".ebproject",
@@ -882,6 +901,7 @@ export function studio(ctx) {
     $("home").click();
     $(doc.look || "photo").click();
     ctx.pose(doc.camera);
+    navigation.replaceBookmarks(doc.bookmarks || []);
     api.apply(doc.controls);
     $("quality").value = doc.quality;
     $("quality").onchange();
@@ -922,6 +942,7 @@ export function studio(ctx) {
       applyProject(doc);
       await ctx.load(lib.get(data.cloud)?.value || null);
       notify("Opened " + data.name);
+      return true;
     } catch (e) {
       notify(e.message);
     } finally {
@@ -948,18 +969,30 @@ export function studio(ctx) {
       look: "photo",
     });
     ctx.load(null);
+    if (nativeEB) {
+      nativeEB.open("new");
+      saved = "";
+    }
   }
   function replaceProject(fn) {
     menuTitle("Replace current scene?");
     el("p", menu, "Save a copy first to keep your changes.");
-    button(menu, "Save a copy", save);
+    button(menu, "Save a copy", () => save(true));
     action("Continue", fn);
   }
   $("projectMenu").onclick = () => {
     menuTitle(data.name);
     action("New empty scene", () => replaceProject(() => newProject(true)));
     action("New River Valley", () => replaceProject(() => newProject(false)));
-    action("Open project…", () => $("openProject").click());
+    action("Open project…", () =>
+      nativeEB ? requestOpen() : $("openProject").click(),
+    );
+    if (nativeEB) {
+      action("Save as…", () => save(true));
+      action("Asset library…", libraryMenu);
+      action("Recover autosave…", () => requestOpen("recover"));
+      action("System monitor", monitor);
+    }
     action("Save portable project", save);
     action("Save workspace layout", () => {
       rememberLayout();
@@ -969,10 +1002,12 @@ export function studio(ctx) {
       layout({});
       rememberLayout();
     });
-    action("Original studio ↗", () => window.open("/", "_blank", "noopener"));
-    action("River Valley lab ↗", () =>
-      window.open("/valley.html?lab", "_blank", "noopener"),
-    );
+    if (!nativeEB)
+      action("Original studio ↗", () => window.open("/", "_blank", "noopener"));
+    if (!nativeEB)
+      action("River Valley lab ↗", () =>
+        window.open("/valley.html?lab", "_blank", "noopener"),
+      );
   };
   $("openProject").onchange = (e) => {
     const f = e.target.files[0];
@@ -1070,6 +1105,10 @@ export function studio(ctx) {
       try {
         const added = await ingest(files, options);
         for (const a of added) await lib.prepare(a);
+        if (nativeEB) {
+          await nativeEB.cacheAssets(added);
+          added.forEach((a) => cached.add(a.id));
+        }
         assets.push(...added);
         loading = false;
         const models = added.filter((a) => a.kind === "model");
@@ -1316,6 +1355,7 @@ export function studio(ctx) {
     input.placeholder = "Find a control, object or action…";
     const results = div(menu, "results");
     const commands = [
+      ["Ask EB Agent", () => agent.open()],
       ["Add object", addMenu],
       ["Import assets", () => $("files").click()],
       ["Save project", save],
@@ -1363,10 +1403,11 @@ export function studio(ctx) {
         return;
       const mod = e.metaKey || e.ctrlKey,
         k = e.key.toLowerCase();
-      if (mod && ["k", "s", "f"].includes(k)) {
+      if (mod && ["k", "s", "f", "j"].includes(k)) {
         e.preventDefault();
         e.stopImmediatePropagation();
         if (k === "k") palette();
+        if (k === "j") agent.open();
         if (k === "s") save();
         if (k === "f") {
           dock = "Assets";
@@ -1409,7 +1450,236 @@ export function studio(ctx) {
   setWork("Edit");
   update();
   layout(innerWidth <= 840 ? { Left: true, Right: true } : read("layout", {}));
+  const nativeEB = window.nativeEB;
+  const agent = director({
+    api,
+    restricted,
+    notify,
+    selected,
+    models: () => assets.filter((a) => a.kind === "model"),
+    empty: () => data.empty,
+    stage(patch, objects) {
+      if (restricted()) throw Error("Wait for rendering to finish");
+      const startNext = next;
+      const path = objects.some((o) => o.kind === "Path");
+      const capture = () => ({
+        scene: snapshot(),
+        pose: navigation.pose(),
+        marks: navigation.bookmarks(),
+      });
+      const start = capture();
+      const old = Object.fromEntries(
+        api.preview(patch).map((c) => [c.id, c.before]),
+      );
+      function restore(frame, values) {
+        if (path) {
+          navigation.stop();
+          navigation.write(frame.pose);
+          navigation.replaceBookmarks(frame.marks);
+        }
+        api.transient(values);
+        applySnapshot(frame.scene);
+        refreshControls();
+      }
+      function cancel() {
+        next = startNext;
+        restore(start, old);
+      }
+      try {
+        api.transient(patch);
+        for (const o of objects) {
+          if (o.kind === "Path") {
+            const shots = [
+              {
+                name: "Meadow · arrival",
+                pose: [-6, 3, -13, 0.22, 2, 52, 1.5, 7],
+              },
+              {
+                name: "Meadow · grass",
+                pose: [-8.43, 1.17, -20.3, 0.33, -4, 48, 2.5, 2],
+              },
+              {
+                name: "Meadow · peaks",
+                pose: [-9.4, 1.9, -24, 0.35, 10, 46, 2.5, 55],
+              },
+            ];
+            navigation.stop();
+            navigation.replaceBookmarks(shots);
+            navigation.write(shots[0].pose);
+          } else if (o.kind === "Material") {
+            const target = data.items.find((i) => i.id === o.target);
+            target[o.property] = o.value;
+            target.override = true;
+          } else if (o.kind === "Stone")
+            create("Sphere", null, {
+              name: "Stone",
+              scale: [1.2, 0.5, 0.85],
+              color: "#88897e",
+              rough: 0.95,
+            });
+          else create(o.kind, null, o);
+        }
+        update();
+        const after = capture();
+        return {
+          cancel,
+          accept() {
+            window.nativeEB?.dirty();
+            api.transaction((key) =>
+              key === "before" ? restore(start, old) : restore(after, patch),
+            );
+          },
+        };
+      } catch (e) {
+        cancel();
+        throw e;
+      }
+    },
+  });
+  const fingerprint = () =>
+    JSON.stringify({ ...project(), assets: assets.map((a) => a.id) });
+  const cached = new Set();
+  let saved = fingerprint(),
+    writing;
+  async function flush(force = false) {
+    if (force && agent.active()) agent.discard();
+    if (force && restricted()) throw Error("Wait for the current task");
+    if (!nativeEB || restricted() || agent.active()) return;
+    if (writing) await writing;
+    const key = fingerprint();
+    if (!force && key === saved) return;
+    const extras = assets.filter((a) => !cached.has(a.id));
+    writing = nativeEB.autosave(JSON.parse(key), extras);
+    try {
+      await writing;
+      extras.forEach((a) => cached.add(a.id));
+      saved = key;
+    } finally {
+      writing = null;
+    }
+  }
+  function requestOpen(mode) {
+    replaceProject(async () => {
+      try {
+        const body = await nativeEB.open(mode);
+        if (!body) return;
+        if (await openProject({ text: () => body })) {
+          await nativeEB.open("commit");
+          saved = mode === "recover" ? "" : fingerprint();
+        }
+      } catch (e) {
+        notify(e.message);
+      }
+    });
+  }
+  async function libraryMenu() {
+    try {
+      const entries = await nativeEB.library();
+      menuTitle("Local asset library");
+      el(
+        "p",
+        menu,
+        "Assets cached from local projects. Choose one to add to this scene.",
+      );
+      for (const a of entries)
+        action(a.name + " · " + a.kind, async () => {
+          try {
+            let asset = assets.find((x) => x.id === a.id);
+            if (!asset) {
+              asset = await nativeEB.library(a.id);
+              await lib.prepare(asset);
+              assets.push(asset);
+            }
+            chooseAsset(asset);
+            dock = "Assets";
+            drawDock();
+          } catch (e) {
+            notify(e.message);
+          }
+        });
+      action("Import files…", () => $("files").click());
+    } catch (e) {
+      notify(e.message);
+    }
+  }
+  async function monitor() {
+    const { processes, free, total } = await nativeEB.metrics();
+    menuTitle("System monitor");
+    el(
+      "p",
+      menu,
+      "Free memory · " +
+        (free / 2 ** 30).toFixed(1) +
+        " of " +
+        Math.round(total / 2 ** 30) +
+        " GiB",
+    );
+    for (const [name, cpu, kb] of processes)
+      el(
+        "p",
+        menu,
+        name +
+          " · " +
+          cpu.toFixed(1) +
+          "% CPU · " +
+          Math.round(kb / 1024) +
+          " MiB",
+      );
+    action("Refresh", monitor);
+    action("GPU profiler", () => section("Performance"));
+  }
+  if (nativeEB) {
+    const actions = {
+      open: requestOpen,
+      launch: () => requestOpen("launch"),
+      save,
+      saveAs: () => save(true),
+      new: () => replaceProject(() => newProject(true)),
+      recover: () => requestOpen("recover"),
+      library: libraryMenu,
+      monitor,
+      find: palette,
+      duplicate,
+      group,
+      add: addMenu,
+      import: () => $("files").click(),
+      output: () => $("output").click(),
+      agent: agent.open,
+      Explore: () => setWork("Explore"),
+      undo: () => $("undo").click(),
+      redo: () => $("redo").click(),
+      help: () => {
+        menuTitle("Studio shortcuts");
+        el(
+          "p",
+          menu,
+          "⌘J Agent · ⌘K Search · Tab Clean view · W/E/R Transform · F Frame · H Hide · ⌘D Duplicate · ⌘G Group",
+        );
+      },
+    };
+    nativeEB.onAction((id) => {
+      if (restricted() || document.querySelector("dialog[open]")) return;
+      if (id.startsWith("recent:")) requestOpen(+id.slice(7));
+      else if (actions[id]) actions[id]();
+      else section(id);
+    });
+    nativeEB.open("startup").then(async (launch) => {
+      if (launch) requestOpen("launch");
+      else if (await nativeEB.recover()) {
+        menuTitle("Unsaved project found");
+        action("Recover project", () => requestOpen("recover"));
+        action("Later", () => {});
+      }
+    });
+    setInterval(() => flush().catch((e) => notify(e.message)), 5000);
+    document.addEventListener("change", () => {
+      if (!restricted() && !agent.active()) nativeEB.dirty();
+    });
+  }
   window.eb.studio = {
+    flush: () => flush(true),
+    project,
+    changed: () => !agent.active() && fingerprint() !== saved,
     snapshot,
     section,
     select,

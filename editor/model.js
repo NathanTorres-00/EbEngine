@@ -71,6 +71,20 @@ export function validate(doc) {
     !Array.isArray(doc.assets)
   )
     throw Error("Choose an EB Studio project");
+  if (
+    doc.bookmarks !== undefined &&
+    (!Array.isArray(doc.bookmarks) ||
+      !doc.bookmarks.every(
+        (m) =>
+          typeof m?.name === "string" &&
+          Array.isArray(m.pose) &&
+          m.pose.length === 8 &&
+          m.pose.every(Number.isFinite) &&
+          m.pose[5] > 0 &&
+          m.pose[5] < 180,
+      ))
+  )
+    throw Error("Invalid camera path");
   const ids = new Map();
   for (const a of doc.assets) {
     if (

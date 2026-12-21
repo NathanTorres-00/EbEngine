@@ -838,7 +838,7 @@ async function start() {
   scene.add(original, landscape);
   buildValley(original, anime, time, wind);
   const bed = buildValley(landscape, anime, time, wind, light);
-  mirror = river(
+  mirror = await river(
     scene,
     time,
     anime,

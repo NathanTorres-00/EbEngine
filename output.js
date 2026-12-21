@@ -23,7 +23,82 @@ export function createOutput({
     button = $("renderFile"),
     status = $("outputStatus");
   const canvas = renderer.domElement;
-  let job = null;
+  let job = null,
+    batch = false;
+  const queue = [];
+  const ids = ["format", "dimensions", "shot", "duration"];
+  const queueUI = document.createElement("details");
+  if (window.nativeEB && landscape) {
+    queueUI.innerHTML =
+      '<summary>Render queue</summary><p>Queue output settings for this view.</p><div></div><button id="enqueue">Add settings</button> <button id="runQueue">Run queue</button>';
+    button.before(queueUI);
+    const list = queueUI.querySelector("div");
+    function refresh() {
+      list.replaceChildren();
+      for (const [index, row] of queue.entries()) {
+        const remove = document.createElement("button");
+        remove.textContent =
+          row.format +
+          " · " +
+          row.dimensions +
+          (row.format === "MP4"
+            ? " · " + row.shot + " " + row.duration + "s"
+            : "") +
+          "  ×";
+        remove.onclick = () => {
+          if (!batch) {
+            queue.splice(index, 1);
+            refresh();
+          }
+        };
+        list.append(remove);
+      }
+      $("runQueue").disabled = batch || !queue.length;
+      $("enqueue").disabled = batch;
+    }
+    $("enqueue").onclick = () => {
+      if (job || batch) return;
+      queue.push(Object.fromEntries(ids.map((id) => [id, $(id).value])));
+      refresh();
+    };
+    $("runQueue").onclick = async () => {
+      if (batch || job || !queue.length) return;
+      if (await window.nativeEB.folder()) {
+        batch = true;
+        refresh();
+        next();
+      }
+    };
+    queueUI.refresh = refresh;
+    refresh();
+  }
+  function next() {
+    if (!batch || !dialog.open) return;
+    for (const id of ids) $(id).value = queue[0][id];
+    format();
+    button.click();
+  }
+  async function deliver(s, blob, name, message) {
+    if (!batch) {
+      download(blob, name);
+      end(message);
+      return;
+    }
+    try {
+      const bytes = new Uint8Array(await blob.arrayBuffer());
+      if (s !== job) return;
+      const file = await window.nativeEB.writeRender(
+        bytes,
+        name.split(".").pop(),
+      );
+      if (s !== job) return;
+      queue.shift();
+      end(queue.length ? "Saved " + file : "Queue complete · " + file, true);
+      if (queue.length) requestAnimationFrame(next);
+    } catch (e) {
+      if (s === job) end(e.message);
+    }
+  }
   function format() {
     $("video").hidden = $("format").value === "PNG";
     button.textContent = "Render " + $("format").value;
@@ -40,7 +115,9 @@ export function createOutput({
   dialog.onclose = () => {
     if (job) end("Cancelled");
   };
-  function end(text) {
+  function end(text, advance = false) {
+    if (!advance || !queue.length) batch = false;
+    queueUI.refresh?.();
     if (!job) return;
     const s = job;
     job = null;
@@ -175,8 +252,9 @@ export function createOutput({
         s.ready = false;
         canvas.toBlob((blob) => {
           if (job !== s) return;
-          if (blob) download(blob, "render.png");
-          end(blob ? "PNG saved · " + s.w + " × " + s.h : "PNG failed");
+          if (blob)
+            deliver(s, blob, "render.png", "PNG saved · " + s.w + " × " + s.h);
+          else end("PNG failed");
         }, "image/png");
         return;
       }
@@ -197,11 +275,12 @@ export function createOutput({
           .then(() => {
             if (job !== s) return;
             s.mux.finalize();
-            download(
+            deliver(
+              s,
               new Blob([s.mux.target.buffer], { type: "video/mp4" }),
               "motion.mp4",
+              "MP4 saved · " + s.total + " frames",
             );
-            end("MP4 saved · " + s.total + " frames");
           })
           .catch((e) => {
             if (job === s) end(e.message);
