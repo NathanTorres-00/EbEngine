@@ -21,8 +21,10 @@ fn resolveHistory(rgb:vec3f,z:f32,st:vec2f,prior:texture_2d<f32>,s:sampler,inv:m
 }`);
 
 const grade = wgslFn(`
-fn response(color:vec3f,film:f32,ev:f32,knee:f32)->vec3f{
- let c=max(vec3f(0.),color*exp2(ev));
+fn response(color:vec3f,film:f32,ev:f32,knee:f32,grade:vec4f)->vec3f{
+ let white=color*vec3f(1.+grade.x*.19,1.,1.-grade.x*.21);
+ let sat=mix(vec3f(dot(white,vec3f(.2126,.7152,.0722))),white,grade.y);
+ let c=max(vec3f(0.),((sat-.18)*grade.z+.18)*exp2(ev+grade.w));
  let x=pow(c,vec3f(1.13))*1.34;
  let peak=max(x.r,max(x.g,x.b));
  let headroom=1.-knee;
@@ -105,6 +107,7 @@ export function finish(renderer, camera, light, sourceColors, screen, depth) {
         light.film,
         light.ev,
         light.knee,
+        light.grade,
       );
       pipelines.set(key, { pipeline, result });
     }
@@ -126,7 +129,7 @@ export function finish(renderer, camera, light, sourceColors, screen, depth) {
     index = jitter.index;
     weight.value = jitter.weight;
     const id =
-      Number(state.blur > 0) +
+      Number(state.blur > 0 || light.optics.value.x > 0) +
       2 * Number(state.contact > 0) +
       4 * Number(state.mist > 0);
     const { pipeline, result } = chain(id, state.history > 1, state.ssgi > 0);
@@ -146,6 +149,9 @@ export function finish(renderer, camera, light, sourceColors, screen, depth) {
     light.priorView.value.copy(lastVP);
     light.rayWeight.value = result && !reset ? state.tracedGloss : 0;
     previous.value.multiplyMatrices(lastVP, camera.matrixWorld);
+    light.previousLens.value.copy(
+      reset ? camera.projectionMatrix : previous.value,
+    );
     lastVP.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     screen.prepare(state, light.resetGI || lastExport !== exporting);
     lastExport = exporting;

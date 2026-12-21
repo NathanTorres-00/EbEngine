@@ -129,14 +129,17 @@ function install() {
     folder = result.filePaths[0];
     return !!folder;
   });
-  handle("writeRender", async (bytes, format) => {
+  handle("writeRender", async (bytes, format, stamp, index) => {
     if (
       !folder ||
       !(bytes instanceof Uint8Array) ||
       !["png", "mp4"].includes(format)
     )
       throw Error("Choose a render folder");
-    const file = "EB-" + Date.now() + "." + format;
+    const file =
+      Number.isSafeInteger(stamp) && Number.isSafeInteger(index)
+        ? "EB-" + stamp + "-" + String(index).padStart(6, "0") + "." + format
+        : "EB-" + Date.now() + "." + format;
     await fs.writeFile(path.join(folder, file), bytes, { flag: "wx" });
     return file;
   });
@@ -327,7 +330,7 @@ app
         if (d.level === "error" || /GPUValidationError/i.test(d.message))
           console.error(d.message.slice(0, 320));
       });
-      setTimeout(() => app.exit(2), 240000);
+      setTimeout(() => app.exit(2), 480000);
     }
     await win.loadURL(page);
     if (bench) {

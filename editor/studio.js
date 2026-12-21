@@ -1,3 +1,5 @@
+import { cinema } from "./cinema.js";
+import { validateFilm } from "../engine/cinema.js";
 import { director } from "./director.js";
 import * as T from "three/webgpu";
 import shell from "./shell.html?raw";
@@ -185,6 +187,30 @@ export function studio(ctx) {
     paint,
     extract,
   });
+  function openTimeline() {
+    dock = "Timeline";
+    section("Camera");
+    drawDock();
+  }
+  const cine = cinema({
+    ctx,
+    api,
+    space,
+    items: () => data.items,
+    selected,
+    redraw() {
+      inspect();
+      drawDock();
+    },
+    field,
+    button,
+    details,
+    div,
+    el,
+    notify,
+    timeline: openTimeline,
+  });
+  space.cine = cine;
   function update() {
     space.sync(data);
     $("projectMenu").textContent = data.name + " ▾";
@@ -754,7 +780,18 @@ export function studio(ctx) {
       button(p, "Navigation", () => section("Navigation"));
       return;
     }
-    const ids = (groups[current] || "").split(" ").filter(Boolean);
+    if (current === "Camera") cine.props(p);
+    const ids = (groups[current] || "")
+      .split(" ")
+      .filter(
+        (id) =>
+          id &&
+          !(
+            current === "Camera" &&
+            cine.snapshot().lens.enabled &&
+            ["blur", "focusAt"].includes(id)
+          ),
+      );
     el("div", p, "Essentials", "minor");
     ids.slice(0, 6).forEach((k) => control(p, k));
     if (ids.length > 6) {
@@ -864,13 +901,22 @@ export function studio(ctx) {
     };
   }
   function project() {
+    const controls = api.snapshot();
+    // Smooth timeline poses can be between the manual controls' discrete steps.
+    for (const [id, step] of [
+      ["tilt", 0.1],
+      ["blur", 0.25],
+      ["focusAt", 0.5],
+    ])
+      controls[id] = Math.round(controls[id] / step) * step;
     return {
       version: 1,
       scene: data,
       assets,
-      controls: api.snapshot(),
+      controls,
       camera: navigation.pose(),
       bookmarks: navigation.bookmarks(),
+      film: cine.snapshot(),
       quality: $("quality").value,
       look: ctx.state.photo ? "photo" : ctx.state.anime ? "cel" : "anime",
     };
@@ -902,6 +948,7 @@ export function studio(ctx) {
     $(doc.look || "photo").click();
     ctx.pose(doc.camera);
     navigation.replaceBookmarks(doc.bookmarks || []);
+    cine.load(doc.film);
     api.apply(doc.controls);
     $("quality").value = doc.quality;
     $("quality").onchange();
@@ -914,6 +961,7 @@ export function studio(ctx) {
     for (const o of data.items) next = Math.max(next, o.id + 1);
     api.clear();
     update();
+    cine.restoreTracks();
     lib.retain(assets);
     setWork("Edit");
   }
@@ -931,6 +979,7 @@ export function studio(ctx) {
         !doc.camera.every(Number.isFinite)
       )
         throw Error("Invalid camera");
+      if (doc.film) validateFilm(doc.film);
       api.preview(doc.controls);
       for (const a of doc.assets) await lib.prepare(a);
       for (const o of doc.scene.items)
@@ -1196,18 +1245,7 @@ export function studio(ctx) {
       return;
     }
     if (dock === "Timeline") {
-      el("p", drawer, "Camera path · Bookmarks play in saved order");
-      const strip = div(drawer, "tabs");
-      button(strip, "＋ Keyframe", () => $("saveMark").click());
-      button(strip, "Play", () => {
-        setWork("Explore");
-        $("tour").click();
-      });
-      for (const opt of $("marks").options)
-        button(strip, opt.text, () => {
-          $("marks").value = opt.value;
-          $("recall").click();
-        });
+      cine.draw(drawer);
       return;
     }
     const bar = div(drawer, "assetChoices");
@@ -1305,7 +1343,7 @@ export function studio(ctx) {
       if (name === "Profiler") return section("Performance");
       dock = dock === name ? "" : name;
       drawDock();
-      if (name === "Timeline" && dock) section("Navigation");
+      if (name === "Timeline" && dock) section("Camera");
     };
   $("saveMark").addEventListener("click", drawDock);
   $("forget").addEventListener("click", drawDock);
@@ -1355,6 +1393,8 @@ export function studio(ctx) {
     input.placeholder = "Find a control, object or action…";
     const results = div(menu, "results");
     const commands = [
+      ["Open film timeline", openTimeline],
+      ["Film guide", cine.tour],
       ["Ask EB Agent", () => agent.open()],
       ["Add object", addMenu],
       ["Import assets", () => $("files").click()],
@@ -1432,6 +1472,11 @@ export function studio(ctx) {
         e.preventDefault();
         if (k === "d") duplicate();
         else group();
+        return;
+      }
+      if (!mod && e.code === "Space" && cine.visible()) {
+        e.preventDefault();
+        cine.play();
         return;
       }
       if (mod) return;
@@ -1544,7 +1589,13 @@ export function studio(ctx) {
   async function flush(force = false) {
     if (force && agent.active()) agent.discard();
     if (force && restricted()) throw Error("Wait for the current task");
-    if (!nativeEB || restricted() || agent.active()) return;
+    if (
+      !nativeEB ||
+      restricted() ||
+      agent.active() ||
+      (!force && cine.playing())
+    )
+      return;
     if (writing) await writing;
     const key = fingerprint();
     if (!force && key === saved) return;
@@ -1630,6 +1681,8 @@ export function studio(ctx) {
   }
   if (nativeEB) {
     const actions = {
+      timeline: openTimeline,
+      filmguide: cine.tour,
       open: requestOpen,
       launch: () => requestOpen("launch"),
       save,
@@ -1686,6 +1739,8 @@ export function studio(ctx) {
     add,
     save,
     openProject,
+    cine,
+    openTimeline,
     empty: space.empty,
   };
   return space;

@@ -55,6 +55,7 @@ module.exports = (send, files) => {
       "Render",
       item("Export & Queue…", "output", "Cmd+Return"),
       item("Camera", "Camera"),
+      item("Timeline", "timeline"),
     ),
     menu(
       "Agent",
@@ -62,6 +63,10 @@ module.exports = (send, files) => {
       item("Structured Commands", "Agent"),
     ),
     { role: "windowMenu" },
-    menu("Help", item("Studio Shortcuts", "help")),
+    menu(
+      "Help",
+      item("Film Guide", "filmguide"),
+      item("Studio Shortcuts", "help"),
+    ),
   ];
 };

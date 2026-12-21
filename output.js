@@ -18,6 +18,7 @@ export function createOutput({
   blocked,
   landscape = false,
   cameraPath,
+  cinema,
 }) {
   const dialog = $("publish"),
     button = $("renderFile"),
@@ -27,6 +28,11 @@ export function createOutput({
     batch = false;
   const queue = [];
   const ids = ["format", "dimensions", "shot", "duration"];
+  if (landscape) {
+    ids.push("fps15", "samples15");
+    if (window.nativeEB) $("format").add(new Option("PNG sequence"));
+    $("shot").onchange = format;
+  }
   const queueUI = document.createElement("details");
   if (window.nativeEB && landscape) {
     queueUI.innerHTML =
@@ -41,9 +47,9 @@ export function createOutput({
           row.format +
           " · " +
           row.dimensions +
-          (row.format === "MP4"
-            ? " · " + row.shot + " " + row.duration + "s"
-            : "") +
+          (row.format !== "PNG"
+            ? " · " + row.shot + " " + row.fps15 + " fps"
+            : " · " + row.samples15 + " samples") +
           "  ×";
         remove.onclick = () => {
           if (!batch) {
@@ -100,12 +106,22 @@ export function createOutput({
     }
   }
   function format() {
+    if (landscape) {
+      const available = !!cinema()?.duration();
+      $("timeline15").disabled = !available;
+      if (!available && $("shot").value === "Timeline")
+        $("shot").value = "Still breeze";
+      $("refine15").hidden = $("format").value !== "PNG";
+      $("duration").parentElement.hidden = $("shot").value === "Timeline";
+    }
     $("video").hidden = $("format").value === "PNG";
     button.textContent = "Render " + $("format").value;
     status.textContent = "";
   }
   $("output").onclick = () => {
     if (!blocked()) {
+      cinema?.()?.stop();
+      if (cinema?.()?.duration()) $("shot").value = "Timeline";
       format();
       dialog.showModal();
     }
@@ -113,6 +129,7 @@ export function createOutput({
   $("format").onchange = format;
   $("dismiss").onclick = () => dialog.close();
   dialog.onclose = () => {
+    batch = false;
     if (job) end("Cancelled");
   };
   function end(text, advance = false) {
@@ -142,19 +159,39 @@ export function createOutput({
         ? 1920
         : (width * 9) / 16
       : canvas.height;
-    const video = $("format").value === "MP4";
+    const video = $("format").value === "MP4",
+      sequence = $("format").value === "PNG sequence";
+    const fps = landscape ? +$("fps15").value : 24;
+    const timeline = (video || sequence) && $("shot").value === "Timeline";
+    if (timeline && !cinema?.()?.duration()) return end("Add a shot first");
+    if (sequence && !batch && !(await window.nativeEB.folder())) return;
+    const duration = timeline ? cinema().duration() : +$("duration").value;
     const w = video ? width - (width % 2) : width,
       h = video ? height - (height % 2) : height;
     const s = (job = {
       position: camera.position.clone(),
       angle: landscape ? 0 : model().rotation.y,
       index: 0,
-      total: video ? 24 * +$("duration").value : 1,
+      total: video || sequence ? Math.max(1, Math.round(fps * duration)) : 1,
+      fps,
+      duration,
+      timeline,
+      sequence,
+      stamp: Date.now(),
+      samples: landscape && !video && !sequence ? +$("samples15").value : 0,
       move: $("shot").value,
-      path: video && $("shot").value === "Camera path" ? cameraPath?.() : null,
+      path: timeline
+        ? cinema().exportPath()
+        : (video || sequence) && $("shot").value === "Camera path"
+          ? cameraPath?.()
+          : null,
       w,
       h,
-      warm: landscape ? 12 : 4,
+      warm: landscape
+        ? video || sequence
+          ? 12
+          : Math.max(1, +$("samples15").value)
+        : 4,
     });
     controls.enabled = false;
     for (const el of dialog.querySelectorAll("select")) el.disabled = true;
@@ -168,8 +205,8 @@ export function createOutput({
           codec: "avc1.640033",
           width: w,
           height: h,
-          bitrate: 14000000,
-          framerate: 24,
+          bitrate: w >= 3840 ? 55000000 : 18000000,
+          framerate: fps,
           latencyMode: "quality",
           avc: { format: "avc" },
         };
@@ -213,7 +250,8 @@ export function createOutput({
     if (!s?.ready || s.total === 1) return;
     const t = s.index / (s.total - 1),
       ease = (1 - Math.cos(t * Math.PI)) / 2;
-    if (s.path) return s.path.seek(t);
+    if (s.path)
+      return s.path.seek(s.timeline ? s.index / (s.fps * s.duration) : t);
     const offset = s.position.clone().sub(controls.target);
     if (landscape) {
       const dir = controls.target.clone().sub(s.position);
@@ -250,8 +288,25 @@ export function createOutput({
     try {
       if (!s.encoder) {
         s.ready = false;
-        canvas.toBlob((blob) => {
+        canvas.toBlob(async (blob) => {
           if (job !== s) return;
+          if (s.sequence && blob) {
+            try {
+              const bytes = new Uint8Array(await blob.arrayBuffer());
+              if (s !== job) return;
+              await window.nativeEB.writeRender(bytes, "png", s.stamp, s.index);
+              if (s !== job) return;
+              status.textContent = "Frame " + ++s.index + " / " + s.total;
+              if (s.index === s.total) {
+                if (batch) queue.shift();
+                end("Saved " + s.total + " PNG frames", true);
+                if (batch) requestAnimationFrame(next);
+              } else s.ready = true;
+            } catch (e) {
+              if (s === job) end(e.message);
+            }
+            return;
+          }
           if (blob)
             deliver(s, blob, "render.png", "PNG saved · " + s.w + " × " + s.h);
           else end("PNG failed");
@@ -259,11 +314,13 @@ export function createOutput({
         return;
       }
       const frame = new VideoFrame(canvas, {
-        timestamp: Math.round((s.index * 1e6) / 24),
-        duration: Math.round(1e6 / 24),
+        timestamp: Math.round((s.index * 1e6) / s.fps),
+        duration:
+          Math.round(((s.index + 1) * 1e6) / s.fps) -
+          Math.round((s.index * 1e6) / s.fps),
       });
       try {
-        s.encoder.encode(frame, { keyFrame: s.index % 48 === 0 });
+        s.encoder.encode(frame, { keyFrame: s.index % (2 * s.fps) === 0 });
       } finally {
         frame.close();
       }
@@ -293,7 +350,9 @@ export function createOutput({
   return {
     beforeRender,
     afterRender,
+    panning: () => job?.move === "Pan" && job.total > 1,
+    samples: () => job?.samples || 0,
     isRendering: () => !!job,
-    exportTime: () => (job ? job.index / 24 : null),
+    exportTime: () => (job ? job.index / job.fps : null),
   };
 }

@@ -1,10 +1,28 @@
-# EB Engine 2.0 · Alpha 13
+# EB Engine 2.0 · Alpha 15
 
 Local Three.js WebGPU studio for landscapes, single-object lighting studies, stills, short camera moves and comparisons on Apple silicon.
 
 ## Start
 
 Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5176`. Open http://127.0.0.1:5176/. The studio needs WebGPU and a secure context such as localhost. Project files and renders stay on this computer. Run `npm test` for timing and benchmark tests and `npm run build` for the production bundle.
+
+## Phase VI · Camera and animation · Alpha 15
+
+[Watch River Light](renders/River-Light.mp4) · [Open the project](examples/River-Light.ebproject) · [4K still](renders/River-Light-4K.png) · [Performance and verification](benchmarks/FILM.md)
+
+Open `desktop/dist/EB Engine.app` or the [web editor](http://127.0.0.1:5176/valley.html). Click **Timeline → Valley short** on an empty timeline, then press **Space**. The four shots cover a crane move, a meadow focus pull, a low river shot and an orbit. Choose **Help → Film Guide** in the Mac app or search for **Film guide** with ⌘K. The six-step guide runs inside the editor.
+
+![River Light in the timeline](renders/Film15-Camera.jpg)
+
+### Make your own shot
+
+1. Select **Camera → Cinema camera → Physical lens**. Choose 18, 24, 35, 50 or 85 mm, or enter a focal length. The field of view uses the sensor width with a 16:9 gate. Set the f-number and focus distance. Follow focus uses the selected target's origin. Enable Aim at subject separately to turn the camera.
+2. Under **Sensor & shutter**, adjust roll, gate width, motion blur, shutter angle and preview samples. **Color timing** controls warmth, saturation, contrast and exposure compensation. The older film curve, highlight knee and exposure controls remain independent. Use Photoreal for the lens and color effects. The aperture controls defocus independently of exposure.
+3. Open **Timeline** and add a shot. Scrub, compose a second view and press **◆ Key**. At a diamond, **Update** replaces that key. Change **Key · s** to move it. A clip's duration scales its keys proportionally. The curve describes the segment leaving the selected key. The small graph previews the curve. Choose an object in the track menu to record its local position, rotation and scale with camera keys.
+4. Free uses keyed positions. Dolly moves along the camera heading, Crane adds height and Orbit turns around a point at the chosen radius. Set the rig's curve independently. Copy, reorder or delete shots using the lower row. Scroll horizontally for additional controls on narrow displays. Use ⌘Z and ⇧⌘Z to undo and redo. Save with ⌘S to keep the timeline and playhead in the project.
+5. In **Export**, use **MP4 → Timeline** to render every shot at 24, 25, 30 or 60 FPS. The app advances by output frame, independently of interactive playback. The desktop app also offers numbered PNG sequences and an output queue. Stills support 3840 × 2160 with single, eight or sixteen temporal samples. Large jobs need additional RAM. MP4 output is buffered in memory until finalization.
+
+Depth of field uses a thin-lens approximation with a capped screen-space radius. Motion blur follows camera motion reconstructed from depth and the previous camera transform. Moving objects do not have independent velocity buffers. The guides are overlays. The still renderer accumulates jittered raster samples, so moving water and shader effects may differ across separate renders.
 
 ## Phase V · EB Engine for macOS and EB Agent
 

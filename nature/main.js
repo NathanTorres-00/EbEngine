@@ -33,6 +33,12 @@ const $ = (id) => document.getElementById(id);
 const landscape = new T.Group(),
   original = new T.Group();
 const light = {
+  lensSamples: uniform(16),
+  optics: uniform(new T.Vector4(0, 4, 10, 20.25)),
+  motion: uniform(0),
+  defocus: uniform(1),
+  grade: uniform(new T.Vector4(0, 1, 1, 0)),
+  previousLens: uniform(new T.Matrix4()),
   direction: uniform(new T.Vector3(...solar(10.5))),
   ...Object.fromEntries(
     Object.entries({ ...phaseDefaults, ...exploreDefaults }).map(([k, v]) => [
@@ -386,7 +392,21 @@ function bind() {
       state.blur,
       state.focusAt,
     ],
-    write: ([x, y, z, a, b, f, blur, focus]) => {
+    write: ([x, y, z, a, b, f, blur, focus], smooth = false) => {
+      if (smooth) {
+        camera.position.set(x, y, z);
+        heading = a;
+        state.tilt = b;
+        zoom = f;
+        state.blur = aperture.value = blur;
+        state.focusAt = light.focusAt.value = focus;
+        orient();
+        if (!light.optics.value.x) {
+          camera.fov = f;
+          camera.updateProjectionMatrix();
+        }
+        return;
+      }
       camera.position.set(x, y, z);
       heading = a;
       setValue("tilt", Math.round(T.MathUtils.clamp(b, -63, 70) * 10) / 10);
@@ -411,6 +431,7 @@ function bind() {
   };
   $("splashTest").onclick = () => light.splashAt(0.6, -23);
   canvas.onpointerdown = (e) => {
+    editor?.cine.stop();
     if (e.shiftKey && landscape.visible) {
       const box = canvas.getBoundingClientRect();
       const ray = new T.Raycaster();
@@ -463,6 +484,7 @@ function bind() {
       );
       return;
     }
+    if (editor?.cine.wheel(e.deltaY)) return;
     zoom = T.MathUtils.clamp(zoom + e.deltaY * 0.032, 18, 62);
     resize();
   };
@@ -599,10 +621,19 @@ const pipeline = graph([
     after: ["reflection", "illumination"],
     run: ({ opts, q, steps, exporting }) => {
       if (photo())
-        renderPhoto({ ...state, giSteps: steps }, changed, exporting, {
-          ...opts,
-          ...q,
-        });
+        renderPhoto(
+          {
+            ...state,
+            history: output.samples() || state.history,
+            giSteps: steps,
+          },
+          changed,
+          exporting,
+          {
+            ...opts,
+            ...q,
+          },
+        );
       else if (!state.anime && state.blur > 0) lens.render();
       else renderer.render(scene, camera);
     },
@@ -620,9 +651,10 @@ function render(t) {
       orient();
       if (u >= 1) route = null;
     }
-    const traveling = navigation.update(t);
+    let traveling = navigation.update(t);
     const timings = benchmark.frame(t);
     output.beforeRender();
+    traveling = editor?.cine.frame(t, output.isRendering()) || traveling;
     time.value = output.exportTime() ?? t / 1000;
     wind.value =
       state.wind *
@@ -651,7 +683,8 @@ function render(t) {
     lastHeading = heading;
     // Fullscreen passes never need MSAA. Keep multisampling independent
     // on the beauty pass and preserve it for stills and alternate styles.
-    const samples = !live || opts.msaa ? 4 : 0;
+    const samples =
+      (!live && renderer.domElement.width < 3000) || opts.msaa ? 4 : 0;
     if (source?.options.samples !== samples) {
       if (!cameras.has(samples)) cameras.set(samples, makePipeline(samples));
       const current = cameras.get(samples);
@@ -671,7 +704,7 @@ function render(t) {
     if (qualityLabel !== label)
       $("qualityStatus").textContent = qualityLabel = label;
     const context = { moved, opts, q, steps, exporting: output.isRendering() };
-    editor?.frame(time.value, context.exporting);
+    editor?.frame(time.value, context.exporting || editor.cine.playing());
     if (editor?.empty()) {
       renderer.render(scene, camera);
     } else pipeline.run(context);
@@ -752,22 +785,34 @@ function makePipeline(samples) {
   const volume = sky.sun.volume(source, camera, light);
   volume.value.name = "Volumetrics";
   source.renderTarget.texture.name = "Scene";
-  // The Photoreal lens focuses from 10 units to infinity. Avoid blurring
-  // the entire sky and mountains for the small strip of foreground flowers.
+  // Combine a thin-lens circle of confusion with camera velocity in one gather.
   const beauty = source.getTextureNode();
   const nearFocus = wgslFn(`
-fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,focus:f32)->vec3f{
-  let radius=amount*1.6*(1.-smoothstep(.6,focus,-z));
-  if(radius<.1){return c;}
-  let step=radius/vec2f(textureDimensions(film));
+fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,focus:f32,lens:vec4f,enabled:f32,shutter:f32,invP:mat4x4f,prev:mat4x4f,taps:f32)->vec3f{
+  let size=vec2f(textureDimensions(film));
+  var radius=amount*1.6*(1.-smoothstep(.6,focus,-z));
+  var velocity=vec2f(0.);
+  if(lens.x>0.){
+    let distance=max(0.05,-z);
+    let coc=lens.x*lens.x*abs(distance-lens.z)/(lens.y*distance*max(1.,lens.z*1000.-lens.x));
+    radius=min(16.,coc*0.5*size.y/lens.w)*enabled;
+    if(shutter>0.){
+      let ray=invP*vec4f(st*vec2f(2.,-2.)+vec2f(-1.,1.),1.,1.);
+      let clip=prev*vec4f(ray.xyz*(z/ray.z),1.);
+      let delta=clip.xy/max(.0001,clip.w)*vec2f(.5,-.5)+.5-st;
+      velocity=clamp(delta*shutter,vec2f(-.028),vec2f(.028));
+    }
+  }
+  if(radius<.25 && length(velocity*size)<.45){return c;}
+  let step=radius/size;
   var sum=c;
   var angle=vec2f(1.,0.);
-  for(var i=1;i<=16;i++){
-     let q=st+step*angle*sqrt(f32(i)*.0625);
+  for(var i=1;i<=i32(taps);i++){
+     let q=st+step*angle*sqrt(f32(i)/taps)+velocity*((f32(i)-.5)/taps-.5);
      sum+=textureSampleLevel(film,s,q,0.).rgb;
      angle=vec2f(-.73737*angle.x-.67549*angle.y,.67549*angle.x-.73737*angle.y);
   }
-  return sum/17.;
+  return sum/(taps+1.);
 }`)(
     beauty.rgb,
     source.getViewZNode(),
@@ -776,6 +821,12 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,fo
     sampler(beauty),
     aperture,
     light.focusAt,
+    light.optics,
+    light.defocus,
+    light.motion,
+    uniform(camera.projectionMatrixInverse),
+    light.previousLens,
+    light.lensSamples,
   );
   const colors = [beauty.rgb, nearFocus];
   colors.push(...colors.map((c) => c.mul(factor)));
@@ -869,6 +920,7 @@ async function start() {
     resize,
     landscape: true,
     cameraPath: navigation.exportPath,
+    cinema: () => editor?.cine,
     blocked: () => loading,
   });
   const schema = parameters.map(([id, label, min, max, step, group]) => ({
@@ -916,6 +968,8 @@ async function start() {
   if (!new URLSearchParams(location.search).has("lab")) {
     const { studio } = await import("../editor/studio.js");
     editor = studio({
+      orient,
+      panning: () => output.panning(),
       renderer,
       camera,
       scene,

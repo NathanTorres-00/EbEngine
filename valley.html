@@ -198,8 +198,8 @@
         <button id="dismiss">✕</button>
       </div>
       <p>
-        Clean frame without controls. Video renders every frame at 24 fps, even
-        if preview playback is slower.
+        Exports use a fixed clock. Timeline renders all shots at their authored
+        lengths.
       </p>
       <label class="line settings"
         >Format<select id="format">
@@ -211,19 +211,35 @@
         >Output<select id="dimensions">
           <option value="view">Viewport</option>
           <option value="1280">1280 × 720</option>
+          <option value="3840">3840 × 2160 · 4K</option>
           <option value="1920" selected>1920 × 1080</option>
           <option value="1080">1080 × 1920</option>
+        </select></label
+      >
+      <label id="refine15" class="line settings"
+        >Still samples<select id="samples15">
+          <option value="1">Single</option>
+          <option value="8" selected>8 · Progressive</option>
+          <option value="16">16 · Progressive</option>
         </select></label
       >
       <section id="video" hidden>
         <label class="line settings"
           >Motion<select id="shot">
             <option>Still breeze</option>
+            <option id="timeline15">Timeline</option>
             <option>Pan</option>
             <option id="pathOption">Camera path</option>
           </select></label
         >
         <label class="line settings"
+          >Frame rate<select id="fps15">
+            <option>24</option>
+            <option>25</option>
+            <option>30</option>
+            <option>60</option>
+          </select></label
+        ><label class="line settings"
           >Duration<select id="duration">
             <option>4</option>
             <option selected>8</option>

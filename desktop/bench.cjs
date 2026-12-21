@@ -2,6 +2,7 @@ const fs = require("node:fs/promises"),
   path = require("node:path"),
   assert = require("node:assert/strict");
 module.exports = async function bench(win, root) {
+  const film = process.argv.includes("--film");
   const wc = win.webContents,
     run = (fn) => wc.executeJavaScript("(" + fn.toString() + ")()");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -58,10 +59,15 @@ module.exports = async function bench(win, root) {
     const s = (report.tests[name] = await run(fn));
     console.log(name, s.fps, s.over25, s.frame.gpu?.p95, s.frame.scale?.median);
     await fs.writeFile(
-      path.join(out, "measurements/desktop13.json"),
+      path.join(
+        out,
+        film ? "measurements/desktop15.json" : "measurements/desktop13.json",
+      ),
       JSON.stringify(report, null, 2),
     );
   }
+  if (film)
+    return require("./film.cjs")(win, root, { run, wait, record, report, out });
   if (process.argv.includes("--smoke")) {
     const file = process.env.EB_TEST_BLEND;
     if (file) {
