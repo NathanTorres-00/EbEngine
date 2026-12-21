@@ -362,6 +362,7 @@ export function explore({
     stop,
     active,
     pose: read,
+    write,
     mode: () => mode.value,
   };
 }

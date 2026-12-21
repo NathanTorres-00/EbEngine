@@ -11,7 +11,7 @@ if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
     args: ["--enable-gpu"],
   });
   try {
-    const p = await b.newPage({ viewport: { width: 2240, height: 1200 } });
+    const p = await b.newPage({ viewport: { width: 2418, height: 1243 } });
     const errors = [];
     p.on("pageerror", (e) => {
       errors.push(e.message);
@@ -62,7 +62,68 @@ if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
         document.querySelector("#performance").open = true;
         document.querySelector("#profile").click();
       });
-    if (suite === "phaseEffects") {
+    if (suite === "editor") {
+      const time = async (name, ms) => {
+        await p.waitForTimeout(2200);
+        const stats = await p.evaluate((d) => eb.hold(d), ms);
+        const view = await p.evaluate(
+          () =>
+            [...document.querySelectorAll("#view canvas")].map((c) => [
+              c.width,
+              c.height,
+            ])[0],
+        );
+        if (view.join() !== "1920,1080") throw Error(view);
+        report.results.push({ name, view, ...stats });
+        console.log(
+          name,
+          stats.fps.toFixed(2),
+          stats.frame.gpu.p95?.toFixed(2),
+          stats.over25,
+        );
+        save();
+      };
+      await p.selectOption("#shotView", "shore");
+      await p.evaluate(() => {
+        const studio = eb.studio;
+        for (const kind of [
+          "Tree",
+          "Box",
+          "Sphere",
+          "Cylinder",
+          "Flowers",
+          "Grass",
+        ])
+          studio.add(kind);
+        studio.section("Brush");
+      });
+      await p.locator("#inspect select").first().selectOption("Vegetation");
+      const box = await p.locator("#view canvas").boundingBox();
+      await p.mouse.move(box.x + 310, box.y + 690);
+      await p.mouse.down();
+      await p.mouse.move(box.x + 830, box.y + 920, { steps: 18 });
+      await p.mouse.up();
+      const count = await p.evaluate(
+        () => eb.studio.snapshot().scene.items.length,
+      );
+      if (count !== 7) throw Error("Stroke failed " + count);
+      await p.evaluate(() => eb.studio.select(2));
+      await time("Shore with seven edits and gizmo", 10000);
+      await p.screenshot({
+        path: "renders/Studio11-Workload.jpg",
+        quality: 93,
+      });
+      await p.click("#projectMenu");
+      await p.click('button:has-text("New empty scene")');
+      await p.click('#menuBody button:has-text("Continue")');
+      await p.evaluate(() => {
+        const s = eb.studio;
+        for (const kind of ["Sphere", "Cylinder", "Box", "Point"]) s.add(kind);
+        s.select(1);
+      });
+      await time("Empty template with four objects", 8000);
+      await p.screenshot({ path: "renders/Studio11-Objects.jpg", quality: 93 });
+    } else if (suite === "phaseEffects") {
       report.samples = await p.evaluate(async () => {
         const { commands: c, hold } = window.eb;
         const original = c.snapshot();

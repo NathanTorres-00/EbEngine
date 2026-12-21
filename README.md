@@ -1,10 +1,25 @@
-# EB Engine 2.0 · Alpha 09
+# EB Engine 2.0 · Alpha 11
 
 Local Three.js WebGPU studio for landscapes, single-object lighting studies, stills, short camera moves and comparisons on Apple silicon.
 
 ## Start
 
 Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5176`. Open http://127.0.0.1:5176/. The studio needs WebGPU and a secure context such as localhost. Project files and renders stay on this computer. Run `npm test` for timing and benchmark tests and `npm run build` for the production bundle.
+
+## Phase IV · EB Studio · Alpha 11
+
+[Open the editor](http://127.0.0.1:5176/valley.html) · [M1 Pro measurements](benchmarks/STUDIO.md) · [Original Valley controls](http://127.0.0.1:5176/valley.html?lab)
+
+![EB Studio](renders/Studio11-Valley.jpg)
+
+- Select a category on the left for its essential controls. Expand details, pin favorite settings, or use **⌘K** to find an individual effect or action. The bottom dock opens assets, materials, timeline and performance tools on demand. Resize the sides and save the layout from the project menu. Tab hides the panels.
+- Start with River Valley or choose **New empty scene** from the project menu. Add objects and lights with **+**. Use **W / E / R** to move, rotate and scale in Edit. Use **F** to frame and **H** to hide. Command-click objects in the list and use **⌘G** to group. **⌘D** duplicates. Undo and redo share history with rendering controls.
+- **Paint** adds editable layers. Choose vegetation to scatter trees, flowers or grass. Raise, lower, flatten and smooth work on the Valley terrain mesh. Select a layer to change its settings or hide it. The Trees inspector can turn a distant forest card into an editable tree.
+- Drop GLB, glTF, OBJ or FBX files together with their dependencies. Select an object before dropping loose textures for filename-based PBR assignment. Import HDR/EXR for environment lighting or EBV for clouds. Native VDB conversion uses the local development server and the OpenVDB setup below.
+- Drop a trusted, packed Blender file up to 1 GiB on the local dev server. Blender exports a GLB snapshot from a temporary copy. Set EB_BLENDER to override the default macOS executable. Blender-specific nodes and simulations may differ. Automatic LOD applies to compatible static indexed meshes.
+- **⌘S** downloads a portable .ebproject file including imported assets. Use the project menu to reopen it. Save before refreshing. Layout, pinned settings and camera bookmarks stay local to the browser. Large embedded assets require extra memory.
+
+Sculpting changes the terrain surface. Existing procedural planting, baked lighting and water depth do not regenerate around a stroke. Empty projects keep the Valley resources loaded for switching scenes. The original single-object studio remains at the site root.
 
 ## River Valley
 

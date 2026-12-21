@@ -1,0 +1,259 @@
+{
+  "adapter": [
+    "apple",
+    "metal-3",
+    "",
+    true
+  ],
+  "browser": "158.0.8127.18",
+  "label": "edits11",
+  "errors": [],
+  "results": [
+    {
+      "name": "Shore with seven edits and gizmo",
+      "view": [
+        1920,
+        1080
+      ],
+      "duration": 10016.3,
+      "fps": 60.00219641983567,
+      "over25": 0,
+      "frame": {
+        "ms": {
+          "samples": 601,
+          "median": 16.69999999999891,
+          "p95": 16.799999999999272,
+          "iqr": 0.1000000000003638
+        },
+        "cpu": {
+          "samples": 601,
+          "median": 1.7999999523162842,
+          "p95": 2.100000023841858,
+          "iqr": 0.20000004768371582
+        },
+        "draws": {
+          "samples": 601,
+          "median": 114,
+          "p95": 114,
+          "iqr": 4
+        },
+        "triangles": {
+          "samples": 601,
+          "median": 3764787,
+          "p95": 3764787,
+          "iqr": 284895
+        },
+        "blades": {
+          "samples": 601,
+          "median": 76076,
+          "p95": 76076,
+          "iqr": 0
+        },
+        "tiles": {
+          "samples": 601,
+          "median": 19,
+          "p95": 19,
+          "iqr": 0
+        },
+        "culled": {
+          "samples": 601,
+          "median": 36,
+          "p95": 36,
+          "iqr": 0
+        },
+        "scale": {
+          "samples": 601,
+          "median": 0.8,
+          "p95": 0.85,
+          "iqr": 0.09999999999999998
+        },
+        "steps": {
+          "samples": 601,
+          "median": 7,
+          "p95": 8,
+          "iqr": 2
+        },
+        "gpu": {
+          "samples": 601,
+          "median": 9.240576,
+          "p95": 11.927552,
+          "iqr": 0.983039999999999
+        }
+      },
+      "passes": {
+        "World bounce": {
+          "samples": 28,
+          "median": 0.8519680000000001,
+          "p95": 1.376256,
+          "iqr": 0.5406719999999999
+        },
+        "Presentation": {
+          "samples": 601,
+          "median": 5.439488,
+          "p95": 6.5536,
+          "iqr": 1.572864
+        },
+        "Temporal + composite": {
+          "samples": 601,
+          "median": 5.308416,
+          "p95": 6.356992,
+          "iqr": 1.5073280000000002
+        },
+        "Scene": {
+          "samples": 601,
+          "median": 4.063232,
+          "p95": 6.160384,
+          "iqr": 0.5242879999999999
+        },
+        "GTAONode.AO": {
+          "samples": 601,
+          "median": 3.473408,
+          "p95": 4.25984,
+          "iqr": 0.45875200000000005
+        },
+        "Volumetrics": {
+          "samples": 601,
+          "median": 4.325376,
+          "p95": 5.373952,
+          "iqr": 0.9830400000000004
+        },
+        "GI filter": {
+          "samples": 601,
+          "median": 4.9152,
+          "p95": 6.029312,
+          "iqr": 1.4417920000000004
+        },
+        "SSGI.AO": {
+          "samples": 601,
+          "median": 4.784128,
+          "p95": 5.963776,
+          "iqr": 1.4417920000000004
+        },
+        "Wind mask": {
+          "samples": 300,
+          "median": 0.65536,
+          "p95": 1.048576,
+          "iqr": 0.32767999999999997
+        },
+        "River waves": {
+          "samples": 247,
+          "median": 0.393216,
+          "p95": 0.851968,
+          "iqr": 0.393216
+        },
+        "Reflection": {
+          "samples": 20,
+          "median": 1.507328,
+          "p95": 1.7104896,
+          "iqr": 0.19660800000000012
+        }
+      },
+      "longFrames": [],
+      "memoryBytes": {
+        "attributes": 665,
+        "attributesSize": 117495296,
+        "geometries": 173,
+        "indexAttributes": 125,
+        "indexAttributesSize": 28618860,
+        "indirectStorageAttributes": 0,
+        "indirectStorageAttributesSize": 0,
+        "programs": 63,
+        "programsSize": 326912,
+        "readbackBuffers": 0,
+        "readbackBuffersSize": 0,
+        "renderTargets": 18,
+        "storageAttributes": 0,
+        "storageAttributesSize": 0,
+        "textures": 57,
+        "texturesSize": 363956375,
+        "uniformBuffers": 269,
+        "uniformBuffersSize": 56864,
+        "total": 510454307
+      }
+    },
+    {
+      "name": "Empty template with four objects",
+      "view": [
+        1920,
+        1080
+      ],
+      "duration": 8016.399999999998,
+      "fps": 60.00199590838782,
+      "over25": 0,
+      "frame": {
+        "ms": {
+          "samples": 481,
+          "median": 16.700000000000728,
+          "p95": 16.700000000000728,
+          "iqr": 0.09999999999854481
+        },
+        "cpu": {
+          "samples": 481,
+          "median": 0.5,
+          "p95": 0.6999999284744263,
+          "iqr": 0.10000002384185791
+        },
+        "draws": {
+          "samples": 481,
+          "median": 18,
+          "p95": 18,
+          "iqr": 0
+        },
+        "triangles": {
+          "samples": 481,
+          "median": 2977,
+          "p95": 2977,
+          "iqr": 0
+        },
+        "scale": {
+          "samples": 481,
+          "median": 0.85,
+          "p95": 0.85,
+          "iqr": 0
+        },
+        "steps": {
+          "samples": 481,
+          "median": 8,
+          "p95": 8,
+          "iqr": 0
+        },
+        "gpu": {
+          "samples": 481,
+          "median": 0.917504,
+          "p95": 1.114112,
+          "iqr": 0.13107200000000008
+        }
+      },
+      "passes": {
+        "Presentation": {
+          "samples": 481,
+          "median": 0.917504,
+          "p95": 1.114112,
+          "iqr": 0.13107200000000008
+        }
+      },
+      "longFrames": [],
+      "memoryBytes": {
+        "attributes": 601,
+        "attributesSize": 117475004,
+        "geometries": 144,
+        "indexAttributes": 100,
+        "indexAttributesSize": 28617228,
+        "indirectStorageAttributes": 0,
+        "indirectStorageAttributesSize": 0,
+        "programs": 67,
+        "programsSize": 326880,
+        "readbackBuffers": 0,
+        "readbackBuffersSize": 0,
+        "renderTargets": 19,
+        "storageAttributes": 0,
+        "storageAttributesSize": 0,
+        "textures": 59,
+        "texturesSize": 388839575,
+        "uniformBuffers": 234,
+        "uniformBuffersSize": 48960,
+        "total": 535307647
+      }
+    }
+  ]
+}

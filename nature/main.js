@@ -158,7 +158,7 @@ const renderer = new T.WebGPURenderer({
 });
 const view = $("view");
 const governor = adaptiveQuality();
-let navigation;
+let navigation, editor;
 let lastTilt = 0,
   route,
   source,
@@ -432,7 +432,12 @@ function bind() {
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove = (e) => {
-    if (!controls.enabled || !canvas.hasPointerCapture(e.pointerId)) return;
+    if (
+      editor?.manipulating() ||
+      !controls.enabled ||
+      !canvas.hasPointerCapture(e.pointerId)
+    )
+      return;
     if (navigation.mode() === "cinema") navigation.stop();
     heading += e.movementX * 0.0018 * state.sensitivity;
     if (!state.photo) heading = T.MathUtils.clamp(heading, -0.55, 0.55);
@@ -666,7 +671,10 @@ function render(t) {
     if (qualityLabel !== label)
       $("qualityStatus").textContent = qualityLabel = label;
     const context = { moved, opts, q, steps, exporting: output.isRendering() };
-    pipeline.run(context);
+    editor?.frame(time.value, context.exporting);
+    if (editor?.empty()) {
+      renderer.render(scene, camera);
+    } else pipeline.run(context);
     const visibility = context.visibility;
     changed = false;
     const row = profile.frame(t, startCPU, {
@@ -905,6 +913,26 @@ async function start() {
       $("home").click();
     }
   };
+  if (!new URLSearchParams(location.search).has("lab")) {
+    const { studio } = await import("../editor/studio.js");
+    editor = studio({
+      renderer,
+      camera,
+      scene,
+      light,
+      view,
+      navigation,
+      load,
+      sky,
+      state,
+      busy: () =>
+        benchmark.active() || output.isRendering() || loading || !!route,
+      invalidate: () => {
+        changed = light.resetGI = true;
+      },
+      pose: (p) => navigation.write(p),
+    });
+  }
   $("output").disabled = false;
   $("status").className = "ok";
   new ResizeObserver(resize).observe(view);

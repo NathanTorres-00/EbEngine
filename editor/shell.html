@@ -1,0 +1,70 @@
+<div id="bar">
+  <div class="identity">
+    <svg width="25" height="23" viewBox="0 0 32 28" fill="currentColor">
+      <path d="M7 2h25l-4 6H3zm-5 9h23l-4 6H0zm0 9h17l-4 6H0z" /></svg
+    >EB Studio
+  </div>
+  <button id="projectMenu">River Valley ▾</button>
+  <button id="backEdit" title="Undo · ⌘Z">↶</button
+  ><button id="nextEdit" title="Redo · ⇧⌘Z">↷</button>
+  <div class="tabs" id="work">
+    <button data-work="Edit">Edit</button
+    ><button data-work="Explore">Explore</button
+    ><button data-work="Render">Render</button>
+  </div>
+  <div class="spacer"></div>
+  <button id="find" title="Search commands">Search ⌘K</button
+  ><button id="saveScene">Save</button>
+</div>
+<div id="outliner">
+  <div class="sectionTitle">
+    Scene <button id="addObject" title="Add to scene">＋</button>
+  </div>
+  <div id="sceneRows"></div>
+  <div id="objectRows"></div>
+  <div class="spacer"></div>
+  <button class="importButton">＋ Import assets</button>
+  <div id="sceneResize" class="handle"></div>
+</div>
+<div id="shelf">
+  <div class="toolrow">
+    <button id="leftToggle" title="Toggle scene panel">◧</button>
+    <button data-mode="translate" title="Move · W">Move</button
+    ><button data-mode="rotate" title="Rotate · E">Rotate</button
+    ><button data-mode="scale" title="Scale · R">Scale</button>
+    <button id="brush">Paint</button>
+    <div class="spacer"></div>
+    <button id="rightToggle" title="Toggle inspector">◨</button>
+  </div>
+</div>
+<div id="panel">
+  <div class="sectionTitle">
+    <span id="sectionName">World</span
+    ><button id="stars" title="Show favorites">☆</button>
+  </div>
+  <div id="inspect"></div>
+  <div id="inspectResize" class="handle"></div>
+</div>
+<div id="dock">
+  <div id="drawer" hidden></div>
+  <div class="toolrow">
+    <button data-dock="Assets">Assets</button
+    ><button data-dock="Materials">Materials</button
+    ><button data-dock="Timeline">Timeline</button
+    ><button data-dock="Profiler">Profiler</button
+    ><button data-dock="Console">Console</button>
+    <div class="spacer"></div>
+    <button id="all">All controls</button>
+  </div>
+</div>
+<div id="notice" role="status" hidden></div>
+<input type="file" id="files" multiple hidden /><input
+  type="file"
+  id="openProject"
+  accept=".ebproject,.json"
+  hidden
+/>
+<dialog id="menu09">
+  <div id="menuBody"></div>
+  <button id="exitMenu">Close</button>
+</dialog>

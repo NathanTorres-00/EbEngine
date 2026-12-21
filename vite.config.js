@@ -1,3 +1,4 @@
+import { bridge } from "./editor/bridge.js";
 import { defineConfig } from "vite";
 import { createReadStream, createWriteStream } from "node:fs";
 import { mkdtemp, rm, stat } from "node:fs/promises";
@@ -18,6 +19,7 @@ export default defineConfig({
     rolldownOptions: { input: { studio: "index.html", valley: "valley.html" } },
   },
   plugins: [
+    bridge,
     {
       name: "local-openvdb",
       configureServer(server) {

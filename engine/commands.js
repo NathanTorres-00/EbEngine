@@ -54,7 +54,8 @@ export function commands(schema, read, write) {
   function replay(from, to, key) {
     if (!from.length) return false;
     const changes = from.at(-1);
-    run(changes, key);
+    if (changes.restore) changes.restore(key);
+    else run(changes, key);
     to.push(from.pop());
     return true;
   }
@@ -76,6 +77,13 @@ export function commands(schema, read, write) {
       return changes;
     },
     remember,
+    transaction(restore) {
+      remember({ restore, length: 1 });
+    },
+    clear() {
+      past.length = 0;
+      future.length = 0;
+    },
     undo: () => replay(past, future, "before"),
     redo: () => replay(future, past, "after"),
   };

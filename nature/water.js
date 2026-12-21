@@ -137,6 +137,7 @@ fn wakeNormal(coord:vec2f,image:texture_2d<f32>,s:sampler)->vec3f{
   }
   water.rotation.x = -Math.PI / 2;
   water.position.z = -150;
+  light.waterMesh = water;
   scene.add(water);
   let old = "",
     last = -99;

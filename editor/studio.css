@@ -1,0 +1,541 @@
+body.studio {
+  --mint: #a5e1c1;
+  --pane: #1c1e21;
+  --l: 210px;
+  --r: 288px;
+  --edge: #34373c;
+  background: #121416;
+  font-size: 13px;
+  overflow: hidden;
+}
+.studio [hidden] {
+  display: none !important;
+}
+.studio header,
+.studio aside {
+  display: none;
+}
+.studio main {
+  display: grid;
+  height: calc(100dvh - 52px);
+  grid-template-columns: var(--l) minmax(0, 1fr) var(--r);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.studio .land {
+  grid-column: 2;
+  grid-row: 1;
+  grid-template-rows: 42px minmax(0, 1fr) 30px;
+  min-width: 0;
+  height: auto;
+}
+.studio .stats {
+  font-size: 10px;
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  gap: 12px;
+}
+.studio .stats #fps {
+  color: var(--mint);
+}
+#bar,
+#bar .identity,
+.toolrow,
+.tabs,
+.sectionTitle,
+.prop,
+.pair,
+.assetChoices,
+#palette,
+#quick,
+.axis {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#bar {
+  height: 52px;
+  background: #1a1c1f;
+  border-bottom: 1px solid var(--edge);
+  padding: 0 14px;
+  gap: 5px;
+}
+#bar .identity {
+  font-weight: 680;
+  font-size: 16px;
+  letter-spacing: -0.5px;
+  padding-right: 15px;
+  border-right: 1px solid var(--edge);
+  margin-right: 6px;
+}
+.identity svg {
+  color: #fc8050;
+}
+.spacer {
+  flex: 1;
+}
+#work {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #101214;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 1px;
+}
+.studio
+  :is(button, select, input:not([type="range"], [type="checkbox"]), textarea) {
+  font: 500 12px system-ui;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 9px;
+  line-height: 16px;
+  min-width: 0;
+  background: #292c30;
+  color: #edeff2;
+}
+.studio button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.studio button:disabled {
+  opacity: 0.4;
+}
+.studio :is(#bar, .toolrow, .sectionTitle, .tabs) button {
+  background: transparent;
+  color: #b6bac1;
+}
+.studio button:hover:not(:disabled) {
+  background: #3b4046;
+  color: white;
+}
+.studio button.active,
+.studio button[aria-pressed="true"] {
+  background: #32493f;
+  color: #b9f0d3;
+}
+.studio #shelf button.active,
+.studio #dock button.active,
+.studio #bar button.active {
+  background: #33373b;
+  color: #fff;
+}
+.studio #bar #output,
+.studio button.emphasis {
+  background: var(--mint);
+  color: #112d21;
+  font-weight: 650;
+  padding-inline: 14px;
+}
+.studio #bar #projectMenu {
+  color: white;
+  max-width: 165px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#backEdit,
+#nextEdit {
+  font-size: 18px;
+}
+#outliner,
+#panel {
+  position: relative;
+  background: var(--pane);
+  min-height: 0;
+  grid-row: 1/3;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#outliner {
+  grid-column: 1;
+  border-right: 1px solid var(--edge);
+  padding: 0 9px 12px;
+}
+#panel {
+  grid-column: 3;
+  border-left: 1px solid var(--edge);
+}
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  justify-content: space-between;
+  padding: 0 14px;
+  height: 44px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--edge);
+}
+.sectionTitle button {
+  font-size: 18px;
+  padding: 5px;
+}
+#outliner .sectionTitle {
+  padding-inline: 7px;
+}
+#objectRows,
+#inspect,
+#sceneRows {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#inspect {
+  padding: 14px 15px 22px;
+  flex: 1;
+}
+#sceneRows {
+  flex-shrink: 0;
+  max-height: 65%;
+}
+#objectRows {
+  margin-bottom: 12px;
+}
+.treeTitle,
+.minor {
+  font: 600 10px system-ui;
+  text-transform: uppercase;
+  color: #969da5;
+  letter-spacing: 0.09em;
+  margin: 19px 6px 7px;
+}
+#outliner button.node {
+  display: flex;
+  width: 100%;
+  gap: 9px;
+  align-items: center;
+  background: transparent;
+  color: #d2d5d9;
+  text-align: left;
+  padding-block: 7px;
+  overflow: hidden;
+}
+#outliner .node span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#outliner .node svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  opacity: 0.85;
+  fill: none;
+  stroke-width: 1.55;
+  flex: none;
+}
+#outliner .node.active {
+  background: #304b40;
+  color: #beefd5;
+}
+#outliner .node:hover {
+  background: #363a40;
+}
+#outliner .importButton {
+  padding: 10px;
+}
+.handle {
+  position: absolute;
+  inset: 0 -3px 0 auto;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 4;
+}
+#inspectResize {
+  left: -3px;
+  right: auto;
+}
+.handle:hover {
+  background: #a5e1c149;
+}
+#shelf,
+#dock {
+  background: #1b1d20;
+}
+#shelf .toolrow {
+  height: 42px;
+  padding: 0 7px;
+  gap: 1px;
+  overflow: auto;
+}
+#shelf select {
+  margin-left: 4px;
+}
+#dock {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  border-top: 1px solid var(--edge);
+}
+#dock .toolrow {
+  height: 39px;
+  padding: 0 8px;
+  overflow: auto;
+}
+#drawer {
+  max-height: 28vh;
+  overflow: auto;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--edge);
+}
+#drawer summary,
+#inspect summary {
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 0;
+  color: #dfe4e9;
+}
+#inspect details {
+  border-top: 1px solid var(--edge);
+  margin: 0;
+}
+#inspect .line,
+#inspect .prop,
+.prop {
+  justify-content: space-between;
+  margin-bottom: 11px;
+  gap: 8px;
+  font-size: 12px;
+}
+#inspect .line select,
+.prop select,
+.prop input:not([type="range"]) {
+  max-width: 55%;
+  min-width: 0;
+}
+#inspect .slider {
+  font-size: 12px;
+  margin: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  flex: 1;
+  gap: 4px;
+}
+#inspect input[type="range"] {
+  height: 14px;
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--mint);
+}
+#inspect .slider input[type="range"] {
+  grid-column: 1/3;
+}
+.studio input[type="checkbox"] {
+  accent-color: var(--mint);
+}
+#inspect .pin {
+  font-size: 15px;
+  padding: 2px 3px;
+  align-self: flex-start;
+  background: transparent;
+  color: #9299a1;
+}
+#inspect .pin.active {
+  color: var(--mint);
+}
+.pair {
+  margin-bottom: 16px;
+  gap: 4px;
+}
+#inspect p,
+#menuBody p,
+#drawer p {
+  color: #a7adb5;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+#inspect .minor {
+  margin: 3px 0 16px;
+}
+#inspect .axis {
+  margin-bottom: 14px;
+  gap: 5px;
+}
+.axis label {
+  min-width: 0;
+  flex: 1;
+  font-size: 11px;
+  color: #aaa;
+}
+#inspect .axis input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px;
+}
+#inspect .tabs,
+.assetChoices {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+#inspect .tabs button {
+  flex: 1;
+  background: #292c30;
+}
+#inspect .tabs button.active {
+  background: #375447;
+  color: #d5f3e1;
+}
+#notice {
+  position: fixed;
+  bottom: 57px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 15px;
+  z-index: 20;
+  max-width: 70vw;
+  background: #152620ee;
+  color: #cbfce3;
+  box-shadow: 0 3px 22px #0004;
+  border: 1px solid #375447;
+  border-radius: 9px;
+}
+#menu09 {
+  width: min(430px, 92vw);
+  max-height: 85vh;
+  border: 1px solid #47494c;
+  background: #1d2024;
+  padding: 18px;
+  color: white;
+  border-radius: 14px;
+}
+#menu09::backdrop {
+  background: #0006;
+  backdrop-filter: blur(4px);
+}
+#menuBody h2 {
+  font-size: 16px;
+  margin-bottom: 17px;
+}
+#menuBody > button,
+#menuBody > input,
+#menuBody div.results button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 5px;
+}
+#menuBody div.results {
+  overflow: auto;
+  max-height: 42vh;
+}
+#exitMenu {
+  margin-top: 12px;
+}
+#drawer .cards {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+}
+#drawer .card {
+  width: 108px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  flex-shrink: 0;
+}
+#drawer .card img,
+#drawer .card svg {
+  display: block;
+  width: 100%;
+  height: 62px;
+  object-fit: contain;
+  margin: 0 auto 6px;
+}
+.studio :is(.hideLeft, .clean) #outliner,
+.studio :is(.hideRight, .clean) #panel,
+.studio .clean :is(#shelf, #dock, .stats, .overlay, #motionInfo) {
+  display: none;
+}
+.studio main.hideLeft,
+.studio main.clean {
+  --l: 0px !important;
+}
+.studio main.hideRight,
+.studio main.clean {
+  --r: 0px !important;
+}
+.studio main.clean,
+.studio main.clean .land {
+  height: 100dvh;
+  grid-template-rows: 100%;
+}
+.studio:has(.clean) #bar {
+  display: none;
+}
+.studio #view:fullscreen .overlay {
+  display: none;
+}
+.studio .overlay {
+  top: 12px;
+  left: 12px;
+}
+.studio #view .overlay button {
+  background: #101619b8;
+  font-size: 11px;
+  height: 29px;
+  color: white;
+  margin: 0;
+  padding: 5px 9px;
+}
+.studio #view .overlay #explore {
+  color: var(--mint);
+}
+.studio .overlay #sample:empty {
+  display: none;
+}
+.studio #drawer #historyPlot {
+  height: 65px;
+  width: 245px;
+}
+@media (max-width: 1100px) {
+  .studio {
+    --l: 168px;
+    --r: 252px;
+  }
+  #work {
+    position: static;
+    transform: none;
+  }
+  #bar .identity {
+    font-size: 0;
+    padding: 0;
+  }
+  #bar #find {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  .studio main {
+    --l: 0px !important;
+    --r: 0px !important;
+  }
+  .studio #outliner,
+  .studio #panel {
+    position: fixed;
+    top: 94px;
+    bottom: 40px;
+    width: 265px;
+    z-index: 9;
+    box-shadow: 0 4px 25px #0004;
+  }
+  .studio #panel {
+    right: 0;
+  }
+  .studio #outliner {
+    left: 0;
+  }
+  #bar #projectMenu {
+    max-width: 90px;
+  }
+  #bar {
+    overflow: auto;
+    padding-inline: 4px;
+  }
+  #work button {
+    padding: 4px;
+  }
+  .studio #bar .identity {
+    display: none;
+  }
+}

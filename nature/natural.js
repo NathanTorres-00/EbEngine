@@ -264,6 +264,8 @@ export function naturalValley({
   );
   highlands(scene, gridPosition, stride, light, ground, noise, outer);
   uplandForest(scene, light, cards, noise);
+  light.terrain = terrain;
+  light.forestCards = cards;
   const terrainVisibility = partitionSurface(
     scene.children.find((m) => m.geometry === terrain),
   );
