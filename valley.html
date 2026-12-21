@@ -25,12 +25,14 @@
       <div class="land">
         <div id="view">
           <div class="overlay top">
-            <button id="home">Recenter</button
+            <button id="explore">Explore</button
+            ><button id="home">Recenter</button
             ><button id="full" title="Fullscreen">⛶</button>
             <button id="measure" title="Measure a fixed view and camera pan">
               Measure</button
             ><output id="sample" aria-live="polite"></output>
           </div>
+          <output id="motionInfo" hidden></output>
           <div id="loading">Preparing the valley…</div>
         </div>
         <div class="stats">
@@ -46,6 +48,47 @@
           ><button id="anime" aria-pressed="false">Anime</button
           ><button id="photo" aria-pressed="true">Photoreal</button>
         </nav>
+        <section id="journey">
+          <div class="line">
+            <label for="motion">Navigation</label
+            ><select id="motion">
+              <option value="still">Free look</option>
+              <option value="walk">Walk</option>
+              <option value="fly">Fly</option>
+              <option value="orbit">Orbit</option>
+              <option value="cinema">Cinematic</option>
+            </select>
+          </div>
+          <p>
+            Drag to look · WASD to move · Shift to run · Q/E to descend or rise
+            in Fly · Esc to stop
+          </p>
+          <details>
+            <summary>Camera bookmarks</summary>
+            <div>
+              <input
+                id="markName"
+                placeholder="Name this view"
+                aria-label="Bookmark name"
+                maxlength="38"
+              /><button id="saveMark">Save</button>
+            </div>
+            <div>
+              <select id="marks" aria-label="Saved views"></select
+              ><button id="recall">Go</button
+              ><button id="forget">Delete</button>
+            </div>
+            <button id="tour">Play path</button>
+            <p>
+              Save two or more views to play them in order. Otherwise play the
+              river tour. Enter Orbit first to set a tracking point.
+            </p>
+          </details>
+          <details id="travel09">
+            <summary>Movement &amp; camera</summary>
+          </details>
+          <details id="effects09"><summary>World interaction</summary></details>
+        </section>
         <details id="performance">
           <summary>Performance</summary>
           <div id="tuning"></div>
@@ -177,6 +220,7 @@
           >Motion<select id="shot">
             <option>Still breeze</option>
             <option>Pan</option>
+            <option id="pathOption">Camera path</option>
           </select></label
         >
         <label class="line settings"

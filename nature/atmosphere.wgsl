@@ -1,9 +1,9 @@
 // Single scattering along a finite view ray, with an exponential atmosphere.
 // Integrate density analytically rather than walking a second volume.
-fn atmosphere(color:vec3f,uv:vec2f,z:f32,world:mat4x4f,inv:mat4x4f,strength:f32,sun:f32,water:f32,solar:vec3f,hour:f32,weather:f32)->vec3f{
- if(world[3].y<0.){
+fn atmosphere(color:vec3f,uv:vec2f,z:f32,world:mat4x4f,inv:mat4x4f,strength:f32,sun:f32,water:f32,blend:f32,solar:vec3f,hour:f32,weather:f32)->vec3f{
+ if(world[3].y<.06*blend){
  let tint=exp(-vec3f(1.76,.72,.59)*abs(z)*water);
- return mix(vec3f(.01,.13,.15),color,tint);
+ let edge=max(.0001,blend*.06);return mix(mix(vec3f(.01,.13,.15),color,tint),color,smoothstep(-edge,edge,world[3].y));
  }
  if(strength<=0.){return color;}
  let v=inv*vec4f(uv.x*2.-1.,1.-uv.y*2.,1.,1.);

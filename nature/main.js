@@ -1,3 +1,4 @@
+import { explore, exploreDefaults } from "./explore.js";
 import { solar } from "./erosion.js";
 import { installPhase, phaseDefaults, groups } from "./phase.js";
 import { graph } from "../engine/runtime.js";
@@ -34,7 +35,10 @@ const landscape = new T.Group(),
 const light = {
   direction: uniform(new T.Vector3(...solar(10.5))),
   ...Object.fromEntries(
-    Object.entries(phaseDefaults).map(([k, v]) => [k, uniform(v)]),
+    Object.entries({ ...phaseDefaults, ...exploreDefaults }).map(([k, v]) => [
+      k,
+      uniform(v),
+    ]),
   ),
   specimens: uniform(1),
   leafDetail: uniform(1),
@@ -86,6 +90,7 @@ let lens, benchmark, renderPhoto;
 const aperture = uniform(3);
 const defaults = {
   ...phaseDefaults,
+  ...exploreDefaults,
   blur: 3,
   anime: 0,
   specimens: 1,
@@ -153,6 +158,7 @@ const renderer = new T.WebGPURenderer({
 });
 const view = $("view");
 const governor = adaptiveQuality();
+let navigation;
 let lastTilt = 0,
   route,
   source,
@@ -268,10 +274,22 @@ function setValue(key, value) {
 function mode(name) {
   const photo = name === "photo",
     cel = name === "cel";
-  if (!photo && $("shotView").value !== "valley") $("home").click();
+  if (
+    !photo &&
+    ($("shotView").value !== "valley" ||
+      camera.position.x !== 0 ||
+      camera.position.z !== 0 ||
+      camera.position.y !== 4.7 ||
+      Math.abs(heading) > 0.55)
+  )
+    $("home").click();
   landscape.visible = photo;
   original.visible = !photo;
   $("species").hidden = !photo;
+  if (!photo) navigation?.stop();
+  $("pathOption").disabled = !photo;
+  if (!photo && $("shot").value === "Camera path") $("shot").value = "Pan";
+  $("journey").hidden = $("explore").hidden = !photo;
   $("phase").hidden = !photo;
   $("materials").hidden = !photo;
   $("treesSettings").hidden = !photo;
@@ -317,6 +335,7 @@ function bind() {
     shore: [-1.45, 1.17, -20, 0.44, -21, 47, 0],
   };
   $("shotView").onchange = () => {
+    navigation?.stop();
     const [x, y, z, yaw, pitch, fov, blur] = shots[$("shotView").value];
     camera.position.set(x, y, z);
     heading = yaw;
@@ -330,6 +349,7 @@ function bind() {
     $("shotView").onchange();
   };
   $("reset").onclick = () => {
+    navigation?.stop();
     tuning.reset();
     for (const key of [
       "cloudSize",
@@ -346,6 +366,49 @@ function bind() {
     mode("photo");
   };
   const canvas = renderer.domElement;
+  navigation = explore({
+    canvas,
+    state,
+    expand: (v) => setValue("worldSize", v),
+    light,
+    blocked: () =>
+      !controls.enabled ||
+      !state.photo ||
+      benchmark.active() ||
+      output?.isRendering() ||
+      !!route ||
+      loading,
+    read: () => [
+      ...camera.position.toArray(),
+      heading,
+      state.tilt,
+      zoom,
+      state.blur,
+      state.focusAt,
+    ],
+    write: ([x, y, z, a, b, f, blur, focus]) => {
+      camera.position.set(x, y, z);
+      heading = a;
+      setValue("tilt", Math.round(T.MathUtils.clamp(b, -63, 70) * 10) / 10);
+      if (zoom !== f) {
+        zoom = camera.fov = f;
+        camera.updateProjectionMatrix();
+      }
+      state.blur = aperture.value = Math.round(blur * 4) / 4;
+      state.focusAt = light.focusAt.value =
+        Math.round(T.MathUtils.clamp(focus, 1, 60) * 2) / 2;
+      for (const key of ["blur", "focusAt"])
+        if (+$(key).value !== state[key]) {
+          $(key).value = state[key];
+          $(key + "Val").value = state[key];
+        }
+    },
+  });
+  window.eb.navigation = {
+    ...navigation,
+    pool: light.pool,
+    floor: light.floorAt,
+  };
   $("splashTest").onclick = () => light.splashAt(0.6, -23);
   canvas.onpointerdown = (e) => {
     if (e.shiftKey && landscape.visible) {
@@ -365,20 +428,36 @@ function bind() {
       if (hit) light.splashAt(hit.x, hit.z);
       return;
     }
+    canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove = (e) => {
     if (!controls.enabled || !canvas.hasPointerCapture(e.pointerId)) return;
-    heading = T.MathUtils.clamp(heading - e.movementX * 0.0018, -0.55, 0.55);
+    if (navigation.mode() === "cinema") navigation.stop();
+    heading += e.movementX * 0.0018 * state.sensitivity;
+    if (!state.photo) heading = T.MathUtils.clamp(heading, -0.55, 0.55);
     setValue(
       "tilt",
       Math.round(
-        T.MathUtils.clamp(state.tilt + e.movementY * 0.1, -63, 70) * 10,
+        T.MathUtils.clamp(
+          state.tilt - e.movementY * 0.1 * state.sensitivity,
+          -63,
+          70,
+        ) * 10,
       ) / 10,
     );
   };
   canvas.onwheel = (e) => {
     e.preventDefault();
+    if (navigation.mode() === "orbit") {
+      setValue(
+        "orbitRadius",
+        Math.round(
+          T.MathUtils.clamp(state.orbitRadius + e.deltaY * 0.02, 1, 60) * 2,
+        ) / 2,
+      );
+      return;
+    }
     zoom = T.MathUtils.clamp(zoom + e.deltaY * 0.032, 18, 62);
     resize();
   };
@@ -473,6 +552,9 @@ const pipeline = graph([
       light.showPlants?.(state.plants);
       light.showCliffs();
       light.floor();
+      light.uplands(camera);
+      light.stream(camera);
+      light.leaves();
     },
   },
   {
@@ -533,6 +615,7 @@ function render(t) {
       orient();
       if (u >= 1) route = null;
     }
+    const traveling = navigation.update(t);
     const timings = benchmark.frame(t);
     output.beforeRender();
     time.value = output.exportTime() ?? t / 1000;
@@ -552,7 +635,11 @@ function render(t) {
     }
 
     const opts = tuning.state;
-    const moved = !!route || lastHeading !== heading || lastTilt !== state.tilt;
+    const moved =
+      traveling ||
+      !!route ||
+      lastHeading !== heading ||
+      lastTilt !== state.tilt;
     lastTilt = state.tilt;
     const live = landscape.visible && !output.isRendering();
     const q = governor(opts, t - last, latestGPU, moved, live);
@@ -661,8 +748,8 @@ function makePipeline(samples) {
   // the entire sky and mountains for the small strip of foreground flowers.
   const beauty = source.getTextureNode();
   const nearFocus = wgslFn(`
-fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32)->vec3f{
-  let radius=amount*1.6*(1.-smoothstep(.6,10.,-z));
+fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,focus:f32)->vec3f{
+  let radius=amount*1.6*(1.-smoothstep(.6,focus,-z));
   if(radius<.1){return c;}
   let step=radius/vec2f(textureDimensions(film));
   var sum=c;
@@ -673,7 +760,15 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32)->
      angle=vec2f(-.73737*angle.x-.67549*angle.y,.67549*angle.x-.73737*angle.y);
   }
   return sum/17.;
-}`)(beauty.rgb, source.getViewZNode(), uv(), beauty, sampler(beauty), aperture);
+}`)(
+    beauty.rgb,
+    source.getViewZNode(),
+    uv(),
+    beauty,
+    sampler(beauty),
+    aperture,
+    light.focusAt,
+  );
   const colors = [beauty.rgb, nearFocus];
   colors.push(...colors.map((c) => c.mul(factor)));
   colors.push(...colors.map((c) => c.mul(volume.a).add(volume.rgb)));
@@ -695,6 +790,7 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32)->
         light.atmosphere,
         light.sun,
         light.waterBelow,
+        light.waterline,
         light.direction,
         light.hour,
         light.weather,
@@ -764,6 +860,7 @@ async function start() {
     controls,
     resize,
     landscape: true,
+    cameraPath: navigation.exportPath,
     blocked: () => loading,
   });
   const schema = parameters.map(([id, label, min, max, step, group]) => ({

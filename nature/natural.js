@@ -1,3 +1,5 @@
+import { trail } from "./trail.js";
+import { highlands, uplandForest } from "./range.js";
 import { forestFloor } from "./floor.js";
 import { partitionSurface, partitionInstances } from "../engine/partition.js";
 import { sunMask, outcrops } from "./field.js";
@@ -50,6 +52,7 @@ export function naturalValley({
   time,
   wind,
 }) {
+  trail(light, time);
   light.direct = mix(
     sunlight(positionWorld, time),
     light.beam,
@@ -165,6 +168,8 @@ export function naturalValley({
     Float32Array.from(relief.h, (_, i) => terrain.attributes.position.getY(i)),
   );
   forestFloor(scene, near, light, shade);
+  // Bank refinement appends midpoints. Only regular grid rows belong to the outer seam.
+  const gridPosition = terrain.attributes.position;
   const surfaceNormal = refineBanks(
     terrain,
     groundMat,
@@ -245,6 +250,20 @@ export function naturalValley({
       ...surfaceArgs,
     );
   }
+  const outer = new T.MeshBasicNodeMaterial();
+  outer.colorNode = soil(
+    positionWorld,
+    normalWorldGeometry,
+    1,
+    light.direct,
+    light.texture,
+    0,
+    light.irradiance,
+    light.openness,
+    ...surfaceArgs,
+  );
+  highlands(scene, gridPosition, stride, light, ground, noise, outer);
+  uplandForest(scene, light, cards, noise);
   const terrainVisibility = partitionSurface(
     scene.children.find((m) => m.geometry === terrain),
   );

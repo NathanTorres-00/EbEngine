@@ -1,6 +1,6 @@
 fn atmosphere(uv:vec2f, field:texture_3d<f32>, filtering:sampler, dim:vec3f, params:vec4f,hdr:f32,solar:vec3f,style:vec4f)->vec4f{
- let theta=(uv.x-.5)*3.6;
- let h=1.28-uv.y*1.44;
+ let theta=(uv.x-.5)*6.2831853;
+ let h=1.570796-uv.y*1.730796;
  let ray=vec3f(sin(theta)*cos(h),sin(h),-cos(theta)*cos(h));
  let sun=mix(normalize(vec3f(-.86,.66,.22)),solar,hdr);
  let mu=dot(ray,sun);
@@ -14,7 +14,7 @@ fn atmosphere(uv:vec2f, field:texture_3d<f32>, filtering:sampler, dim:vec3f, par
  let horizon=mix(vec3f(.91,.95,.99),vec3f(.81,1.,1.),anime);
  var sky=mix(horizon,zenith,exp(-.121/(.009+up)));
  sky+=transmit*vec3f(.16,.31,.52)*rayleigh*.31+mie*vec3f(1.,.87,.75)*.33;
- let wisps=skyNoise(vec2f(theta*4.,h*44.)+3.*skyNoise(vec2f(theta,h)*5.))*.68+skyNoise(vec2f(theta*9.,h*105.))*.32;
+ let wisps=skyNoise(vec2f(ray.x*4.,h*44.)+3.*skyNoise(ray.xz*5.))*.68+skyNoise(vec2f(ray.z*9.,h*105.))*.32;
  sky=mix(sky,vec3f(.95,.99,1.),smoothstep(.55,.94,wisps)*.115);
  let low=1.-smoothstep(.05,.37,solar.y);
  sky*=mix(vec3f(1.),vec3f(.55,.86,1.08),style.z*hdr*smoothstep(.02,.51,up));
@@ -22,20 +22,21 @@ fn atmosphere(uv:vec2f, field:texture_3d<f32>, filtering:sampler, dim:vec3f, par
  sky=mix(sky,vec3f(.58,.65,.74),style.w*hdr*.8);
  // Ray-box intersections in the individual cloud's rotated local frame.
  // Centers: azimuth, elevation, projected extent and orientation.
- let cells=array<vec4f,13>(
+ let cells=array<vec4f,19>(
    vec4f(-1.03,.22,.72,.75), vec4f(1.17,.18,.63,-.55),
    vec4f(-.072,.143,.214,1.12),vec4f(.15,.081,.16,-1.85),
    vec4f(-.73,.36,.56,-.78),vec4f(.75,.28,.57,1.15),
    vec4f(-.42,.335,.742,.09),vec4f(.56,.272,.64,-2.48),
    vec4f(-.16,.135,.29,-1.77),vec4f(.286,.12,.31,.83),
    vec4f(.265,.421,.073,-2.95),vec4f(.062,.236,.114,1.75),
-   vec4f(-.62,.149,.32,2.2));
- for(var i=0;i<13;i++){
+   vec4f(-.62,.149,.32,2.2),vec4f(-2.18,.32,.81,1.1),vec4f(2.32,.25,.61,-.75),
+   vec4f(3.02,.22,.54,-1.2),vec4f(-2.7,.16,.43,.91),vec4f(1.83,.13,.36,.4),vec4f(-1.66,.21,.49,.73));
+ for(var i=0;i<19;i++){
    let c=cells[i];
    let width=c.z*params.y;
    let y=c.y+(params.y-1.)*c.z*.17;
-   if(abs(h-y)>width*.55 || abs(theta-c.x)>width*1.15){continue;}
-   let slope=theta-c.x;
+   let slope=theta-c.x-6.2831853*round((theta-c.x)/6.2831853);
+   if(abs(h-y)>width*.55 || abs(slope)>width*1.15){continue;}
    let dir=vec3f(sin(slope)*cos(h),sin(h),cos(slope)*cos(h));
    let ca=cos(c.w);let sa=sin(c.w);
    let rot=mat3x3f(vec3f(ca,0,-sa),vec3f(0,1,0),vec3f(sa,0,ca));

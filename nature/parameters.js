@@ -1,5 +1,7 @@
 import { phaseParameters } from "./phase.js";
+import { exploreParams } from "./explore.js";
 export const parameters = [
+  ...exploreParams,
   ...phaseParameters,
   ["specimens", "Scan trees", 0, 1, 1, "materials"],
   ["leafDetail", "Leaf textures", 0, 1, 0.05, "materials"],

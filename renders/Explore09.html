@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>River Valley • Phase III</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #101714;
+      color: #f2f5ec;
+      font: 15px/1.5 system-ui;
+      margin: 0 auto;
+      width: min(1180px, 93%);
+      padding: 28px 0 80px;
+    }
+    header,
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    header span,
+    small {
+      font:
+        600 12px ui-monospace,
+        monospace;
+      letter-spacing: 0.12em;
+      color: #aec7b2;
+      text-transform: uppercase;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(44px, 6vw, 80px)/1.08 Georgia,
+        serif;
+      letter-spacing: -0.045em;
+      margin: 0 0 18px;
+    }
+    h2 {
+      font-size: 36px;
+      margin-top: 44px;
+    }
+    p {
+      max-width: 76ch;
+      color: #bed0c6;
+    }
+    button,
+    a {
+      color: inherit;
+      font: inherit;
+      text-underline-offset: 4px;
+    }
+    button {
+      cursor: pointer;
+      background: #222f29;
+      border: 1px solid transparent;
+      border-radius: 24px;
+      padding: 7px 15px;
+    }
+    section {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+    }
+    td,
+    th {
+      padding: 12px 8px;
+      white-space: nowrap;
+      text-align: right;
+      border-bottom: 1px solid #354138;
+    }
+    th {
+      color: #aec7b2;
+      font-weight: 500;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      text-transform: capitalize;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      margin-top: 28px;
+    }
+    button:hover {
+      border-color: #9bc7a7;
+    }
+    button[aria-pressed="true"] {
+      background: #c9f0cd;
+      color: #142519;
+    }
+    video,
+    img {
+      display: block;
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      aspect-ratio: 16/9;
+    }
+    [hidden] {
+      display: none;
+    }
+    #caption {
+      margin: 12px 0 32px;
+    }
+    #summary {
+      font-size: 19px;
+      color: #dbecdf;
+    }
+  </style>
+  <header>
+    <span>EB Engine &nbsp; / &nbsp; Alpha 09</span>
+    <nav>
+      <a href="Valley09.mp4">Camera path ↗</a> &nbsp;
+      <a href="/valley.html">Open River Valley ↗</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Explore the valley</h1>
+    <nav id="views" aria-label="Camera studies"></nav>
+    <img id="still" alt="Valley from above" src="explore09-flight.jpg" />
+    <video
+      id="movie"
+      hidden
+      controls
+      muted
+      playsinline
+      preload="none"
+      src="Valley09.mp4"
+    ></video>
+    <p id="caption"></p>
+    <small
+      >Apple M1 Pro &nbsp; / &nbsp; Metal 3 &nbsp; / &nbsp; 1920 × 1080</small
+    >
+    <h2>Movement tests</h2>
+    <p id="summary"></p>
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Time</th>
+            <th>FPS</th>
+            <th>GPU p95</th>
+            <th>Scene scale</th>
+            <th>Frames &gt;25 ms</th>
+            <th>Memory</th>
+          </tr>
+        </thead>
+        <tbody id="motion"></tbody>
+      </table>
+    </section>
+    <p>
+      Balanced adjusts internal scene resolution before temporal reconstruction.
+      Memory is the renderer's tracked allocation at the end of each test. The
+      extended valley uses a fixed pool of up to 25 grass cells. The 500 m and 1
+      km tests fly along a single corridor in each region.
+    </p>
+    <h2>Camera comparisons</h2>
+    <section>
+      <table>
+        <thead>
+          <tr>
+            <th>Camera</th>
+            <th>Fixed FPS</th>
+            <th>Pan FPS</th>
+            <th>08 pan p95</th>
+            <th>09 pan p95</th>
+            <th>Frames &gt;25 ms</th>
+          </tr>
+        </thead>
+        <tbody id="cameras"></tbody>
+      </table>
+    </section>
+    <p>
+      Five seconds still and five seconds panning for each camera after warmup.
+      GPU times measure covered intervals. The full 60 FPS frame budget is 16.67
+      ms.
+    </p>
+    <details>
+      <summary>Individual control samples</summary>
+      <p>
+        One-second checks at a fixed scene scale. These include the cost of the
+        entire scene. Camera controls can change the view and which objects are
+        drawn.
+      </p>
+      <section>
+        <table>
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Start view</th>
+              <th>Change</th>
+              <th>FPS</th>
+              <th>GPU p95</th>
+              <th>Frames &gt;25 ms</th>
+            </tr>
+          </thead>
+          <tbody id="fx"></tbody>
+        </table>
+      </section>
+    </details>
+  </main>
+  <script type="module">
+    import { exploreParams } from "../nature/explore.js";
+    const $ = (id) => document.getElementById(id);
+    const views = {
+      flight: [
+        "Fly",
+        "Use Q and E to change altitude. Drag to steer above the bend.",
+      ],
+      movie: [
+        "Film",
+        "The default camera path rendered at 24 FPS. Save two or more bookmarks to create your own.",
+      ],
+      meadow: [
+        "Walk",
+        "WASD follows the terrain. Footprints bend the grass until it recovers.",
+      ],
+      run: [
+        "Run",
+        "Hold Shift to cross the meadow at the selected run multiplier.",
+      ],
+      wade: [
+        "Wade",
+        "The moving camera slows below the waterline and steps disturb the river.",
+      ],
+      orbit: [
+        "Orbit",
+        "Use A and D to circle a point. Scroll to change the radius.",
+      ],
+      reverse: ["Reverse", "A view behind the original opening camera."],
+      stream500: ["500 m", "The upland forest extends the original valley."],
+      stream1000: [
+        "1 km",
+        "The view back toward the river from the outer hills.",
+      ],
+    };
+    for (const [id, [title, copy]] of Object.entries(views)) {
+      const button = document.createElement("button");
+      button.textContent = title;
+      $("views").append(button);
+      button.onclick = () => {
+        for (const other of $("views").children)
+          other.setAttribute("aria-pressed", String(button === other));
+        $("movie").pause();
+        $("movie").hidden = id !== "movie";
+        $("still").hidden = id === "movie";
+        if (id !== "movie") {
+          $("still").src = "explore09-" + id + ".jpg";
+          $("still").alt = copy;
+        } else
+          $("movie")
+            .play()
+            .catch(() => {});
+        $("caption").textContent = copy;
+      };
+    }
+    $("views").firstChild.click();
+    const load = (name) =>
+      fetch("../measurements/" + name + ".json").then((r) => r.json());
+    const [motion, old, now, hold, route] = await Promise.all(
+      ["explore09", "phaseII", "alpha09", "hold09", "route09"].map(load),
+    );
+    const row = (id, items) => {
+      const tr = $(id).insertRow();
+      for (const value of items) tr.insertCell().textContent = value;
+    };
+    const ms = (n) => n?.toFixed(2) + " ms";
+    $("summary").textContent =
+      "The one-minute hold averaged " +
+      hold.hold.fps.toFixed(2) +
+      " FPS. The 20-second trip to Grove and back averaged " +
+      route.hold.fps.toFixed(2) +
+      " FPS.";
+    for (const r of motion.results)
+      row("motion", [
+        views[r.name]?.[0] || "Camera path",
+        (r.duration / 1000).toFixed(1) + " s",
+        r.fps.toFixed(2),
+        ms(r.frame.gpu.p95),
+        Math.round(r.frame.scale.median * 100) + "%",
+        r.over25,
+        (r.memoryBytes.total / 1048576).toFixed(1) + " MiB",
+      ]);
+    for (const {
+      settings,
+      runs: [a, b],
+    } of now.results) {
+      const last = old.results.find(
+        (r) => r.settings.camera === settings.camera,
+      );
+      row("cameras", [
+        settings.camera,
+        a.fps.toFixed(2),
+        b.fps.toFixed(2),
+        ms(last.runs[1].gpuMs.p95),
+        ms(b.gpuMs.p95),
+        a.over25ms + b.over25ms,
+      ]);
+    }
+    for (const [id, label] of exploreParams) {
+      const v = motion.controlRuns[id];
+      row("fx", [
+        label,
+        v.view,
+        v.from + " → " + v.to,
+        v.fps.toFixed(2),
+        ms(v.gpu.p95),
+        v.over25,
+      ]);
+    }
+  </script>
+</html>

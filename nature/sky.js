@@ -7,7 +7,8 @@ import {
   uv,
   wgslFn,
   texture,
-  positionWorldDirection,
+  positionWorld,
+  cameraPosition,
   vec2,
   vec4,
   atan,
@@ -32,11 +33,12 @@ export function decodeVolume(buffer) {
 }
 export function skyWorld(renderer, scene, buffer, time, light) {
   let volume = decodeVolume(buffer);
-  const map = new T.RenderTarget(3584, 1440, {
+  const map = new T.RenderTarget(5120, 1440, {
     depthBuffer: false,
     type: T.HalfFloatType,
   });
   map.texture.name = "Cloud bake";
+  map.texture.wrapS = T.RepeatWrapping;
   const density = texture3D(volume.field);
   const dims = uniform(new T.Vector3());
   const controls = uniform(new T.Vector4());
@@ -54,13 +56,16 @@ export function skyWorld(renderer, scene, buffer, time, light) {
   );
   const sun = daylight(renderer, density, dims, controls, time, light);
   const quad = new T.QuadMesh(material);
-  const direction = positionWorldDirection;
+  const direction = positionWorld.sub(cameraPosition).normalize();
   const coord = vec2(
     atan(direction.x, direction.z.negate())
       .add(time.mul(0.0014).sin().mul(0.18))
-      .div(3.6)
+      .div(Math.PI * 2)
       .add(0.5),
-    asin(direction.y).negate().add(1.28).div(1.44),
+    asin(direction.y)
+      .negate()
+      .add(Math.PI / 2)
+      .div(Math.PI / 2 + 0.16),
   );
   const domeMat = new T.MeshBasicNodeMaterial({
     side: T.BackSide,
@@ -69,6 +74,11 @@ export function skyWorld(renderer, scene, buffer, time, light) {
   });
   domeMat.colorNode = texture(map.texture, coord).rgb.pow(2.2);
   const dome = new T.Mesh(new T.SphereGeometry(2300, 64, 32), domeMat);
+  dome.frustumCulled = false;
+  dome.onBeforeRender = (_renderer, _scene, cam) => {
+    dome.position.copy(cam.position);
+    dome.updateMatrixWorld();
+  };
   dome.renderOrder = -20;
   scene.add(dome);
   function bake(s) {

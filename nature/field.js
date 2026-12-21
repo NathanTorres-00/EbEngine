@@ -315,6 +315,7 @@ export function specimenTrees(scene, trees, light, time, wind) {
           .add(time.mul(1.74))
           .sin()
           .mul(wind)
+          .mul(light.breeze(positionLocal))
           .mul(flex)
           .mul(0.063);
         mat.positionNode = positionLocal.add(

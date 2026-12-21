@@ -280,6 +280,7 @@ export function flora(
         .sin()
         .mul(0.105)
         .mul(wind)
+        .mul(light.breeze?.(positionLocal) ?? 1)
         .mul(attribute("flex", "float"));
       mat.positionNode = positionLocal.add(
         vec3(
@@ -288,6 +289,13 @@ export function flora(
           drift.mul(0.29),
         ),
       );
+      if (light.push)
+        mat.positionNode = mat.positionNode.add(
+          light
+            .push(positionLocal)
+            .mul(light.plantPress)
+            .mul(attribute("flex", "float")),
+        );
       const lit = normalWorldGeometry
         .dot(light.direction ?? vec3(-0.347, 0.403, -0.847))
         .abs()

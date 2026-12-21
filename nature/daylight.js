@@ -28,9 +28,12 @@ fn weatherLayer(uv:vec2f,clouds:texture_2d<f32>,filtering:sampler)->vec4f{
 // Project each sample down the same sun vector, in world units.
 const projection = `
 fn beam(p:vec3f,t:f32,scale:f32,clouds:texture_2d<f32>,filtering:sampler,solar:vec3f)->f32{
- let q=(p.xz-solar.xz*p.y/max(.16,solar.y)+vec2f(sin(t*.008)*16.,0.))/scale;
+ var q=(p.xz-solar.xz*p.y/max(.16,solar.y)+vec2f(sin(t*.008)*16.,0.))/scale;
+ let outside=smoothstep(0.,38.,p.z);
+ q+=outside*vec2f(22.*sin(p.z*.043)+13.*sin(p.x*.054+p.z*.031),17.*sin(p.x*.026));
  let flux=textureSampleLevel(clouds,filtering,fract(q/vec2f(320.,288.)+.5),0.).x;
- return .127+1.83*flux;
+ let billows=sin(q.x*.034+1.6*sin(q.y*.046))+sin(q.y*.063+.8*cos(q.x*.057));
+ return mix(.127+1.83*flux,.44+.45*smoothstep(-.8,1.3,billows)+.31*flux,outside);
 }`;
 export function daylight(renderer, field, dims, controls, time, light) {
   const map = new T.RenderTarget(512, 512, { depthBuffer: false });

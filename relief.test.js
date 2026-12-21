@@ -1,3 +1,4 @@
+import { trail } from "./nature/trail.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three/webgpu";
@@ -66,6 +67,13 @@ test("meadow uses shared instanced geometry, stable roots and distance thinning"
     openness: 1,
     irradiance: vec3(0),
   };
+  Object.assign(light, {
+    windAngle: uniform(15),
+    localWind: uniform(0.6),
+    grassPress: uniform(0.9),
+    recovery: uniform(5),
+  });
+  trail(light, uniform(0));
   meadow(
     scene,
     () => 5,

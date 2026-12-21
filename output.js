@@ -17,6 +17,7 @@ export function createOutput({
   model,
   blocked,
   landscape = false,
+  cameraPath,
 }) {
   const dialog = $("publish"),
     button = $("renderFile"),
@@ -44,6 +45,7 @@ export function createOutput({
     const s = job;
     job = null;
     if (s.encoder && s.encoder.state !== "closed") s.encoder.close();
+    s.path?.restore();
     camera.position.copy(s.position);
     camera.lookAt(controls.target);
     if (!landscape) model().rotation.y = s.angle;
@@ -72,6 +74,7 @@ export function createOutput({
       index: 0,
       total: video ? 24 * +$("duration").value : 1,
       move: $("shot").value,
+      path: video && $("shot").value === "Camera path" ? cameraPath?.() : null,
       w,
       h,
       warm: landscape ? 12 : 4,
@@ -133,6 +136,7 @@ export function createOutput({
     if (!s?.ready || s.total === 1) return;
     const t = s.index / (s.total - 1),
       ease = (1 - Math.cos(t * Math.PI)) / 2;
+    if (s.path) return s.path.seek(t);
     const offset = s.position.clone().sub(controls.target);
     if (landscape) {
       const dir = controls.target.clone().sub(s.position);

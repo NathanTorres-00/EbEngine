@@ -7,7 +7,7 @@ fn waterLight(p:vec3f,eye:vec3f,reflected:vec3f,depth:f32,wave:vec3f,sun:f32,str
  if(eye.y<0.){
    let critical=smoothstep(.62,.69,abs(dot(view,n)));
    let ray=refract(-view,-n,1.333);
-   let uv=vec2f(.5+(atan2(ray.x,-ray.z+.000001)+sin(t*.0014)*.18)/3.6,(1.28-asin(clamp(ray.y,0.,1.)))/1.44);
+   let uv=vec2f(.5+(atan2(ray.x,-ray.z+.000001)+sin(t*.0014)*.18)/6.2831853,(1.570796-asin(clamp(ray.y,0.,1.)))/1.730796);
    let sky=pow(textureSampleLevel(skyMap,skySampler,uv,0.).rgb,vec3f(2.2));
    let window=mix(vec3f(.023,.144,.135),sky,critical);
    return mix(reflected,window,settings.y);

@@ -321,7 +321,8 @@ export function growTrees(scene, trees, light, time, wind, cards) {
       .add(time.mul(2.6))
       .sin()
       .mul(0.014)
-      .mul(wind);
+      .mul(wind)
+      .mul(light.breeze(positionLocal));
     foliage.positionNode = positionLocal.add(vec3(sway, sway.mul(0.35), 0));
     const sky = vec3(0.28, 0.38, 0.52).mul(light.openness);
     const backlight = sun

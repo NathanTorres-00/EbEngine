@@ -1,6 +1,6 @@
 fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLight:vec3f,openness:f32,eye:vec3f,texel:vec4f,blendPBR:f32,wetness:f32,roughness:f32,base:vec4f,fiber:vec4f,soilArm:vec4f,granite:vec4f,ridge:vec4f,rockArm:vec4f,scan:f32,soilShade:f32,sun:vec3f,bedding:f32,snowfall:f32)->vec3f{
  let q=p.xz+vec2f(.38,.7)*p.y;
- let dist=length(p);
+ let dist=max(.001,length(p-eye));
  let fieldLarge=field(q*.047);
  let m=field(q*.19+fieldLarge*1.4);
  let tuft=field(q*1.63+vec2f(m));
@@ -24,7 +24,7 @@ fn soil(p:vec3f,n:vec3f,visibility:f32,power:f32,detail:f32,alpine:f32,bounceLig
  let gravel=mix(vec3f(.056,.045,.026),vec3f(.27,.21,.15),smoothstep(.03,.31,p.y+breakup*.22));
  var material=mix(gravel,mix(herb,shale,stone),smoothstep(.12,.5,p.y+.25*breakup));
  if(alpine>.5){
-   let h=p.y/dist;
+   let h=p.y/max(1.,length(p));
    let beds=sin(.93*p.y+.105*p.x+.46*sin(.13*p.x)+.52*m);
    let strata=mix(.52,.67*field(vec2f(p.x*.19,p.y*.13)+m)+.33*smoothstep(-.7,.43,beds),bedding);
    let fir=vec3f(.024,.055,.038)*(.4+tuft);

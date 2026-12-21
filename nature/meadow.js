@@ -1,3 +1,4 @@
+import { streaming } from "./trail.js";
 import { visibility } from "../engine/visibility.js";
 import * as T from "three/webgpu";
 import {
@@ -13,7 +14,7 @@ import {
 // Each instance carries one root and shape seed. The GPU grows a tapered
 // ribbon, turns its broad side toward the viewer and bends it in a traveling gust.
 const blade = wgslFn(`
-fn growBlade(vertex:vec3f,root:vec4f,shape:vec4f,eye:vec3f,t:f32,wind:f32,displacement:f32)->vec3f{
+fn growBlade(vertex:vec3f,root:vec4f,shape:vec4f,eye:vec3f,t:f32,wind:f32,displacement:f32,bearing:vec2f)->vec3f{
  let a=shape.x;
  let dir=vec2f(cos(a),sin(a));
  let v=vertex.y;
@@ -22,7 +23,7 @@ fn growBlade(vertex:vec3f,root:vec4f,shape:vec4f,eye:vec3f,t:f32,wind:f32,displa
  let width=shape.y*(1.+.021*min(30.,d));
  let side=mix(vec2f(-toward.y,toward.x),dir,.33)*width*vertex.x;
  let wave=sin(root.x*.82+root.z*1.53+t*1.74)+.41*sin(dot(root.xz,vec2f(5.3,3.2))-t*3.23+a*.31);
- let bend=(dir*shape.z+wind*vec2f(.22+.22*wave,.08*wave))*v*v;
+ let bend=(dir*shape.z+wind*bearing*(.22+.22*wave))*v*v;
  let len=root.w*(1.-smoothstep(30.,46.,d));
  let dxz=side+len*bend;
  return root.xyz+vec3f(dxz.x,shape.w*displacement+len*(v-.28*dot(bend,bend)),dxz.y);
@@ -38,8 +39,11 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
     shape,
     cameraPosition,
     time,
-    wind,
+    wind.mul(light.breeze(root.xyz)),
     light.displacement,
+    light.bearing,
+  ).add(
+    light.push(root.xyz).mul(light.grassPress).mul(root.w).mul(positionLocal.y),
   );
   const patch = attribute("bladeAge", "float");
   const tint = attribute("bladeColor", "vec3");
@@ -151,5 +155,6 @@ export function meadow(scene, ground, noise, light, time, wind, shade) {
     scene.add(mesh);
     patches.push({ mesh, count: roots.length / 4 });
   }
+  streaming(scene, light, material, patches[0].mesh.geometry);
   light.updateMeadow = visibility(patches);
 }

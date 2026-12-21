@@ -247,3 +247,61 @@ output {
   color: #a5e1c1;
   margin-bottom: 6px;
 }
+#journey details {
+  border-bottom: 1px solid #343b39;
+  padding: 10px 0;
+}
+#journey summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: #c5ded4;
+}
+#journey p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a4b4b0;
+  margin: 6px 0;
+}
+#journey details div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#journey input:not([type="range"]),
+#marks {
+  background: #212a2b;
+  color: #eee;
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #43504c;
+  border-radius: 5px;
+  padding: 7px;
+}
+#journey button,
+#explore {
+  width: auto;
+  font-size: 12px;
+  padding: 7px 10px;
+  margin: 5px 0;
+}
+#explore {
+  background: #bcf4cf;
+  color: #143223;
+}
+#motionInfo {
+  position: absolute;
+  z-index: 3;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #112720d9;
+  color: #e2f7ec;
+  font: 12px monospace;
+  border-radius: 20px;
+  padding: 10px 16px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#view canvas:focus {
+  outline: none;
+}

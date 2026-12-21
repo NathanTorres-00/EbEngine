@@ -1,3 +1,4 @@
+import { flotsam } from "./trail.js";
 import * as T from "three/webgpu";
 import { texture, sampler, uniform, wgslFn, uv } from "three/tsl";
 
@@ -84,6 +85,7 @@ fn evolve(st:vec2f,state:texture_2d<f32>,s:sampler,bed:texture_2d<f32>,impulse:v
 }`);
 export function dynamics(scene, bed, light, time) {
   const data = channel(bed.image.data, light.stones);
+  flotsam(scene, light, time, data);
   const map = new T.DataTexture(
     Uint16Array.from(data, T.DataUtils.toHalfFloat),
     256,
@@ -126,7 +128,7 @@ export function dynamics(scene, bed, light, time) {
   scene.add(drops);
   const helper = new T.Object3D();
   let event;
-  light.splashAt = (x, z) => {
+  light.splashAt = (x, z, strength = 1) => {
     if (!light.wakes.value) return false;
     const u = x / 64 + 0.5,
       v = -z / 96;
@@ -138,7 +140,7 @@ export function dynamics(scene, bed, light, time) {
       data[4 * (Math.floor(v * 384) * 256 + Math.floor(u * 256)) + 2] < 0.01
     )
       return false;
-    impulse.value.set(u, v, light.splash.value, 0);
+    impulse.value.set(u, v, light.splash.value * strength, 0);
     event = { x, z, t: time.value };
     return true;
   };

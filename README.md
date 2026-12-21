@@ -1,4 +1,4 @@
-# EB Engine 2.0 · Alpha 08
+# EB Engine 2.0 · Alpha 09
 
 Local Three.js WebGPU studio for landscapes, single-object lighting studies, stills, short camera moves and comparisons on Apple silicon.
 
@@ -9,6 +9,19 @@ Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, the
 ## River Valley
 
 Open [River Valley](http://127.0.0.1:5176/valley.html) from Studio. Photoreal is the default. Anime preserves the softer 1.2 Photoreal treatment, and Cel keeps the original saturated Anime look. They share the river path, sky and camera. Photoreal has a different planting layout, denser terrain and more detailed ridges. Drag to look around, scroll to zoom and use Recenter to return to the opening frame.
+
+### Phase III · Exploration in Alpha 09
+
+[Camera studies and M1 Pro report](http://127.0.0.1:5176/renders/Explore09.html) · [Camera path movie](renders/Valley09.mp4) · [Benchmark notes](benchmarks/EXPLORE.md)
+
+In Photoreal, press **Explore** to walk from the current camera. Drag to look around, use WASD to move, hold Shift to run and press Esc to stop. Recenter returns to the opening composition. To start on the bank, select Shoreline first. Camera presets remain available below the performance and agent panels.
+
+- **Walk** follows the sampled ground, including terrain displacement. Wading slows travel and sends impulses into the wave solver. Walk through the meadow and turn around to watch the grass spring back. Terrain collision covers the ground. Trees, cliff faces and stones have no solid collision proxies.
+- **Fly** uses WASD along the view and Q/E for altitude. Turn off Terrain collision to pass through the ground. Flight is bounded to the chosen horizontal span and a 250 m ceiling. Change Valley span under World interaction to unlock 500, 750 or 1000 m. The larger areas extend farther behind the opening view to keep the distant mountains as scenery.
+- **Orbit** picks a point ahead at the selected radius. A/D circle the point, W/S change elevation and scrolling adjusts radius. Enable Track orbit target to follow this point in a cinematic path.
+- **Camera bookmarks** stores named views locally for this browser and origin. Save at least two views, then choose Play path. Playback approaches the first bookmark from the current view, then visits each in saved order. With fewer than two bookmarks the built-in tour plays. Adjust camera easing, segment duration, focus and looping under Movement & camera. Export → MP4 → Camera path fits the bookmarked sequence or built-in tour to the chosen movie duration, starting at the first keyframe. A path stores lens settings and camera pose. Scene settings and interaction history stay separate.
+
+All 28 new parameters are available in the inspector and local command registry. The 250 m starting region contains the authored river. The strongest detail remains close to the original camera views. The fixed water simulation covers the original 64 × 96 m channel area. The wider terrain uses crossed tree cards and a 5 × 5 pool of 8 m grass cells. Plants react through a local wrapping footprint texture. Recovery is temporary and separate from saved views. Only the ground cover streams. Terrain and forest geometry stay resident.
 
 ### Phase II · River Valley in Alpha 08
 

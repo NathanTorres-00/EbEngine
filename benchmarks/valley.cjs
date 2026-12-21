@@ -5,7 +5,7 @@ const [label = "current", suite = "suite", port = "5198"] =
 if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
 (async () => {
   const b = await chromium.launch({
-    ...(suite === "video"
+    ...(["video", "pathVideo"].includes(suite)
       ? { channel: "chrome" }
       : { executablePath: process.env.EB_CHROME }),
     args: ["--enable-gpu"],
@@ -154,14 +154,24 @@ if (!/^[\w-]+$/.test(label)) throw Error("Invalid label");
         return results;
       });
       save();
-    } else if (suite === "video") {
+    } else if (["video", "pathVideo"].includes(suite)) {
       await p.click("#output");
       await p.selectOption("#format", "MP4");
-      await p.selectOption("#shot", "Pan");
+      const before = await p.evaluate(() => window.eb.navigation?.pose());
+      await p.selectOption(
+        "#shot",
+        suite === "pathVideo" ? "Camera path" : "Pan",
+      );
       const file = p.waitForEvent("download", { timeout: 60000 });
       await p.click("#renderFile");
       await (await file).saveAs("renders/" + label + ".mp4");
       await p.waitForTimeout(1000);
+      if (
+        suite === "pathVideo" &&
+        JSON.stringify(before) !==
+          JSON.stringify(await p.evaluate(() => eb.navigation.pose()))
+      )
+        throw Error("Export did not restore camera");
       if (await p.locator("#loading").isVisible())
         throw Error(await p.innerText("#loading"));
     } else if (suite === "smoke") {
