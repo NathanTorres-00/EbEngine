@@ -104,6 +104,7 @@ export function profiler(renderer) {
       if (!check.checked && !capture) return;
       const row = {
         ms,
+        callbackDelay: start - t,
         cpu: performance.now() - start,
         draws: renderer.info.render.drawCalls,
         triangles: renderer.info.render.triangles,
@@ -126,6 +127,12 @@ export function profiler(renderer) {
               resolve({
                 duration: t - start,
                 fps: (1000 * rows.length) / (t - start),
+                overBudget: rows.filter((r) => r.ms > 1000 / 60).length,
+                over33: rows.filter((r) => r.ms > 1000 / 30).length,
+                worst: rows.reduce((m, r) => Math.max(m, r.ms), 0),
+                p99: rows.map((r) => r.ms).sort((a, b) => a - b)[
+                  Math.ceil(0.99 * rows.length) - 1
+                ],
                 over25: rows.filter((r) => r.ms > 25).length,
                 ...summarize(rows),
                 longFrames: rows
@@ -136,6 +143,7 @@ export function profiler(renderer) {
                             index: i,
                             ms: r.ms,
                             priorGPU: rows[i - 1]?.gpu,
+                            callbackDelay: r.callbackDelay,
                             priorCPU: rows[i - 1]?.cpu,
                             priorScale: rows[i - 1]?.scale,
                             scale: r.scale,

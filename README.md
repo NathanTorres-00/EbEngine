@@ -1,4 +1,4 @@
-# EB Engine 2.0 · Alpha 15
+# EB Engine 2.0
 
 Local Three.js WebGPU studio for landscapes, single-object lighting studies, stills, short camera moves and comparisons on Apple silicon.
 
@@ -6,7 +6,17 @@ Local Three.js WebGPU studio for landscapes, single-object lighting studies, sti
 
 Use Node 22.12+ and Chrome with hardware acceleration enabled. Run `npm ci`, then `npm run dev -- --host 127.0.0.1 --port 5176`. Open http://127.0.0.1:5176/. The studio needs WebGPU and a secure context such as localhost. Project files and renders stay on this computer. Run `npm test` for timing and benchmark tests and `npm run build` for the production bundle.
 
-## Phase VI · Camera and animation · Alpha 15
+## 2.0 final · Motion and playback
+
+[Watch Shutter Study](renders/Shutter-Study.mp4) · [Edit the project](examples/Shutter-Study.ebproject) · [Blur off](renders/Motion-Off.png) · [Blur on](renders/Motion-On.png) · [M1 Pro measurements](benchmarks/FINAL.md)
+
+Open Shutter Study, choose **Camera → Open timeline**, turn on **Loop** and press **Space**. With Physical lens enabled, **Object motion** controls blur, strength and maximum streak length in scene pixels. **Sensor & shutter** controls the shared shutter angle, camera blur and preview samples. Try 90° for crisp motion or 270° for a longer sweep. The object settings apply to the film. Shutter angle follows lens keys.
+
+The pass handles rigid transform tracks and their mesh children in Photoreal and empty scenes. It samples the track at the current time and again at the shutter interval, using a 24 fps preview reference and the requested frame rate for export. The half-resolution preview velocity field becomes full resolution during export. A depth check limits bleed onto nearer geometry. Screen-space sampling can miss fine edges or reveal small halos. Skinned deformation, instanced foliage, simulated water and unkeyed animation clips have no independent velocity. The empty scene supports the object pass, with camera blur and depth of field reserved for Photoreal.
+
+**Camera → Playback → Stable quality** holds the adaptive scale at your configured floor during playback, uses 80% of GI steps and halves the wind mask dimension. Balanced renders a 1440 × 810 scene for 1920 × 1080 output during playback. Resolution, GI and mask locks override those settings individually. Disable Stable quality to restore continuous adaptation. Pausing restores the regular governor. Export uses full scale.
+
+## Camera and animation
 
 [Watch River Light](renders/River-Light.mp4) · [Open the project](examples/River-Light.ebproject) · [4K still](renders/River-Light-4K.png) · [Performance and verification](benchmarks/FILM.md)
 
@@ -22,7 +32,7 @@ Open `desktop/dist/EB Engine.app` or the [web editor](http://127.0.0.1:5176/vall
 4. Free uses keyed positions. Dolly moves along the camera heading, Crane adds height and Orbit turns around a point at the chosen radius. Set the rig's curve independently. Copy, reorder or delete shots using the lower row. Scroll horizontally for additional controls on narrow displays. Use ⌘Z and ⇧⌘Z to undo and redo. Save with ⌘S to keep the timeline and playhead in the project.
 5. In **Export**, use **MP4 → Timeline** to render every shot at 24, 25, 30 or 60 FPS. The app advances by output frame, independently of interactive playback. The desktop app also offers numbered PNG sequences and an output queue. Stills support 3840 × 2160 with single, eight or sixteen temporal samples. Large jobs need additional RAM. MP4 output is buffered in memory until finalization.
 
-Depth of field uses a thin-lens approximation with a capped screen-space radius. Motion blur follows camera motion reconstructed from depth and the previous camera transform. Moving objects do not have independent velocity buffers. The guides are overlays. The still renderer accumulates jittered raster samples, so moving water and shader effects may differ across separate renders.
+Depth of field uses a thin-lens approximation with a capped screen-space radius. Motion blur follows camera motion reconstructed from depth and the previous camera transform. Keyframed rigid objects add an independent velocity field. The guides are overlays. The still renderer accumulates jittered raster samples, so moving water and shader effects may differ across separate renders.
 
 ## Phase V · EB Engine for macOS and EB Agent
 

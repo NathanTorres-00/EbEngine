@@ -24,7 +24,10 @@ const fs = require("node:fs");
     });
     const shot = async (n) => {
       await p.waitForTimeout(1000);
-      await p.screenshot({ path: "renders/Film15-" + n + ".jpg", quality: 94 });
+      await p.screenshot({
+        path: (process.env.EB_SHOTS || "renders/Film15-") + n + ".jpg",
+        quality: 94,
+      });
     };
     await p.goto(
       "http://127.0.0.1:" + (process.argv[2] || 5198) + "/valley.html",
@@ -40,10 +43,11 @@ const fs = require("node:fs");
     const project = () => p.evaluate(() => eb.studio.project());
     let doc = await project();
     assert.equal(doc.film.shots.length, 4);
-    fs.writeFileSync(
-      "examples/River-Light.ebproject",
-      JSON.stringify(doc, null, 2),
-    );
+    if (!process.env.EB_SHOTS)
+      fs.writeFileSync(
+        "examples/River-Light.ebproject",
+        JSON.stringify(doc, null, 2),
+      );
     await p.click("#play15");
     await p.waitForTimeout(1600);
     await p.click("#play15");
@@ -98,16 +102,36 @@ const fs = require("node:fs");
     assert.equal((await project()).film.lens.mm, 85);
     await p.click("#backEdit");
     assert.equal((await project()).film.lens.mm, 32);
-    const orbit=fs.readFileSync("examples/Orbit-Study.ebproject","utf8")
-    const ok=await p.evaluate(async body=>{
-      const studio=eb.studio
-      const ready=await studio.openProject({text:()=>body})
-      studio.openTimeline()
-      studio.cine.seek(1,true)
-      return ready
-    },orbit)
-    assert.equal(ok,true)
-    await shot("Orbit")
+    const orbit = fs.readFileSync("examples/Orbit-Study.ebproject", "utf8");
+    const ok = await p.evaluate(async (body) => {
+      const studio = eb.studio;
+      const ready = await studio.openProject({ text: () => body });
+      studio.openTimeline();
+      studio.cine.seek(1, true);
+      return ready;
+    }, orbit);
+    assert.equal(ok, true);
+    await shot("Orbit");
+    const controls = p
+      .locator("#inspect details details")
+      .filter({ hasText: "Object motion" });
+    await controls.locator("summary").click();
+    await controls.locator("input[type=checkbox]").uncheck();
+    assert.equal((await project()).film.motion.enabled, false);
+    await p.click("#backEdit");
+    assert.equal((await project()).film.motion?.enabled ?? true, true);
+    const input = controls.locator("input[type=number]").first();
+    await input.fill("1.75");
+    await input.press("Enter");
+    assert.equal((await project()).film.motion.strength, 1.75);
+    assert.equal(
+      await p.evaluate(async () => {
+        const body = JSON.stringify(eb.studio.project());
+        return eb.studio.openProject({ text: () => body });
+      }),
+      true,
+    );
+    assert.equal((await project()).film.motion.strength, 1.75);
     assert.deepEqual(errors, []);
     console.log("Film UI passed");
   } finally {

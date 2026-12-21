@@ -61,7 +61,11 @@ module.exports = async function bench(win, root) {
     await fs.writeFile(
       path.join(
         out,
-        film ? "measurements/desktop15.json" : "measurements/desktop13.json",
+        process.argv.includes("--objects")
+          ? "measurements/objects20.json"
+          : film
+            ? "measurements/final20.json"
+            : "measurements/desktop13.json",
       ),
       JSON.stringify(report, null, 2),
     );

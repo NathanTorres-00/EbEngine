@@ -24,7 +24,7 @@ import sys,plistlib
 file=sys.argv[1]
 with open(file,'rb') as f: p=plistlib.load(f)
 p.pop('ElectronAsarIntegrity',None)
-p.update(CFBundleName='EB Engine',CFBundleDisplayName='EB Engine',CFBundleExecutable='EB Engine',CFBundleIdentifier='studio.ebengine.mac',CFBundleIconFile='EB.icns',CFBundleVersion='2.0.15',CFBundleShortVersionString='2.0.15',LSApplicationCategoryType='public.app-category.graphics-design',CFBundleDocumentTypes=[dict(CFBundleTypeName='EB Studio Project',CFBundleTypeExtensions=['ebproject'],CFBundleTypeRole='Editor',LSHandlerRank='Owner')])
+p.update(CFBundleName='EB Engine',CFBundleDisplayName='EB Engine',CFBundleExecutable='EB Engine',CFBundleIdentifier='studio.ebengine.mac',CFBundleIconFile='EB.icns',CFBundleVersion='2.0.0',CFBundleShortVersionString='2.0.0',LSApplicationCategoryType='public.app-category.graphics-design',CFBundleDocumentTypes=[dict(CFBundleTypeName='EB Studio Project',CFBundleTypeExtensions=['ebproject'],CFBundleTypeRole='Editor',LSHandlerRank='Owner')])
 with open(file,'wb') as f: plistlib.dump(p,f)
 PY
 codesign --force --deep --sign - "$app"

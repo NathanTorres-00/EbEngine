@@ -353,6 +353,7 @@ export function createOutput({
     panning: () => job?.move === "Pan" && job.total > 1,
     samples: () => job?.samples || 0,
     isRendering: () => !!job,
+    exportFPS: () => job?.fps ?? 24,
     exportTime: () => (job ? job.index / job.fps : null),
   };
 }

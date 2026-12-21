@@ -1,6 +1,9 @@
 import { Vector3 } from "three/webgpu";
 import {
   lensDefaults,
+  motionDefaults,
+  playbackClock,
+  exposure,
   limits,
   curve,
   curves,
@@ -64,7 +67,11 @@ export function cinema({
     nav.write(s.pose);
     active = -1;
     resetNodes();
-    if (film.shots.length) applyObjects(sample(film.shots, position).objects);
+    if (film.shots.length) {
+      const state = sample(film.shots, position);
+      active = state.index;
+      applyObjects(state.objects);
+    }
     redraw();
   }
   function edit(fn) {
@@ -125,6 +132,50 @@ export function cinema({
       sync();
     }
   }
+  const motion = () => film.motion ?? motionDefaults;
+  const tracked = () =>
+    active >= 0 &&
+    film.shots[active]?.keys.some(
+      (k) => k.objects && Object.keys(k.objects).length,
+    );
+  function expose(fps, cache) {
+    const l = lens();
+    if (
+      !l.enabled ||
+      !motion().enabled ||
+      !motion().strength ||
+      !l.shutter ||
+      !tracked()
+    )
+      return false;
+    const pair = exposure(film.shots, position, l.shutter, fps);
+    if (!pair) return false;
+    const roots = Object.keys(pair.current)
+      .map((id) => space.nodes.get(+id))
+      .filter(Boolean);
+    const saved = roots.map((n) => [
+      ...n.position.toArray(),
+      ...n.rotation.toArray().slice(0, 3),
+      ...n.scale.toArray(),
+    ]);
+    try {
+      applyObjects(pair.prior);
+      for (const root of roots) {
+        root.updateWorldMatrix(true, true);
+        root.traverseVisible(cache);
+      }
+    } finally {
+      roots.forEach((n, i) => {
+        const v = saved[i];
+        n.position.fromArray(v);
+        n.rotation.set(...v.slice(3, 6));
+        n.scale.fromArray(v, 6);
+      });
+      for (const root of roots) root.updateWorldMatrix(true, true);
+    }
+    return true;
+  }
+  const advance = playbackClock();
   function play() {
     if (playing) {
       stop();
@@ -144,7 +195,8 @@ export function cinema({
         stop();
       else {
         const next =
-          position + (last === null ? 0 : Math.min(0.1, (t - last) / 1000));
+          position +
+          advance(last === null ? null : t - last, film.stable !== false);
         last = t;
         if (next >= duration() && !loop) {
           seek(duration());
@@ -167,7 +219,11 @@ export function cinema({
       light.optics.value.set(l.mm, l.fstop, focus, (l.sensor * 9) / 16);
       light.motion.value = l.blur ? l.shutter / 360 : 0;
       light.defocus.value = Number(l.dof);
-      light.lensSamples.value = exporting ? 16 : film.previewSamples || 8;
+      light.lensSamples.value = exporting
+        ? tracked() && motion().enabled
+          ? 48
+          : 16
+        : film.previewSamples || 8;
       light.grade.value.set(
         (l.temperature - 6500) / 4000,
         l.saturation,
@@ -335,6 +391,13 @@ export function cinema({
     const shortcuts = div(box, "cineRow");
     button(shortcuts, "Open timeline", timeline);
     button(shortcuts, "Guide", tour);
+    field(
+      group("Playback"),
+      "Stable quality",
+      film.stable !== false,
+      "checkbox",
+      (v) => edit(() => (film.stable = v)),
+    );
     if (!l.enabled) return;
     const row = div(box, "cineRow");
     for (const n of [18, 24, 35, 50, 85])
@@ -364,8 +427,34 @@ export function cinema({
     );
     setting(opts, "roll", "Roll · °");
     setting(opts, "dof", "Depth of field", "checkbox");
-    setting(opts, "blur", "Motion blur", "checkbox");
+    setting(opts, "blur", "Camera blur", "checkbox");
     setting(opts, "shutter", "Shutter angle · °");
+    const object = group("Object motion");
+    for (const [key, title, max] of [
+      ["enabled", "Object blur"],
+      ["strength", "Strength", 3],
+      ["radius", "Max span · px", 96],
+    ]) {
+      const input = field(
+        object,
+        title,
+        motion()[key],
+        max ? "number" : "checkbox",
+        (v) =>
+          edit(
+            () =>
+              (film.motion = {
+                ...motion(),
+                [key]: max ? clamp(v, key === "radius" ? 1 : 0, max) : v,
+              }),
+          ),
+      );
+      if (max) {
+        input.min = key === "radius" ? 1 : 0;
+        input.max = max;
+        input.step = key === "radius" ? 1 : 0.1;
+      }
+    }
     const color = group("Color timing");
     setting(color, "temperature", "Warmth · K");
     setting(color, "exposure", "Compensation · EV");
@@ -382,7 +471,9 @@ export function cinema({
   function sync() {
     if (!mounted?.isConnected) return;
     const $ = (q) => mounted.querySelector(q);
-    $("#play15").textContent = playing ? "Ⅱ Pause" : "▶ Play";
+    const playLabel = playing ? "Ⅱ Pause" : "▶ Play";
+    if ($("#play15").textContent !== playLabel)
+      $("#play15").textContent = playLabel;
     $("#tc15").textContent =
       position.toFixed(2) + " / " + duration().toFixed(2) + " s";
     if ($("#range15")) $("#range15").value = position;
@@ -620,6 +711,10 @@ export function cinema({
     return { seek: (u) => seek(u * duration()), restore: () => restore(prior) };
   }
   return {
+    motion,
+    expose,
+    tracked,
+    stable: () => playing && film.stable !== false,
     tour,
     frame,
     props,
@@ -645,7 +740,11 @@ export function cinema({
       );
     },
     restoreTracks() {
-      if (duration()) applyObjects(sample(film.shots, position).objects);
+      if (duration()) {
+        const state = sample(film.shots, position);
+        active = state.index;
+        applyObjects(state.objects);
+      }
     },
     wheel: (dy) => {
       if (!lens().enabled) return false;

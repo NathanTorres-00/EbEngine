@@ -6,7 +6,7 @@ export function adaptiveQuality() {
     cool = 0,
     stable = 0,
     previous = "";
-  return (settings, ms, gpu, moving, active = true) => {
+  return (settings, ms, gpu, moving, active = true, playback = false) => {
     const {
       adaptive,
       floor,
@@ -26,6 +26,14 @@ export function adaptiveQuality() {
       previous = key;
     }
     if (!active) return { scale: 1, gi: 1, mask: 1, level: 0 };
+    // Choose the user floor once for playback. Keep adaptive history for pause.
+    if (adaptive && playback)
+      return {
+        scale: lockScale ? ceiling : Math.min(ceiling, floor),
+        gi: lockGI ? 1 : 0.8,
+        mask: lockMask ? 1 : 0.5,
+        level: 2,
+      };
     if (adaptive && ms > 0 && ms < 250) {
       const cost = gpu > 0 ? gpu : ms * 0.74;
       frames.push(ms > 22 ? Math.max(cost, budget + 2) : cost);

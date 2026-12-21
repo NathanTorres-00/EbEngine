@@ -96,6 +96,25 @@ export function sample(shots, time) {
     }
   return { index, u, pose, lens, objects };
 }
+export const motionDefaults = { enabled: true, strength: 1, radius: 36 };
+export function exposure(shots, time, shutter, fps) {
+  const current = sample(shots, time);
+  const prior = sample(shots, Math.max(0, time - shutter / (360 * fps)));
+  if (current.index !== prior.index) return null;
+  const shot = shots[current.index];
+  const local = current.u * shot.duration;
+  if (
+    shot.keys.some(
+      (k, i) =>
+        i &&
+        shot.keys[i - 1].curve === "Hold" &&
+        k.at * shot.duration > prior.u * shot.duration &&
+        k.at * shot.duration <= local,
+    )
+  )
+    return null;
+  return { prior: prior.objects, current: current.objects };
+}
 export function validateFilm(f) {
   const valid = (v) => Array.isArray(v) && v.every(Number.isFinite);
   const checkLens = (l) =>
@@ -107,6 +126,16 @@ export function validateFilm(f) {
     Number.isSafeInteger(l.tracking) &&
     ["Off", "Thirds", "Scope"].includes(l.guide);
   if (
+    (f?.stable !== undefined && typeof f.stable !== "boolean") ||
+    (f?.motion !== undefined &&
+      (!f.motion ||
+        typeof f.motion.enabled !== "boolean" ||
+        !Number.isFinite(f.motion.strength) ||
+        f.motion.strength < 0 ||
+        f.motion.strength > 3 ||
+        !Number.isFinite(f.motion.radius) ||
+        f.motion.radius < 1 ||
+        f.motion.radius > 96)) ||
     (f?.previewSamples !== undefined &&
       ![4, 8, 12, 16].includes(f.previewSamples)) ||
     !checkLens(f?.lens) ||
@@ -216,4 +245,29 @@ export function valleyFilm() {
       50,
     ),
   ];
+}
+
+// Keep temporary scheduler pauses from turning into a camera teleport.
+// Drain at most 10% extra time per preview frame. Never used for export.
+export function playbackClock() {
+  let debt = 0,
+    slow = 0;
+  return (ms, stable = true) => {
+    if (ms === null) {
+      debt = slow = 0;
+      return 0;
+    }
+    const elapsed = clamp(ms, 0, 100);
+    if (!stable) {
+      debt = slow = 0;
+      return elapsed / 1000;
+    }
+    slow = elapsed > 25 ? slow + 1 : 0;
+    const step = Math.min(
+      slow >= 3 ? 100 : 25,
+      elapsed + Math.min(debt, elapsed * 0.1),
+    );
+    debt = clamp(debt + elapsed - step, 0, 100);
+    return step / 1000;
+  };
 }

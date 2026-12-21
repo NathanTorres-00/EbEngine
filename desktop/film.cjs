@@ -62,6 +62,83 @@ module.exports = async function film(
   }
   const profile = (label, ms) =>
     record(label, Function("return eb.hold(" + ms + ")"));
+  async function orbit(enabled, valley = false) {
+    const doc = JSON.parse(
+      await fs.readFile(
+        path.join(out, "examples/Shutter-Study.ebproject"),
+        "utf8",
+      ),
+    );
+    doc.film.motion.enabled = enabled;
+    if (valley) {
+      doc.scene.empty = false;
+      // Lift the test rig and camera together above the river.
+      for (const item of doc.scene.items)
+        if (!item.parent) item.position[1] += 5;
+      for (const key of doc.film.shots[0].keys) {
+        key.pose[1] += 5;
+        key.objects[5][1] += 5;
+      }
+    }
+    assert.equal(
+      await win.webContents.executeJavaScript(
+        "eb.studio.openProject({text:()=>" +
+          JSON.stringify(JSON.stringify(doc)) +
+          "})",
+      ),
+      true,
+    );
+    await run(() => eb.studio.cine.seek(0.26, true));
+    await wait(950);
+  }
+  if (process.argv.includes("--motion")) {
+    for (const enabled of [false, true]) {
+      await orbit(enabled);
+      await exportJob(
+        "PNG",
+        1920,
+        enabled ? "Motion-On.png" : "Motion-Off.png",
+      );
+    }
+    await exportJob("MP4", 1920, "Shutter-Study.mp4");
+    return;
+  }
+  async function measureObjects(valley) {
+    for (const enabled of [false, true]) {
+      await orbit(enabled, valley);
+      await run(() => {
+        eb.studio.cine.play();
+      });
+      await wait(300);
+      assert.ok(await run(() => eb.studio.cine.playing()));
+      const size = await run(() => {
+        const canvas = document.querySelector("#view canvas");
+        return [canvas.width, canvas.height];
+      });
+      assert.deepEqual(size, [1920, 1080]);
+      await profile(
+        (valley ? "ValleyObject" : "Object") + (enabled ? "On" : "Off"),
+        valley ? 15000 : 8000,
+      );
+      assert.ok(await run(() => eb.studio.cine.playing()));
+      if (enabled && valley) {
+        await run(() => eb.preset("interactive"));
+        await profile("InteractiveObjectOn", 15000);
+        assert.ok(await run(() => eb.studio.cine.playing()));
+      }
+      await run(() => eb.studio.cine.stop());
+    }
+  }
+  if (process.argv.includes("--objects")) {
+    await run(() => {
+      eb.studio.openTimeline();
+      document.querySelector("#play15").nextElementSibling.click();
+      document.querySelector("[data-dock=Timeline]").click();
+    });
+    await measureObjects(false);
+    await measureObjects(true);
+    return;
+  }
   await profile("Valley", 8000);
   await run(() => {
     eb.studio.cine.demo();
@@ -118,4 +195,6 @@ module.exports = async function film(
   assert.deepEqual(check, [true, 4, 50]);
   report.recovery = check;
   await profile("Reopened", 8000);
+  await measureObjects(false);
+  await measureObjects(true);
 };

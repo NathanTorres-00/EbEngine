@@ -1,3 +1,4 @@
+import { motionField } from "./motion.js";
 import { explore, exploreDefaults } from "./explore.js";
 import { solar } from "./erosion.js";
 import { installPhase, phaseDefaults, groups } from "./phase.js";
@@ -164,6 +165,8 @@ const renderer = new T.WebGPURenderer({
 });
 const view = $("view");
 const governor = adaptiveQuality();
+const fieldMotion = motionField(renderer, camera);
+let objectLens;
 let navigation, editor;
 let lastTilt = 0,
   route,
@@ -679,7 +682,14 @@ function render(t) {
       lastTilt !== state.tilt;
     lastTilt = state.tilt;
     const live = landscape.visible && !output.isRendering();
-    const q = governor(opts, t - last, latestGPU, moved, live);
+    const q = governor(
+      opts,
+      t - last,
+      latestGPU,
+      moved,
+      live,
+      editor?.cine.stable(),
+    );
     lastHeading = heading;
     // Fullscreen passes never need MSAA. Keep multisampling independent
     // on the beauty pass and preserve it for stills and alternate styles.
@@ -688,7 +698,7 @@ function render(t) {
     if (source?.options.samples !== samples) {
       if (!cameras.has(samples)) cameras.set(samples, makePipeline(samples));
       const current = cameras.get(samples);
-      ({ source, lens, renderPhoto } = current);
+      ({ source, lens, renderPhoto, objectLens } = current);
       light.historyDepth = current.history;
       changed = light.resetGI = true;
     }
@@ -705,8 +715,12 @@ function render(t) {
       $("qualityStatus").textContent = qualityLabel = label;
     const context = { moved, opts, q, steps, exporting: output.isRendering() };
     editor?.frame(time.value, context.exporting || editor.cine.playing());
-    if (editor?.empty()) {
-      renderer.render(scene, camera);
+    const empty = editor?.empty();
+    if (empty || photo())
+      fieldMotion.update(editor?.cine, output.exportFPS(), context.exporting);
+    if (empty) {
+      if (editor.cine.tracked() && light.optics.value.x) objectLens.render();
+      else renderer.render(scene, camera);
     } else pipeline.run(context);
     const visibility = context.visibility;
     changed = false;
@@ -787,8 +801,8 @@ function makePipeline(samples) {
   source.renderTarget.texture.name = "Scene";
   // Combine a thin-lens circle of confusion with camera velocity in one gather.
   const beauty = source.getTextureNode();
-  const nearFocus = wgslFn(`
-fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,focus:f32,lens:vec4f,enabled:f32,shutter:f32,invP:mat4x4f,prev:mat4x4f,taps:f32)->vec3f{
+  const gather = wgslFn(`
+fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,focus:f32,lens:vec4f,enabled:f32,shutter:f32,invP:mat4x4f,prev:mat4x4f,taps:f32,field:texture_2d<f32>,object:vec2f,bounds:vec4f)->vec3f{
   let size=vec2f(textureDimensions(film));
   var radius=amount*1.6*(1.-smoothstep(.6,focus,-z));
   var velocity=vec2f(0.);
@@ -803,17 +817,70 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,fo
       velocity=clamp(delta*shutter,vec2f(-.028),vec2f(.028));
     }
   }
+  let dims=vec2f(textureDimensions(field));
+  var fringe=false;
+  let margin=(object.y*.5+4.)/size;
+  if(object.x>0. && all(st>=bounds.xy-margin) && all(st<=bounds.zw+margin)){
+    let pixel=vec2i(st*dims);
+    var motion=textureLoad(field,pixel,0);
+    let farLimit=-z+max(.025,-z*.008);
+    // Find moving silhouettes on otherwise stationary pixels. A second
+    // coverage test below rejects neighbours moving parallel to the edge.
+    if(motion.a<.5){
+      let reach=max(vec2i(1),vec2i(dims/size*object.y*.22));
+      for(var j=0;j<8;j++){
+        let k=j%4;
+        let v=select(1,-1,k>=2);
+        let d=select(vec2i(v,0),vec2i(0,v),k%2==1);
+        let offset=select(vec2i(1),reach,j>=4);
+        let candidate=textureLoad(field,pixel+d*offset,0);
+        if(candidate.a>.5 && candidate.z<farLimit && length(candidate.xy)>length(motion.xy)){
+          motion=candidate;
+          fringe=true;
+        }
+      }
+    }
+    if(motion.a>.5 && motion.z<=farLimit){
+      let pixels=motion.xy*size*object.x;
+      velocity+=pixels*min(1.,object.y/max(.001,length(pixels)))/size;
+    }
+  }
   if(radius<.25 && length(velocity*size)<.45){return c;}
   let step=radius/size;
   var sum=c;
   var angle=vec2f(1.,0.);
   for(var i=1;i<=i32(taps);i++){
      let q=st+step*angle*sqrt(f32(i)/taps)+velocity*((f32(i)-.5)/taps-.5);
-     sum+=textureSampleLevel(film,s,q,0.).rgb;
+     var sampleColor=textureSampleLevel(film,s,q,0.).rgb;
+     if(fringe && shutter==0. && radius<.25){
+       let coverage=textureLoad(field,vec2i(q*dims),0);
+       if(coverage.a<.5 || coverage.z>-z){sampleColor=c;}
+     }
+     sum+=sampleColor;
      angle=vec2f(-.73737*angle.x-.67549*angle.y,.67549*angle.x-.73737*angle.y);
   }
   return sum/(taps+1.);
-}`)(
+}`);
+  const objectLens = new T.RenderPipeline(renderer);
+  objectLens.outputNode = gather(
+    beauty.rgb,
+    source.getViewZNode(),
+    uv(),
+    beauty,
+    sampler(beauty),
+    uniform(0),
+    light.focusAt,
+    light.optics,
+    uniform(0),
+    uniform(0),
+    uniform(camera.projectionMatrixInverse),
+    light.previousLens,
+    light.lensSamples,
+    fieldMotion.map,
+    fieldMotion.settings,
+    fieldMotion.bounds,
+  );
+  const nearFocus = gather(
     beauty.rgb,
     source.getViewZNode(),
     uv(),
@@ -827,6 +894,9 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,fo
     uniform(camera.projectionMatrixInverse),
     light.previousLens,
     light.lensSamples,
+    fieldMotion.map,
+    fieldMotion.settings,
+    fieldMotion.bounds,
   );
   const colors = [beauty.rgb, nearFocus];
   colors.push(...colors.map((c) => c.mul(factor)));
@@ -858,12 +928,13 @@ fn nearFocus(c:vec3f,z:f32,st:vec2f,film:texture_2d<f32>,s:sampler,amount:f32,fo
     screen,
     source.getViewZNode(),
   );
-  return { source, lens, renderPhoto, history: light.historyDepth };
+  return { source, lens, renderPhoto, objectLens, history: light.historyDepth };
 }
 async function start() {
   if (!navigator.gpu) throw Error("Open in a WebGPU browser on localhost.");
   const cloud = fetch("/volumes/cumulus.ebv").then((r) => r.arrayBuffer());
   await renderer.init();
+  fieldMotion.init();
   if (!renderer.backend.isWebGPUBackend) throw Error("WebGPU unavailable.");
   renderer.info.autoReset = false;
   timer = frameTimer(renderer.backend);

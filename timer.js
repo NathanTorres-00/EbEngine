@@ -1,6 +1,23 @@
 // Three r187 sums every interval. On tile-based GPUs several intervals can
 // cover the same time. Use their union, excluding idle gaps between passes.
 export function coveredMs(ticks) {
+  // Most GPU query timestamps already arrive in submission order.
+  // Avoid sorting and allocating interval pairs on that path.
+  let sum = 0n,
+    through = 0n;
+  for (let i = 0; i < ticks.length; i += 2) {
+    const a = ticks[i],
+      b = ticks[i + 1];
+    if (b < a) return NaN;
+    if (i && a < ticks[i - 2]) return unorderedMs(ticks);
+    if (b > through) {
+      sum += b - (a > through ? a : through);
+      through = b;
+    }
+  }
+  return Number(sum) / 1e6;
+}
+function unorderedMs(ticks) {
   const intervals = [];
   for (let i = 0; i < ticks.length; i += 2) {
     if (ticks[i + 1] < ticks[i]) return NaN;
