@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Valley · 6.7.0 performance review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1e20;color:#e3eee8;font:16px/1.55 -apple-system,BlinkMacSystemFont,sans-serif}
+main{width:min(93%,1250px);margin:0 auto;padding-bottom:72px}header{padding:40px 0 15px}small,th,button,select{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.55px}
+small,a,b{color:#9fe0ca}a{margin-right:14px}h1,h2{font:normal clamp(36px,5vw,64px)/1.08 Georgia;margin:15px 0}h2{font-size:34px;margin:44px 0 15px}
+p{max-width:85ch;color:#becfca}section,.cards{border-top:1px solid #3f5955;margin-top:30px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:22px 0}.cards strong{display:block;font:normal clamp(22px,3.3vw,40px) Georgia}
+.cards div{color:#c0d6cc}.scroll{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}td,th{border-bottom:1px solid #2b4844;padding:10px}th{text-transform:uppercase;color:#93bcb2}
+button,select{border:1px solid #507770;color:#d0efe7;background:#152e2e;padding:9px 12px;border-radius:6px;cursor:pointer}button:hover,button.on,tr.on{background:#26554e}button.on{color:white}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}img,video{width:100%;display:block}figure{margin:0}figcaption{display:flex;justify-content:space-between;padding:10px 0;gap:12px;font-size:14px;color:#9fe0ca}
+#view{position:relative;overflow:hidden;background:#071212}#overlay{position:absolute;inset:0;width:100%}input{width:100%;accent-color:#adf1d7}.cost{display:block;height:6px;background:#85c9b1;border-radius:4px}#stats,#motion{color:#f5d69d}.muted{font-size:14px}details{padding:14px 0}summary{cursor:pointer;color:#ace6cf}
+@media(max-width:750px){.cards{grid-template-columns:1fr 1fr}header{padding-top:25px}}
+</style>
+<main><header><small>EB ENGINE &nbsp; / &nbsp; PHASE 6.7.0 &nbsp; / &nbsp; APPLE M1 PRO</small>
+<h1>River Valley performance</h1><p id="verdict"></p>
+<div class="cards" id="cards"></div>
+<a href="#lab">Matched stills</a><a href="#trials">Cold exports</a><a href="#movie">Synchronized film</a><a href="review-data.json">Measurements</a>
+</header>
+<section id="lab"><h2>Inspect the same frame</h2>
+<div class="controls"><select id="stage" aria-label="Milestone"></select><select id="shot" aria-label="View"></select>
+<button data-mode="pair">Side by side</button><button data-mode="crop">1:1 crop</button><button data-mode="wipe">Wipe</button><button data-mode="diff">Difference ×8</button></div>
+<p id="note"></p>
+<figure><figcaption><span id="left"></span><span id="right"></span></figcaption>
+<div id="view"><img id="image" alt="Selected comparison"><img id="overlay" hidden alt="Candidate overlay" style="display:none"></div>
+<input type="range" value="50" id="wipe" hidden aria-label="Wipe position"></figure>
+<p id="stats"></p><p id="links"></p><p id="passes" class="muted"></p>
+<p class="muted">Each pair uses the archived Phase 6.6 study on the left. Differences show the maximum 8-bit RGB channel change per pixel, amplified before downsizing. Open the native files for pixel inspection. Frame times are medians including the study readback, excluding PNG writing and encoding.</p>
+</section>
+<section><h2>Milestone timings</h2><p>Choose a row to inspect it. The weighted estimate multiplies one representative frame per shot by its frame count. It excludes preparation, encoding and finalization. The trout is a separate dive marker. Small differences between consecutive batches may reflect run variance.</p>
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Weighted seconds</th><th>Metal GB</th><th>Peak RGB Δ</th><th>Repeats</th><th>Samples per shot</th></tr></thead><tbody id="stages"></tbody></table></div>
+</section>
+<section id="trials"><h2>K · Six cold exports</h2><p>One minute at native 3840 × 2160 and 24 fps. Fresh flow and shot directories for every run. Timed through final tagging. The archive took 756.42 seconds. All runs below passed full decoding, frame order, color and timestamp checks.</p>
+<div class="scroll"><table><thead><tr><th>Trial / master</th><th>Total s</th><th>GPU sum ms</th><th>Frame ms</th><th>p95 ms</th><th>p99 ms</th><th>Setup s</th><th>Finish s</th><th>RSS GB</th><th>Metal GB</th><th>Thermal</th></tr></thead><tbody id="runs"></tbody></table></div>
+<p id="summary"></p><details><summary>System memory and power before and after</summary><div id="memory"></div></details>
+<p class="muted">RSS and Metal allocations can overlap. Swap is system-wide. CPU wait overlaps GPU execution. GPU sums include overlapping command buffers and can exceed frame wall time. Candidate sums include the readback blit. Use total seconds to compare performance. Both versions use the same video encoder and sample settings.</p>
+</section>
+<section id="movie"><h2>L · Qualified configuration</h2><p>Keep H with the original samples and full 4K visibility. The final studies use the same executable and settings. Use the slowest run to calculate how much time remains before the 15-minute limit. Allow for run variation when reinvesting that time.</p><div id="player"></div><p id="motion"></p><p id="repeat"></p><p id="audit"></p>
+<p><a href="../../Phase66/Results/15/River-Valley.mp4">Original 4K archive</a><a href="control.png">Archive and fresh control</a></p></section>
+<script>
+const {rows,runs,names,quality,audit,repeat}=/*EMBED*/;
+const $=id=>document.getElementById(id),fmt=s=>Math.floor(s/60)+'m '+(s%60).toFixed(1)+'s'
+const groups=['control','candidate'].map(t=>Object.keys(runs).filter(k=>k.startsWith(t)).map(k=>runs[k].seconds).sort((a,b)=>a-b))
+const [c,f]=groups,median=a=>a.length?(a[Math.floor(a.length/2)]+a[Math.floor((a.length-1)/2)])/2:0
+const worst=Math.max(...f),done=f.length===3&&c.length===3
+$('verdict').textContent=done?(worst<600?'All three full-sample candidates finished below ten minutes.':'The three-run ten-minute target was missed.'):'Qualification in progress. Only verified exports appear below.'
+$('cards').innerHTML=[['Fresh control',c.length?fmt(median(c)):'Pending'],['Candidate median',f.length?fmt(median(f)):'Pending'],['Slowest candidate',f.length?fmt(worst):'Pending'],['15-minute headroom',f.length?fmt(900-worst):'Pending']].map(([t,v])=>'<div>'+t+'<strong>'+v+'</strong></div>').join('')
+let mode='pair'
+for(const [key,m] of Object.entries(rows)){
+ $('stage').add(new Option(key+' · '+m.title,key))
+ $('stages').insertAdjacentHTML('beforeend','<tr id="row'+key+'"><td><button data-key="'+key+'">'+key+' · '+m.title+'</button></td><td>'+m.weighted.toFixed(2)+'<i class="cost" style="width:'+m.weighted/10+'%"></i></td><td>'+(m.metal/1e9).toFixed(2)+'</td><td>'+Math.max(...m.quality.map(x=>x.max))+'</td><td>'+m.reps+'</td><td>'+m.counts+'</td></tr>')
+}
+names.forEach((n,i)=>$('shot').add(new Option(n,i)))
+$('stage').value='J';$('shot').value='5'
+function show(){
+ const k=$('stage').value,i=+$('shot').value,m=rows[k],q=m.quality[i],a='../../Phase66/Results/test15/shot-'+i+'.png',b=k+'/shot-'+i+'.png'
+ $('note').textContent=m.note
+ $('left').textContent=mode==='diff'?'Difference ×8':'Phase 6.6 · '+rows.A.ms[i].toFixed(1)+' ms replay'
+ $('right').textContent=k+' · '+m.title+' · '+m.ms[i].toFixed(1)+' ms'
+ $('image').src=mode==='wipe'?a:mode==='diff'?(q.max?k+'/diff'+i+'.png':'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><rect width="100%" height="100%"/></svg>'):k+'/'+mode+i+'.png'
+ $('overlay').src=b;$('overlay').style.display=mode==='wipe'?'block':'none'
+ $('wipe').hidden=mode!=='wipe';$('wipe').oninput()
+ $('stats').textContent='Maximum channel change '+q.max+'/255 · Mean absolute RGB error '+q.mean.toFixed(7)+' · '+q.pct.toFixed(5)+'% of pixels changed by 8 levels or more'
+ $('links').innerHTML='<a href="'+a+'">Control 4K</a><a href="'+b+'">Candidate 4K</a><a href="'+k+'/screen.json">Raw timings</a>'
+ $('passes').textContent='B · Instrumented GPU passes for this view in ms — '+Object.entries(rows.B.passes[i]).map(([n,v])=>n+' '+v).join(' / ')
+ document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',mode===x.dataset.mode))
+ Object.keys(rows).forEach(x=>$('row'+x).classList.toggle('on',x===k))
+}
+$('wipe').oninput=()=>$('overlay').style.clipPath='inset(0 0 0 '+$('wipe').value+'%)'
+$('shot').onchange=$('stage').onchange=show
+document.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{mode=x.dataset.mode;show()})
+document.querySelectorAll('[data-key]').forEach(x=>x.onclick=()=>{$('stage').value=x.dataset.key;show();location.hash='lab';$('lab').scrollIntoView()})
+show()
+for(const [key,m] of Object.entries(runs)){
+ const vals=[m.seconds,m.mean.gpu,m.mean.ms,...m.quantiles.slice(1,3),m.setup,m.finish,m.rss/1e9,m.metal/1e9]
+ $('runs').insertAdjacentHTML('beforeend','<tr><td><a href="'+key+'/Results/15/River-Valley.mp4">'+key+'</a></td>'+vals.map(x=>'<td>'+x.toFixed(2)+'</td>').join('')+'<td>'+m.thermal.join(',')+'</td></tr>')
+ const p=document.createElement('p');p.textContent=key+' · '+[m.before,m.after].map(x=>Object.values(x).join(' / ')).join(' → ');$('memory').append(p)
+}
+if(done)$('summary').textContent='Median wall time fell by '+((1-median(f)/median(c))*100).toFixed(1)+'%. Candidate range '+f[0].toFixed(2)+'–'+worst.toFixed(2)+' s. Control range '+c[0].toFixed(2)+'–'+c[2].toFixed(2)+' s.'
+if(repeat)$('repeat').textContent='Two unmodified renders averaged '+repeat.mean.toFixed(6)+' SSIM with a low of '+repeat.minimum.toFixed(6)+' at frame '+repeat.frame+'. Scores compare decoded H.264 outputs at native 4K. One means identical.'
+if(audit)$('audit').textContent='Re-rendered '+Object.keys(audit).length+' selected frames before encoding, including the worst frame per shot in every pair. Maximum absolute channel difference was '+Math.max(...Object.values(audit).map(x=>x.peak))+' out of 255.'
+if(quality.length){
+ $('player').innerHTML='<p>Fresh control on the left, finalist on the right. Each half is a 1280 × 720 preview. Use the trial links above for native 4K.</p><video controls muted loop playsinline preload="metadata" width="100%" poster="J/pair5.png" src="comparison.mp4"></video><div class="controls"><button data-speed="1">24 fps</button><button data-speed=".25">Quarter speed</button></div>'
+ document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{document.querySelector('video').playbackRate=+b.dataset.speed})
+ $('motion').textContent=quality.map(x=>x.label+' · '+x.frames+' frames · mean SSIM '+x.mean.toFixed(6)+' · lowest '+x.min.toFixed(6)+' at frame '+x.index).join(' / ')
+}
+</script></main></html>
