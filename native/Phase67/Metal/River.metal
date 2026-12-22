@@ -34,7 +34,7 @@ vertex float4 caster(uint id [[vertex_id]],device const Vertex* verts [[buffer(0
  return float4(sunProject(verts[id].p.xyz,v.light.xyz),1);
 }
 vertex Raster scene(uint index [[vertex_id]],device const Vertex* verts [[buffer(0)]],constant View& v [[buffer(1)]],device const float4* smoothN [[buffer(2)]],constant uint& bytes [[buffer(3)]],device const uint* list [[buffer(4)]],constant uint2& settings [[buffer(5)]]){
- uint id=settings.x==0?index:list[index/288]+index%288;
+ uint id=settings.x==0?index:list[index/CLUSTER_VERTICES]+index%CLUSTER_VERTICES;
  if(id>=settings.y)id=0;
  Vertex a=verts[id];
 #if STAGE >= 7
@@ -92,9 +92,12 @@ float3 sky(float3 d,float3 L){
  float u=saturate(dot(d,L));
  return mix(float3(.98,1.33,1.56),float3(.14,.44,.84),saturate(d.y*2.))+float3(1,.7,.37)*(pow(u,18.)*3.+pow(u,480.)*24.);
 }
-fragment half4 shade(Raster a [[stage_in]],constant View& v [[buffer(1)]],
- depth2d<float> shadow [[texture(0)]],array<texture2d<float>,9> tex [[texture(1)]],texture3d<half> probes [[texture(10)]]){
- if(v.eye.w<0&&a.world.y<0)discard_fragment();
+// Only dynamic waterfall sheets and mirrored geometry can discard.
+// Compile an opaque variant to permit hidden surface removal for the static scene.
+template<bool cutout>
+inline half4 shadeSurface(Raster a, constant View& v, depth2d<float> shadow,
+ array<texture2d<float>,9> tex, texture3d<half> probes) {
+ if(cutout&&v.eye.w<0&&a.world.y<0)discard_fragment();
  float3 p=a.world,N=normalize(a.normal.xyz),V=normalize(v.eye.xyz-p),L=v.light.xyz;
  if(dot(N,V)<0)N=-N;
  float t=a.normal.w,id=a.id,rough=.72,ao=1.,trans=0.;
@@ -196,7 +199,7 @@ fragment half4 shade(Raster a [[stage_in]],constant View& v [[buffer(1)]],
 #endif
 
 #if STAGE >= 9
- if(id>11.5){
+ if(cutout&&id>11.5){
    trans=0.;rough=.52;
    if(id<12.5){
      if(p.y<.0)discard_fragment();
@@ -350,6 +353,14 @@ fragment half4 shade(Raster a [[stage_in]],constant View& v [[buffer(1)]],
  if(v.params.z==4)col=z*.08;
  if(v.params.z==5)col=direct;
  return half4(half3(col),half(z));
+}
+fragment half4 shade(Raster a [[stage_in]],constant View& v [[buffer(1)]],
+ depth2d<float> shadow [[texture(0)]],array<texture2d<float>,9> tex [[texture(1)]],texture3d<half> probes [[texture(10)]]){
+ return shadeSurface<true>(a,v,shadow,tex,probes);
+}
+fragment half4 opaque(Raster a [[stage_in]],constant View& v [[buffer(1)]],
+ depth2d<float> shadow [[texture(0)]],array<texture2d<float>,9> tex [[texture(1)]],texture3d<half> probes [[texture(10)]]){
+ return shadeSurface<false>(a,v,shadow,tex,probes);
 }
 vertex float4 screen(uint id [[vertex_id]]){
  return float4(id==1?3.:-1.,id==2?3.:-1.,0,1);

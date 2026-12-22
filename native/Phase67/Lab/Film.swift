@@ -8,39 +8,72 @@ func film(_ r: Renderer, study: Bool) throws {
   let shift = Float(env["EB_SHIFT"] ?? "0")!
   let scaled = env["EB_SCALE"] == "1"
   r.mode = 6
-  guard MTLFXSpatialScalerDescriptor.supportsDevice(r.gpu) else { fail("MetalFX unavailable") }
-  let d = MTLFXSpatialScalerDescriptor()
-  d.inputWidth = 2560
-  d.inputHeight = 1440
-  d.outputWidth = 3840
-  d.outputHeight = 2160
-  d.colorTextureFormat = .bgra8Unorm
-  d.outputTextureFormat = .bgra8Unorm
-  d.colorProcessingMode = .perceptual
-  guard let fx = d.makeSpatialScaler(device: r.gpu) else { fail("MetalFX initialization failed") }
-  let hd = Surface(r.gpu, 2560, 1440)
   let large = Surface(r.gpu, 3840, 2160)
-  let format = MTLTextureDescriptor.texture2DDescriptor(
-    pixelFormat: .bgra8Unorm, width: 3840, height: 2160, mipmapped: false)
-  format.storageMode = .private
-  format.usage = fx.outputTextureUsage.union([.shaderRead, .shaderWrite])
-  let out = r.gpu.makeTexture(descriptor: format)!
-  fx.colorTexture = hd.output
-  fx.outputTexture = out
+  var hd: Surface?
+  var fx: MTLFXSpatialScaler?
+  var out: MTLTexture?
+  if scaled || optimization < 2 {
+    guard MTLFXSpatialScalerDescriptor.supportsDevice(r.gpu) else { fail("MetalFX unavailable") }
+    let d = MTLFXSpatialScalerDescriptor()
+    d.inputWidth = 2560
+    d.inputHeight = 1440
+    d.outputWidth = 3840
+    d.outputHeight = 2160
+    d.colorTextureFormat = .bgra8Unorm
+    d.outputTextureFormat = .bgra8Unorm
+    d.colorProcessingMode = .perceptual
+    guard let scaler = d.makeSpatialScaler(device: r.gpu) else { fail("MetalFX initialization failed") }
+    hd = Surface(r.gpu, 2560, 1440)
+    let format = MTLTextureDescriptor.texture2DDescriptor(
+      pixelFormat: .bgra8Unorm, width: 3840, height: 2160, mipmapped: false)
+    format.storageMode = .private
+    format.usage = scaler.outputTextureUsage.union([.shaderRead, .shaderWrite])
+    out = r.gpu.makeTexture(descriptor: format)!
+    scaler.colorTexture = hd!.output
+    scaler.outputTexture = out
+    fx = scaler
+  }
+  r.linearReadback = optimization >= 4 && !scaled && !study
   func frame(_ i: Int, _ j: Int, _ spatial: Bool, _ spp: Int) throws -> Double {
     var c = expedition(i, j)
     c.origin!.x += shift
-    var gpu = try r.render(spatial ? hd : large, c, samples: spp)
+    var gpu = try r.render(spatial ? hd! : large, c, samples: spp)
     if spatial {
       let cmd = r.queue.makeCommandBuffer()!
-      fx.encode(commandBuffer: cmd)
+      fx!.encode(commandBuffer: cmd)
       let copy = cmd.makeBlitCommandEncoder()!
-      copy.copy(from: out, to: large.output)
+      copy.copy(from: out!, to: large.output)
       copy.endEncoding()
       try r.submit(cmd, "scale")
       gpu += r.times["scale"]!
     }
     return gpu
+  }
+  if study && env["EB_SCREEN"] == "1" {
+    try r.prepare()
+    let counts = env["EB_COUNTS"]!.split(separator:",").map { Int($0)! }
+    var records = [[String:Any]]()
+    let points = [146,96,96,96,96,96,84,60,155]
+    r.linearReadback = optimization >= 4
+    for rep in 0..<Int(env["EB_REPS"] ?? "3")! {
+      for id in points.indices {
+        let shotID = id == 8 ? 5 : id
+        r.trace = optimization == 1
+        let t = uptimeSeconds()
+        let gpu = try frame(shotID, points[id],false,counts[shotID])
+        let a = uptimeSeconds()
+        if !r.linearReadback { _ = large.pixels() }
+        let end = uptimeSeconds()
+        records.append(["point":id,"rep":rep,"gpu":gpu,"passes":r.times,
+                        "wall":(end-t)*1000,"read":(end-a)*1000,
+                        "metal":r.gpu.currentAllocatedSize,"spp":counts[shotID]])
+        if rep == 0 { try large.save(path("shot-"+String(id)+".png")) }
+      }
+      try writeJSON(records,"screen.json")
+      print("screen",optimization,rep,uptimeSeconds()-start)
+      fflush(stdout)
+    }
+    return
   }
   if study {
     var records = [[String:Any]]()
@@ -88,7 +121,9 @@ func film(_ r: Renderer, study: Bool) throws {
       let t = uptimeSeconds()
       let gpu = try frame(shot, j, scaled, samples)
       let a = uptimeSeconds()
-      let data = large.pixels()
+      let data = r.linearReadback
+        ? Data(bytesNoCopy: large.readback.contents(),count: large.w*large.h*4,deallocator: .none)
+        : large.pixels()
       let b = uptimeSeconds()
       try input.fileHandleForWriting.write(contentsOf: data)
       let end = uptimeSeconds()

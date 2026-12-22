@@ -9,7 +9,7 @@ final class Visibility {
   let blockers: Int
   init(_ r: Renderer) throws {
     let device = r.gpu
-    let n = (r.count + 287) / 288
+    let n = (r.count + clusterVertices - 1) / clusterVertices
     mask = device.makeBuffer(length: n * 4, options: .storageModePrivate)!
     blocks = device.makeBuffer(length: ((n + 255) / 256) * 4, options: .storageModePrivate)!
     clusters = n
@@ -82,7 +82,7 @@ final class Visibility {
   func report(_ i: Int = 0) -> [String: Int] {
     let values = args[i].contents().assumingMemoryBound(to: UInt32.self)
     return [
-      "total": clusters, "submitted": Int(values[0]) / 288, "frustum": Int(values[4]),
+      "total": clusters, "submitted": Int(values[0]) / clusterVertices, "frustum": Int(values[4]),
       "depth": Int(values[5]),
     ]
   }

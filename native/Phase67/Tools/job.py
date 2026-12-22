@@ -31,6 +31,7 @@ def run(name,cache):
     budgets=load(root/'Tools/budgets.json')
     tier=1
     conf={'EB_SCENE':'12','EB_CULL':'1','EB_WEATHER':'0','EB_SCALE':'0','EB_PATHS':'1','EB_TIER':str(tier)}
+    conf["EB_OPT"]=os.environ.get("EB_OPT","0")
     sources={p.name:sha(p) for p in [exe,build/'water',Path(__file__),*sorted(resources.glob('*'))] if p.is_file() and p.name!='flow.bin'}
     assert sources['grass_path_2.raw']==sha(build/'grass_path_2.raw')
     key=[sources['water'],sources['grass_path_2.raw']]

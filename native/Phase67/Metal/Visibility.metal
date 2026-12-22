@@ -1,6 +1,6 @@
-// Each work item covers 96 triangles in the immutable source mesh.
+// Each work item covers a fixed group of triangles in the immutable source mesh.
 // Keep original vertex IDs so one set of textures, normals and ray data suffices.
-constant uint chunkSize=288;
+constant uint chunkSize=CLUSTER_VERTICES;
 struct Bounds {float4 sphere;};
 kernel void boundMesh(device const Vertex* vertices [[buffer(0)]],
  device Bounds* boxes [[buffer(1)]],constant uint& count [[buffer(2)]],

@@ -26,6 +26,10 @@ private let valleySun: V = {
   _ frame: Int32, _ stage: Int32, _ route: Int32, _ count: UnsafeMutablePointer<Int32>
 ) -> UnsafeRawPointer?
 let qualityTier = min(3,max(1,Int(ProcessInfo.processInfo.environment["EB_TIER"] ?? "2") ?? 2))
+// Cumulative experiments, 0 retains the original render path.
+let optimization = Int(ProcessInfo.processInfo.environment["EB_OPT"] ?? "0")!
+let clusterVertices = optimization >= 5 ? 96 : 288
+
 struct Camera {
   var route: Int = 0
   var angle: Float = 0
@@ -100,6 +104,8 @@ final class Surface {
     sum = texture(d, w, h, .rgba16Float)
     output = texture(d, w, h, .bgra8Unorm, cpu: true)
   }
+  // The writer consumes the shared linear buffer synchronously before reuse.
+  lazy var readback: MTLBuffer = output.device.makeBuffer(length: w*h*4, options: .storageModeShared)!
   func pixels() -> Data {
     var result = Data(count: w * h * 4)
     result.withUnsafeMutableBytes { ptr in
@@ -138,6 +144,7 @@ final class Renderer {
   var visibilityMode = 0
   var visibility: Visibility?
   var trace = false
+  var linearReadback = false
   var usePaths = ProcessInfo.processInfo.environment["EB_PATHS"] != "0"
   var waitMS = 0.0
   var mode = 1
@@ -201,7 +208,7 @@ final class Renderer {
     let extra = try String(
       contentsOf: resourceRoot.appendingPathComponent("Visibility.metal"), encoding: .utf8)
     let lib = try gpu.makeLibrary(
-      source: "#define TIER \(qualityTier)\n#define STAGE \(profile)\n#define WEATHER \(weather)\n" + source + "\n" + secondary
+      source: "#define CLUSTER_VERTICES \(clusterVertices)\n#define TIER \(qualityTier)\n#define STAGE \(profile)\n#define WEATHER \(weather)\n" + source + "\n" + secondary
         + "\n" + extra, options: nil)
     var kernels = [String: MTLComputePipelineState]()
     for name in [
@@ -219,12 +226,12 @@ final class Renderer {
     }
     var next = [String: MTLRenderPipelineState]()
     for (name, vs) in [
-      ("cover", "cover"), ("caster", "caster"), ("shade", "scene"), ("resolve", "screen"),
+      ("cover", "cover"), ("caster", "caster"), ("shade", "scene"), ("opaque", "scene"), ("resolve", "screen"),
       ("finish", "screen"),
     ] {
       let d = MTLRenderPipelineDescriptor()
       d.vertexFunction = lib.makeFunction(name: vs)
-      if name == "cover" || name == "caster" || name == "shade" {
+      if name == "cover" || name == "caster" || name == "shade" || name == "opaque" {
         d.depthAttachmentPixelFormat = .depth32Float
       }
       if name != "caster" && name != "cover" {
@@ -247,6 +254,9 @@ final class Renderer {
   }
   func submit(_ cmd: MTLCommandBuffer, _ label: String) throws {
     cmd.commit()
+    try collect(cmd, label)
+  }
+  private func collect(_ cmd: MTLCommandBuffer, _ label: String) throws {
     let beginWait = uptimeSeconds()
     cmd.waitUntilCompleted()
     waitMS += (uptimeSeconds() - beginWait) * 1000
@@ -285,7 +295,7 @@ final class Renderer {
     e.setRenderPipelineState(pipelines[name]!)
     if depth != nil {
       e.setDepthStencilState(zTest)
-      if name == "shade" {
+      if name == "shade" || name == "opaque" {
         var size = UInt32(normals.length)
         e.setVertexBytes(&size, length: 4, index: 3)
         e.setVertexBuffer(normals, offset: 0, index: 2)
@@ -303,6 +313,7 @@ final class Renderer {
     if camera.route == 17 || wasGolden { try bake(camera) }
     wasGolden = camera.route == 17
     var cmd = queue.makeCommandBuffer()!
+    var pending = [MTLCommandBuffer]()
     func next(_ label: String) throws {
       if trace {
         try submit(cmd, label)
@@ -312,8 +323,18 @@ final class Renderer {
     var route = UInt32(camera.route)
     let tick = max(0, min(1439, Int((camera.time * 24).rounded())))
     var living: Int32 = 0
+    var submerged = false
     if profile >= 8 {
       cache.withUnsafeBytes { data in
+        // For this pinhole shot, a bilinear sample faded toward zero cannot
+        // be below both zero and the minimum height of every flow texel.
+        // Only then can we prove the mirror is unreachable by all samples.
+        if optimization >= 7, camera.route == 15, camera.aperture == 0,
+           let eye = camera.origin, eye.y < -0.001 {
+          let field = data.bindMemory(to: F.self)
+          let offset = tick * 192 * 256
+          submerged = field[offset..<(offset + 192 * 256)].allSatisfy { $0.x > eye.y + 0.001 }
+        }
         water.replace(
           region: MTLRegionMake2D(0, 0, 192, 256), mipmapLevel: 0,
           withBytes: data.baseAddress!.advanced(by: tick * 192 * 256 * 16), bytesPerRow: 192 * 16)
@@ -325,6 +346,7 @@ final class Renderer {
     }
     var u = [F]()
     if visibilityMode > 0 { visibility!.run(self, cmd, camera, Float(target.w) / Float(target.h)) }
+    try next("visibility")
     var paths: UInt32 = usePaths && camera.pass == 0 && mode == 6 ? 1 : 0
     if paths != 0 { indirect(cmd,camera,target); try next("indirect") }
     for i in 0..<samples {
@@ -337,7 +359,7 @@ final class Renderer {
           (2 * fmod(j * 0.618034, 1) - 1) / Float(target.h))
       for reflected in [true, false] {
         // Reuse the planar pass only within this frame. Refresh it twice on water shots.
-        if reflected && (camera.pass != 0 || (i != 0 && !((route == 14 || route == 15) && i == samples/2))) { continue }
+        if reflected && (submerged || camera.pass != 0 || (i != 0 && !((route == 14 || route == 15) && i == samples/2))) { continue }
         u = camera.uniforms(
           Float(target.w) / Float(target.h), jitter, 1 / Float(samples), mirror: reflected)
         u[4].w = Float(mode)
@@ -352,7 +374,8 @@ final class Renderer {
           u[5].x += x * u[2].w / camera.focus
           u[5].y += y * u[3].w / camera.focus
         }
-        let e = start(cmd, "shade", reflected ? target.reflection : target.color, target.depth, u)
+        let opaque = optimization >= 6 && !reflected && profile == 12
+        let e = start(cmd, opaque ? "opaque" : "shade", reflected ? target.reflection : target.color, target.depth, u)
         e.setFragmentTexture(transport!.grid, index: 10)
         e.setFragmentTexture(shadow, index: 0)
         e.setFragmentTextures(maps, range: 1..<10)
@@ -367,6 +390,7 @@ final class Renderer {
           e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: count)
         }
         if living > 0 {
+          if opaque { e.setRenderPipelineState(pipelines["shade"]!) }
           settings = SIMD2(0, UInt32(living))
           e.setVertexBuffer(dynamic, offset: 0, index: 0)
           e.setVertexBytes(&settings, length: 8, index: 5)
@@ -386,7 +410,14 @@ final class Renderer {
       try next("water")
       // Bound the geometry workload in each submission on M1 Pro.
       if !trace && (i + 1) % 4 == 0 && i + 1 < samples {
-        try submit(cmd, "frame")
+        if optimization >= 3 {
+          // Same ordered queue and encoder boundaries. Limit outstanding submissions to two.
+          cmd.commit()
+          pending.append(cmd)
+          if pending.count == 2 { try collect(pending.removeFirst(), "frame") }
+        } else {
+          try submit(cmd, "frame")
+        }
         cmd = queue.makeCommandBuffer()!
       }
     }
@@ -394,7 +425,19 @@ final class Renderer {
     finish.setFragmentTexture(target.sum, index: 0)
     finish.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
     finish.endEncoding()
-    try submit(cmd, trace ? "grade" : "frame")
+    if linearReadback {
+      try next("grade")
+      let blit = cmd.makeBlitCommandEncoder()!
+      blit.copy(from: target.output, sourceSlice: 0, sourceLevel: 0,
+                sourceOrigin: MTLOrigin(x: 0,y: 0,z: 0),
+                sourceSize: MTLSize(width: target.w, height: target.h, depth: 1),
+                to: target.readback, destinationOffset: 0, destinationBytesPerRow: target.w*4,
+                destinationBytesPerImage: target.w*target.h*4)
+      blit.endEncoding()
+    }
+    cmd.commit()
+    for part in pending { try collect(part,"frame") }
+    try collect(cmd, trace ? (linearReadback ? "readback" : "grade") : "frame")
     return times.values.reduce(0, +)
   }
 }
