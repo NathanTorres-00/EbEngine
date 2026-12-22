@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Valley · Frame graph study</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1440px;padding:3vw;background:#101714;color:#eff2e9;font:16px/1.5 -apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #41534b;padding-bottom:14px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1,h2{font:normal clamp(28px,4vw,62px)/1.12 Georgia,serif;margin:.6em 0 .25em}
+h2{font-size:32px;margin-top:1.35em}p,small,summary{color:#b3c4bc}a,header,b{color:#b7ebc1}a{ text-underline-offset:4px }
+button{background:#202e28;border:1px solid #41534b;padding:9px 14px;border-radius:5px;font:inherit;color:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#c3f0c7;color:#112d23}
+nav{justify-content:start;margin:12px 0;font-size:14px}
+#image{width:100%;display:block;object-fit:contain;max-height:65vh}
+figure{margin:16px 0;background:#080e0b;border-radius:8px;overflow:hidden}figcaption{display:flex;text-align:center;color:#cde1d2;background:#24342c;padding:8px;font-size:13px;letter-spacing:1px}figcaption>*{flex:1}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}
+td,th{padding:10px;border-bottom:1px solid #30443b}th{color:#98aea2;font-weight:500}td:first-child,th:first-child{text-align:left}
+section{overflow:auto}tr.active{background:#20392b}video{width:100%}summary{cursor:pointer;padding:12px 0}
+.life{display:grid;grid-template-columns:110px auto;align-items:center;font:13px/1.7 ui-monospace,monospace}.life i{background:#87c19f;height:7px;border-radius:4px}
+#status{color:#ffce96}#compare{position:relative}#compare img{width:100%;display:block}#overlay{position:absolute;inset:0}input{width:100%;accent-color:#a7e2af} [hidden]{display:none!important}
+</style>
+<header><span>Ebenezer &nbsp; / &nbsp; 6.7.1</span><span>Apple M1 Pro &nbsp; · &nbsp; 3840 × 2160 &nbsp; · &nbsp; 24 fps</span></header>
+<h1>River Valley <span style="color:#89b699">/</span> Frame graph</h1>
+<div class="row"><span id="status"></span><a href="#film">Full exports ↓</a></div>
+<nav id="stage"></nav><nav id="shot"></nav>
+<figure><figcaption id="caption"></figcaption><img id="image" alt="Matched renders">
+<div id="compare" hidden><img id="right" alt="Graph"><img id="overlay" alt="Control"></div>
+<input hidden id="slider" aria-label="Reveal control" type="range" value="50"></figure>
+<div class="row"><nav id="mode"></nav><div id="links"></div></div>
+<div id="delta"></div><details id="clips"><summary>Play this milestone · 24 matched waterfall frames</summary><p>6.7.0 left · selected stage right · 43.5 to 44.5 seconds</p><video muted loop controls preload="none" id="short"></video></details>
+<h2>Architecture milestones</h2>
+<section id="stats"></section>
+<p>Still timings use five repetitions per view. The weighted estimate uses the first eight medians over 1,440 frames and excludes setup and encoding. Trout is an extra underwater test. Each clip measures 24 waterfall frames, including the first frame. Clip wall time includes startup and encoder drain. Writer overlap and preparing animation ahead only apply to video. The final stage adds a second 33.55 MB animation buffer.</p>
+<details open><summary>Selected frame · pass timings and resource lifetimes</summary><div id="trace"></div><div id="life"></div><p>Bars span the first and last scheduled use of each logical resource. Depth is discarded after each geometry pass in the memoryless stages. The separate diagnostic trace forces waits and uses three repetitions. Its GPU times are illustrative.</p><div id="plan"></div></details>
+<h2 id="film">One minute of motion</h2>
+<div id="movie"></div><section id="runs"></section>
+<p>Control is 6.7.0. Graph uses stage 4. Pipeline uses stage 5. The three pipeline runs followed all control and graph pairs. Each fresh export includes flow preparation, rendering, hardware encoding, joining and tagging. Independent decoding follows the timer. The first control overlapped some build work. Swap and free memory are system-wide. Metal allocation and process RSS overlap and should be read separately.</p>
+<section id="cuts"></section><div id="audit"></div>
+<p><a href="review-data.json">Measured data and pass schedules</a></p>
+<script>
+const D=__REPORT__, S=D.stages, T=D.trials, el=id=>document.getElementById(id)
+let key='Queue',i=5,mode='Pair'
+const keys=['Graph','Depth','Writer','Queue','Pipeline'], names=['1 · Frame graph','2 · Tile depth','3 · Async writer','4 · Short batches','5 · Prepare ahead']
+const fmt=n=>n.toFixed(1),mb=n=>fmt(n/1e6),duration=n=>Math.floor(n/60)+'m '+fmt(n%60)+'s'
+function table(h,rows){return '<table><thead><tr>'+h.map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===key?'active':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function nav(id,labels,current,click){
+ el(id).replaceChildren(...labels.map((label,n)=>{let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',n===current);b.onclick=()=>{click(n);render()};return b}))
+}
+function wipe(){el('overlay').style.clipPath='inset(0 '+(100-el('slider').value)+'% 0 0)'}
+el('slider').oninput=wipe
+el('clips').ontoggle=()=>{if(!el('clips').open)el('short').pause()}
+function render(){
+ let q=S[key].quality[i],modes=['Pair','Native crop','Wipe','Difference ×8']
+ nav('stage',names,keys.indexOf(key),n=>key=keys[n]);nav('shot',D.labels,i,n=>i=n);nav('mode',modes,modes.indexOf(mode),n=>mode=modes[n])
+ let clip=key+'/clip/compare.mp4'
+ if(el('short').getAttribute('src')!==clip)el('short').src=clip
+ let a='Base/shot-'+i+'.png',b=key+'/shot-'+i+'.png',diff=mode===modes[3],wipeOn=mode==='Wipe'
+ el('caption').innerHTML=diff?'<span>'+(q.max?'Peak channel error ×8 · reduced preview':'Exact RGB match')+'</span>':'<span>6.7.0 · Control</span><span>6.7.1 · '+key+'</span>'
+ el('image').hidden=wipeOn||diff&&!q.max
+ if(!el('image').hidden)el('image').src=key+'/'+(diff?'diff':mode==='Pair'?'pair':'crop')+i+'.png'
+ el('compare').hidden=el('slider').hidden=!wipeOn
+ if(wipeOn){el('overlay').src=a;el('right').src=b;wipe()}
+ el('links').innerHTML='<a href="'+a+'">Control 4K</a> &nbsp; <a href="'+b+'">Stage 4K</a>'
+ el('delta').innerHTML='<b>'+D.labels[i]+'</b> &nbsp; · &nbsp; Max RGB difference '+q.max+'/255 &nbsp; · &nbsp; Mean absolute difference '+q.mean.toFixed(7)+' levels &nbsp; · &nbsp; Crop '+q.roi.toFixed(7)
+ el('stats').innerHTML=table(['Stage','View ms','Weighted s','Surfaces MB','Writer MB','Peak pending','Clip ms/frame','Clip wall s','Max Δ / 255'],['Base',...keys].map(k=>{
+ let s=S[k],c=s.clip;return [k,fmt(s.ms[i]),fmt(s.seconds),c?mb(s.surface):'—',c?mb(c.writer):'—',s.maxPending||'—',c?fmt(c.framesMS):'—',c?'<a href="'+k+'/clip/take.mp4">'+c.elapsed.toFixed(2)+'</a>':'—',c?Math.max(...s.quality.map(q=>q.max)):'—']}))
+ let p=D.plans[key][i],n=p.steps.length
+ el('trace').innerHTML='<p>'+n+' steps &nbsp; · &nbsp; '+Object.entries(S.Trace.passes[i]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+fmt(v)+' ms').join(' · ')+'</p>'
+ el('life').innerHTML=Object.entries(p.lifetime).map(([k,[l,r]])=>'<div class="life"><span>'+k+'</span><div><i style="display:block;margin-left:'+l*100/n+'%;width:'+(r-l+1)*100/n+'%" title="'+l+'–'+r+'"></i></div></div>').join('')
+ el('plan').innerHTML='<details><summary>Inspect scheduled dependencies</summary><section>'+table(['Step','Sample','Reads','Writes','After'],p.steps.map((s,j)=>[j+' · '+s.pass,s.sample,s.reads.join(', '),s.writes.join(', '),s.after.join(', ')]))+'</section></details>'
+}
+render()
+const trials=Object.keys(T),g=trials.filter(k=>k.startsWith('graph')).map(k=>T[k].seconds)
+el('status').textContent=g.length+' / 3 stage 4 exports verified'+(g.length?' · '+g.filter(n=>n<600).length+' under 10 minutes · Slowest '+duration(Math.max(...g)):'')
+if(D.preview)el('movie').innerHTML='<p>Control 1 on the left · Graph 1 on the right · 1280 × 720 per side</p><video controls preload="metadata" src="comparison.mp4"></video>'
+el('runs').innerHTML=table(['4K master','Total','Margin to 600 s','Mean ms','P95 ms','Swap Δ MB','Free %','RSS GB','Metal GB','Thermal state'],trials.map(k=>{let t=T[k];return ['<a href="'+k+'/Results/15/River-Valley.mp4">'+k+'</a>',duration(t.seconds),fmt(600-t.seconds),fmt(t.mean.ms),fmt(t.quantiles[1]),fmt(t.system[1].swapMB-t.system[0].swapMB),t.system.map(s=>s.freePercent).join(' → '),(t.rss/1e9).toFixed(3),(t.metal/1e9).toFixed(3),t.thermal.join(', ')]}))
+el('cuts').innerHTML=table(['Shot · seconds',...trials,'Lowest SSIM'],D.labels.slice(0,8).map((name,j)=>[name,...trials.map(k=>fmt(T[k].shots[j].seconds)),D.motion?Math.min(...D.motion.map(m=>m.shots[j].low)).toFixed(6):'—']))
+if(D.motion)el('audit').innerHTML=D.motion.map(m=>'<p>'+m.label+' · Decoded SSIM '+m.mean.toFixed(6)+' mean · minimum '+m.min+' at frame '+m.index+' (zero-based)</p>').join('')
+if(D.audit)el('audit').innerHTML+='<p>Pre-encode replay · '+Object.keys(D.audit).length+' unique frames across cut boundaries and lowest SSIM frames · Peak channel difference '+Math.max(...Object.values(D.audit).map(x=>x.peak))+'/255</p>'
+if(D.controlPeak779!==undefined)el('audit').innerHTML+='<p>Frame 779 exceeded the one-level test on 191 of 24,883,200 RGB channels. Repeated 6.7.0 controls also differed by up to '+D.controlPeak779+'/255. <a href="repeat.json">Inspect all repeat pairs</a></p>'
+if(D.recovery)el('audit').innerHTML+='<p>Recovery passed · Stopped after 24 frames of sunset. Seven shots reused, one rebuilt. All 1,440 frames decoded. Resume took '+fmt(D.recovery.elapsed)+' s.</p>'
+</script></html>

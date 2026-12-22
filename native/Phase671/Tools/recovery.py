@@ -4,7 +4,13 @@ import signal
 path=results/'recovery'
 source=results/'graph1'
 path.mkdir()
-(path/'build').symlink_to(os.path.relpath(build,path))
+# Use the measured stage-four executable even if a later experiment rebuilt the lab.
+target=path/'build'
+target.mkdir()
+chosen=app.parent if sha(exe)==load(source/'Results/15/run.json')['sources']['eblab'] else build/'Queue.app'
+assert sha(chosen/'Contents/MacOS/eblab')==load(source/'Results/15/run.json')['sources']['eblab']
+for item in [chosen,build/'grass_path_2.raw',build/'water']:
+    (target/(app.parent.name if item==chosen else item.name)).symlink_to(os.path.relpath(item,target))
 shutil.copytree(source/'Tools',path/'Tools')
 folder=path/'Results/15'
 folder.mkdir(parents=True)

@@ -25,10 +25,12 @@ def preview(src,dst):
     save(results/'preview.json',s)
 if __name__=='__main__':
     checks=[]
-    for i in range(1,4):
-        src,dst=film('control'+str(i)),film('graph'+str(i))
+    for kind in ['graph','pipeline']:
+      for number in range(1,4):
+        i=kind+str(number)
+        src,dst=film('control'+str(number)),film(i)
         report=analyze(i,src,dst)
         print(report,flush=True)
         checks.append(report)
-        if i==1:preview(src,dst)
+        if i=='graph1':preview(src,dst)
         save(results/'motion.json',checks)

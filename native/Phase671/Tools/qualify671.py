@@ -7,7 +7,7 @@ def verify(name):
     master=folder/'15'
     record=load(master/'run.json')
     settings=record['settings']
-    isGraph=name.startswith('graph')
+    isGraph=not name.startswith('control')
     assert settings['EB_OPT']=='7' and settings['EB_PATHS']=='1' and settings['EB_SCALE']=='0'
     assert len(record['shots'])==8 and not record['reusedFlow'] and not any(s['reuse'] for s in record['shots'])
     assert record['sources']['eblab']==sha(exe if isGraph else control)
@@ -20,6 +20,8 @@ def verify(name):
         assert not d['scaled'] and d['shift']==0 and d['spp']==baseline[i]
         if isGraph:
             assert d['architecture']==int(settings['EB_GRAPH'])
+            if d['architecture']==5:
+                assert d['preparedHits']==n-1
             assert d['outputSlots']==(2 if d['architecture']>=3 else 1)
             for f in d['frames']:
                 assert f['peakPending']<=d['limit'] and f['planBuilds']<=2
@@ -42,7 +44,7 @@ def archiveFlow(name):
     link.replace(file)
 
 def trial(name,level):
-    assert name.startswith(('graph','control')) and name.isalnum()
+    assert name.startswith(('graph','control','pipeline')) and name.isalnum()
     path=results/name
     path.mkdir()
     origin=previous if name.startswith('control') else root
@@ -56,4 +58,4 @@ def trial(name,level):
 
 if __name__=='__main__':
     for name in sys.argv[1:]:
-        trial(name,int(os.getenv('EB_GRAPH','3')))
+        trial(name,int(os.getenv('EB_GRAPH','4')))

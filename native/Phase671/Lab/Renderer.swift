@@ -28,7 +28,7 @@ private let valleySun: V = {
 let qualityTier = min(3,max(1,Int(ProcessInfo.processInfo.environment["EB_TIER"] ?? "2") ?? 2))
 // Cumulative experiments, 0 retains the original render path.
 let optimization = Int(ProcessInfo.processInfo.environment["EB_OPT"] ?? "7")!
-let architecture = min(4,max(1,Int(ProcessInfo.processInfo.environment["EB_GRAPH"] ?? "3") ?? 3))
+let architecture = min(5,max(1,Int(ProcessInfo.processInfo.environment["EB_GRAPH"] ?? "3") ?? 3))
 let clusterVertices = optimization >= 5 ? 96 : 288
 
 struct Camera {
@@ -148,7 +148,30 @@ final class Surface {
 final class Renderer {
   let water: MTLTexture
   let cache: Data
-  let dynamic: MTLBuffer
+  private var dynamic: MTLBuffer
+  private var spare: MTLBuffer?
+  private var prepared: (tick:Int,route:UInt32,count:Int32)?
+  private(set) var preparedHits = 0
+  var nextCamera: Camera?
+
+  // life() has process-global scratch storage. Only the serial producer calls it.
+  // Copy immediately, into a buffer whose previous GPU reads retired last frame.
+  private func animated(_ tick:Int,_ route:UInt32,into buffer:MTLBuffer) -> Int32 {
+    var n:Int32 = 0
+    if let ptr = life(Int32(tick),Int32(profile),Int32(route),&n), n > 0 {
+      precondition(Int(n)*32 <= buffer.length)
+      memcpy(buffer.contents(),ptr,Int(n)*32)
+    }
+    return n
+  }
+  private func prepareNext() {
+    guard architecture >= 5, profile >= 8, let camera = nextCamera else { return }
+    let tick = FilmFrame(time:camera.time).index, route = UInt32(camera.route)
+    if spare == nil { spare = gpu.makeBuffer(length:dynamic.length,options:.storageModeShared) }
+    guard let target = spare else { return }
+    prepared = (tick,route,animated(tick,route,into:target))
+  }
+  var animationBytes: Int { dynamic.allocatedSize + (spare?.allocatedSize ?? 0) }
   let normals: MTLBuffer
   let gpu: MTLDevice, queue: MTLCommandQueue
   let shadow: MTLTexture, mesh: MTLBuffer, count: Int, zTest: MTLDepthStencilState
@@ -330,7 +353,7 @@ final class Renderer {
   private(set) var peakPending = 0
   private(set) var gpuSpanMS = 0.0
   private(set) var lastPlan: FrameGraph?
-  let policy = QueuePolicy(batch:architecture == 4 ? 2 : 4,limit:architecture == 4 ? 3 : 2)
+  let policy = QueuePolicy(batch:architecture >= 4 ? 2 : 4,limit:architecture >= 4 ? 3 : 2)
 
   func render(_ target: Surface, _ camera: Camera, samples: Int = 1) throws -> Double {
     try prepare()
@@ -367,10 +390,15 @@ final class Renderer {
           region: MTLRegionMake2D(0, 0, 192, 256), mipmapLevel: 0,
           withBytes: data.baseAddress!.advanced(by: tick * 192 * 256 * 16), bytesPerRow: 192 * 16)
       }
-      if let ptr = life(Int32(tick), Int32(profile), Int32(route), &living), living > 0 {
-        precondition(Int(living) * 32 <= dynamic.length)
-        memcpy(dynamic.contents(), ptr, Int(living) * 32)
+      if let cached = prepared, cached.tick == tick, cached.route == route, let ready = spare {
+        spare = dynamic
+        dynamic = ready
+        living = cached.count
+        preparedHits += 1
+      } else {
+        living = animated(tick,route,into:dynamic)
       }
+      prepared = nil
     }
     var u = [F]()
     var paths: UInt32 = usePaths && camera.pass == 0 && mode == 6 ? 1 : 0
@@ -471,6 +499,7 @@ final class Renderer {
         cmd.commit()
         submissions += 1
         pending.append(cmd)
+        if last { prepareNext() }
         peakPending = max(peakPending,pending.count)
         if trace || pending.count >= policy.limit {
           try retire(pending.removeFirst(),label)

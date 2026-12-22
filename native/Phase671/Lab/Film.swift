@@ -142,6 +142,7 @@ func film(_ r: Renderer, study: Bool) throws {
       let t = uptimeSeconds()
       large.leasedOutput = sink?.acquire(j)
       let lease = uptimeSeconds()
+      r.nextCamera = architecture >= 5 && j+1 < count ? expedition(shot,j+first+1) : nil
       let gpu = try frame(shot, j+first, scaled, samples)
       let a = uptimeSeconds()
       let b: Double
@@ -191,6 +192,7 @@ func film(_ r: Renderer, study: Bool) throws {
   try writeJSON(
     [
       "frames": frames, "ready": ready - start,
+      "preparedHits":r.preparedHits,"animationBytes":r.animationBytes,
       "architecture":architecture,"surfaceBytes":large.frameBytes,
       "outputSlots":sink == nil ? 1 : 2,"writerBytes":sink?.allocatedBytes ?? (r.linearReadback ? large.readback.allocatedSize : 0),
       "memoryless":large.depth.storageMode == .memoryless, "batch":r.policy.batch,"limit":r.policy.limit, "close": uptimeSeconds() - drain,
