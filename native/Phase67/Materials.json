@@ -1,0 +1,5 @@
+[
+  {"slot":0,"name":"grass_path_2","role":"alluvial soil","displacement":true},
+  {"slot":1,"name":"rock_01","role":"wet stone and cliff","displacement":true},
+  {"slot":2,"name":"bark_willow_02","role":"wood","displacement":false}
+]
