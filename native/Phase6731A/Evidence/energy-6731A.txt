@@ -1,0 +1,21 @@
+material               direct max ± 3se   at rough,mu   chan  over 1%   ambient max  swap  verdict
+control: Lambert 0.5   0.5024 ± 0.0035    0.38, 0.16     R      0/672   -             0.0000  PASS
+control: sheet 0.5     0.5018 ± 0.0022    0.52, 0.74     R      0/672   -             0.0000  PASS
+control: +5% defect    1.0569 ± 0.0028    0.10, 0.09     R    273/672   -             0.0000  FAIL
+dielectric             1.0063 ± 0.0027    0.10, 0.09     R      0/672   1.000 ok      0.0000  PASS
+low index f0 0.02      1.0067 ± 0.0027    0.10, 0.09     R      0/672   1.000 ok      0.0000  PASS
+metal                  1.0019 ± 0.0051    0.17, 0.55     R      0/672   0.945 ok      0.0000  PASS
+wet                    0.9209 ± 0.0044    0.79, 0.09     R      0/672   1.000 ok      0.0000  PASS
+half wet               0.9512 ± 0.0048    0.72, 0.87     R      0/672   1.000 ok      0.0000  PASS
+fuzz                   0.9778 ± 0.0039    0.10, 0.03     R      0/672   1.000 ok      0.0000  PASS
+fuzz and wet           0.9086 ± 0.0044    0.86, 0.09     R      0/672   1.000 ok      0.0000  PASS
+thin sheet             1.0060 ± 0.0015    0.10, 0.09     R      0/672   1.000 ok      0.0000  PASS
+thin sheet, fuzz       0.9441 ± 0.0042    0.79, 0.03     R      0/672   1.000 ok      0.0000  PASS
+film 215 nm            0.9528 ± 0.0038    0.38, 1.00     B      0/672   0.950 ok      0.0000  PASS
+film 315 nm            0.9722 ± 0.0036    0.10, 0.09     G      0/672   0.963 ok      0.0000  PASS
+film: petal            0.9406 ± 0.0040    0.58, 0.68     B      0/672   1.000 ok      0.0000  PASS
+film: lupine leaf      0.5042 ± 0.0025    0.47, 0.03     G      0/672   0.486 ok      0.0000  PASS
+film: trout belly      1.0020 ± 0.0039    0.34, 1.00     G      0/672   0.959 ok      0.0000  PASS
+film: waterfall        0.9685 ± 0.0031    0.30, 0.29     B      0/672   1.000 ok      0.0000  PASS
+film: spray            0.9820 ± 0.0030    0.70, 1.00     B      0/672   1.000 ok      0.0000  PASS
+Harness controls behave: Lambert within 0.0028 of 0.5, injected defect caught.

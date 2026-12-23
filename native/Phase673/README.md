@@ -31,8 +31,10 @@ Vegetation shape, the AgX display transform, exposure and haze go beyond a pure 
 
 | Shot | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 6.7.2 | 46.1 | 41.5 | 35.4 | 43.2 | 33.6 | 28.3 | 34.5 | 42.3 |
-| 6.7.3 | 42.8 | 40.5 | 34.4 | 40.6 | 30.0 | 30.5 | 36.8 | 42.5 |
+| 6.7.2 | 46.0 | 41.5 | 35.5 | 43.1 | 33.7 | 28.4 | 34.5 | 42.3 |
+| 6.7.3 | 42.8 | 40.6 | 34.4 | 40.5 | 29.9 | 30.4 | 36.7 | 42.6 |
+
+Corrected on 23 December 2026. The original tool scored 5 frames per clip instead of 10. No conclusion changed. The [independent energy check](../Phase6731A/README.md) also found faults the checks above missed.
 
 ## Known limits
 
