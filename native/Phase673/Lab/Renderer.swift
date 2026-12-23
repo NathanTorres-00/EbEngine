@@ -508,7 +508,7 @@ final class Renderer {
         e.setFragmentTexture(transport!.grid, index: 10)
         e.setFragmentTexture(paths != 0 ? target.filteredGI : noLight, index: 11)
         e.setFragmentBuffer(skyField, offset: 0, index: 6)
-        var extent = F(Float(target.w), Float(target.h), 0, 2 / (u[3].w * Float(target.h)))
+        var extent = F(Float(target.w), Float(target.h), camera.focus, 2 / (u[3].w * Float(target.h)))
         e.setFragmentBytes(&extent, length: 16, index: 7)
         e.setFragmentTexture(shadow, index: 0)
         e.setFragmentTextures(maps, range: 1..<10)

@@ -148,6 +148,7 @@ static void ash(Asset &wood, Asset &twigs, const vector<float> &leaves, V p,
                 V sc, float a) {
   wood.place(p, sc, a, 2, .88f);
   twigs.place(p, sc, a, 2, .67f);
+  bool close = nearLens(p) < 14;
   for (int i = 0; i < int(leaves.size()); i += 3) {
     float x = leaves[i], y = leaves[i + 1], z = leaves[i + 2];
     V b = p + sc * V{x * c(a) + z * s(a), y, z * c(a) - x * s(a)};
@@ -160,8 +161,27 @@ static void ash(Asset &wood, Asset &twigs, const vector<float> &leaves, V p,
       V w = side * l * .25f + V{0, l * .07f, 0};
       V other = side * l * -.25f + V{0, l * .07f, 0};
       float shade = .45f + r() * .83f;
-      tri(b, mid + w, tip, 7, shade);
-      tri(b, tip, mid + other, 7, shade * .94f);
+      if (!close) {
+        tri(b, mid + w, tip, 7, shade);
+        tri(b, tip, mid + other, 7, shade * .94f);
+        continue;
+      }
+      // Pairs of narrower ovate leaflets, folded along the midrib, fill the same crown.
+      for (int pair = 0; pair < 2; pair++) {
+        float g = cell(i + k * 13 + pair * 7, k * 57 + pair), h = cell(k * 91 + pair, i * 3 + 11);
+        float turn = pair ? 1.2f + 1.5f * g : -.25f * g, L = l * (pair ? .70f : .92f);
+        V aim = d * c(turn) + side * s(turn), across = {aim.z, 0, -aim.x};
+        V root = b + (pair ? d * (l * .2f * h) - V{0, l * .22f, 0} : V{0, 0, 0});
+        V end = root + aim * L + V{0, tip.y - b.y - .12f * L, 0};
+        float light = shade * (.86f + .28f * h);
+        for (float e : {-1.f, 1.f}) {
+          V low = root + (end - root) * .30f + across * (e * L * .185f) + V{0, L * .10f, 0};
+          V high = root + (end - root) * .66f + across * (e * L * .150f) + V{0, L * .09f, 0};
+          float half = light * (e > 0 ? 1.f : .93f);
+          tri(root, low, high, 7, half);
+          tri(root, high, end, 7, half);
+        }
+      }
     }
   }
 }

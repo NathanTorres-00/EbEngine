@@ -70,15 +70,26 @@ inline float3 pebbleTone(float t,float grain){
 inline float3 traced(texture2d<float> gi,float2 pixel,float z,float2 size,thread float& found){
  float2 q=pixel/size*float2(gi.get_width(),gi.get_height())-.5;
  int2 a=int2(floor(q)),hi=int2(gi.get_width(),gi.get_height())-1;float2 f=q-float2(a);
- float3 sum=0.;float total=0.,loose=0.;
+ float3 sum=0.,any=0.;float total=0.,loose=0.;
+ float gate=1./(.03+.035*z);
  for(int y=0;y<2;y++)for(int x=0;x<2;x++){
   float4 g=gi.read(uint2(clamp(a+int2(x,y),int2(0),hi)));
   if(g.a<=0.)continue;
-  float k=(x?f.x:1.-f.x)*(y?f.y:1.-f.y),match=saturate(1.5-abs(g.a-z)/(.06+.06*z));
-  float w=k*(match+.045);
-  sum+=g.rgb*w;total+=w;loose+=k;
+  float k=(x?f.x:1.-f.x)*(y?f.y:1.-f.y),w=k*saturate(1.5-abs(g.a-z)*gate);
+  sum+=g.rgb*w;total+=w;any+=g.rgb*k;loose+=k;
  }
- found=saturate(loose*2.);
+ float lack=saturate(1.-1.6*total);
+ if(lack>0.){ // an edge: look two cells out for the same surface, fading in smoothly
+  for(int y=-1;y<3;y++)for(int x=-1;x<3;x++){
+   float4 g=gi.read(uint2(clamp(a+int2(x,y),int2(0),hi)));
+   if(g.a<=0.)continue;
+   float2 e=float2(x,y)-f;
+   float w=lack*saturate(1.-dot(e,e)*.235)*saturate(1.5-abs(g.a-z)*gate)*.5;
+   sum+=g.rgb*w;total+=w;
+  }
+ }
+ sum+=any*.02;total+=loose*.02;
+ found=saturate(loose*2.+total);
  return sum/max(total,1e-4);
 }
 template<bool cutout>
@@ -340,7 +351,9 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
  float found=0.;
  float3 light=open*shelter;
  if(!cutout&&!mirrored&&gi.get_width()>1){ // moving geometry is absent from the traced scene
-  float3 near=traced(gi,a.clip.xy,z,target.xy,found);
+  // The grid is seen through a pinhole. Undo the lens shear, or blurred edges read the wrong cell.
+  float2 shear=v.params.xy*(target.z/z-1.);
+  float3 near=traced(gi,a.clip.xy+shear*float2(.5,-.5)*target.xy,z,target.xy,found);
   // Restore normal-map direction lost by the coarse tracing grid.
   light=mix(light,near*clamp(open/skyMean(air,G),.4,1.9),found);
  }
