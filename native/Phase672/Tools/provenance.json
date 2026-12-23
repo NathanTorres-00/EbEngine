@@ -1,0 +1,32 @@
+{
+  "stone": {
+    "asset":"Rock Boulder Cracked",
+    "source":"https://polyhaven.com/a/rock_boulder_cracked",
+    "authors":["Dimitrios Savva (photography)","Dario Barresi (processing)"],
+    "license":"CC0-1.0",
+    "evidence":"https://polyhaven.com/license",
+    "acquired":null,
+    "derivative":"Project 1K glTF bake, simplified mesh, packed normals, UVs and JPEG maps",
+    "replacement":"Rebake from the same upstream glTF, or replace with an original scan"
+  },
+  "tree": {
+    "asset":"Tree Small 02",
+    "source":"https://polyhaven.com/a/tree_small_02",
+    "authors":["Rico Cilliers"],
+    "license":"CC0-1.0",
+    "evidence":"https://polyhaven.com/license",
+    "acquired":null,
+    "derivative":"Project 1K glTF bake, simplified trunk and branches, sampled crown points and JPEG maps",
+    "replacement":"Rebake from the same upstream glTF, or use a procedural broadleaf"
+  },
+  "rig": {
+    "asset":"Swimmer test fixture",
+    "source":"Tools/rig.py",
+    "authors":["EBengine project"],
+    "license":"project-only",
+    "evidence":"Tools/rig.py",
+    "acquired":"2026-12-22",
+    "derivative":"Original parametric test geometry and baked joint palette",
+    "replacement":"Use the production trout after rig review"
+  }
+}

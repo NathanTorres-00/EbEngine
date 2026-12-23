@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Valley · Asset inspection</title>
+<style>
+*{box-sizing:border-box}body{background:#101914;color:#f6f2e6;font:16px/1.55 -apple-system,system-ui,sans-serif;margin:auto;max-width:1440px;padding:3vw;font-variant-numeric:tabular-nums}header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #395347;padding-bottom:18px;letter-spacing:2px;text-transform:uppercase;font-size:12px}h1,h2{font:normal clamp(36px,4.6vw,70px)/1.1 Georgia,serif;margin:.65em 0 .2em}h2{font-size:32px;margin-top:42px}a,b,header{color:#b4e7bc}p{color:#bfcec6}nav{justify-content:start;margin:18px 0}button{color:inherit;border:1px solid #486257;background:#1b3027;border-radius:6px;padding:10px 14px;cursor:pointer;font:inherit;font-size:14px}button[aria-pressed=true],button:hover{background:#bcebc1;color:#16231b}
+figure{margin:0;border-radius:10px;background:#23362c;overflow:hidden}figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:9px;font-size:14px}img,video{width:100%;display:block}#slide{position:relative;aspect-ratio:4/3;max-width:880px;margin:auto;overflow:hidden}#slide img{width:200%;max-width:none;position:absolute}#right{left:-100%}#left{left:0}input{width:100%;accent-color:#bcebc1}section{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap;font-size:14px}th,td{padding:10px;border-bottom:1px solid #334c40}th{color:#acbfb5;font-weight:400}td:first-child,th:first-child{text-align:left}[hidden]{display:none!important}summary{cursor:pointer;color:#c6deb9}details{margin:18px 0}#note{max-width:900px}
+</style>
+<header><span>EB Engine · 6.7.2</span><span>River Valley &nbsp; / &nbsp; M1 Pro</span></header>
+<h1>From Blender to Metal</h1>
+<div class="row"><p>Inspect the model, the transfer and the detail maps under the same light.</p><a href="#film">Full export results ↓</a></div>
+<nav id="choices"></nav>
+<figure><figcaption><span id="a"></span><span id="b"></span></figcaption><img id="pair" alt="Side-by-side Metal render"><div id="slide" hidden><img id="right" alt="Candidate"><img id="left" alt="Control"></div><input id="wipe" type="range" aria-label="Reveal source" value="50" hidden></figure>
+<div class="row"><button id="switch">Compare with slider</button><a id="full">Open full pair ↗</a></div>
+<p id="note"></p>
+<details><summary>Play the swim pose check · 24 frames on loop</summary><video src="swim.mp4" muted controls loop preload="metadata"></video></details>
+<h2>Asset benchmarks</h2>
+<section id="timing"></section>
+<p>Load time covers the native mesh or skin buffers. Preview numbers use the median GPU time of nine close-up draws, or all 24 swim poses. Buffer sizes exclude textures. The asset viewer uses 960 × 720 per side. Both sides use the same Metal shading.</p>
+<p id="accuracy"></p>
+<p><a href="pack/stone-mapped.blend">Rock</a> · <a href="pack/tree-mapped.blend">Tree</a> · <a href="pack/swim.blend">Rig</a> · <a href="glb/stone.glb">Rock GLB</a> · <a href="../Evidence/library.json">Asset rights and hashes</a></p>
+<h2 id="film">The production baseline</h2>
+<p>6.7.1 on the left · 6.7.2 on the right. The film uses the reimported tree. The rock, rig and extra maps are isolated tests. Both versions use stage 4 with the same shaders and sampling.</p>
+<video src="comparison.mp4" controls preload="metadata"></video>
+<section id="masters"></section>
+<p>Cold times in seconds include simulation, eight shots, encoding, joining and color tagging. Offline import, verification and review are separate. Earlier 6.7.1 timings are historical. Each linked master is native 3840 × 2160, 24 fps, 60 seconds. Synchronized playback uses 1280 × 720 per side.</p>
+<a href="../Evidence/qualification.json">Full benchmark data ↗</a>
+<script>
+const d=__DATA__,el=id=>document.getElementById(id),fmt=n=>n.toFixed(2),s=d.summary,t=d.static
+const views=[
+['treeMap','Foliage detail','Plain cards','Leaf texture, cutouts and normals','Optional preview. The same crown anchors support textured cards with an atlas cutout. The card shape also changes.'],
+['rockMap','Rock detail','Diffuse only','Diffuse and normal map','Optional preview. The surface catches the light differently while the silhouette stays fixed.'],
+['stone','Rock transfer','Project mesh','Blender round trip','3,700 triangles · All rendered channels match.'],
+['tree','Tree transfer','Project mesh','Blender round trip','34,744 wood triangles and 4,800 leaf anchors · All rendered channels match.'],
+['rig','Skinning','Blender evaluated vertices','Native joint palette','Three joints · 6,796 vertices · This diagnostic swimmer tests deformation. The production trout comes later.'],
+['glbRock','GLB transfer','Direct import','Through GLB','Blender initially removed five coincident faces. Independent corners retain them. Split normals increase vertex count to '+d.glb.vertices+'. Mean RGB error '+d.glb.rgb.mae.toFixed(6)+' levels.']]
+function show(i){
+ const [file,label,a,b,note]=views[i]
+ for(const k of ['pair','left','right'])el(k).src=file+'.png'
+ el('a').textContent=a;el('b').textContent=b;el('note').textContent=note;el('full').href=file+'.png'
+ Array.from(el('choices').children).forEach((c,j)=>c.setAttribute('aria-pressed',i===j))
+}
+views.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v[1];b.onclick=()=>show(i);el('choices').append(b)})
+el('switch').onclick=()=>{let split=el('pair').hidden;el('pair').hidden=!split;el('slide').hidden=el('wipe').hidden=split;el('switch').textContent=split?'Compare with slider':'Side by side'}
+el('wipe').oninput=()=>el('left').style.clipPath='inset(0 '+(100-el('wipe').value/2)+'% 0 0)'
+el('wipe').oninput();show(0)
+function table(id,head,rows){el(id).innerHTML='<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'}
+const total=o=>o.importMS+o.saveOpenMS+o.exportMS
+table('timing',['Asset','Offline ms','Load ms','GPU ms','Mesh KB'],[
+['Rock',total(t.stone),'stoneNative','stoneDetailNative'],['Tree',total(t.tree),'treeNative','treeDetailNative'],['Swim rig',d.rig.authorMS+d.rig.reopenBakeMS,'rigLoad','rigNative'],['Rock GLB',d.glb.importMS+d.glb.compileMS,'stoneGLB','stoneDetailGLB'],['Rock maps',d.maps.stoneMS,'stoneMapped','stoneDetailMapped'],['Tree maps',d.maps.treeMS,'treeMapped','treeDetailMapped']].map(([a,b,c,k])=>[a,fmt(b),fmt(d.native[c+'MS']),s[k].gpu.toFixed(3),fmt(s[k].buffers/1000)]))
+el('accuracy').textContent='Maximum pose error '+(d.native.maxPoseMetres*1000).toFixed(6)+' mm · Median CPU skinning '+d.skin.toFixed(3)+' ms · At most '+Math.max(...d.quality.rig)+' differing channels in a pose.'
+table('masters',['4K master','6.7.1 s','6.7.2 s','Margin to 900 s','Metal GB','Mean SSIM','Min SSIM'],d.masters.map((m,i)=>['<a href="film'+(i+1)+'/Results/15/River-Valley.mp4">Export '+(i+1)+'</a>',fmt(m.previous),fmt(m.seconds),fmt(900-m.seconds),fmt(m.metal/1e9),d.motion[i].mean.toFixed(6),d.motion[i].min.toFixed(6)]))
+</script></html>

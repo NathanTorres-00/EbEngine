@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "units": "metres",
+  "up": "Y",
+  "byteOrder": "little",
+  "blender": "5.2.3 LTS",
+  "assets": {
+    "stone": {
+      "rights": {
+        "asset": "Rock Boulder Cracked",
+        "source": "https://polyhaven.com/a/rock_boulder_cracked",
+        "authors": [
+          "Dimitrios Savva (photography)",
+          "Dario Barresi (processing)"
+        ],
+        "license": "CC0-1.0",
+        "evidence": "https://polyhaven.com/license",
+        "acquired": null,
+        "derivative": "Project 1K glTF bake, simplified mesh, packed normals, UVs and JPEG maps",
+        "replacement": "Rebake from the same upstream glTF, or replace with an original scan"
+      },
+      "permissions": {
+        "commercial": true,
+        "modify": true,
+        "redistribute": true,
+        "attributionRequired": false,
+        "scope": "asset files only"
+      },
+      "files": {
+        "stone-body-diff.jpg": {
+          "sha256": "e88c9e50109c7f610bc380a00b9bdac5954c392bb02134dedeea3358da57276a",
+          "bytes": 998110
+        },
+        "stone-body-nor_gl.jpg": {
+          "sha256": "022000a37cb91457de2e0c738baebbc1b0b8eb864ba99321d07c248d5c0741bc",
+          "bytes": 1079683
+        },
+        "stone-body.bin": {
+          "sha256": "3acd309ae7f0d06400880b7e24c074a502a86d5d0ed041c0ab9ba6098fdd7e1a",
+          "bytes": 104724
+        }
+      }
+    },
+    "tree": {
+      "rights": {
+        "asset": "Tree Small 02",
+        "source": "https://polyhaven.com/a/tree_small_02",
+        "authors": [
+          "Rico Cilliers"
+        ],
+        "license": "CC0-1.0",
+        "evidence": "https://polyhaven.com/license",
+        "acquired": null,
+        "derivative": "Project 1K glTF bake, simplified trunk and branches, sampled crown points and JPEG maps",
+        "replacement": "Rebake from the same upstream glTF, or use a procedural broadleaf"
+      },
+      "permissions": {
+        "commercial": true,
+        "modify": true,
+        "redistribute": true,
+        "attributionRequired": false,
+        "scope": "asset files only"
+      },
+      "files": {
+        "ash-body-diff.jpg": {
+          "sha256": "4e0093f407b3a1120a36de49a48ebe5a465a9a9b77e361c7a3e66866e115e404",
+          "bytes": 863246
+        },
+        "ash-body-nor_gl.jpg": {
+          "sha256": "9c83be074c950ea1b94c732c0c0291b53b9ba357f932d378bafe3ca3b4418871",
+          "bytes": 1228646
+        },
+        "ash-body.bin": {
+          "sha256": "35cf3f16b75b698ab2a6306664efb921bf88db2d1b1baaae68d12fb7a986ea44",
+          "bytes": 475880
+        },
+        "ash-branch-diff.jpg": {
+          "sha256": "a71b768e330c0c6cca097e30314f6b4e842ef724a1370f6aab14b4434eec64cb",
+          "bytes": 449977
+        },
+        "ash-branch.bin": {
+          "sha256": "45ca1afde0b66b09951200d890f745012763639d9ae2f864c2a975da861a9eeb",
+          "bytes": 738976
+        },
+        "ash-leaves-alpha.jpg": {
+          "sha256": "66d49e18d043c483d0f4a8638f379ec164e30a61e9c10e60384e72815ca0bb40",
+          "bytes": 245083
+        },
+        "ash-leaves-diff.jpg": {
+          "sha256": "261e7d7a5ac7d2e16ea8823ff8510be8f3f615999724232994039ad2885e5c36",
+          "bytes": 340003
+        },
+        "ash-leaves-nor_gl.jpg": {
+          "sha256": "8c72e04fb23e16ae1df79c01385a638473d1dd4dede3d51e83d70153c129f09b",
+          "bytes": 681604
+        },
+        "ash-leaves.bin": {
+          "sha256": "7503f9a53eecc48d507b1732ea2ff2cdad1579a407f90be77f00c00ee2057bcc",
+          "bytes": 57600
+        }
+      }
+    },
+    "rig": {
+      "rights": {
+        "asset": "Swimmer test fixture",
+        "source": "Tools/rig.py",
+        "authors": [
+          "EBengine project"
+        ],
+        "license": "project-only",
+        "evidence": "Tools/rig.py",
+        "acquired": "2026-12-22",
+        "derivative": "Original parametric test geometry and baked joint palette",
+        "replacement": "Use the production trout after rig review"
+      },
+      "permissions": {
+        "commercial": null,
+        "modify": true,
+        "redistribute": false,
+        "attributionRequired": null,
+        "scope": "local fixture"
+      },
+      "files": {
+        "swim.clip": {
+          "sha256": "417f7385695735ebbc8885048ea6c2b28e916df7a1c948ffd76d28aa3512c1b9",
+          "bytes": 4608
+        },
+        "swim.idx": {
+          "sha256": "528b64c95244d59601959e43da4bbe6e9ec072b4edef727c455f5a84329c6e75",
+          "bytes": 159024
+        },
+        "swim.skin": {
+          "sha256": "00fe026d5654973c65484bcfc663bf62ae3ed706f1e033fc6f5f34054f26ed1d",
+          "bytes": 244656
+        }
+      }
+    }
+  }
+}
