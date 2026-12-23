@@ -241,10 +241,10 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
  }else if(id<9.){
   float detail=1.-smoothstep(.0003,.0016,fw);
   float cell=noise(p.xy*1500.+p.z*900.),broad=noise(p.xy*130.);
-  float vein=pow(abs(sin(620.*p.y+90.*p.x+9.*broad)),6.)*detail;
+  float vein=pow(abs(sin(260.*p.x+190.*p.z+1.2*broad)),8.)*detail;
   float value=smoothstep(.40,1.42,t+.15*(broad-.5));
   s.base=mix(float3(.055,.030,.215),float3(.270,.175,.520),value);
-  s.base*=(1.-.16*vein)*(.90+.18*cell*detail);
+  s.base*=(1.-.07*vein)*(.90+.18*cell*detail);
   float eye=1.-smoothstep(.05,.36,abs(id-8.4));
   s.base=mix(s.base,float3(.80,.74,.60),eye*.85);
   s.through=mix(float3(.105,.050,.300),float3(.30,.20,.50),value)*(1.-.35*vein);
@@ -252,9 +252,13 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
   s.rough=.58;s.fuzz=.45;
  }else if(id<10.5){
   s.base=0.;s.f0=.02;s.rough=.05;
-  float3 R=reflect(-V,N),T=refract(-V,N,.75);
-  glow=skyMean(air,T)*float3(.42,.40,.50)*.55+min(sky(R,L),3.)*(.02+.98*schlick5(dot(N,V)))
-   +float3(26.,20.,13.)*pow(saturate(dot(R,L)),900.)+float3(1.5,1.2,.9)*pow(saturate(dot(T,L)),24.);
+  float3 R=reflect(-V,N);
+  // A bead mostly shows the petal under it. Light gathers on the side away from the sun.
+  float3 petal=float3(.21,.13,.46)*(.45+.75*saturate(dot(N,V)));
+  float gather=pow(saturate(.55-.75*dot(N,L)+.25*dot(N,V)),2.);
+  glow=petal*skyMean(air,float3(0,1,0))*(.75+1.7*gather)
+   +min(sky(R,L),2.)*(.02+.55*schlick5(dot(N,V)))*smoothstep(-.35,.5,R.y)
+   +float3(26.,20.,13.)*pow(saturate(dot(R,L)),900.);
  }else if(id<11.5){
   s.base=mix(float3(.115,.060,.022),float3(.21,.135,.055),noise(p.xz*60.))*t;s.through=s.base*.4;s.rough=.75;
  }else if(cutout){
