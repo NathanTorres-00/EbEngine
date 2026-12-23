@@ -1,0 +1,50 @@
+[
+  {
+    "point": 2,
+    "name": "Forest",
+    "before": 973.39,
+    "after": 1043.57,
+    "psnr": 72.599,
+    "peak": 70
+  },
+  {
+    "point": 3,
+    "name": "Lupine",
+    "before": 1045.41,
+    "after": 1056.74,
+    "psnr": 77.139,
+    "peak": 43
+  },
+  {
+    "point": 4,
+    "name": "River",
+    "before": 805.9,
+    "after": 843.95,
+    "psnr": 80.944,
+    "peak": 19
+  },
+  {
+    "point": 5,
+    "name": "Falls",
+    "before": 881.94,
+    "after": 854.87,
+    "psnr": 81.041,
+    "peak": 29
+  },
+  {
+    "point": 7,
+    "name": "Sunset",
+    "before": 671.47,
+    "after": 614.73,
+    "psnr": 81.652,
+    "peak": 18
+  },
+  {
+    "point": 8,
+    "name": "Trout",
+    "before": 556.76,
+    "after": 527.43,
+    "psnr": 84.999,
+    "peak": 23
+  }
+]

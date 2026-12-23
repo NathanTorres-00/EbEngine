@@ -1,0 +1,80 @@
+[
+ {
+  "shot": 3,
+  "name": "forest",
+  "reference": 33.66,
+  "Keep": {
+   "error": 1.816,
+   "p99": 9.04,
+   "bias": 0.788,
+   "flicker": 1.926,
+   "steady": 34.27
+  },
+  "KeepRays": {
+   "error": 1.71,
+   "p99": 8.44,
+   "bias": 0.733,
+   "flicker": 1.853,
+   "steady": 34.33
+  },
+  "Guard": {
+   "error": 1.578,
+   "p99": 7.48,
+   "bias": 0.522,
+   "flicker": 1.9,
+   "steady": 33.6
+  }
+ },
+ {
+  "shot": 4,
+  "name": "lupine",
+  "reference": 38.8,
+  "Keep": {
+   "error": 1.601,
+   "p99": 6.97,
+   "bias": 0.806,
+   "flicker": 1.644,
+   "steady": 40.31
+  },
+  "KeepRays": {
+   "error": 1.506,
+   "p99": 6.44,
+   "bias": 0.744,
+   "flicker": 1.599,
+   "steady": 40.42
+  },
+  "Guard": {
+   "error": 1.462,
+   "p99": 6.15,
+   "bias": 0.624,
+   "flicker": 1.671,
+   "steady": 39.58
+  }
+ },
+ {
+  "shot": 5,
+  "name": "river",
+  "reference": 29.69,
+  "Keep": {
+   "error": 0.981,
+   "p99": 5.9,
+   "bias": 0.448,
+   "flicker": 1.08,
+   "steady": 29.78
+  },
+  "KeepRays": {
+   "error": 0.958,
+   "p99": 5.72,
+   "bias": 0.435,
+   "flicker": 1.065,
+   "steady": 29.78
+  },
+  "Guard": {
+   "error": 0.94,
+   "p99": 5.6,
+   "bias": 0.389,
+   "flicker": 1.104,
+   "steady": 29.71
+  }
+ }
+]

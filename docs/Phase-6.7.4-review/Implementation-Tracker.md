@@ -1,11 +1,13 @@
 # River Valley · Implementation plan
 Review edition · 6.7.3.1 and 6.7.4 · Apple M1 Pro, 16 GB
 
-**Read first**  The [23 December amendment](Amendment-2026-12-23.md) changes ownership, splits 6.7.4 and sets disk limits. S02 and S04 are tested and await Codex's review. See [Phase6731A](../../native/Phase6731A/README.md).
+**Read first**  The [23 December amendment](Amendment-2026-12-23.md) changes ownership, splits 6.7.4 and sets disk limits. Codex has reviewed S02 and S04 and taken on S05, S06 and S09 for Claude to review. See [Phase6731A](../../native/Phase6731A/README.md).
+
+**Status, 23 December**  The stabilized 6.7.3.1 film is qualified: three cold 4K exports at 835 to 844 seconds. See [results and open items](../../native/Phase6731/README.md). S02, S04, S05, S06, S07 and S09 are in it. The speed work in S11 to S16 is still open. Next is R21, wet granite.
 
 **First decision for review**  Start with a reproducible film and a corrected measurement system. In parallel, prepare a small wet-granite study. It can show the first visible improvement before the entire tracing backend is finished. Keep the accepted film available throughout.
 
-**Current state**  The approved design covers 510 decisions. This is a plan. All 48 new milestones are pending. The latest qualifying control is Claude’s fb07a0a. No new results are claimed. Storage is the first constraint on new renders.
+**Current state**  The approved design covers 510 decisions. This file preserves the original work breakdown. See the [active work log](../../native/Phase6731/README.md) and [reference pilot](../../native/Phase674/README.md) for evidence and pending reviews. The latest qualifying film is 6.7.3.1. Control B remains fb07a0a. Earlier plans for five studies now span multiple phases. Storage is the first constraint on new renders.
 
 ## Three results worth shipping
 

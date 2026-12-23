@@ -1,10 +1,10 @@
 # Ownership and independent review
 
-Codex owns native/Phase6731, native/Phase674, shared interfaces, implementation, hero scenes, integration, benchmark scheduling and release evidence. Keep native/Phase673 frozen. Claude is the proposed independent reviewer. No new assignment or result is assumed.
+Nathan assigned S05, S06 and S09 to Codex after the [23 December split](Amendment-2026-12-23.md). Codex builds and integrates them in native/Phase6731. Claude retains S02, S04 and R21, and independently reviews the new Codex work. Codex independently checks Claude’s changes. Both share S17 and R29. Keep native/Phase673 frozen.
 
-## Ready-to-send assignment for Claude
+## Review handoff
 
-Please own the independent 6.7.3.1A validation work in native/Phase6731A only. Read the fb07a0a control and the S02, S04, S05 and S17 requirements. Begin with CPU fixtures. Preserve FFmpeg frame indices and infinity before selecting comparison frames. Add known-good sequences and injected shifts, flicker and trails. Independently check energy and reciprocal behavior by RGB, roughness and angle, including actual production presets. Validate diagnostic code against the path the film uses.
+See [current findings and commands](../../native/Phase6731/README.md) and [the reference pilot](../../native/Phase674/README.md). Check first-frame resets, rejection and fresh-frame errors, bank projection in motion, unclipped output, sample budgets, source pinning and measured end-to-end timings. Preserve unresolved findings and list any visual disagreements.
 
 Return reproducible commands, fixture hashes, measured results, failed cases, worst-frame pairs, limitations and a machine-readable report. Independently challenge the final speed claim by checking geometry, samples, camera timing, shader flags, fresh simulation, codec, resource use and full decode. Include disagreements with the implementation report.
 

@@ -1,0 +1,18 @@
+[
+  {
+    "point": 4,
+    "name": "River",
+    "before": 842.79,
+    "after": 849.25,
+    "psnr": 7.343,
+    "peak": 142
+  },
+  {
+    "point": 7,
+    "name": "Sunset",
+    "before": 583.82,
+    "after": 601.89,
+    "psnr": 6.634,
+    "peak": 138
+  }
+]

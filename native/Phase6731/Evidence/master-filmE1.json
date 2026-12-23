@@ -1,0 +1,145 @@
+{
+  "name": "filmE1",
+  "sha": "e406b6bf9998750e345e5746c5f7e657619fbcf4049e0fcd4149642bc2be887a",
+  "frames": 1440,
+  "bytes": 989006081,
+  "invalidLinear": 0,
+  "restoredShot": 4,
+  "stream": {
+    "width": 3840,
+    "height": 2160,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "r_frame_rate": "24/1",
+    "duration": "60.000000",
+    "nb_frames": "1440"
+  },
+  "maxTimestampError": 3.333333342681044e-07,
+  "sources": {
+    "eblab": "1f6a17cac5cc9984870ca591169aa7858d3d7906bb61672371f0b53990d5cece",
+    "water": "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+    "job.py": "4675b290d3ef17c0bbedfee640d13b42a5abf321608028dc776f0984386b1c72",
+    "Cliff.metal": "9c3b1005fb466f0d749fab4b2f90027fa4ceebb49298fb8849a56f9bb6a04f80",
+    "Material.metal": "9a389f01256dc1a6da729ceb3c13f6ecd2c1a995ae8c299a4a8aa2da4e7e00e7",
+    "Materials.json": "90119d955733d567a780857ecad1ff10abab904f3f03d59dfbb0ff3d16c30342",
+    "River.metal": "1655a7c9674a37a7f1f690df5bc0339f9467578f3669d76f9e8f3ce1bc3f6bdc",
+    "Study.metal": "878b57f249385c7ea57ed083f36c0844cdc43d2beeebdf5a3b2cc2dbd79c46bf",
+    "Transport.metal": "783345fe91ce8f6496c7c46ef7b52cfba8fbfebfe9c8878a48034713432e8f8b",
+    "Valley.metal": "5cf4bd5695f6eb048e07920f5bead68737fd83c975388a244f5fe589cf0f7a3b",
+    "Visibility.metal": "72b1a9e0994b59a14dc4c040bb0bdaccd3033a943ec0a0b92a3dbba95980e58d",
+    "Water.metal": "400f80bbe8da19384b9d9666540fd9f270c058e7ce3db639e677d3c752d23a93",
+    "ash-body.bin": "35cf3f16b75b698ab2a6306664efb921bf88db2d1b1baaae68d12fb7a986ea44",
+    "ash-branch.bin": "45ca1afde0b66b09951200d890f745012763639d9ae2f864c2a975da861a9eeb",
+    "ash-leaves.bin": "7503f9a53eecc48d507b1732ea2ff2cdad1579a407f90be77f00c00ee2057bcc",
+    "bark_willow_02_arm_1k.jpg": "bd11e0f6c91a8e39062f187a17441e1fc7c44997f1d34f3f5323d9e00ea152b5",
+    "bark_willow_02_diff_1k.jpg": "95e1380566834aab220bd8ea9a5287f3bfff46910c18017fcb46ebbbe832024f",
+    "bark_willow_02_nor_gl_1k.jpg": "7d6f905fe7225d96741d191f6ee61c0681603570d28f14e7678df6a3019bc48d",
+    "grass_path_2.raw": "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273",
+    "grass_path_2_arm_1k.jpg": "0fd19818f13c18ef2c3621bc91a3aeda9262a964ffed0bb20611980fceb09fe3",
+    "grass_path_2_diff_1k.jpg": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab",
+    "grass_path_2_disp_1k.jpg": "259e38a84e4f715c81eed5ed7d675001a8580e3a4dbe03499e6892269ba38ebb",
+    "grass_path_2_nor_gl_1k.jpg": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa",
+    "legacy.bin": "50147d33fff363ef7116ad3e5effc204b54fe9d296ad052ae2bb0ca9d5891432",
+    "pages.bin": "746c25291b08f7c427397594c2fc86f3556a9f02bef1bb8c6a20423619b15946",
+    "rock_01.raw": "3120c6510c1526eabc4255dc8953ed8b51dd920cc6d509493253b61a45ec4d27",
+    "rock_01_arm_1k.jpg": "5fe5c725468001fb13bb408c22831ba712a0d4972167ab265155cae0337e98e0",
+    "rock_01_diff_1k.jpg": "0b5f0418eb1e686190c5d33bb54c400b1f9ed58813b5e34aa5e573a5197302b5",
+    "rock_01_disp_1k.jpg": "9083e0d7b67c493f4bc092df332667189e979dcf7fc6aa218f5366ee9a2770ca",
+    "rock_01_nor_gl_1k.jpg": "7a7146f51159a7667233c2c14c34ff18a9f4374cc8869d53a1162648d0941023",
+    "root.bin": "56b140124896207bf3fb65872fc84e9022771ed6c97e6e68b281fb5999889ddf",
+    "stone-body.bin": "3acd309ae7f0d06400880b7e24c074a502a86d5d0ed041c0ab9ba6098fdd7e1a",
+    "sun.json": "33a965c5fbc55d85b5d0d7a8cb45f5d181c117f385e3b57b66d25320830a164a"
+  },
+  "flow": {
+    "key": [
+      "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+      "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273"
+    ],
+    "sha": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d"
+  },
+  "seconds": 837.3677725,
+  "margin": 62.6322275,
+  "mean": {
+    "gpu": 533.6838006649891,
+    "wait": 541.1396916097146,
+    "render": 561.79636267431,
+    "read": 0.0002646984487202846,
+    "pipe": 10.740533160019872,
+    "ms": 561.8133893232475
+  },
+  "quantiles": [
+    513.0341666517779,
+    1090.5945416307077,
+    1106.9696249905974,
+    2747.418125043623
+  ],
+  "shots": [
+    {
+      "seconds": 97.05529212500001,
+      "spp": 8,
+      "gpu": 432.3222615063666,
+      "p95": 468.67587498854846
+    },
+    {
+      "seconds": 101.4924165,
+      "spp": 8,
+      "gpu": 493.87273654368374,
+      "p95": 520.4624583711848
+    },
+    {
+      "seconds": 107.205041542,
+      "spp": 10,
+      "gpu": 523.5563767394827,
+      "p95": 555.380875011906
+    },
+    {
+      "seconds": 207.67955179200004,
+      "spp": 44,
+      "gpu": 1047.5952860203204,
+      "p95": 1105.7070415699854
+    },
+    {
+      "seconds": 104.562331416,
+      "spp": 10,
+      "gpu": 507.7469739590015,
+      "p95": 563.3559166453779
+    },
+    {
+      "seconds": 96.04359925000006,
+      "spp": 10,
+      "gpu": 464.61055923888733,
+      "p95": 561.8895416846499
+    },
+    {
+      "seconds": 59.071316583,
+      "spp": 12,
+      "gpu": 312.88332167813286,
+      "p95": 406.7052083555609
+    },
+    {
+      "seconds": 54.755395582999995,
+      "spp": 9,
+      "gpu": 414.6422472180954,
+      "p95": 439.38274995889515
+    }
+  ],
+  "thermal": [
+    0
+  ],
+  "windows": [
+    {
+      "count": 913,
+      "mean": 634.8806425253529
+    },
+    {
+      "count": 1000,
+      "mean": 588.7884793343255
+    }
+  ],
+  "rss": 2836709376,
+  "metal": 3174301696,
+  "setup": 5.750032999999999,
+  "finish": 3.749099708000017
+}

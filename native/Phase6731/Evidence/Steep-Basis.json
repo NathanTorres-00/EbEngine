@@ -1,0 +1,26 @@
+[
+  {
+    "point": 4,
+    "name": "River",
+    "before": 1012.68,
+    "after": 969.93,
+    "psnr": 50.159,
+    "peak": 41
+  },
+  {
+    "point": 5,
+    "name": "Falls",
+    "before": 936.03,
+    "after": 919.9,
+    "psnr": 48.529,
+    "peak": 100
+  },
+  {
+    "point": 8,
+    "name": "Trout",
+    "before": 725.08,
+    "after": 728.41,
+    "psnr": 62.298,
+    "peak": 12
+  }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "shot": 1,
+  "first": 84,
+  "before": 42.75,
+  "after": 42.81
+ },
+ {
+  "shot": 2,
+  "first": 276,
+  "before": 40.59,
+  "after": 40.34
+ },
+ {
+  "shot": 3,
+  "first": 468,
+  "before": 34.41,
+  "after": 33.61
+ },
+ {
+  "shot": 4,
+  "first": 660,
+  "before": 40.54,
+  "after": 40.54
+ },
+ {
+  "shot": 5,
+  "first": 852,
+  "before": 29.94,
+  "after": 29.72
+ },
+ {
+  "shot": 6,
+  "first": 1044,
+  "before": 30.35,
+  "after": 30.54
+ },
+ {
+  "shot": 7,
+  "first": 1224,
+  "before": 36.73,
+  "after": 36.63
+ },
+ {
+  "shot": 8,
+  "first": 1368,
+  "before": 42.57,
+  "after": 42.32
+ }
+]

@@ -1,0 +1,4428 @@
+{
+  "AO16": [
+    {
+      "builds": 1,
+      "gpu": 1151.9822917180136,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1476.4716670615599
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1210.9568333253264
+    },
+    {
+      "builds": 2,
+      "gpu": 889.3380000954494,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1555.9159169206396
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 906.8715000757948
+    }
+  ],
+  "AO32": [
+    {
+      "builds": 1,
+      "gpu": 1213.9765417668968,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1608.9090417372063
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1276.1768749915063
+    },
+    {
+      "builds": 2,
+      "gpu": 903.1420417595655,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1543.7831251183525
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 921.6942916391417
+    }
+  ],
+  "AO8": [
+    {
+      "builds": 1,
+      "gpu": 1117.148624965921,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1430.2586251869798
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1159.2601250158623
+    },
+    {
+      "builds": 2,
+      "gpu": 784.8789582494646,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1356.4051665598527
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 802.8688334161416
+    }
+  ],
+  "Adaptive": [
+    {
+      "builds": 1,
+      "gpu": 469.3782082758844,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 585.5982917128131
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 7,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 502.5463750353083
+    },
+    {
+      "builds": 1,
+      "gpu": 740.0443750666454,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1233.480291790329
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 7,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 763.4847083827481
+    },
+    {
+      "builds": 2,
+      "gpu": 937.8202500520274,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1601.8554585753009
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 960.7741666259244
+    },
+    {
+      "builds": 3,
+      "gpu": 965.7966250088066,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1595.229874830693
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 20,
+      "submissions": 10,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 987.0555417146534
+    },
+    {
+      "builds": 4,
+      "gpu": 778.6585000576451,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1397.8004584787413
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 0.00016659032553434372,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 797.0267082564533
+    },
+    {
+      "builds": 4,
+      "gpu": 800.1058750087395,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1302.8047916013747
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 824.3291249964386
+    },
+    {
+      "builds": 5,
+      "gpu": 349.808375001885,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 780.2098748506978
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 374.42195834591985
+    },
+    {
+      "builds": 6,
+      "gpu": 531.5394999925047,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 649.9961665831506
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 550.0247916206717
+    },
+    {
+      "builds": 7,
+      "gpu": 456.2927499646321,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 612.8852497786283
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 476.0254166321829
+    }
+  ],
+  "Banks": [
+    {
+      "builds": 1,
+      "gpu": 873.058041674085,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1334.2659584013745
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 917.3840417061001
+    },
+    {
+      "builds": 1,
+      "gpu": 937.874750001356,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1150.838083238341
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 959.8345416598022
+    },
+    {
+      "builds": 2,
+      "gpu": 523.9134166622534,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 712.6239166827872
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 544.7130833053961
+    }
+  ],
+  "Basis": [
+    {
+      "builds": 1,
+      "gpu": 1025.3142500296235,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1160.773791722022
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.156026989221573e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1070.5871665850282
+    },
+    {
+      "builds": 2,
+      "gpu": 952.4161249864846,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1637.5720833893865
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 969.9309583520517
+    },
+    {
+      "builds": 2,
+      "gpu": 900.3842500969768,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1436.2487501930445
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 0,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 919.8987500276417
+    },
+    {
+      "builds": 3,
+      "gpu": 709.5087500056252,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 956.0693751554936
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 728.4065417479724
+    }
+  ],
+  "Batch1": [
+    {
+      "builds": 1,
+      "gpu": 963.6650000466034,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1796.8421252444386
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 22,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1004.0826665936038
+    },
+    {
+      "builds": 2,
+      "gpu": 819.8891667416319,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 2077.471625059843
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 10,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 838.0613334011286
+    },
+    {
+      "builds": 2,
+      "gpu": 988.335624919273,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 2299.6776667423546
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 22,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1006.5049999393523
+    },
+    {
+      "builds": 2,
+      "gpu": 780.1709583727643,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1981.3667084090412
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 10,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 797.0202500000596
+    }
+  ],
+  "Batch2": [
+    {
+      "builds": 1,
+      "gpu": 988.9724999666214,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1219.0113748656586
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1036.1158750019968
+    },
+    {
+      "builds": 2,
+      "gpu": 798.5595416976139,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1401.6638749744743
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 816.4752500597388
+    },
+    {
+      "builds": 2,
+      "gpu": 1041.6181250475347,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1737.6322918571532
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1058.1285416847095
+    },
+    {
+      "builds": 2,
+      "gpu": 812.9682916915044,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1435.141041642055
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 829.7435416607186
+    }
+  ],
+  "Batch3": [
+    {
+      "builds": 1,
+      "gpu": 1097.2492916043848,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1304.0145833510906
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 8,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1148.7380833132192
+    },
+    {
+      "builds": 2,
+      "gpu": 793.9155832864344,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1326.0765001177788
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 812.8456249833107
+    },
+    {
+      "builds": 2,
+      "gpu": 1001.0808749357238,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1177.4535415461287
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 8,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1017.3910417361185
+    },
+    {
+      "builds": 2,
+      "gpu": 761.177874985151,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1240.0466667022556
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 778.3592500491068
+    }
+  ],
+  "Batch4": [
+    {
+      "builds": 1,
+      "gpu": 977.8542499989271,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1093.1551250396296
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1015.0589584372938
+    },
+    {
+      "builds": 2,
+      "gpu": 787.6332500018179,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 965.0498750852421
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 805.7302084052935
+    },
+    {
+      "builds": 2,
+      "gpu": 958.9710000436753,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1077.3710833163932
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 975.3225833410397
+    },
+    {
+      "builds": 2,
+      "gpu": 764.5242500584573,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 915.9667500061914
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 781.0184999834746
+    }
+  ],
+  "Batch6": [
+    {
+      "builds": 1,
+      "gpu": 1080.0914583960548,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1152.114333352074
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 0.00012491364032030106,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1153.378791641444
+    },
+    {
+      "builds": 2,
+      "gpu": 787.8039584029466,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 849.7243333840743
+      },
+      "peakPending": 2,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 2,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 806.6720416536555
+    },
+    {
+      "builds": 2,
+      "gpu": 1009.9147083237767,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1078.4810417098925
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1026.5971249900758
+    },
+    {
+      "builds": 2,
+      "gpu": 780.9699999634176,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 843.5051249107346
+      },
+      "peakPending": 2,
+      "point": 4,
+      "read": 4.156026989221573e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 2,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 802.7802916476503
+    }
+  ],
+  "Batch8": [
+    {
+      "builds": 1,
+      "gpu": 1075.42845827993,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1118.822333170101
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1131.7055417457595
+    },
+    {
+      "builds": 2,
+      "gpu": 801.4912083745003,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 879.4618333922699
+      },
+      "peakPending": 2,
+      "point": 4,
+      "read": 0,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 2,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 820.6504167756066
+    },
+    {
+      "builds": 2,
+      "gpu": 964.2582082888111,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1011.0917499987409
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 981.0682917013764
+    },
+    {
+      "builds": 2,
+      "gpu": 769.9397499673069,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 847.7201249916106
+      },
+      "peakPending": 2,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 2,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 790.1693750172853
+    }
+  ],
+  "Beams": [
+    {
+      "builds": 1,
+      "gpu": 804.6619165688753,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 953.079708153382
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.156026989221573e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 866.8852499686182
+    },
+    {
+      "builds": 2,
+      "gpu": 518.948791665025,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 706.9022498326376
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 539.9775833357126
+    }
+  ],
+  "BothCaps": [
+    {
+      "builds": 1,
+      "gpu": 993.8957083504647,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1125.2350832801312
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1029.0300833294168
+    },
+    {
+      "builds": 2,
+      "gpu": 816.4475000230595,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1448.7482500262558
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 0,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 834.2494999524206
+    },
+    {
+      "builds": 3,
+      "gpu": 592.6484583178535,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 751.9569997675717
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 610.2803749963641
+    }
+  ],
+  "Capture": [
+    {
+      "builds": 1,
+      "gpu": 546.0905833169818,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 660.3926665848121
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 607.4810833670199
+    },
+    {
+      "builds": 1,
+      "gpu": 765.2054999489337,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1240.4167499626055
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 803.4793334081769
+    },
+    {
+      "builds": 2,
+      "gpu": 969.4962500361726,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1656.7332501290366
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 986.0374582931399
+    },
+    {
+      "builds": 3,
+      "gpu": 983.7707083206624,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1640.2037916705012
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 0.00016670674085617065,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1000.0491667306051
+    },
+    {
+      "builds": 4,
+      "gpu": 788.0344999721274,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1390.5003749532625
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 804.7719999449328
+    },
+    {
+      "builds": 4,
+      "gpu": 829.4498750474304,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1330.4925416596234
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 849.4799167383462
+    },
+    {
+      "builds": 5,
+      "gpu": 398.5114999813959,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 916.4383333409205
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 422.9261666769162
+    },
+    {
+      "builds": 6,
+      "gpu": 560.0648750551045,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 712.6422915607691
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 577.5100833270699
+    },
+    {
+      "builds": 7,
+      "gpu": 480.40037509053946,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 634.0509165311232
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 501.2762083206326
+    }
+  ],
+  "Combined": [
+    {
+      "builds": 1,
+      "gpu": 579.2166666360572,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 731.8407082930207
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 623.3094166964293
+    },
+    {
+      "builds": 1,
+      "gpu": 820.7692082505673,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1327.5855416432023
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 843.4505416080356
+    },
+    {
+      "builds": 2,
+      "gpu": 984.9367500282824,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1646.6377082979307
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1001.2214167509228
+    },
+    {
+      "builds": 3,
+      "gpu": 1035.375125007704,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1732.5577499577776
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1051.9933332689106
+    },
+    {
+      "builds": 4,
+      "gpu": 949.5786667102948,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1663.3971249684691
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 966.1531249294057
+    },
+    {
+      "builds": 4,
+      "gpu": 899.2029583314434,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1466.8877499643713
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 0,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 918.9581249374896
+    },
+    {
+      "builds": 5,
+      "gpu": 407.67991670873016,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 944.322791765444
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 434.79033338371664
+    },
+    {
+      "builds": 6,
+      "gpu": 598.2770000118762,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 755.798083380796
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 617.0087499776855
+    },
+    {
+      "builds": 7,
+      "gpu": 735.4512916645035,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 980.9261665213853
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 776.5132499625906
+    }
+  ],
+  "Control": [
+    {
+      "builds": 1,
+      "gpu": 509.57558338996023,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 616.9897916261107
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 552.2702083690092
+    },
+    {
+      "builds": 1,
+      "gpu": 764.6507499739528,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1223.0484582250938
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 4.156026989221573e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 785.4162500007078
+    },
+    {
+      "builds": 2,
+      "gpu": 987.6754999859259,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1646.7051249928772
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1005.7727083330974
+    },
+    {
+      "builds": 3,
+      "gpu": 1017.9769999813288,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1669.129625079222
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1035.7705834321678
+    },
+    {
+      "builds": 4,
+      "gpu": 876.4262500917539,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1500.9333334164694
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 897.1009999513626
+    },
+    {
+      "builds": 4,
+      "gpu": 862.3875000048429,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1384.6570000750944
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 887.2052499791607
+    },
+    {
+      "builds": 5,
+      "gpu": 463.8092915993184,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1062.9051665309817
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 495.61920831911266
+    },
+    {
+      "builds": 6,
+      "gpu": 621.765416697599,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 804.755458375439
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 644.1365833161399
+    },
+    {
+      "builds": 7,
+      "gpu": 538.3760000113398,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 717.9969168500975
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 559.8291249480098
+    },
+    {
+      "builds": 7,
+      "gpu": 507.4854999547824,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 751.580833340995
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 4.156026989221573e-05,
+      "rep": 1,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 524.138749926351
+    },
+    {
+      "builds": 7,
+      "gpu": 784.8295000148937,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1240.2468752115965
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 0,
+      "rep": 1,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 801.5048750676215
+    },
+    {
+      "builds": 7,
+      "gpu": 1015.4365833150223,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1677.8836249141023
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1033.0281666247174
+    },
+    {
+      "builds": 7,
+      "gpu": 1061.4932499593124,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1748.9564166171476
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1080.347583279945
+    },
+    {
+      "builds": 7,
+      "gpu": 835.5877916328609,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1466.2237915908918
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 852.8748749522492
+    },
+    {
+      "builds": 7,
+      "gpu": 866.2565415725112,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1327.466958318837
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 886.2247084034607
+    },
+    {
+      "builds": 7,
+      "gpu": 397.5366250379011,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 894.2047918681055
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 421.9811250222847
+    },
+    {
+      "builds": 7,
+      "gpu": 599.8232916463166,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 769.1479999339208
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 638.6862500803545
+    },
+    {
+      "builds": 7,
+      "gpu": 548.2907916884869,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 732.1834998438135
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 567.7305000135675
+    }
+  ],
+  "Coverage": [
+    {
+      "builds": 1,
+      "gpu": 416.78724996745586,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 432.87145835347474
+      },
+      "peakPending": 2,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 4,
+      "submissions": 2,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 478.51100005209446
+    },
+    {
+      "builds": 1,
+      "gpu": 634.6671249484643,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1041.4512499701232
+      },
+      "peakPending": 2,
+      "point": 1,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 4,
+      "submissions": 2,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 653.0741249443963
+    },
+    {
+      "builds": 2,
+      "gpu": 835.9618750400841,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1445.6014167517424
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 5,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 852.6363749988377
+    },
+    {
+      "builds": 3,
+      "gpu": 834.279041737318,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1380.059374962002
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 14,
+      "submissions": 7,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 852.4201666004956
+    },
+    {
+      "builds": 4,
+      "gpu": 675.0392499379814,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1118.5339998919517
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 6,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 691.5040416643023
+    },
+    {
+      "builds": 4,
+      "gpu": 658.5849999682978,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1029.9917082302272
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 6,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 678.3056249842048
+    },
+    {
+      "builds": 5,
+      "gpu": 282.4977500131354,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 597.1587916137651
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 6,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 305.68200000561774
+    },
+    {
+      "builds": 6,
+      "gpu": 480.81724997609854,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 575.9454166982323
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 5,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 500.2357083139941
+    },
+    {
+      "builds": 7,
+      "gpu": 350.86299991235137,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 424.3584998184815
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 6,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 370.37591671105474
+    }
+  ],
+  "Cull": [
+    {
+      "builds": 1,
+      "gpu": 550.9409584337845,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 667.0436667045578
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 585.2200416848063
+    },
+    {
+      "builds": 2,
+      "gpu": 966.2748749833554,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1128.8175415247679
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 984.6536250552163
+    },
+    {
+      "builds": 3,
+      "gpu": 969.9914583470672,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 2004.530708421953
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 986.87262495514
+    },
+    {
+      "builds": 4,
+      "gpu": 806.3847500598058,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1490.4316668398678
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 824.0460833767429
+    },
+    {
+      "builds": 4,
+      "gpu": 835.4570000665262,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1907.59495832026
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 0.00016659032553434372,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 856.2014999333769
+    }
+  ],
+  "Distance": [
+    {
+      "builds": 1,
+      "gpu": 837.8405417315662,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1002.7149583911523
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 889.2587083391845
+    },
+    {
+      "builds": 2,
+      "gpu": 497.9749167105183,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 674.3628334952518
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 525.3779999911785
+    }
+  ],
+  "Fine": [
+    {
+      "builds": 1,
+      "gpu": 1354.9024999374524,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1720.6904583144933
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 20,
+      "submissions": 10,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1405.204041628167
+    },
+    {
+      "builds": 2,
+      "gpu": 1482.161125051789,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 2432.1763331536204
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 44,
+      "submissions": 22,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1525.1168333925307
+    },
+    {
+      "builds": 3,
+      "gpu": 1193.0490833474323,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 2231.864208355546
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 0.000125030055642128,
+      "rep": 0,
+      "spp": 20,
+      "submissions": 10,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1237.0648750802502
+    },
+    {
+      "builds": 3,
+      "gpu": 1232.5580000178888,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 2007.7505417866632
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 20,
+      "submissions": 10,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1253.8807917153463
+    }
+  ],
+  "Grading": [
+    {
+      "builds": 1,
+      "gpu": 1011.9227500399575,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1140.2096250094473
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1065.8780416706577
+    },
+    {
+      "builds": 2,
+      "gpu": 802.1913333795965,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1394.0659167710692
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 820.6793749704957
+    },
+    {
+      "builds": 3,
+      "gpu": 572.2099166596308,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 727.38879150711
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 589.28137505427
+    }
+  ],
+  "HighEV": [
+    {
+      "builds": 1,
+      "gpu": 815.8733750460669,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1240.5455417465419
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 849.2465000599623
+    },
+    {
+      "builds": 2,
+      "gpu": 583.382916636765,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 731.0758748790249
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 601.8930417485535
+    }
+  ],
+  "IDs": [
+    {
+      "builds": 1,
+      "gpu": 516.2001666612923,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 654.1765001602471
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 559.8917916649953
+    },
+    {
+      "builds": 2,
+      "gpu": 979.1373750194907,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1644.054624834098
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.156026989221573e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1002.077458309941
+    },
+    {
+      "builds": 3,
+      "gpu": 991.8197916122153,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1661.8987501133233
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1011.0248749842867
+    },
+    {
+      "builds": 4,
+      "gpu": 813.1379166152328,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1457.9776249593124
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 833.832791657187
+    },
+    {
+      "builds": 4,
+      "gpu": 818.7946249963716,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1307.7281250152737
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 0.00020838342607021332,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 843.0249583907425
+    }
+  ],
+  "Integrated": [
+    {
+      "builds": 1,
+      "gpu": 581.8620416102931,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 745.3422498656437
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 621.779500041157
+    },
+    {
+      "builds": 1,
+      "gpu": 825.761333340779,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1327.459583291784
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 848.0094582773745
+    },
+    {
+      "builds": 2,
+      "gpu": 992.4649166641757,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1657.5192083837464
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1013.7347916606814
+    },
+    {
+      "builds": 3,
+      "gpu": 1028.3456249162555,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1710.5510830879211
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 0.000250060111284256,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1045.5763333011419
+    },
+    {
+      "builds": 4,
+      "gpu": 952.4405832635239,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1691.7287079850212
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 0,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 969.5166250457987
+    },
+    {
+      "builds": 4,
+      "gpu": 883.8465416338295,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1410.5788331944495
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 903.827041736804
+    },
+    {
+      "builds": 5,
+      "gpu": 426.71733326278627,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 972.6837916532531
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 447.06483324989676
+    },
+    {
+      "builds": 6,
+      "gpu": 631.0274166753516,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 816.3867916446179
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 647.483833367005
+    },
+    {
+      "builds": 7,
+      "gpu": 735.9325416618958,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1000.2364165848121
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 755.637124995701
+    }
+  ],
+  "Interface": [
+    {
+      "builds": 1,
+      "gpu": 833.8523750426248,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1011.3019999116659
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 877.993541653268
+    },
+    {
+      "builds": 2,
+      "gpu": 496.32895831018686,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 663.1117083597928
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 517.8672083420679
+    }
+  ],
+  "Linear": [
+    {
+      "builds": 1,
+      "gpu": 1019.1063749371096,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1155.2254580892622
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1049.9204583466053
+    },
+    {
+      "builds": 2,
+      "gpu": 817.2941249795258,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1429.7735415166244
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 836.4660834195092
+    },
+    {
+      "builds": 3,
+      "gpu": 594.7652084287256,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 759.8897917196155
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 611.14920838736
+    }
+  ],
+  "LowEV": [
+    {
+      "builds": 1,
+      "gpu": 807.2708750842139,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1219.0088749630377
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 842.7882500691339
+    },
+    {
+      "builds": 2,
+      "gpu": 566.011874936521,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 690.3717498062178
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 583.8210417423397
+    }
+  ],
+  "Mist10": [
+    {
+      "builds": 1,
+      "gpu": 940.6815416878089,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1149.784041568637
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 984.2403749935329
+    }
+  ],
+  "Mist16": [
+    {
+      "builds": 1,
+      "gpu": 1022.5505416747183,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1272.4030832760036
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1074.2816667770967
+    }
+  ],
+  "Mist32": [
+    {
+      "builds": 1,
+      "gpu": 1191.5552916470915,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1519.346958375536
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1243.6005832860246
+    }
+  ],
+  "OldCaps": [
+    {
+      "builds": 1,
+      "gpu": 1029.0975000243634,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1162.6006667502224
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 0.000125030055642128,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1059.9870833102614
+    },
+    {
+      "builds": 2,
+      "gpu": 840.3201666660607,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1483.0242083407938
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 859.1501250630245
+    },
+    {
+      "builds": 3,
+      "gpu": 587.1669583721086,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 743.053708341904
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 603.6114583257586
+    }
+  ],
+  "Pending1": [
+    {
+      "builds": 1,
+      "gpu": 1023.2105000177398,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1011.2137498799711
+      },
+      "peakPending": 1,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1071.2136249057949
+    },
+    {
+      "builds": 2,
+      "gpu": 798.4582500066608,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 797.525875037536
+      },
+      "peakPending": 1,
+      "point": 4,
+      "read": 4.156026989221573e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 819.6161666419357
+    },
+    {
+      "builds": 2,
+      "gpu": 1020.6847499357536,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1017.408958170563
+      },
+      "peakPending": 1,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1037.0981666492298
+    },
+    {
+      "builds": 2,
+      "gpu": 793.2814999949187,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 792.4268748611212
+      },
+      "peakPending": 1,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 809.760041651316
+    }
+  ],
+  "Pending2": [
+    {
+      "builds": 1,
+      "gpu": 973.1644166167825,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1091.1143332486972
+      },
+      "peakPending": 2,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1010.6971249915659
+    },
+    {
+      "builds": 2,
+      "gpu": 812.2702082619071,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 990.1392500614747
+      },
+      "peakPending": 2,
+      "point": 4,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 830.3318748949096
+    },
+    {
+      "builds": 2,
+      "gpu": 1004.0263333357871,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1131.5441249171272
+      },
+      "peakPending": 2,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1020.5192499561235
+    },
+    {
+      "builds": 2,
+      "gpu": 773.7115832278505,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 935.9073332743719
+      },
+      "peakPending": 2,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 791.2612499203533
+    }
+  ],
+  "Pending3": [
+    {
+      "builds": 1,
+      "gpu": 1060.1165832486004,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1189.819041523151
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1092.9393332917243
+    },
+    {
+      "builds": 2,
+      "gpu": 822.0309166936204,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 993.3577084448189
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 868.051708326675
+    },
+    {
+      "builds": 2,
+      "gpu": 1040.8536666072905,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1187.8863747697324
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1057.5807084096596
+    },
+    {
+      "builds": 2,
+      "gpu": 811.4752499386668,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 995.9318332839757
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 828.8331667426974
+    }
+  ],
+  "Pilot": [
+    {
+      "builds": 1,
+      "gpu": 425.11595832183957,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 452.73879158776253
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 6,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 465.37929167971015
+    },
+    {
+      "builds": 1,
+      "gpu": 683.0686250468716,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1097.6664582267404
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 6,
+      "submissions": 3,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 702.0464166998863
+    },
+    {
+      "builds": 2,
+      "gpu": 931.4342082943767,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1580.1704998593777
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 0.000125030055642128,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 948.7009583972394
+    },
+    {
+      "builds": 3,
+      "gpu": 933.829249930568,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1539.5642918301746
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 18,
+      "submissions": 9,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 950.9220833424479
+    },
+    {
+      "builds": 4,
+      "gpu": 715.6738749472424,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1228.680249885656
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 732.5269166612998
+    },
+    {
+      "builds": 4,
+      "gpu": 749.4932500412688,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1223.971416708082
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 769.3975000875071
+    },
+    {
+      "builds": 5,
+      "gpu": 331.90845837816596,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 764.157916768454
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 351.324166636914
+    },
+    {
+      "builds": 6,
+      "gpu": 493.7607916072011,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 613.4238332742825
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 7,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 510.40387502871454
+    },
+    {
+      "builds": 7,
+      "gpu": 426.2066666269675,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 544.5048332912847
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 0.000125030055642128,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 445.9740000311285
+    }
+  ],
+  "Primitive": [
+    {
+      "builds": 1,
+      "gpu": 586.2981249811128,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 981.9626667303964
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 630.278708296828
+    },
+    {
+      "builds": 2,
+      "gpu": 1080.8218333404511,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 2650.633375160396
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1099.0556667093188
+    },
+    {
+      "builds": 3,
+      "gpu": 1101.2543750694022,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 2795.7013747654855
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 0.000125030055642128,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1118.1323333876207
+    },
+    {
+      "builds": 4,
+      "gpu": 863.0808750167489,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1942.2087081475183
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 879.2453750502318
+    },
+    {
+      "builds": 4,
+      "gpu": 894.6423333836719,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1952.5868749478832
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 914.2655415926129
+    }
+  ],
+  "Profile": [
+    {
+      "builds": 1,
+      "gpu": 682.5894999783486,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.08004170376807451,
+        "geometry": 354.9067915882915,
+        "grade": 0.5700000328943133,
+        "indirect": 131.35737495031208,
+        "readback": 0.3007083432748914,
+        "reflection": 33.00000005401671,
+        "visibility": 2.0071250619366765,
+        "water": 110.61874986626208
+      },
+      "peakPending": 1,
+      "point": 0,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 22,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 716.3518749875948
+    },
+    {
+      "builds": 2,
+      "gpu": 1416.6323749814183,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.039499951526522636,
+        "geometry": 537.3222916387022,
+        "grade": 0.8616250706836581,
+        "indirect": 668.8570416299626,
+        "readback": 0.27633330319076777,
+        "reflection": 21.775499917566776,
+        "visibility": 0.7445416413247585,
+        "water": 162.25466667674482
+      },
+      "peakPending": 1,
+      "point": 3,
+      "read": 0.00020826701074838638,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 50,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1434.5921666827053
+    },
+    {
+      "builds": 3,
+      "gpu": 1081.147583317943,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.03875000402331352,
+        "geometry": 329.70220828428864,
+        "grade": 0.7035000016912818,
+        "indirect": 492.04212496988475,
+        "readback": 0.30670827254652977,
+        "reflection": 56.61841668188572,
+        "visibility": 0.6097500445321202,
+        "water": 169.34770869556814
+      },
+      "peakPending": 1,
+      "point": 4,
+      "read": 0.00016670674085617065,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 27,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1107.1249584201723
+    },
+    {
+      "builds": 3,
+      "gpu": 1057.1841666242108,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.03904174081981182,
+        "geometry": 369.87470847088844,
+        "grade": 0.9209999116137624,
+        "indirect": 452.6738750282675,
+        "readback": 0.27437496464699507,
+        "reflection": 59.91416668985039,
+        "visibility": 0.7471665740013123,
+        "water": 160.51887487992644
+      },
+      "peakPending": 1,
+      "point": 5,
+      "read": 0,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 27,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1076.9353334326297
+    },
+    {
+      "builds": 4,
+      "gpu": 617.1013333369046,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.039375037886202335,
+        "geometry": 367.39316675812006,
+        "grade": 1.064083306118846,
+        "indirect": 159.33845832478255,
+        "readback": 0.4932084120810032,
+        "visibility": 1.3749999925494194,
+        "water": 72.72654166445136
+      },
+      "peakPending": 1,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 25,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 636.6902500158176
+    },
+    {
+      "builds": 4,
+      "gpu": 589.7998750442639,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.5164167378097773,
+        "geometry": 336.89579158090055,
+        "grade": 0.5376250483095646,
+        "indirect": 123.23616677895188,
+        "readback": 0.24783331900835037,
+        "reflection": 22.710166638717055,
+        "visibility": 1.179916667751968,
+        "water": 93.92358316108584
+      },
+      "peakPending": 1,
+      "point": 0,
+      "read": 0.00016659032553434372,
+      "rep": 1,
+      "spp": 8,
+      "submissions": 22,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 606.3167082611471
+    },
+    {
+      "builds": 4,
+      "gpu": 1100.586208398454,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.03929168451577425,
+        "geometry": 458.6758337682113,
+        "grade": 0.5439165979623795,
+        "indirect": 477.79091668780893,
+        "readback": 0.24195830337703228,
+        "reflection": 16.87270833645016,
+        "visibility": 0.44337508734315634,
+        "water": 124.09658345859498
+      },
+      "peakPending": 1,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 22,
+      "submissions": 50,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1116.9157499680296
+    },
+    {
+      "builds": 4,
+      "gpu": 885.7931250240654,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.2634999109432101,
+        "geometry": 289.3042915966362,
+        "grade": 0.5393334431573749,
+        "indirect": 395.99750004708767,
+        "readback": 0.2648750087246299,
+        "reflection": 52.29674989823252,
+        "visibility": 0.43450004886835814,
+        "water": 134.12345852702856
+      },
+      "peakPending": 1,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 27,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 902.2038750117645
+    },
+    {
+      "builds": 4,
+      "gpu": 886.5275833522901,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.03958330489695072,
+        "geometry": 333.9121249737218,
+        "grade": 0.5265416111797094,
+        "indirect": 349.808375001885,
+        "readback": 0.2773749874904752,
+        "reflection": 50.2050417708233,
+        "visibility": 0.4532500170171261,
+        "water": 140.48437494784594
+      },
+      "peakPending": 1,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 27,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 906.1829166021198
+    },
+    {
+      "builds": 4,
+      "gpu": 598.5569165786728,
+      "metal": 3137421312,
+      "passes": {
+        "filter": 0.03945839125663042,
+        "geometry": 348.63783314358443,
+        "grade": 0.5309999687597156,
+        "indirect": 169.59262499585748,
+        "readback": 0.23916666395962238,
+        "visibility": 0.24479161947965622,
+        "water": 69.0262500429526
+      },
+      "peakPending": 1,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 1,
+      "spp": 10,
+      "submissions": 25,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 621.3785415748134
+    }
+  ],
+  "Prune": [
+    {
+      "builds": 1,
+      "gpu": 524.4787082774565,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 661.4579167217016
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 570.9025000687689
+    },
+    {
+      "builds": 1,
+      "gpu": 748.028083355166,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1202.4555001407862
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 767.6343750208616
+    },
+    {
+      "builds": 2,
+      "gpu": 953.995208372362,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1616.5227083256468
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 972.5778333377093
+    },
+    {
+      "builds": 3,
+      "gpu": 962.9746250575408,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1585.397541988641
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 979.6543333213776
+    },
+    {
+      "builds": 4,
+      "gpu": 772.3822499392554,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1356.5077080857009
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 789.1157083213329
+    },
+    {
+      "builds": 4,
+      "gpu": 800.6136249750853,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1278.395208180882
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 820.7760832738131
+    },
+    {
+      "builds": 5,
+      "gpu": 389.57633334212005,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 884.2820418067276
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 409.8373333690688
+    },
+    {
+      "builds": 6,
+      "gpu": 630.5510000092909,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 994.5833332603797
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 0,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 653.022583341226
+    },
+    {
+      "builds": 7,
+      "gpu": 497.96962493564934,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 650.3434999613091
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.156026989221573e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 523.1839999323711
+    }
+  ],
+  "Rebuild": [
+    {
+      "builds": 1,
+      "gpu": 501.58891663886607,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 635.3615000844002
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 0.000125030055642128,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 549.3031666846946
+    },
+    {
+      "builds": 1,
+      "gpu": 766.4793750736862,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1220.1758333249018
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 786.2658333033323
+    },
+    {
+      "builds": 2,
+      "gpu": 946.8280000146478,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1580.1462916424498
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 966.1191666964442
+    },
+    {
+      "builds": 3,
+      "gpu": 938.5426250519231,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1547.1655002329499
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 956.1034583020955
+    },
+    {
+      "builds": 4,
+      "gpu": 776.8164583249018,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1370.239166659303
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 794.2830416141078
+    },
+    {
+      "builds": 4,
+      "gpu": 790.8639999805018,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1268.1094168219715
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 810.4548749979585
+    },
+    {
+      "builds": 5,
+      "gpu": 369.14900003466755,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 852.7835834538564
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 388.53954162914306
+    },
+    {
+      "builds": 6,
+      "gpu": 560.6580832973123,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 711.4158334443346
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 577.0523749524727
+    },
+    {
+      "builds": 7,
+      "gpu": 496.6644583037123,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 649.4922498241067
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 515.6064999755472
+    }
+  ],
+  "ReleaseC": [
+    {
+      "builds": 1,
+      "gpu": 581.8228333955631,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 711.3539583515376
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 627.1319999359548
+    },
+    {
+      "builds": 1,
+      "gpu": 845.2103333547711,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1358.6658333661035
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 863.164083333686
+    },
+    {
+      "builds": 2,
+      "gpu": 1038.9287499710917,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1763.7358750216663
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1055.4883750155568
+    },
+    {
+      "builds": 3,
+      "gpu": 1026.3982083415613,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1679.0853750426322
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 0.000250060111284256,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1043.2657917262986
+    },
+    {
+      "builds": 4,
+      "gpu": 962.3443749733269,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1662.6684999791905
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 978.6106667015702
+    },
+    {
+      "builds": 4,
+      "gpu": 870.1918333536014,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1393.6194167472422
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 0.00016670674085617065,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 889.9686250369996
+    },
+    {
+      "builds": 5,
+      "gpu": 422.2490000538528,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 976.9066250883043
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 441.12658337689936
+    },
+    {
+      "builds": 6,
+      "gpu": 603.6133749876171,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 768.3346666162834
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 620.1388332992792
+    },
+    {
+      "builds": 7,
+      "gpu": 752.6629583444446,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1015.7186664873734
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 0.00012491364032030106,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 771.990166627802
+    }
+  ],
+  "ReleaseE": [
+    {
+      "builds": 1,
+      "gpu": 516.2540832534432,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 659.7674998920411
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 560.2761250920594
+    },
+    {
+      "builds": 1,
+      "gpu": 748.0699584120885,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1145.2890001237392
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 773.1903749518096
+    },
+    {
+      "builds": 2,
+      "gpu": 938.7183333747089,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1563.9508749591187
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 0.00020838342607021332,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 964.117499999702
+    },
+    {
+      "builds": 3,
+      "gpu": 1428.915375028737,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 2321.4780415873975
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 44,
+      "submissions": 22,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1453.174875001423
+    },
+    {
+      "builds": 4,
+      "gpu": 782.8780000563711,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1384.1780001530424
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 814.8229166399688
+    },
+    {
+      "builds": 4,
+      "gpu": 806.7437499994412,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 1211.4469584776089
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 834.2632499989122
+    },
+    {
+      "builds": 5,
+      "gpu": 379.143749945797,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 871.5560415294021
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 0.000250060111284256,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 406.12270834390074
+    },
+    {
+      "builds": 6,
+      "gpu": 550.7357083261013,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 707.0080833509564
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 569.632500060834
+    },
+    {
+      "builds": 7,
+      "gpu": 498.01312503404915,
+      "metal": 3141124096,
+      "passes": {
+        "frame": 667.059125029482
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 0.0002916203811764717,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 517.6982083357871
+    }
+  ],
+  "Repair": [
+    {
+      "builds": 1,
+      "gpu": 567.2496249899268,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 686.8522916920483
+      },
+      "peakPending": 3,
+      "point": 0,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 608.7306250119582
+    },
+    {
+      "builds": 1,
+      "gpu": 795.0639582704753,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1199.5925416704267
+      },
+      "peakPending": 3,
+      "point": 1,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 8,
+      "submissions": 4,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 815.7982500270009
+    },
+    {
+      "builds": 2,
+      "gpu": 955.3493750281632,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1594.9975834228098
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 973.3869166811928
+    },
+    {
+      "builds": 3,
+      "gpu": 1026.4682499691844,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1656.043583410792
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.156026989221573e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1045.4114999156445
+    },
+    {
+      "builds": 4,
+      "gpu": 783.6348749697208,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1375.5857499781996
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 805.8961665956303
+    },
+    {
+      "builds": 4,
+      "gpu": 858.7425834266469,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1365.282625076361
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 0.00020826701074838638,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 881.9437082856894
+    },
+    {
+      "builds": 5,
+      "gpu": 441.7226250516251,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 1004.4848335674033
+      },
+      "peakPending": 3,
+      "point": 6,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 12,
+      "submissions": 6,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 463.2897499250248
+    },
+    {
+      "builds": 6,
+      "gpu": 633.7700833100826,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 811.5737083135173
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 671.4725833153352
+    },
+    {
+      "builds": 7,
+      "gpu": 535.6551250442863,
+      "metal": 3137060864,
+      "passes": {
+        "frame": 716.8072084896266
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 556.7571249557659
+    }
+  ],
+  "Shafts": [
+    {
+      "builds": 1,
+      "gpu": 586.0959583660588,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 799.1044583031908
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 635.574541753158
+    }
+  ],
+  "StageBase": [
+    {
+      "builds": 1,
+      "gpu": 1005.8982915943488,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1135.014374856837
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1043.5731667093933
+    },
+    {
+      "builds": 2,
+      "gpu": 1029.6674167038873,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1696.424416732043
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1056.7390416981652
+    },
+    {
+      "builds": 3,
+      "gpu": 827.6174999773502,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1448.3030416304246
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 843.9529165625572
+    },
+    {
+      "builds": 3,
+      "gpu": 828.8575001060963,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1317.7717084763572
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 854.8718333477154
+    },
+    {
+      "builds": 4,
+      "gpu": 593.1618750328198,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 750.5275832954794
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 614.7336249705404
+    },
+    {
+      "builds": 5,
+      "gpu": 506.3011250458658,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 670.9113332908601
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 527.4348749080673
+    }
+  ],
+  "Steep": [
+    {
+      "builds": 1,
+      "gpu": 973.236000048928,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1441.072375047952
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1012.676166719757
+    },
+    {
+      "builds": 1,
+      "gpu": 914.7841250523925,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1121.1855416186154
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 936.0259999521077
+    },
+    {
+      "builds": 2,
+      "gpu": 706.0860416386276,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 978.8832082413137
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 725.0841667409986
+    }
+  ],
+  "Stones": [
+    {
+      "builds": 1,
+      "gpu": 800.137749989517,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1238.4568332927302
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 840.6821667449549
+    },
+    {
+      "builds": 1,
+      "gpu": 830.6413333630189,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 987.3896250501275
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 856.3290833262727
+    },
+    {
+      "builds": 2,
+      "gpu": 469.9253332801163,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 619.2660416709259
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 492.67750000581145
+    }
+  ],
+  "SurfaceCap": [
+    {
+      "builds": 1,
+      "gpu": 1005.0341666210443,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1127.4637499591336
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1040.0669582886621
+    },
+    {
+      "builds": 2,
+      "gpu": 809.5274999504909,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1413.6966249207035
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 827.6128333527595
+    },
+    {
+      "builds": 3,
+      "gpu": 595.7497917115688,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 760.5387084186077
+      },
+      "peakPending": 3,
+      "point": 7,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 9,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 612.4449166236445
+    }
+  ],
+  "Tile": [
+    {
+      "builds": 1,
+      "gpu": 1084.3057500896975,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1388.8842501910403
+      },
+      "peakPending": 3,
+      "point": 3,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 22,
+      "submissions": 11,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1139.6175000118092
+    },
+    {
+      "builds": 2,
+      "gpu": 845.0023749610409,
+      "metal": 3136716800,
+      "passes": {
+        "frame": 1481.0265415580943
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 867.304666666314
+    }
+  ],
+  "Vol12": [
+    {
+      "builds": 1,
+      "gpu": 1037.3804167611524,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1202.0572084002197
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1075.816750060767
+    },
+    {
+      "builds": 2,
+      "gpu": 561.6820832947269,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 764.2261666478589
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 0.00012491364032030106,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 582.5224582804367
+    }
+  ],
+  "Vol24": [
+    {
+      "builds": 1,
+      "gpu": 1138.694749912247,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1343.2217915542424
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1201.7348333029076
+    },
+    {
+      "builds": 2,
+      "gpu": 640.5560000566766,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 897.5847916444764
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.323695510625839e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 662.3425416182727
+    }
+  ],
+  "Vol48": [
+    {
+      "builds": 1,
+      "gpu": 1218.5798332793638,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1494.5987082319334
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1268.607624922879
+    },
+    {
+      "builds": 2,
+      "gpu": 706.1290832934901,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1035.0616249488667
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 727.5037083309144
+    }
+  ],
+  "Vol64": [
+    {
+      "builds": 1,
+      "gpu": 1331.8176249740645,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1689.9532084353268
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 1389.4837916595861
+    },
+    {
+      "builds": 2,
+      "gpu": 794.6098750689998,
+      "metal": 3137421312,
+      "passes": {
+        "frame": 1186.5365833509713
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 0,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 238026752,
+      "transient": true,
+      "wall": 815.9228749573231
+    }
+  ],
+  "Wet": [
+    {
+      "builds": 1,
+      "gpu": 1030.7487916434184,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1162.3144166078418
+      },
+      "peakPending": 3,
+      "point": 2,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1063.9435416087508
+    },
+    {
+      "builds": 2,
+      "gpu": 992.3357500229031,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1738.3878332329914
+      },
+      "peakPending": 3,
+      "point": 4,
+      "read": 8.335337042808533e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 1011.1896666930988
+    },
+    {
+      "builds": 2,
+      "gpu": 888.7775416951627,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 1408.4595834137872
+      },
+      "peakPending": 3,
+      "point": 5,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 908.4100417094305
+    },
+    {
+      "builds": 3,
+      "gpu": 707.1835832903162,
+      "metal": 3140419584,
+      "passes": {
+        "frame": 950.1586249098182
+      },
+      "peakPending": 3,
+      "point": 8,
+      "read": 4.1676685214042664e-05,
+      "rep": 0,
+      "spp": 10,
+      "submissions": 5,
+      "surfaces": 241729536,
+      "transient": true,
+      "wall": 726.1957916198298
+    }
+  ]
+}

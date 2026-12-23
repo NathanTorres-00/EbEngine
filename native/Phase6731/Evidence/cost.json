@@ -1,0 +1,234 @@
+{
+ "note": "24-frame clips, first three frames excluded. filmD1 used three copies of the stone pattern and ran while git was adding the whole project.",
+ "filmD1": {
+  "seconds": 885.5178571680001,
+  "shots": [
+   101.3,
+   103.6,
+   107.6,
+   204.3,
+   128.6,
+   112.3,
+   59.2,
+   56.2
+  ]
+ },
+ "clips": {
+  "CostA": {
+   "shot": 0,
+   "features": 131008,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 455.2,
+   "ms": 472.7
+  },
+  "CostB1": {
+   "shot": 0,
+   "features": 0,
+   "history": 1,
+   "batch": 2,
+   "repair": false,
+   "gpu": 400.0,
+   "ms": 419.5
+  },
+  "CostB2": {
+   "shot": 0,
+   "features": 0,
+   "history": 1,
+   "batch": 2,
+   "repair": false,
+   "gpu": 400.2,
+   "ms": 418.0
+  },
+  "CostH": {
+   "shot": 0,
+   "features": 131008,
+   "history": 1,
+   "batch": 2,
+   "repair": true,
+   "gpu": 455.3,
+   "ms": 472.8
+  },
+  "CostR": {
+   "shot": 0,
+   "features": 98240,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 442.7,
+   "ms": 460.3
+  },
+  "CostM": {
+   "shot": 0,
+   "features": 0,
+   "history": 1,
+   "batch": 2,
+   "repair": true,
+   "gpu": 407.0,
+   "ms": 424.6
+  },
+  "CostS": {
+   "shot": 0,
+   "features": 130816,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 455.6,
+   "ms": 473.4
+  },
+  "CostNo256": {
+   "shot": 0,
+   "features": 130752,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 417.7,
+   "ms": 435.4
+  },
+  "CostNo512": {
+   "shot": 0,
+   "features": 130496,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 458.6,
+   "ms": 476.1
+  },
+  "CostNo1024": {
+   "shot": 0,
+   "features": 129984,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 442.8,
+   "ms": 460.4
+  },
+  "CostNo65536": {
+   "shot": 0,
+   "features": 65472,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 455.3,
+   "ms": 472.8
+  },
+  "CostNoTone": {
+   "shot": 0,
+   "features": 100288,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 461.7,
+   "ms": 479.3
+  },
+  "CostNoBank": {
+   "shot": 0,
+   "features": 129216,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 414.3,
+   "ms": 431.9
+  },
+  "CostC": {
+   "shot": 0,
+   "features": 131008,
+   "history": 2,
+   "batch": 4,
+   "repair": true,
+   "gpu": 440.6,
+   "ms": 458.7
+  },
+  "Loop0": {
+   "shot": 0,
+   "features": 131008,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 441.5,
+   "ms": 459.1
+  },
+  "Loop4": {
+   "shot": 4,
+   "features": 131008,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 522.7,
+   "ms": 541.8
+  },
+  "Base4": {
+   "shot": 4,
+   "features": 0,
+   "history": 1,
+   "batch": 2,
+   "repair": false,
+   "gpu": 446.2,
+   "ms": 463.5
+  },
+  "Slope0": {
+   "shot": 0,
+   "features": 131008,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 436.0,
+   "ms": 454.2
+  },
+  "Slope4": {
+   "shot": 4,
+   "features": 131008,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 501.8,
+   "ms": 519.0
+  },
+  "Slope4b": {
+   "shot": 4,
+   "features": 131008,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 502.4,
+   "ms": 519.8
+  },
+  "NoRays4": {
+   "shot": 4,
+   "features": 98240,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 471.5,
+   "ms": 488.8
+  },
+  "NoFlow4": {
+   "shot": 4,
+   "features": 129984,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 487.7,
+   "ms": 505.0
+  },
+  "NoSteep4": {
+   "shot": 4,
+   "features": 130752,
+   "history": 2,
+   "batch": 2,
+   "repair": true,
+   "gpu": 480.2,
+   "ms": 497.5
+  },
+  "Mat4": {
+   "shot": 4,
+   "features": 0,
+   "history": 1,
+   "batch": 2,
+   "repair": true,
+   "gpu": 448.9,
+   "ms": 466.2
+  }
+ }
+}

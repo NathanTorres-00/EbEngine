@@ -1,0 +1,18 @@
+[
+  {
+    "point": 3,
+    "name": "Lupine",
+    "before": 1045.41,
+    "after": 1159.26,
+    "psnr": 45.761,
+    "peak": 19
+  },
+  {
+    "point": 4,
+    "name": "River",
+    "before": 805.9,
+    "after": 802.87,
+    "psnr": 47.279,
+    "peak": 17
+  }
+]

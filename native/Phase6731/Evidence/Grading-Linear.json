@@ -1,0 +1,26 @@
+[
+  {
+    "point": 2,
+    "name": "Forest",
+    "before": 1065.88,
+    "after": 1049.92,
+    "psnr": 38.027,
+    "peak": 13
+  },
+  {
+    "point": 4,
+    "name": "River",
+    "before": 820.68,
+    "after": 836.47,
+    "psnr": 36.99,
+    "peak": 13
+  },
+  {
+    "point": 7,
+    "name": "Sunset",
+    "before": 589.28,
+    "after": 611.15,
+    "psnr": 36.607,
+    "peak": 12
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "point": 2,
+    "data": {
+      "OldCaps": {
+        "max": 4.76953125,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0
+      },
+      "Grading": {
+        "max": 5.0,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0
+      },
+      "Linear": {
+        "max": 5.0,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0,
+        "meanDelta": 6.100277971654577e-08,
+        "peakDelta": 0.000823974609375,
+        "different": 37806
+      }
+    }
+  },
+  {
+    "point": 4,
+    "data": {
+      "OldCaps": {
+        "max": 1.6962890625,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0
+      },
+      "Grading": {
+        "max": 1.7470703125,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0
+      },
+      "Linear": {
+        "max": 1.7470703125,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0,
+        "meanDelta": 4.965615971741499e-07,
+        "peakDelta": 0.00347900390625,
+        "different": 102448
+      }
+    }
+  },
+  {
+    "point": 7,
+    "data": {
+      "OldCaps": {
+        "max": 9.6640625,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0
+      },
+      "Grading": {
+        "max": 7.81640625,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0
+      },
+      "Linear": {
+        "max": 7.81640625,
+        "over16": 0,
+        "negative": 0,
+        "invalid": 0,
+        "meanDelta": 5.009979098247186e-09,
+        "peakDelta": 0.000244140625,
+        "different": 2032
+      }
+    }
+  }
+]

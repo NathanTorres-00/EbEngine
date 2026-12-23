@@ -1,0 +1,18 @@
+[
+  {
+    "point": 5,
+    "name": "Falls",
+    "before": 889.26,
+    "after": 877.99,
+    "psnr": 87.194,
+    "peak": 1
+  },
+  {
+    "point": 8,
+    "name": "Trout",
+    "before": 525.38,
+    "after": 517.87,
+    "psnr": "exact",
+    "peak": 0
+  }
+]

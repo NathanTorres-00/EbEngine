@@ -1,0 +1,84 @@
+{
+  "qualified": [
+    {
+      "name": "film2",
+      "sha": "a7ca4e56bc8cd4d2ede7748daee7fc888d7fee474dce16ea5869546ec81b03b1",
+      "seconds": 659.8007907919999,
+      "tag": 2.5426603339999474,
+      "job": 657.258130458,
+      "unattributed": 2.3045496662583673
+    },
+    {
+      "name": "film3",
+      "sha": "309de6cf3f9b9a8dd69fb073af71848a1f42cb558db87920eddd6643b0d92354",
+      "seconds": 664.0781343330001,
+      "tag": 2.872818083000084,
+      "job": 661.20531625,
+      "unattributed": 2.3724697924128577
+    },
+    {
+      "name": "film4",
+      "sha": "e6e9de4a05c1200622a53aa2525b28e74f693b8a3aa6a0bcb715ac776b148a13",
+      "seconds": 658.735853084,
+      "tag": 3.530788459000064,
+      "job": 655.205064625,
+      "unattributed": 2.311084581067121
+    }
+  ],
+  "decoded": "film4",
+  "sources": {
+    "eblab": "039d1fd22587a6c2782a1410ba19658fdf70f79f059c535bf927cabbd4a5badd",
+    "water": "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+    "job.py": "946ec4e2f48b52504d7c537cce057a9a1b4c710ad0dc26b46fa4e96dba503338",
+    "Cliff.metal": "9c3b1005fb466f0d749fab4b2f90027fa4ceebb49298fb8849a56f9bb6a04f80",
+    "Material.metal": "f7e039b6ef050385242c4bc564191703ce3a176e74eaa9fa60cd0392348f18fb",
+    "Materials.json": "90119d955733d567a780857ecad1ff10abab904f3f03d59dfbb0ff3d16c30342",
+    "River.metal": "2dd12a175ceccb8de04fcc3155c7cf37172ad02f8464e877a5fdb828cd2c2c83",
+    "Study.metal": "315b7c93a54f9ff6abf528bf5c3bb29d305861f9af34df5034fe5c62c1dfca01",
+    "Transport.metal": "106b11ddf943d6a03c8ddd3f28ac57bcd29c512c9009c89b6196eaf6a11cd251",
+    "Valley.metal": "efcd177bb988bdfcd83b0992a8b6f2d9241ef7facd3782e269cf3ce0c22a7b21",
+    "Visibility.metal": "72b1a9e0994b59a14dc4c040bb0bdaccd3033a943ec0a0b92a3dbba95980e58d",
+    "Water.metal": "1cd5ad76ae2b495fc9162cfa7d6ba9fc02123aefc9e8b0d001079bddf18aa1f3",
+    "ash-body.bin": "35cf3f16b75b698ab2a6306664efb921bf88db2d1b1baaae68d12fb7a986ea44",
+    "ash-branch.bin": "45ca1afde0b66b09951200d890f745012763639d9ae2f864c2a975da861a9eeb",
+    "ash-leaves.bin": "7503f9a53eecc48d507b1732ea2ff2cdad1579a407f90be77f00c00ee2057bcc",
+    "bark_willow_02_arm_1k.jpg": "bd11e0f6c91a8e39062f187a17441e1fc7c44997f1d34f3f5323d9e00ea152b5",
+    "bark_willow_02_diff_1k.jpg": "95e1380566834aab220bd8ea9a5287f3bfff46910c18017fcb46ebbbe832024f",
+    "bark_willow_02_nor_gl_1k.jpg": "7d6f905fe7225d96741d191f6ee61c0681603570d28f14e7678df6a3019bc48d",
+    "grass_path_2.raw": "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273",
+    "grass_path_2_arm_1k.jpg": "0fd19818f13c18ef2c3621bc91a3aeda9262a964ffed0bb20611980fceb09fe3",
+    "grass_path_2_diff_1k.jpg": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab",
+    "grass_path_2_disp_1k.jpg": "259e38a84e4f715c81eed5ed7d675001a8580e3a4dbe03499e6892269ba38ebb",
+    "grass_path_2_nor_gl_1k.jpg": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa",
+    "legacy.bin": "50147d33fff363ef7116ad3e5effc204b54fe9d296ad052ae2bb0ca9d5891432",
+    "pages.bin": "746c25291b08f7c427397594c2fc86f3556a9f02bef1bb8c6a20423619b15946",
+    "rock_01.raw": "3120c6510c1526eabc4255dc8953ed8b51dd920cc6d509493253b61a45ec4d27",
+    "rock_01_arm_1k.jpg": "5fe5c725468001fb13bb408c22831ba712a0d4972167ab265155cae0337e98e0",
+    "rock_01_diff_1k.jpg": "0b5f0418eb1e686190c5d33bb54c400b1f9ed58813b5e34aa5e573a5197302b5",
+    "rock_01_disp_1k.jpg": "9083e0d7b67c493f4bc092df332667189e979dcf7fc6aa218f5366ee9a2770ca",
+    "rock_01_nor_gl_1k.jpg": "7a7146f51159a7667233c2c14c34ff18a9f4374cc8869d53a1162648d0941023",
+    "root.bin": "56b140124896207bf3fb65872fc84e9022771ed6c97e6e68b281fb5999889ddf",
+    "stone-body.bin": "3acd309ae7f0d06400880b7e24c074a502a86d5d0ed041c0ab9ba6098fdd7e1a",
+    "sun.json": "33a965c5fbc55d85b5d0d7a8cb45f5d181c117f385e3b57b66d25320830a164a"
+  },
+  "delta": [],
+  "flow": {
+    "key": [
+      "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+      "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273"
+    ],
+    "sha": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d"
+  },
+  "settings": {
+    "EB_SCENE": "12",
+    "EB_CULL": "1",
+    "EB_WEATHER": "0",
+    "EB_SCALE": "0",
+    "EB_PATHS": "1",
+    "EB_TIER": "1",
+    "EB_OPT": "7",
+    "EB_GRAPH": "4",
+    "EB_CLIP": "0"
+  },
+  "freeGiB": 26.63251495361328
+}
