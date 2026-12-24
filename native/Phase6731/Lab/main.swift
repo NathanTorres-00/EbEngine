@@ -220,6 +220,25 @@ do {
   case "quarry": try quarryStudy(r, width)
   case "gate": try gate(r, width, samples)
   case "compare": try compareMotion(r, samples: samples)
+  case "valleypath":
+    let env=ProcessInfo.processInfo.environment
+    let shot=Int(env["EB_PATH_SHOT"]!)!, frame=Int(env["EB_PATH_FRAME"]!)!
+    let camera=expedition(shot, frame)
+    try writeJSON(SceneContract.snapshot(camera,sampleCount:samples,w:width,h:width*9/16),"camera.json")
+    if let n=Int(env["EB_SUSTAIN"] ?? "0"), n>0 {
+      let canvas=Surface(r.gpu,width,width*9/16)
+      var rows=[[String:Any]]()
+      for i in 0..<n {
+        try autoreleasepool {
+          let start=uptimeSeconds()
+          try r.pathStudy(width,1,kind:0,camera:expedition(shot,frame+i),target:canvas)
+          rows.append(["frame":frame+i,"gpuMS":r.times["path"]!,"wall":uptimeSeconds()-start,
+                       "metalBytes":r.gpu.currentAllocatedSize,"thermal":ProcessInfo.processInfo.thermalState.rawValue])
+          if (i+1)%12==0 || i+1==n {try writeJSON(rows,"sustain.json")}
+          if i==0 || i==n-1 {try canvas.save(path("check-\(i).png"))}
+        }
+      }
+    } else {try r.pathStudy(width,samples,kind:number(3,0,0...2),camera:camera)}
   case "path": try r.pathStudy(width, samples, kind: number(3, 0, 0...2))
   case "study": try study(r, width, samples, Array(r.mode...number(4, r.mode, r.mode...6)))
   case "bench":

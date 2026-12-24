@@ -235,8 +235,25 @@ final class Renderer {
     queue = d.makeCommandQueue()!
     var n: Int32 = 0
     let pointer = makeScene(&n, Int32(profile), resourceRoot.path)
-    count = Int(n)
-    mesh = d.makeBuffer(bytes: pointer, length: count * 32, options: .storageModeShared)!
+    let study = ProcessInfo.processInfo.environment["EB_PATH_SHOT"].flatMap(Int.init)
+    var additional: Int32 = 0
+    if let study = study {
+      guard (0..<8).contains(study) else { throw CocoaError(.fileReadCorruptFile) }
+      let frame = Int(ProcessInfo.processInfo.environment["EB_PATH_FRAME"] ?? "96")!
+      let tmp = d.makeBuffer(bytes:pointer,length:Int(n)*32,options:.storageModeShared)!
+      // The animation builder shares the static mesh scratch array. Save geometry first.
+      if let animated = life(Int32(cuts[study]+frame),Int32(profile),Int32(study+10),&additional) {
+        precondition(Int(additional)*32 <= dynamic.length)
+        memcpy(dynamic.contents(),animated,Int(additional)*32)
+      }
+      count=Int(n+additional)
+      mesh=d.makeBuffer(length:count*32,options:.storageModeShared)!
+      memcpy(mesh.contents(),tmp.contents(),Int(n)*32)
+      memcpy(mesh.contents().advanced(by:Int(n)*32),dynamic.contents(),Int(additional)*32)
+    } else {
+      count = Int(n)
+      mesh = d.makeBuffer(bytes: pointer, length: count * 32, options: .storageModeShared)!
+    }
     let normalPointer = rockNormals(&n)
     normals = d.makeBuffer(bytes: normalPointer, length: Int(n) * 16, options: .storageModeShared)!
     releaseScene()

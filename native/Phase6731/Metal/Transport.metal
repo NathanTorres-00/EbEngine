@@ -167,7 +167,14 @@ float3 tracePath(float3 o,float3 d,float3 L,float time,thread uint& seed,
  }
  return sum;
 }
-kernel void cameraPaths(primitive_acceleration_structure accel [[buffer(0)]],
+#if STUDY_WATERSHED
+#include "Reference.metal"
+#endif
+kernel void cameraPaths(
+#if STUDY_WATERSHED
+ texture2d<float> grid [[texture(4)]],
+#endif
+ primitive_acceleration_structure accel [[buffer(0)]],
  device const Vertex *mesh [[buffer(1)]],constant View &v [[buffer(2)]],
  constant uint4& settings [[buffer(3)]],
  texture2d<float,access::read_write> accum [[texture(0)]],
@@ -178,11 +185,29 @@ kernel void cameraPaths(primitive_acceleration_structure accel [[buffer(0)]],
  float3 sum=settings.x==0?float3(0):accum.read(tid).rgb*float(settings.x);
  for(uint k=0;k<settings.y;k++){
   uint seed=(tid.x+tid.y*w)*2654435761u+(settings.x+k)*2246822519u;
+#if STUDY_WATERSHED
+  seed^=STUDY_SEED;
+#endif
   float2 px=float2(tid)+float2(rnd(seed),rnd(seed));
   float2 q=(px/float2(w,h))*float2(2,-2)+float2(-1,1);
   float3 d=normalize(v.fwd.xyz+q.x/v.right.w*v.right.xyz+q.y/v.up.w*v.up.xyz);
+#if STUDY_WATERSHED
+  float theta=6.2831853*rnd(seed),radius=v.params.x*sqrt(rnd(seed));
+  float3 lens=radius*(cos(theta)*v.right.xyz+sin(theta)*v.up.xyz);
+  d=normalize(d*(v.params.y/dot(v.fwd.xyz,d))-lens);
+  float3 col=watershed(v.eye.xyz+lens,d,v.light.xyz,v.fwd.w,seed,accel,mesh,maps,grid);
+#elif STUDY_IDS
+  Contact probe=shoot(v.eye.xyz,d,accel,mesh);
+  float3 col=float3(abs(probe.id-1.27)<.001,probe.id/24.f,probe.d/100.f);
+#else
   float3 col=tracePath(v.eye.xyz,d,v.light.xyz,v.fwd.w,seed,accel,mesh,maps,settings.z==1,settings.z==2);
+#endif
+#if STUDY_WATERSHED
+  // Preserve non-finite radiance for rejection by the float checkpoint reader.
+  sum+=col;
+#else
   sum+=select(float3(0),col,isfinite(col));
+#endif
  }
  accum.write(float4(sum/float(settings.x+settings.y),1.),tid);
 }

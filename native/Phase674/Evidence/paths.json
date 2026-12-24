@@ -1,0 +1,82 @@
+{
+  "Forest": {
+    "Ray2": {
+      "gpuMS": 466.69866668526083,
+      "spp": 8,
+      "first": null,
+      "shot": 2,
+      "memory": 3823140864
+    },
+    "RefValley2": {
+      "gpuMS": 1742.1280416892841,
+      "spp": 32,
+      "first": null,
+      "shot": 2,
+      "memory": 3823140864
+    }
+  },
+  "Lupine": {
+    "Ray3": {
+      "gpuMS": 269.4839583709836,
+      "spp": 8,
+      "first": null,
+      "shot": 3,
+      "memory": 3823140864
+    },
+    "RefValley3": {
+      "gpuMS": 1388.4509581839666,
+      "spp": 32,
+      "first": null,
+      "shot": 3,
+      "memory": 3823140864
+    }
+  },
+  "River": {
+    "Ray4": {
+      "gpuMS": 253.9551667869091,
+      "spp": 8,
+      "first": null,
+      "shot": 4,
+      "memory": 3823140864
+    },
+    "RefValley4": {
+      "gpuMS": 1229.8641247907653,
+      "spp": 32,
+      "first": null,
+      "shot": 4,
+      "memory": 3822436352
+    }
+  },
+  "Waterfall": {
+    "Ray5": {
+      "gpuMS": 200.8207916514948,
+      "spp": 8,
+      "first": null,
+      "shot": 5,
+      "memory": 3834298368
+    },
+    "RefValley5": {
+      "gpuMS": 985.7363749761134,
+      "spp": 32,
+      "first": null,
+      "shot": 5,
+      "memory": 3834298368
+    }
+  },
+  "Trout": {
+    "RayTrout": {
+      "gpuMS": 191.55379163566977,
+      "spp": 8,
+      "first": 155,
+      "shot": 5,
+      "memory": 3834298368
+    },
+    "RefTrout": {
+      "gpuMS": 1000.4958333447576,
+      "spp": 32,
+      "first": 155,
+      "shot": 5,
+      "memory": 3834298368
+    }
+  }
+}

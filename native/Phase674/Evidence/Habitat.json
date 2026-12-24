@@ -1,0 +1,110 @@
+[
+  {
+    "tag": "Grove",
+    "name": "Forest",
+    "first": 468,
+    "spp": 10,
+    "base": {
+      "medianMS": 547.39,
+      "gpuMS": 528.91,
+      "maxThermal": 0,
+      "peakBytes": 3174301696
+    },
+    "study": {
+      "medianMS": 551.6,
+      "gpuMS": 544.47,
+      "maxThermal": 0,
+      "peakBytes": 3178332160
+    }
+  },
+  {
+    "tag": "Flower",
+    "name": "Lupine",
+    "first": 660,
+    "spp": 44,
+    "base": {
+      "medianMS": 1065.2,
+      "gpuMS": 1050.97,
+      "maxThermal": 0,
+      "peakBytes": 3174301696
+    },
+    "study": {
+      "medianMS": 1101.7,
+      "gpuMS": 1093.93,
+      "maxThermal": 0,
+      "peakBytes": 3178332160
+    }
+  },
+  {
+    "tag": "Hero4",
+    "name": "River rock",
+    "first": 852,
+    "spp": 10,
+    "base": {
+      "medianMS": 522.31,
+      "gpuMS": 502.24,
+      "maxThermal": 0,
+      "peakBytes": 3174301696
+    },
+    "study": {
+      "medianMS": 568.46,
+      "gpuMS": 557.0,
+      "maxThermal": 0,
+      "peakBytes": 3178332160
+    }
+  },
+  {
+    "tag": "Overflow",
+    "name": "Waterfall",
+    "first": 1044,
+    "spp": 10,
+    "base": {
+      "medianMS": 546.29,
+      "gpuMS": 521.58,
+      "maxThermal": 0,
+      "peakBytes": 3174301696
+    },
+    "study": {
+      "medianMS": 589.55,
+      "gpuMS": 575.22,
+      "maxThermal": 0,
+      "peakBytes": 3174301696
+    }
+  },
+  {
+    "tag": "Hero5",
+    "name": "Dive",
+    "first": 1074,
+    "spp": 10,
+    "base": {
+      "medianMS": 441.73,
+      "gpuMS": 452.2,
+      "maxThermal": 0,
+      "peakBytes": 3174301696
+    },
+    "study": {
+      "medianMS": 487.24,
+      "gpuMS": 575.83,
+      "maxThermal": 1,
+      "peakBytes": 3178332160
+    }
+  },
+  {
+    "tag": "Fish",
+    "name": "Trout",
+    "first": 1104,
+    "spp": 10,
+    "base": {
+      "medianMS": 400.56,
+      "gpuMS": 379.03,
+      "maxThermal": 0,
+      "peakBytes": 3174301696
+    },
+    "study": {
+      "medianMS": 394.61,
+      "gpuMS": 376.7,
+      "maxThermal": 0,
+      "peakBytes": 3178332160
+    }
+  }
+]

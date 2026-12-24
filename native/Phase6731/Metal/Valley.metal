@@ -129,6 +129,22 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
  float dist=length(V),t=a.normal.w,id=a.id;V/=dist;
  float3 N=normalize(a.normal.xyz);
  if(dot(N,V)<0)N=-N;
+#if EB_FEATURES & 131072
+ if(cutout&&id>22.5){
+   float2 uv=a.normal.xy;
+   float r2=dot(uv,uv);
+   if(r2>=1.f)discard_fragment();
+   float front=sqrt(1.f-r2);
+#if EB_FEATURES & 524288
+   // Water to air. Leave the transmissive core open to actual scene depth.
+   // This approximates straight transmission and omits lens distortion.
+   if(r2<.55f)discard_fragment();
+#endif
+   N=normalize(v.right.xyz*uv.x+v.up.xyz*(uv.y/.89f)-v.fwd.xyz*front);
+   p-=v.fwd.xyz*(front*a.normal.z);
+   V=normalize(v.eye.xyz-p);
+ }
+#endif
  float3 G=N;
  float z=dot(p-v.eye.xyz,v.fwd.xyz);
  float fw=dist*target.w; // metres per pixel
@@ -153,6 +169,16 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
    s.base=mix(soil.albedo*float3(.95,.9,.8),turf,grow*(.72+.2*mid));
    s.n=soil.n;s.rough=mix(soil.rough,.92,grow);s.ao=mix(1.,soil.ao,.8);
    s.fuzz=.35*grow;
+#if EB_FEATURES & 262144
+   float floorMask=grow*(1.-smoothstep(3.,11.,length(p.xz-float2(-10.,19.))));
+   if(floorMask>.001){
+     float mat=noise(p.xz*3.+broad*2.);
+     float litter=smoothstep(.35,.74,.6*mid+.4*mat)*floorMask;
+     s.base=mix(s.base,float3(.108,.062,.026)*(.48+1.5*soil.albedo.y),litter);
+     s.ao*=1.-.32*litter;
+     s.fuzz+=.27*floorMask*(1.-mat);
+   }
+#endif
    float bank=1.-smoothstep(.02,.24,relativeY+.12*(mid-.5));
    if(bank>0.){
 #if EB_FEATURES & 256
@@ -276,6 +302,12 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
   float patchy=noise(p.xz*.55),dry=smoothstep(.55,.86,.6*noise(p.xz*2.3)+.4*patchy+.22*t-.1);
   s.base=mix(float3(.066,.098,.022),float3(.135,.165,.045),.35+.5*patchy*t)*(.55+.55*t);
   s.base=mix(s.base,float3(.205,.170,.078),dry*.62);
+#if EB_FEATURES & 262144
+  float shade=1.-smoothstep(5.,13.,length(p.xz-float2(-10.,19.)));
+  float dryTips=shade*smoothstep(.45,.77,patchy)*smoothstep(.20,.95,u);
+  s.base=mix(s.base,float3(.245,.158,.056),.68*dryTips);
+  s.base*=mix(1.,.47+.53*u,shade);
+#endif
   s.through=s.base*float3(1.25,1.25,.42);
   // Blades share light with the sward around them.
   s.n=normalize(mix(N,float3(0,1,0),.38));
@@ -298,6 +330,15 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
   s.through=mix(float3(.105,.050,.300),float3(.30,.20,.50),value)*(1.-.35*vein);
   s.n=normalize(N+detail*.20*(float3(cell,broad,noise(p.zy*900.))-.5));
   s.rough=.58;s.fuzz=.45;
+#if EB_FEATURES & 262144
+  // Small-scale pigment, pale banner and pollen concentrated in the throat.
+  float ridge=pow(abs(sin(p.x*470.+p.y*165.+p.z*360.+3.*broad)),12.)*detail;
+  float pigment=smoothstep(.2,.8,broad)*(.5+.5*cell);
+  s.base*=mix(float3(.68,.62,.84),float3(1.23,.97,1.10),pigment);
+  s.base=mix(s.base,float3(.85,.61,.21),eye*detail*smoothstep(.59,.82,cell));
+  s.through*=1.-.38*ridge;
+  s.fuzz=.56;s.rough=.50+.12*ridge;
+#endif
  }else if(id<10.5){
   s.base=0.;s.f0=.02;s.rough=.05;
   float3 R=reflect(-V,N);
@@ -373,6 +414,16 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
    s.film=mix(215.,315.,saturate(.5*hash(floor(cell)+2.)+.5*skin.x));
    s.n=normalize(N+float3(local.x,local.y*.8,local.y)*.42*lap+(hash3(floor(cell).xyx)-.5)*.10*body*detail);
    s.base*=1.-.38*lap;s.rough=.34;
+#if EB_FEATURES & 262144
+   // Scale orientation is tied to skin coordinates and follows the body.
+   float sideView=1.-saturate(dot(V,N));
+   float glint=detail*body*(1.-spot)*flank;
+   float band=sin(6.2831853*(local.x*.52+local.y*.18));
+   s.film+=glint*(32.*band+42.*sideView);
+   s.rough=mix(.34,.19+.08*hash(floor(cell)),glint);
+   s.base=mix(s.base,float3(.62,.125,.105),.32*stripe*(1.-spot));
+   s.through+=float3(.12,.035,.018)*gill;
+#endif
   }else if(id<21.5){
    float ray=abs(sin(t*61.+p.x*190.));
    s.base=float3(.17,.125,.070)*(.55+.5*ray)*t;s.through=float3(.26,.19,.095)*(.45+.55*ray);s.rough=.32;
@@ -383,6 +434,19 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
    s.base=0.;s.f0=.02;s.rough=.1;
    glow=mix(float3(.055,.17,.165),float3(.62,.86,.90),saturate(.15+1.9*rim))*(.45+.55*t)
     +float3(2.4,2.2,1.8)*pow(saturate(dot(R,L)),60.);
+#if EB_FEATURES & 131072
+   float fresnel=dielectric(saturate(dot(N,V)),1.333);
+   float upper=smoothstep(-.6,.85,R.y);
+   glow=mix(float3(.046,.125,.133),mix(float3(.018,.052,.063),float3(.42,.68,.72),upper),fresnel)*(.55+.45*t)
+     +float3(2.2,2.05,1.6)*pow(saturate(dot(R,L)),90.);
+#if EB_FEATURES & 524288
+   // Suppress the opaque material lobe. Reflected light dominates outside the critical angle.
+   s.f0=0.;s.rough=.9;
+   float arc=pow(saturate(dot(R,normalize(float3(-.42,.87,.26)))),14.);
+   glow=mix(float3(.012,.048,.05),float3(.29,.47,.48),upper*upper)*(.50+.4*t)
+       +float3(.62,.78,.71)*arc+float3(2.2,2.05,1.6)*pow(saturate(dot(R,L)),90.);
+#endif
+#endif
    if(v.eye.y>0.)glow*=.22; // the interface hides most of a bubble seen from above
   }
  }

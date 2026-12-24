@@ -1,0 +1,40 @@
+{
+  "camera": {
+    "2": {
+      "tick": 480,
+      "probeMax": 4.5636491754703444e-08,
+      "insertMax": 5.0025093482611805e-08
+    },
+    "3": {
+      "tick": 672,
+      "probeMax": 6.691746384030045e-08,
+      "insertMax": 5.22720601655845e-08
+    },
+    "4": {
+      "tick": 864,
+      "probeMax": 5.853863039782849e-08,
+      "insertMax": 1.2734290050067984e-07
+    },
+    "5": {
+      "tick": 1056,
+      "probeMax": 5.6851479966126773e-08,
+      "insertMax": 7.182596244302174e-08
+    },
+    "8": {
+      "tick": 1115,
+      "probeMax": 7.016335345467708e-08,
+      "insertMax": 3.872458482063291e-08
+    }
+  },
+  "scanHits": {
+    "BankIDs": 2244,
+    "NoBankIDs": 0
+  },
+  "decoded": {
+    "Habitat": 144,
+    "Water": 144,
+    "UVOrbit": 24,
+    "Temporal": 24,
+    "Inserts": 120
+  }
+}

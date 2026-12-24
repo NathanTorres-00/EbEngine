@@ -23,6 +23,7 @@ def trial(name, variant):
     candidate=build/(os.getenv('EB_APP','Candidate')+'.app')
     if sha(candidate/'Contents/MacOS/eblab')!=config['hashes']['eblab']:raise ValueError('rebuild the study with current binary')
     env=environment()
+    if active.get("EB_SCAN")=="1":env["EB_SCAN"]="1"
     env.update({k:active[k] for k in ['EB_BATCH','EB_PENDING','EB_MSAA','EB_HISTORY']})
     assert __debug__ and name.startswith('film') and name.isalnum()
     path=results/name

@@ -1,0 +1,37 @@
+[
+  {
+    "tag": "Floor",
+    "first": 468,
+    "median": 438.38814581977203,
+    "spp": 10,
+    "maxThermal": 0
+  },
+  {
+    "tag": "Rack",
+    "first": 660,
+    "median": 895.0483125518076,
+    "spp": 44,
+    "maxThermal": 0
+  },
+  {
+    "tag": "Stone",
+    "first": 852,
+    "median": 382.17733334749937,
+    "spp": 10,
+    "maxThermal": 0
+  },
+  {
+    "tag": "Behind",
+    "first": 1044,
+    "median": 758.4262291202322,
+    "spp": 10,
+    "maxThermal": 0
+  },
+  {
+    "tag": "School",
+    "first": 1104,
+    "median": 368.6212708125822,
+    "spp": 10,
+    "maxThermal": 0
+  }
+]

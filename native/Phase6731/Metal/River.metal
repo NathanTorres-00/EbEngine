@@ -47,6 +47,11 @@ vertex float4 caster(uint id [[vertex_id]],device const Vertex* verts [[buffer(0
 }
 inline Raster attributes(uint id,device const Vertex* verts,constant View& v,device const float4* smoothN,uint bytes){
  Vertex a=verts[id];
+#if EB_FEATURES & 131072
+ if(a.p.w==23.f){
+   a.p.xyz+=a.n.z*(a.n.x*v.right.xyz+.89f*a.n.y*v.up.xyz);
+ }
+#endif
 #if STAGE >= 7
  if(a.p.w>=3.&&a.p.w<10.5){
    float phase=dot(a.p.xz,float2(.68,.47))+v.fwd.w*(WEATHER==3?4.6:1.9);

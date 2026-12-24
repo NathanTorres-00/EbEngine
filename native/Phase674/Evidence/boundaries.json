@@ -1,0 +1,334 @@
+{
+  "waterAir": {
+    "normal": 0.020373187841971414,
+    "critical": 48.60662639169028,
+    "returnError": 3.3306690738754696e-16
+  },
+  "glassAir": {
+    "normal": 0.04000000000000001,
+    "critical": 41.810314895778596,
+    "returnError": 2.220446049250313e-16
+  },
+  "waterGlass": {
+    "normal": 0.0034748798544310833,
+    "critical": null,
+    "returnError": 1.7352785874891197e-13
+  },
+  "furnace": [
+    {
+      "alpha": 0.1,
+      "degrees": 0,
+      "unit": 0.9869134053078914,
+      "copperRed": 0.9375680756270867,
+      "resolutionDelta": 0.004080182823733125
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 10,
+      "unit": 0.9881706877289945,
+      "copperRed": 0.9387627816621696,
+      "resolutionDelta": 0.00022108963369904533
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 20,
+      "unit": 0.9874500653453107,
+      "copperRed": 0.9380799483174935,
+      "resolutionDelta": 8.35815608389856e-05
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 30,
+      "unit": 0.9860902022470603,
+      "copperRed": 0.93679845751108,
+      "resolutionDelta": 1.603181847031898e-05
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 40,
+      "unit": 0.983624907299969,
+      "copperRed": 0.9345195511379225,
+      "resolutionDelta": 4.515668803994899e-06
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 50,
+      "unit": 0.9789354475890123,
+      "copperRed": 0.9303813134971981,
+      "resolutionDelta": 2.1539122252445253e-06
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 60,
+      "unit": 0.9691157811933273,
+      "copperRed": 0.9222665906121007,
+      "resolutionDelta": 1.9966110220703825e-06
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 70,
+      "unit": 0.9457735427071918,
+      "copperRed": 0.9035636147643211,
+      "resolutionDelta": 3.4923826736088515e-06
+    },
+    {
+      "alpha": 0.1,
+      "degrees": 80,
+      "unit": 0.8919733933783882,
+      "copperRed": 0.8590943865956892,
+      "resolutionDelta": 4.695616252925472e-05
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 0,
+      "unit": 0.958175738879116,
+      "copperRed": 0.9102678302150657,
+      "resolutionDelta": 0.0003892918702435022
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 10,
+      "unit": 0.9575750970973019,
+      "copperRed": 0.9096979406731587,
+      "resolutionDelta": 9.626634502502007e-05
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 20,
+      "unit": 0.9553698694734317,
+      "copperRed": 0.9076069857612017,
+      "resolutionDelta": 2.3494681287483665e-05
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 30,
+      "unit": 0.9510691882198269,
+      "copperRed": 0.9035397213051731,
+      "resolutionDelta": 1.5139444244804956e-05
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 40,
+      "unit": 0.9436508975129393,
+      "copperRed": 0.8965734996020677,
+      "resolutionDelta": 6.826626764100396e-06
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 50,
+      "unit": 0.931099406903996,
+      "copperRed": 0.8849603646690534,
+      "resolutionDelta": 3.7844750320203957e-06
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 60,
+      "unit": 0.9100694520808226,
+      "copperRed": 0.8659383365497841,
+      "resolutionDelta": 3.1272858875830423e-06
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 70,
+      "unit": 0.8781179391854507,
+      "copperRed": 0.8378220194419006,
+      "resolutionDelta": 3.870966485020055e-06
+    },
+    {
+      "alpha": 0.18,
+      "degrees": 80,
+      "unit": 0.8535651854580962,
+      "copperRed": 0.8181973178859216,
+      "resolutionDelta": 5.456397177194816e-06
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 0,
+      "unit": 0.8057424202401927,
+      "copperRed": 0.7654573603480208,
+      "resolutionDelta": 1.6618413854252445e-05
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 10,
+      "unit": 0.8042470564426376,
+      "copperRed": 0.764038184596972,
+      "resolutionDelta": 1.2671529428964767e-05
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 20,
+      "unit": 0.799753565991593,
+      "copperRed": 0.7597760525755298,
+      "resolutionDelta": 5.397165601883636e-06
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 30,
+      "unit": 0.7923188513726162,
+      "copperRed": 0.7527356100941884,
+      "resolutionDelta": 4.6889419580420366e-07
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 40,
+      "unit": 0.7823520950294025,
+      "copperRed": 0.7433358508814459,
+      "resolutionDelta": 1.578637724097831e-06
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 50,
+      "unit": 0.7712960403076393,
+      "copperRed": 0.7330177977085481,
+      "resolutionDelta": 2.2019834322595244e-06
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 60,
+      "unit": 0.7630244253827012,
+      "copperRed": 0.7255900852256916,
+      "resolutionDelta": 2.3884352745584536e-06
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 70,
+      "unit": 0.7660761802392232,
+      "copperRed": 0.7293362660691041,
+      "resolutionDelta": 2.4795016394518754e-06
+    },
+    {
+      "alpha": 0.38,
+      "degrees": 80,
+      "unit": 0.794586895968514,
+      "copperRed": 0.7578073622319852,
+      "resolutionDelta": 2.415659509535928e-06
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 0,
+      "unit": 0.5463256806130743,
+      "copperRed": 0.5190117288607818,
+      "resolutionDelta": 4.939514118840194e-07
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 10,
+      "unit": 0.5469178354794068,
+      "copperRed": 0.5195755056403958,
+      "resolutionDelta": 4.1740658140998477e-07
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 20,
+      "unit": 0.5489209452572709,
+      "copperRed": 0.5214835166037678,
+      "resolutionDelta": 2.1284288898026915e-07
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 30,
+      "unit": 0.5530471066563529,
+      "copperRed": 0.5254173578320138,
+      "resolutionDelta": 6.067593016911843e-08
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 40,
+      "unit": 0.5605894993346543,
+      "copperRed": 0.5326175526975793,
+      "resolutionDelta": 3.4292479422770583e-07
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 50,
+      "unit": 0.573574429360428,
+      "copperRed": 0.5450334935354652,
+      "resolutionDelta": 5.949919125169956e-07
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 60,
+      "unit": 0.5949414222845335,
+      "copperRed": 0.5655017130603549,
+      "resolutionDelta": 8.014016864565932e-07
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 70,
+      "unit": 0.6286822231415594,
+      "copperRed": 0.5978836272514181,
+      "resolutionDelta": 9.598102129748654e-07
+    },
+    {
+      "alpha": 0.65,
+      "degrees": 80,
+      "unit": 0.6798726393456624,
+      "copperRed": 0.6470893752089524,
+      "resolutionDelta": 1.0688336928854625e-06
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 0,
+      "unit": 0.30685303136736614,
+      "copperRed": 0.2915120605441872,
+      "resolutionDelta": 6.35778161839351e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 10,
+      "unit": 0.3092017661677068,
+      "copperRed": 0.2937440410669978,
+      "resolutionDelta": 6.406445771101055e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 20,
+      "unit": 0.31639346160221815,
+      "copperRed": 0.30057874191529216,
+      "resolutionDelta": 6.555452704559706e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 30,
+      "unit": 0.3288840877997109,
+      "copperRed": 0.31245126092575615,
+      "resolutionDelta": 6.814249799980132e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 40,
+      "unit": 0.34750318154557747,
+      "copperRed": 0.33015396917944373,
+      "resolutionDelta": 7.200024486619938e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 50,
+      "unit": 0.3735760235322409,
+      "copperRed": 0.3549546378048179,
+      "resolutionDelta": 7.740235658526551e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 60,
+      "unit": 0.40913737515648824,
+      "copperRed": 0.3888032887346134,
+      "resolutionDelta": 8.477042156562753e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 70,
+      "unit": 0.4573001871744662,
+      "copperRed": 0.43468914604203973,
+      "resolutionDelta": 9.474942160303534e-07
+    },
+    {
+      "alpha": 1.0,
+      "degrees": 80,
+      "unit": 0.5229046271385221,
+      "copperRed": 0.4972682587768569,
+      "resolutionDelta": 1.0834220576239062e-06
+    }
+  ]
+}

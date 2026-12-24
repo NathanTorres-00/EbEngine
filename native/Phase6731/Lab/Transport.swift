@@ -72,7 +72,13 @@ extension Renderer {
     d.usage = [.shaderRead, .shaderWrite]
     d.storageMode = .shared
     let history = gpu.makeTexture(descriptor: d)!
-    let values = camera.uniforms(Float(canvas.w) / Float(canvas.h), .zero, 1, mirror: false)
+    let tick=FilmFrame(time:camera.time).index
+    cache.withUnsafeBytes { raw in
+      water.replace(region:MTLRegionMake2D(0,0,192,256),mipmapLevel:0,withBytes:raw.baseAddress!.advanced(by:tick*192*256*16),bytesPerRow:192*16)
+    }
+    var values = camera.uniforms(Float(canvas.w) / Float(canvas.h), .zero, 1, mirror: false)
+    values[5].x=camera.aperture
+    values[5].y=camera.focus
     var n = 0
     var rows = [[String: Any]]()
     let label = ["path", "glass", "sun"][kind]
@@ -94,6 +100,7 @@ extension Renderer {
         e.setBuffer(mesh, offset: 0, index: 1)
         e.setBytes(values, length: 96, index: 2)
         e.setBytes(&settings, length: 16, index: 3)
+        e.setTexture(water,index:4)
         e.setTexture(history, index: 0)
         e.setTextures([maps[0], maps[3], maps[6]], range: 1..<4)
         e.dispatchThreads(

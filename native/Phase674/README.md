@@ -1,5 +1,9 @@
 # 6.7.4 · Native reference pilot
 
+[Current R00–R29 stage review](STAGES.md) · [Local dashboard](Results/Review.html)
+
+The original pilot below is preserved as a baseline.
+
 [Measurements](Evidence/convergence.json) · [Camera snapshots and oracle](Evidence/oracle.json) · [Local comparison](Results/Reference.png) · [Material probes](Results/Transport.png)
 
 This pilot runs independently of the production film. It tests a 36-triangle Cornell-style room in metres. The compact fixture uses the engine's 32-byte vertex stride with a separate meaning for the last 16 bytes (linear reflectance or emission). It cannot treat a River Valley vertex normal as a material. The full static valley snapshot remains an input to future adapter work.

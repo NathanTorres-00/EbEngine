@@ -205,6 +205,12 @@ static void alpine() {
             .46f + 1.1f * r(), 32);
     }
   }
+#ifdef EB_CREST
+  if(getenv("EB_SCAN")){
+    Asset rock("stone-body");
+    rock.place(V{3.98f,.16f,5.25f}, V{.82f,.80f,.78f},-.48f,1.27f,.91f,1);
+  }
+#endif
   opaqueEnd = int(data3D.size());
   if (level < 5)
     return;

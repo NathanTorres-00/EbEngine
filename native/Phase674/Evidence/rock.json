@@ -1,0 +1,1944 @@
+{
+ "UVOrbit2": {
+  "options": {
+   "tag": "UVOrbit2",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.164,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 299.3262499803677,
+  "wall": 0.693678708,
+  "buildMS": 14.105374924838543,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50103,
+  "unique": 11833,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "cfd3573a8d1f99f24d50670bddd57d68615f1eb22414fb2edb5624a60d4c188a",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit5": {
+  "options": {
+   "tag": "UVOrbit5",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.2,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 298.0272917775437,
+  "wall": 0.692049875,
+  "buildMS": 14.409458264708519,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50034,
+  "unique": 11785,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "956444c8b23426506101431efdf60f8e029a8ecb57a136430689a0c62ebf1129",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit6": {
+  "options": {
+   "tag": "Orbit6",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.21200000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 339.6288750227541,
+  "wall": 0.77224575,
+  "buildMS": 21.380916703492403,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50007,
+  "unique": 11815,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "21406f3c0a97e68b5007762dc64d0d484ce219b1703f67980f4e54884833c23c",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit1": {
+  "options": {
+   "tag": "Orbit1",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.15200000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 343.1811250047758,
+  "wall": 0.785487958,
+  "buildMS": 21.614375058561563,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50134,
+  "unique": 11956,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "310ac0fdd517ef795b61e0334aa73f875035e0d2235a0a6c69dfa2a4045145f3",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit8": {
+  "options": {
+   "tag": "Orbit8",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.23600000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 333.6171249393374,
+  "wall": 0.7505287079999999,
+  "buildMS": 20.010583335533738,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49966,
+  "unique": 11712,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "a8941dda88ccff0d088c478a7a4bc106efda80c40da5ea102955f997b5cbf42e",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit4": {
+  "options": {
+   "tag": "UVOrbit4",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.188,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 301.6698748106137,
+  "wall": 0.693794667,
+  "buildMS": 14.705166569910944,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50056,
+  "unique": 11867,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "281c8f4ce95e602b852e0be2a179a30d9e3c481c749685683d35c97179728317",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Dry": {
+  "options": {
+   "tag": "Dry",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0
+  },
+  "gpuMS": 884.3764582416043,
+  "wall": 2.0931235829999997,
+  "buildMS": 20.53049998357892,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 71948,
+  "unique": 12788,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "2416a7f293e13301f98f63a2a10289b881b6696345a61b6d725a12dd26af90d1",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit3": {
+  "options": {
+   "tag": "UVOrbit3",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.17600000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 305.22854172158986,
+  "wall": 0.6987481249999999,
+  "buildMS": 17.776499968022108,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50081,
+  "unique": 11898,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "61ba45f1678928f1a1363dacbe2d26dcea8739c725a368c1dfe63774814f1390",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOriginal": {
+  "options": {
+   "tag": "UVOriginal",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 0,
+   "depth": 4,
+   "moisture": 0.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0,
+   "diffuse": false
+  },
+  "gpuMS": 745.7692498574033,
+  "wall": 0.8266355830000001,
+  "buildMS": 5.752749973908067,
+  "tree": 652288.0,
+  "metal": 20250624.0,
+  "triangles": 3700,
+  "hits": 71673,
+  "unique": 1081,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "f56a703d79fd97ee41bfef5863cb5ddb24c23376e26f75370ec523c4ff9bf86f",
+   "mesh.bin": "5bf47242a9b759ce1ed9bb9c3952b0c269d7e45744a19fad9626569d301ae9b4",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit9": {
+  "options": {
+   "tag": "Orbit9",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.248,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 346.2132083950564,
+  "wall": 0.790597541,
+  "buildMS": 21.748750004917383,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49950,
+  "unique": 11763,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "d2bb4d46dfad35d50218c7a722167390bca7d5447767854cb8ac08c602dacf85",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit0": {
+  "options": {
+   "tag": "Orbit0",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.14,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 356.61133332177997,
+  "wall": 0.8044660840000001,
+  "buildMS": 22.601666627451777,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50149,
+  "unique": 11937,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "effa61b7d645fac65042d4713880df1971ce75179b66f73e4272cc61ea7aa2c0",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit7": {
+  "options": {
+   "tag": "Orbit7",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.22400000000000003,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 301.8362500006333,
+  "wall": 0.736594458,
+  "buildMS": 20.935458363965154,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50003,
+  "unique": 11765,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "4da191afb68ef66f7e555546b34cf02d6d8c5e424c9f5bcd98d187fb1b199aab",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVWet": {
+  "options": {
+   "tag": "UVWet",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0,
+   "diffuse": false
+  },
+  "gpuMS": 844.1634582122788,
+  "wall": 1.272455167,
+  "buildMS": 14.456083299592137,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 71948,
+  "unique": 12788,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "3f0918be7dfdbbc14840cd47f987167a91615ffa25074c622ff7b3eae52c478a",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Original": {
+  "options": {
+   "tag": "Original",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 0,
+   "depth": 4,
+   "moisture": 0.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0
+  },
+  "gpuMS": 833.5957082454115,
+  "wall": 0.9123400420000001,
+  "buildMS": 5.767124937847257,
+  "tree": 652288.0,
+  "metal": 20250624.0,
+  "triangles": 3700,
+  "hits": 71673,
+  "unique": 1081,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "2416a7f293e13301f98f63a2a10289b881b6696345a61b6d725a12dd26af90d1",
+   "mesh.bin": "5bf47242a9b759ce1ed9bb9c3952b0c269d7e45744a19fad9626569d301ae9b4",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit20": {
+  "options": {
+   "tag": "UVOrbit20",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.38,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 299.27774996031076,
+  "wall": 0.692392084,
+  "buildMS": 16.23862504493445,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49559,
+  "unique": 11471,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "9fe67e80dd00ebf0a39bd9d215f10bb8fb58e59c844df421215441aa92a5adba",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit18": {
+  "options": {
+   "tag": "UVOrbit18",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.356,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 297.9535833001137,
+  "wall": 0.703183208,
+  "buildMS": 16.149749979376793,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49660,
+  "unique": 11512,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "228e983946eeae3021980b48d64d6a95474d1c3fef8d0c8f9fbb201704368e14",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit11": {
+  "options": {
+   "tag": "UVOrbit11",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.272,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 295.88595835957676,
+  "wall": 0.699093833,
+  "buildMS": 18.267625011503696,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49899,
+  "unique": 11733,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "c26e77f1f30ea319a01f1ced0c19710f6cb895931d0ad857b8704487d8c4dd10",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit16": {
+  "options": {
+   "tag": "UVOrbit16",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.332,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 294.35112490318716,
+  "wall": 0.685843,
+  "buildMS": 19.43237497471273,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49732,
+  "unique": 11559,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "a138ff4cb22283d7a37740faeef803ecc3d526a5e652ebaa4bd9ae9037ca3d5f",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "MacroWet": {
+  "options": {
+   "tag": "MacroWet",
+   "size": 384,
+   "spp": 256,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 0.24,
+   "zoom": 0.09,
+   "shutter": 0.0
+  },
+  "gpuMS": 1226.4107085065916,
+  "wall": 1.654769083,
+  "buildMS": 20.872000022791326,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 147456,
+  "unique": 75,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "b4ae5f48f78065ca96a741eee13f5c50f105f61d593a3cb4de93caa17df75958",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit17": {
+  "options": {
+   "tag": "UVOrbit17",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.34400000000000003,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 296.73416691366583,
+  "wall": 0.6895950829999999,
+  "buildMS": 17.853124998509884,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49699,
+  "unique": 11540,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "cd62f3e2c0cbe017b7bb0778c4dcbffb7450742c60512dc73fadba871f4a29d2",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVGrazing": {
+  "options": {
+   "tag": "UVGrazing",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 1.18,
+   "zoom": 1.0,
+   "shutter": 0.0,
+   "diffuse": false
+  },
+  "gpuMS": 816.2662498652935,
+  "wall": 1.236101875,
+  "buildMS": 17.505583353340626,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 70392,
+  "unique": 11652,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "51f674839a6c58a89e6773fd2ccdebba8d98553226f817015592750c0e5b5698",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit10": {
+  "options": {
+   "tag": "UVOrbit10",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.26,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 297.8687915019691,
+  "wall": 0.6940945829999999,
+  "buildMS": 19.367333385162055,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49924,
+  "unique": 11728,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "34a7c4a4061fc04b2a13868ea321247af177626879629a091c42057887e3099d",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit19": {
+  "options": {
+   "tag": "UVOrbit19",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.368,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 296.6082083294168,
+  "wall": 0.688780875,
+  "buildMS": 17.606083303689957,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49605,
+  "unique": 11500,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "98e6c345074e20735b073a56ec7db0650cc62ddcfa7c47941711074b5adab000",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit21": {
+  "options": {
+   "tag": "UVOrbit21",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.392,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 293.25470817275345,
+  "wall": 0.684457042,
+  "buildMS": 15.949708293192089,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49540,
+  "unique": 11402,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "0d8ff1e3cc1d3feda9b146a023016dc7e1257ee739dd1badfd926df3a49b34ff",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit14": {
+  "options": {
+   "tag": "Orbit14",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.30800000000000005,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 320.1714166207239,
+  "wall": 0.770586125,
+  "buildMS": 23.081124993041158,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49802,
+  "unique": 11615,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "cad1f7c4ebaef9951fd5bd61dd612955169deee9afe22aa9082d418d29a0261e",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit13": {
+  "options": {
+   "tag": "Orbit13",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.29600000000000004,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 336.1448752693832,
+  "wall": 0.7831938749999999,
+  "buildMS": 23.50387501064688,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49840,
+  "unique": 11661,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "720956bce080814b004c1ce494f50e7ac75995351471a1460582357e488c424e",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit22": {
+  "options": {
+   "tag": "Orbit22",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.404,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 311.20066659059376,
+  "wall": 0.748713167,
+  "buildMS": 21.82012505363673,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49505,
+  "unique": 11412,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "bb9b11d45bde101e25c6dbe37e62fd7a2359db4ba47d5a6a7f437c2cf9d12c5d",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Granite4M": {
+  "options": {
+   "tag": "Granite4M",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 5,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0
+  },
+  "gpuMS": 1197.5580416619778,
+  "wall": 1.6969133749999998,
+  "buildMS": 274.61608324665576,
+  "tree": 666829568.0,
+  "metal": 1781776384.0,
+  "triangles": 3788800,
+  "hits": 71977,
+  "unique": 69527,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "d12a1c48c1cc43590787d136037b4dcfc47024778c2f524a27b233876abda019",
+   "mesh.bin": "e561212701e2b83de9fe883ffeb8dd2fa165eb9eec18d0c430885607fc7fcc0c",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVMacroWet": {
+  "options": {
+   "tag": "UVMacroWet",
+   "size": 384,
+   "spp": 256,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 0.24,
+   "zoom": 0.09,
+   "shutter": 0.0,
+   "diffuse": false
+  },
+  "gpuMS": 1138.8350416673347,
+  "wall": 1.555754583,
+  "buildMS": 15.636499971151352,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 147456,
+  "unique": 75,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "2710eb439c92474ee6f037f78d436b9c580654750b3be8203d95f952cbe4618c",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit23": {
+  "options": {
+   "tag": "Orbit23",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.41600000000000004,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 357.230041641742,
+  "wall": 0.796350542,
+  "buildMS": 19.954374991357327,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49479,
+  "unique": 11422,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "f3d97ccf839f87459a927c28fce5b1f3af24e1b4d11a06a6907d414b06e51c64",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit12": {
+  "options": {
+   "tag": "Orbit12",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.28400000000000003,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 352.86045842804015,
+  "wall": 0.79757625,
+  "buildMS": 19.90175002720207,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49872,
+  "unique": 11726,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "eb5828d3a5227f5d76ff14cabfc94869db980a81a40b240d5e2094a5528336c0",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit15": {
+  "options": {
+   "tag": "Orbit15",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.32,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 316.7910830816254,
+  "wall": 0.7594398339999999,
+  "buildMS": 20.47300001140684,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49766,
+  "unique": 11632,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "c8cfbec9e4c396373bee8239cbc908d37ce7a9a170b90d5c221e3efd4d8ffc0f",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit2": {
+  "options": {
+   "tag": "Orbit2",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.164,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 342.6539996871725,
+  "wall": 0.781841208,
+  "buildMS": 22.00479165185243,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50103,
+  "unique": 11833,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "1ef644291c21f6d43c741a0897442b71600bada160c4a8b82da50d4506f8568b",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit5": {
+  "options": {
+   "tag": "Orbit5",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.2,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 305.5654165800661,
+  "wall": 0.7414084169999999,
+  "buildMS": 19.53350007534027,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50034,
+  "unique": 11785,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "781fceb30f5c9558dbb0c48f1428f49d5c98c92ffd6da705b96d5d5125646f90",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit8": {
+  "options": {
+   "tag": "UVOrbit8",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.23600000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 302.3741665529087,
+  "wall": 0.690383291,
+  "buildMS": 14.805041602812707,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49966,
+  "unique": 11712,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "428b3077a07c92aeb1567b81db39fdc3147b748e42ba2bc5e65201b6acb09158",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit6": {
+  "options": {
+   "tag": "UVOrbit6",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.21200000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 302.8572500916198,
+  "wall": 0.701639042,
+  "buildMS": 16.126458416692913,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50007,
+  "unique": 11815,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "cfe4966d2b391ac49ecfa9667722e954a30957763f687ce0a90ede7b2eb3f895",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit1": {
+  "options": {
+   "tag": "UVOrbit1",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.15200000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 299.5421667583287,
+  "wall": 0.700554625,
+  "buildMS": 14.080250053666532,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50134,
+  "unique": 11956,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "1e4e1f4d3da4ecdf635933f5287d22f9da4651d48f7863eb01223e94644b8443",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit4": {
+  "options": {
+   "tag": "Orbit4",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.188,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 324.66854189988226,
+  "wall": 0.769700584,
+  "buildMS": 22.72416662890464,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50056,
+  "unique": 11867,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "b496b9334f42d5721f48bc4eb40e13696e9781f7dcff136f1a98545fb56942ce",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit3": {
+  "options": {
+   "tag": "Orbit3",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.17600000000000002,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 356.0597915202379,
+  "wall": 0.836583959,
+  "buildMS": 22.707374999299645,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50081,
+  "unique": 11898,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "662c5abaac20826655b28be762901e50f0c40acca66ec997d392d98dea16499c",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "MacroDry": {
+  "options": {
+   "tag": "MacroDry",
+   "size": 384,
+   "spp": 256,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.0,
+   "angle": 0.24,
+   "zoom": 0.09,
+   "shutter": 0.0
+  },
+  "gpuMS": 1290.2469168184325,
+  "wall": 1.7095884579999998,
+  "buildMS": 19.597041653469205,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 147456,
+  "unique": 75,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "82c93a3d1df71a9059a590b89d44de1fd521e70e88167fac390a453238edbfb1",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit0": {
+  "options": {
+   "tag": "UVOrbit0",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.14,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 300.74850004166365,
+  "wall": 0.7047910829999999,
+  "buildMS": 15.65845834556967,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50149,
+  "unique": 11937,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "7b2d53dec6a278735c3ebd3683eee360739c21c9c7e0c099d33d6def07d7b829",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit7": {
+  "options": {
+   "tag": "UVOrbit7",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.22400000000000003,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 302.87420854438096,
+  "wall": 0.6950494580000001,
+  "buildMS": 16.486500040628016,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 50003,
+  "unique": 11765,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "cc3c32e91cca859ab637a4e05202b51556fada41e3e4d9df1052d0418113d933",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Damp": {
+  "options": {
+   "tag": "Damp",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.55,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0
+  },
+  "gpuMS": 925.8121250895783,
+  "wall": 1.3451924169999998,
+  "buildMS": 20.618125097826123,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 71948,
+  "unique": 12788,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "913c7066296007caa70e5b2ad597744034ee09983fb5c61d666c9ba4e7f08313",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit9": {
+  "options": {
+   "tag": "UVOrbit9",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.248,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 301.22804164420813,
+  "wall": 0.690083958,
+  "buildMS": 13.961333432234824,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49950,
+  "unique": 11763,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "445269fb6e9e7fefd407772850d2d372ed7b2f80e446fa3dc1eeed29172b2ce7",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVMacroDry": {
+  "options": {
+   "tag": "UVMacroDry",
+   "size": 384,
+   "spp": 256,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.0,
+   "angle": 0.24,
+   "zoom": 0.09,
+   "shutter": 0.0,
+   "diffuse": false
+  },
+  "gpuMS": 1188.0839583463967,
+  "wall": 1.610086875,
+  "buildMS": 15.252750017680228,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 147456,
+  "unique": 75,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "b0aa70ee6c545a725f491ddccce2e708643f2eaffc0ccb66b6b55da469af6ff8",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVDry": {
+  "options": {
+   "tag": "UVDry",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0,
+   "diffuse": false
+  },
+  "gpuMS": 843.3739165775478,
+  "wall": 1.250872,
+  "buildMS": 16.73170831054449,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 71948,
+  "unique": 12788,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "f56a703d79fd97ee41bfef5863cb5ddb24c23376e26f75370ec523c4ff9bf86f",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit23": {
+  "options": {
+   "tag": "UVOrbit23",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.41600000000000004,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 298.75366657506675,
+  "wall": 0.6956009160000001,
+  "buildMS": 18.223583232611418,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49479,
+  "unique": 11422,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "1e9f348281475971b128aa86808c94c91116c1c603661718e4a4eb5640ac9e53",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit15": {
+  "options": {
+   "tag": "UVOrbit15",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.32,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 300.466249929741,
+  "wall": 0.69091,
+  "buildMS": 14.410624979063869,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49766,
+  "unique": 11632,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "22af040cc81490bf078c2a8a6a7e365031f545549fbfbb752b2fe2b8da1e6cc9",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "StoneDiffuse": {
+  "options": {
+   "tag": "StoneDiffuse",
+   "size": 128,
+   "spp": 512,
+   "seed": 721,
+   "levels": 0,
+   "depth": 4,
+   "moisture": 0.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0,
+   "diffuse": true
+  },
+  "gpuMS": 115.2399166021496,
+  "wall": 0.6703328749999999,
+  "buildMS": 5.9943749802187085,
+  "tree": 652288.0,
+  "metal": 11862016.0,
+  "triangles": 3700,
+  "hits": 7963,
+  "unique": 932,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "5d3eb46ad101b68cfb6a0134498c231f5f436c2d91c62cb5c786da0a94990ef2",
+   "mesh.bin": "5bf47242a9b759ce1ed9bb9c3952b0c269d7e45744a19fad9626569d301ae9b4",
+   "texture.png": "592d5adfaab4f6199c18d8adce222dae9d55f4bccc05c90bc02834e3d076aaa8",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit12": {
+  "options": {
+   "tag": "UVOrbit12",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.28400000000000003,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 301.1248332913965,
+  "wall": 0.691335792,
+  "buildMS": 15.835625003091991,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49872,
+  "unique": 11726,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "2d9614751c15e6b806d28dc162b14c1bc788bf444f25b701026be9dd133fa855",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Wet": {
+  "options": {
+   "tag": "Wet",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0
+  },
+  "gpuMS": 917.5349582219496,
+  "wall": 1.351719167,
+  "buildMS": 23.799041635356843,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 71948,
+  "unique": 12788,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "d12a1c48c1cc43590787d136037b4dcfc47024778c2f524a27b233876abda019",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit13": {
+  "options": {
+   "tag": "UVOrbit13",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.29600000000000004,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 299.74224977195263,
+  "wall": 0.69514,
+  "buildMS": 18.927333294413984,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49840,
+  "unique": 11661,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "a60c581def5f00dcfcd25d76bbad7b52f9d65b088c3e5c7bfbebf299ee6482b9",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit14": {
+  "options": {
+   "tag": "UVOrbit14",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.30800000000000005,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 301.3938332442194,
+  "wall": 0.694939,
+  "buildMS": 18.875624984502792,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49802,
+  "unique": 11615,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "af6bb2b3fcfe8d64edbef01ed21efe7dbfde147d36bb6f947e0d086702e9bba4",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVDamp": {
+  "options": {
+   "tag": "UVDamp",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.55,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0,
+   "diffuse": false
+  },
+  "gpuMS": 841.5718751493841,
+  "wall": 1.251957542,
+  "buildMS": 17.49445835594088,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 71948,
+  "unique": 12788,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "9593ddc6b8edffba8bf61411913eaedf2fa008a3907f0bd9b73682e41ea56180",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "UVOrbit22": {
+  "options": {
+   "tag": "UVOrbit22",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.404,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 297.97470837365836,
+  "wall": 0.695569458,
+  "buildMS": 19.04441660735756,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49505,
+  "unique": 11412,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "494ff07f9eb73f7f15964533ebddcd76ec276fb1b5752c25ae43fc4154aea3bb",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit10": {
+  "options": {
+   "tag": "Orbit10",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.26,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 343.3806668035686,
+  "wall": 0.779872833,
+  "buildMS": 19.792541745118797,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49924,
+  "unique": 11728,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "4979ac6ed935e142d1bb785ccc942c731cd8624d8f7285cdcddafc9ab09b0012",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Grazing": {
+  "options": {
+   "tag": "Grazing",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 1.18,
+   "zoom": 1.0,
+   "shutter": 0.0
+  },
+  "gpuMS": 994.994375272654,
+  "wall": 1.423303875,
+  "buildMS": 20.899625029414892,
+  "tree": 10419968.0,
+  "metal": 46120960.0,
+  "triangles": 59200,
+  "hits": 70392,
+  "unique": 11652,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "15f98d274dd04e4dff9132d55c2053e28475b22e419cfa785b8e5f5b7f2fa556",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit17": {
+  "options": {
+   "tag": "Orbit17",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.34400000000000003,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 332.2066250257194,
+  "wall": 0.777301417,
+  "buildMS": 23.056291625835,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49699,
+  "unique": 11540,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "3c9f95b016036492951eb3e4420095fc9abcc406488ccc93ed0c60b1a2c3dc64",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit21": {
+  "options": {
+   "tag": "Orbit21",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.392,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 324.6780834160745,
+  "wall": 0.763505209,
+  "buildMS": 21.33562497328967,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49540,
+  "unique": 11402,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "ec0c2a53013a5b4ada56851200c842daacc17138a7f72c3ea768fdc624fbf278",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Granite1M": {
+  "options": {
+   "tag": "Granite1M",
+   "size": 384,
+   "spp": 128,
+   "seed": 721,
+   "levels": 4,
+   "depth": 4,
+   "moisture": 1.0,
+   "angle": 0.24,
+   "zoom": 1.0,
+   "shutter": 0.0
+  },
+  "gpuMS": 1119.797624880448,
+  "wall": 1.34391325,
+  "buildMS": 103.41083339881152,
+  "tree": 166707968.0,
+  "metal": 459374592.0,
+  "triangles": 947200,
+  "hits": 71975,
+  "unique": 58034,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "d12a1c48c1cc43590787d136037b4dcfc47024778c2f524a27b233876abda019",
+   "mesh.bin": "41417645917e48e651da886ff1aa483f8cdc1a44acfee3da61b226e88d355eab",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit19": {
+  "options": {
+   "tag": "Orbit19",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.368,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 304.02958334889263,
+  "wall": 0.720074375,
+  "buildMS": 22.901374963112175,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49605,
+  "unique": 11500,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "d177605e7047d171024d23789559cd454184ad5c1f543978474a36d39fe3fa18",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit18": {
+  "options": {
+   "tag": "Orbit18",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.356,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 303.1457917531952,
+  "wall": 0.734273042,
+  "buildMS": 22.75600004941225,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49660,
+  "unique": 11512,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "a6d1b034f203d9b34d9185518d9f74f795b9986f267d6f7d98b16bdca0f1b591",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit20": {
+  "options": {
+   "tag": "Orbit20",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.38,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 338.9634581981227,
+  "wall": 0.775686125,
+  "buildMS": 22.93541666585952,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49559,
+  "unique": 11471,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "104ec13223d92d2a821a2061d9e6a91a4dacd285a53e8e974df21574785f3425",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit16": {
+  "options": {
+   "tag": "Orbit16",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.332,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 331.702291732654,
+  "wall": 0.753776166,
+  "buildMS": 16.057875007390976,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49732,
+  "unique": 11559,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "d3e35ba40103f19f8d8f2eceb14b1797c9bb2f1c51ebea20aca7da6a86661c32",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ },
+ "Orbit11": {
+  "options": {
+   "tag": "Orbit11",
+   "size": 320,
+   "spp": 64,
+   "seed": 721,
+   "levels": 2,
+   "depth": 4,
+   "moisture": 0.85,
+   "angle": 0.272,
+   "zoom": 1.0,
+   "shutter": 0.006,
+   "diffuse": false
+  },
+  "gpuMS": 339.24304135143757,
+  "wall": 0.7722211670000001,
+  "buildMS": 19.599916762672365,
+  "tree": 10419968.0,
+  "metal": 43237376.0,
+  "triangles": 59200,
+  "hits": 49899,
+  "unique": 11733,
+  "hashes": {
+   "fieldtrace": "2dc4078f67240ab8ebbbf56d8529e745765fcd0d44ba81c405adb225731d1cf4",
+   "Trace.metal": "0f23fd391960120d71a5c31531fc3ed9f5c45770be6f0e6856531fa16be14249",
+   "mesh.bin": "e45077d5dfc788175e35ab7073589dee22df92c2b3ac7eb6f71674cf43ead6a6",
+   "albedo.rgba": "b30edd40d63afef59064ae65de66ca36b570f9f4873caf7ed0a68bf33cfac1a1",
+   "normal.rgba": "e460a85141f1c9db53c153de96febdaa7d521f4c56235d0a536e6c50533d75ec"
+  }
+ }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "point": 0,
+    "name": "Valley",
+    "before": 552.53,
+    "after": 453.59,
+    "psnr": 44.385,
+    "peak": 121
+  },
+  {
+    "point": 1,
+    "name": "Canopy",
+    "before": 769.66,
+    "after": 673.22,
+    "psnr": 41.082,
+    "peak": 156
+  },
+  {
+    "point": 2,
+    "name": "Forest",
+    "before": 945.83,
+    "after": 843.05,
+    "psnr": 34.133,
+    "peak": 172
+  },
+  {
+    "point": 3,
+    "name": "Lupine",
+    "before": 1435.09,
+    "after": 1097.44,
+    "psnr": 34.389,
+    "peak": 118
+  },
+  {
+    "point": 4,
+    "name": "River",
+    "before": 813.2,
+    "after": 680.6,
+    "psnr": 37.874,
+    "peak": 120
+  },
+  {
+    "point": 5,
+    "name": "Falls",
+    "before": 809.5,
+    "after": 693.56,
+    "psnr": 38.235,
+    "peak": 164
+  },
+  {
+    "point": 6,
+    "name": "Flight",
+    "before": 399.53,
+    "after": 316.73,
+    "psnr": 45.556,
+    "peak": 94
+  },
+  {
+    "point": 7,
+    "name": "Sunset",
+    "before": 572.26,
+    "after": 455.71,
+    "psnr": 43.418,
+    "peak": 88
+  },
+  {
+    "point": 8,
+    "name": "Trout",
+    "before": 498.08,
+    "after": 399.19,
+    "psnr": 48.967,
+    "peak": 80
+  }
+]

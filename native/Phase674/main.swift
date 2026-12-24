@@ -35,6 +35,19 @@ let options=MTLCompileOptions()
 options.fastMathEnabled=false
 let lib=try device.makeLibrary(source:try String(contentsOfFile:"Trace.metal",encoding:.utf8),options:options)
 let pipeline=try device.makeComputePipelineState(function:lib.makeFunction(name:"trace")!)
+// Study textures are optional. Existing strict Cornell runs bind no extra resources.
+let textures = try ["albedo.rgba","normal.rgba"].map { name -> MTLTexture? in
+    if !FileManager.default.fileExists(atPath:name) { return nil }
+    let pixels=try Data(contentsOf:URL(fileURLWithPath:name))
+    let side=Int(sqrt(Double(pixels.count/4)))
+    precondition(side*side*4==pixels.count)
+    let descriptor=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:name=="albedo.rgba" ? .rgba8Unorm_srgb : .rgba8Unorm,width:side,height:side,mipmapped:false)
+    descriptor.storageMode = .shared
+    descriptor.usage = .shaderRead
+    let texture=device.makeTexture(descriptor:descriptor)!
+    pixels.withUnsafeBytes { texture.replace(region:MTLRegionMake2D(0,0,side,side),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:side*4) }
+    return texture
+}
 let bytes=width*width*64
 let result=device.makeBuffer(length:bytes,options:.storageModeShared)!
 if first>0 {
@@ -49,6 +62,7 @@ while done<last {
     let e=cmd.makeComputeCommandEncoder()!
     e.setComputePipelineState(pipeline)
     e.setAccelerationStructure(tree,bufferIndex:0)
+    e.setTextures(textures,range:0..<textures.count)
     e.setBuffer(buffer,offset:0,index:1)
     e.setBuffer(result,offset:0,index:2)
     var data=params
@@ -59,7 +73,7 @@ while done<last {
     e.endEncoding()
     elapsed += try check(cmd)
     done=step
-    if done.nonzeroBitCount==1 || done==last {
+    if (textures[0] == nil && done.nonzeroBitCount==1) || done==last {
         let out=Data(bytesNoCopy:result.contents(),count:bytes,deallocator:.none)
         try out.write(to:URL(fileURLWithPath:"frame-\(done).bin"),options:.withoutOverwriting)
         print(done,elapsed,buildMS,tree.size,device.currentAllocatedSize)

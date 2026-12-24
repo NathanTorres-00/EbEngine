@@ -54,6 +54,35 @@ func expedition(_ shot: Int, _ frame: Int) -> Camera {
     c.look = V(4, 15, 47)
     c.lens = 2.2 - 0.35 * t
   }
+  // Isolated review cameras. Keep the production route, clock and film cuts.
+  if ProcessInfo.processInfo.environment["EB_INSERT"]=="1" {
+    switch shot {
+    case 2:
+      let z:Float=11.5+2*t
+      c.origin=V(-10,groundY(-10,z)+0.42,z)
+      c.look=V(-9.5,groundY(-9.5,z+2)+0.28,z+2)
+      c.lens=1.65
+      c.focus=1.65
+    case 3:
+      c.lens=4.0
+      c.focus=0.57+0.34*min(1,max(0,(t-0.44)*8.3))
+    case 4:
+      c.origin=V(3.1+t,0.44,3.94)
+      c.look=V(3.98,0.16,5.25)
+      c.lens=2.65
+    case 5:
+      if frame<120 {
+        c.origin=V(6.6+t,1.45,13.86)
+        c.look=V(7.2,1.0,10.8)
+        c.lens=1.35
+      } else {
+        c.origin=V(7.1,-0.49,9.3+t)
+        c.look=V(7.7,-0.45,12)
+        c.lens=2.5
+      }
+    default: break
+    }
+  }
   return c
 }
 func sequenceTest(_ r: Renderer, _ w: Int, _ spp: Int) throws {

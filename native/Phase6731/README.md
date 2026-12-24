@@ -1,5 +1,7 @@
 # Phase 6.7.3.1 · Stabilized River Valley
 
+[Follow-up review of the lupine and projection changes](../Phase674/STAGES.md) · [Local comparisons](../Phase674/Results/Review.html)
+
 Same scene, camera and edit as 6.7.3, with the physical and motion faults repaired. Codex built S05, S06, S07 and S09. Claude built S02 and S04, reviewed Codex's changes, then tuned and qualified the build.
 
 ## Cold films on M1 Pro
@@ -14,7 +16,7 @@ Same scene, camera and edit as 6.7.3, with the physical and motion faults repair
 
 All 1,440 frames of each film decode, no two neighbours are identical, no invalid light values were found, there was no thermal warning, and Metal memory peaked at 3.17 GB. filmE3 missed the 840 s internal target by 3.7 s. 6.7.3 took 659 to 664 s. About 90 s of the difference is the lupine going from 22 to 44 samples. The rest is the repairs, plus macOS indexing that was running at the time.
 
-The S11 to S15 speed target of under 600 s was not met and that work has not been done.
+The S11 to S15 speed target of under 600 s remains open. The later lower-sample pilot lost motion stability.
 
 ## What changed
 
@@ -52,7 +54,7 @@ Steadiness of the finished films, 6.7.3 then 6.7.3.1: 42.75→42.81, 40.59→40.
 ## Open
 
 - S11 to S16 speed work, and S08 as a full sweep. S10 has a snapshot writer but no agreed contract.
-- Codex has not reviewed the lupine change or the projection rewrite. S17 also asks for that.
+- Codex reviewed the lupine change and projection rewrite in the linked stage review. S17 speed qualification remains open.
 - Bubbles are visibly six-sided, and the waterfall crest is still a hard, spiky edge. Both predate this phase.
 - filmC1 is an interrupted run, kept but not used.
 

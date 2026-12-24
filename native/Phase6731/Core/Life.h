@@ -197,12 +197,37 @@ static void flock(float t) {
 }
 static float wrap(float a) { return a - floorf(a); }
 static void falls(float t, bool fine) {
+#ifdef EB_CREST
+  // Connected overflow. Match the ballistic velocity and height at the lip
+  // and overlap the independently advected threads for the first 0.16 s.
+  if(fine){
+    auto node=[&](int i,int j){
+      float x=5.095f+3.84f*i/256.f;
+      float u=j*.014f, fall=std::max(u,0.f), birth=t-u;
+      float flow=Cascade::discharge(x,birth);
+      float crest=3.54f+.056f*s(3.8f*x)+.016f*c(13*x);
+      float y=crest+(Cascade::lip(x)-crest)*ease(.0f,.20f,fall)-fall*(.44f+4.905f*fall)
+              +.012f*s(19*x+11*birth)+.021f*flow-.022f*std::min(0.f,u);
+      float z=Cascade::launchZ(x)-u*Cascade::speed(x,birth);
+      float tilt=std::min(1.f,fall*4.6f);
+      data3D.push_back({F{x,y,z,12.f},F{0,1.f-tilt,-.17f-tilt,.56f+.18f*flow}});
+    };
+    for(int i=0;i<256;i++)for(int j=-46;j<12;j++){
+      node(i,j);node(i+1,j);node(i+1,j+1);
+      node(i,j);node(i+1,j+1);node(i,j+1);
+    }
+  }
+#endif
   // Separate cores and entrained surface filaments. Material coordinates follow launch time.
   for(int i=0;i<210;i++){
     float x=5.10f+i*.0182f+.006f*s(78.21f*i);
     for(int layer=0;layer<2;layer++){
       auto emit=[&](int j,float edge){
-        float age=j*.0178f, birth=t-age;
+        float age=j*.0178f;
+#ifdef EB_CREST
+        if(fine)age+=.118f+.010f*s(5*x+float(layer));
+#endif
+        float birth=t-age;
         float flux=Cascade::discharge(x,birth);
         float pulse=s(13*x+9*birth)+.41f*c(67*x+22*birth);
         float breakup=age*age*(.45f+.8f*layer);
@@ -210,6 +235,12 @@ static void falls(float t, bool fine) {
         width*=1.f+.13f*s(83.24f*i+birth*8.f);
         float side=age*.095f*s(x*9+birth*8)+age*.019f*s(i*58.7f+birth*14.f)+breakup*.092f*pulse;
         float y=Cascade::lip(x)-age*(.44f+.12f*layer)-4.905f*age*age;
+#ifdef EB_CREST
+        if(fine){
+          float crest=3.54f+.056f*s(3.8f*x)+.016f*c(13*x);
+          y+=(crest-Cascade::lip(x))*(1-ease(.0f,.23f,age));
+        }
+#endif
         float z=Cascade::launchZ(x)-age*Cascade::speed(x,birth)-layer*(.08f+.19f*age)
             +breakup*.16f*c(24*x+18*birth);
         float tint=.54f+.15f*age+.12f*flux+.12f*layer+.05f*pulse;
@@ -229,6 +260,14 @@ static void falls(float t, bool fine) {
     float a = .002f + .012f * r();
     if (fine) {
       float tint = .22f + .73f * r();
+#ifdef EB_CREST
+      // Two triangles bound an analytic curved bubble in camera space.
+      auto corner=[&](float x,float y){
+        data3D.push_back({F{p.x,p.y,p.z,23},F{x,y,a,tint}});
+      };
+      corner(-1,-1);corner(1,-1);corner(1,1);
+      corner(-1,-1);corner(1,1);corner(-1,1);
+#else
       // Three latitude rings avoid the four straight edges of the old bubbles.
       const int sides=a<.007f ? 6 : 10;
       auto emit=[&](int k,int j){
@@ -241,6 +280,7 @@ static void falls(float t, bool fine) {
         if(j!=-2){emit(k,j);emit(k+1,j);emit(k+1,j+1);}
         if(j!=1){emit(k,j);emit(k+1,j+1);emit(k,j+1);}
       }
+#endif
       continue;
     }
     tri(p - V{a, 0, 0}, p + V{a, 0, 0}, p + V{0, a * 1.7f, a}, 13,
