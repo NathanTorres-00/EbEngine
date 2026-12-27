@@ -1,6 +1,8 @@
 # River Valley · Implementation plan
 Review edition · 6.7.3.1 and 6.7.4 · Apple M1 Pro, 16 GB
 
+[Study C evidence and pending gates](../../native/Phase674/ACCEPTANCE.md) · [Separate Claude review](../../native/Phase674/CLAUDE-REVIEW.md)
+
 **Current scope**  The owner selected all 30 milestones in stages, maintaining a 900-second production limit. The [stage review](../../native/Phase674/STAGES.md) lists evidence, pending acceptance tests and the independent review handoff. Release E remains the qualified film. The December amendment still governs storage. Its scope split is superseded.
 
 **Earlier handoff**  The [23 December amendment](Amendment-2026-12-23.md) changes ownership, splits 6.7.4 and sets disk limits. Codex has reviewed S02 and S04 and taken on S05, S06 and S09 for Claude to review. See [Phase6731A](../../native/Phase6731A/README.md).

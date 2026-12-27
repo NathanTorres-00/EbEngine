@@ -1,0 +1,169 @@
+{
+  "name": "filmFieldC1",
+  "sha": "dc16f67d49ee1874e0474b6476da541aee953819f37b5d37b8a71fbc45160e04",
+  "frames": 1440,
+  "bytes": 987895150,
+  "invalidLinear": 0,
+  "restoredShot": 4,
+  "stream": {
+    "width": 3840,
+    "height": 2160,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_transfer": "bt709",
+    "color_primaries": "bt709",
+    "r_frame_rate": "24/1",
+    "duration": "60.000000",
+    "nb_frames": "1440"
+  },
+  "maxTimestampError": 3.333333342681044e-07,
+  "sources": {
+    "eblab": "ea8899acf853604c0fa655285de9e971e3a7a3ebf7670eecb406399bdbce56f6",
+    "water": "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+    "job.py": "b71376459dde27a295275b0883ee5a20a671b07b317b0a9dd73b595cd4d479f4",
+    "Cliff.metal": "9c3b1005fb466f0d749fab4b2f90027fa4ceebb49298fb8849a56f9bb6a04f80",
+    "Material.metal": "9a389f01256dc1a6da729ceb3c13f6ecd2c1a995ae8c299a4a8aa2da4e7e00e7",
+    "Materials.json": "90119d955733d567a780857ecad1ff10abab904f3f03d59dfbb0ff3d16c30342",
+    "River.metal": "e8a25f4143e79967c48e929e26d738ccb43f7db98006feb4978188ada8db5e5d",
+    "Study.metal": "96bebfa2302f7ccd1102d6e9cc06581abbe9414f53dfb6803368ceba52938c32",
+    "Transport.metal": "d06fccb4870f29d80668e1ead80ac5ae093f4fac8c6cab3c49b69ba77ba7fdc5",
+    "Valley.metal": "2152c185c4d0537d116ba2653f442245a4999b0354609aa17e2b0a318ea1cb09",
+    "Visibility.metal": "72b1a9e0994b59a14dc4c040bb0bdaccd3033a943ec0a0b92a3dbba95980e58d",
+    "Water.metal": "400f80bbe8da19384b9d9666540fd9f270c058e7ce3db639e677d3c752d23a93",
+    "ash-body.bin": "35cf3f16b75b698ab2a6306664efb921bf88db2d1b1baaae68d12fb7a986ea44",
+    "ash-branch.bin": "45ca1afde0b66b09951200d890f745012763639d9ae2f864c2a975da861a9eeb",
+    "ash-leaves.bin": "7503f9a53eecc48d507b1732ea2ff2cdad1579a407f90be77f00c00ee2057bcc",
+    "bark_willow_02_arm_1k.jpg": "bd11e0f6c91a8e39062f187a17441e1fc7c44997f1d34f3f5323d9e00ea152b5",
+    "bark_willow_02_diff_1k.jpg": "95e1380566834aab220bd8ea9a5287f3bfff46910c18017fcb46ebbbe832024f",
+    "bark_willow_02_nor_gl_1k.jpg": "7d6f905fe7225d96741d191f6ee61c0681603570d28f14e7678df6a3019bc48d",
+    "grass_path_2.raw": "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273",
+    "grass_path_2_arm_1k.jpg": "0fd19818f13c18ef2c3621bc91a3aeda9262a964ffed0bb20611980fceb09fe3",
+    "grass_path_2_diff_1k.jpg": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab",
+    "grass_path_2_disp_1k.jpg": "259e38a84e4f715c81eed5ed7d675001a8580e3a4dbe03499e6892269ba38ebb",
+    "grass_path_2_nor_gl_1k.jpg": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa",
+    "legacy.bin": "50147d33fff363ef7116ad3e5effc204b54fe9d296ad052ae2bb0ca9d5891432",
+    "pages.bin": "746c25291b08f7c427397594c2fc86f3556a9f02bef1bb8c6a20423619b15946",
+    "rock_01.raw": "3120c6510c1526eabc4255dc8953ed8b51dd920cc6d509493253b61a45ec4d27",
+    "rock_01_arm_1k.jpg": "5fe5c725468001fb13bb408c22831ba712a0d4972167ab265155cae0337e98e0",
+    "rock_01_diff_1k.jpg": "0b5f0418eb1e686190c5d33bb54c400b1f9ed58813b5e34aa5e573a5197302b5",
+    "rock_01_disp_1k.jpg": "9083e0d7b67c493f4bc092df332667189e979dcf7fc6aa218f5366ee9a2770ca",
+    "rock_01_nor_gl_1k.jpg": "7a7146f51159a7667233c2c14c34ff18a9f4374cc8869d53a1162648d0941023",
+    "root.bin": "56b140124896207bf3fb65872fc84e9022771ed6c97e6e68b281fb5999889ddf",
+    "stone-body.bin": "3acd309ae7f0d06400880b7e24c074a502a86d5d0ed041c0ab9ba6098fdd7e1a",
+    "sun.json": "33a965c5fbc55d85b5d0d7a8cb45f5d181c117f385e3b57b66d25320830a164a"
+  },
+  "flow": {
+    "key": [
+      "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+      "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273"
+    ],
+    "sha": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d"
+  },
+  "seconds": 1206.7322185,
+  "margin": -306.73221850000004,
+  "mean": {
+    "gpu": 771.864786719137,
+    "wait": 788.1248585374528,
+    "render": 815.2661081306481,
+    "read": 0.0002102726688867228,
+    "pipe": 10.469329426349658,
+    "ms": 815.2829789622855
+  },
+  "quantiles": [
+    723.092749947682,
+    1671.836749999784,
+    1755.4183750180528,
+    5315.963958273642
+  ],
+  "shots": [
+    {
+      "seconds": 128.197642709,
+      "spp": 8,
+      "gpu": 565.4261345456083,
+      "p95": 655.3745000855997
+    },
+    {
+      "seconds": 145.92474141699998,
+      "spp": 8,
+      "gpu": 711.3100112910615,
+      "p95": 800.1205833861604
+    },
+    {
+      "seconds": 157.459984792,
+      "spp": 10,
+      "gpu": 769.4216171882241,
+      "p95": 860.5969166383147
+    },
+    {
+      "seconds": 319.00456004200004,
+      "spp": 44,
+      "gpu": 1610.461581163084,
+      "p95": 1746.3872915832326
+    },
+    {
+      "seconds": 148.1549695,
+      "spp": 10,
+      "gpu": 721.5655985207073,
+      "p95": 814.585916697979
+    },
+    {
+      "seconds": 134.17890545800003,
+      "spp": 10,
+      "gpu": 644.8856618905362,
+      "p95": 781.3901249319315
+    },
+    {
+      "seconds": 86.94373241700009,
+      "spp": 12,
+      "gpu": 459.7050007460417,
+      "p95": 567.0122082810849
+    },
+    {
+      "seconds": 77.66772266600015,
+      "spp": 9,
+      "gpu": 581.8774722264303,
+      "p95": 660.7724583009258
+    }
+  ],
+  "thermal": [
+    0
+  ],
+  "windows": [
+    {
+      "count": 669,
+      "mean": 861.7846781258459
+    },
+    {
+      "count": 767,
+      "mean": 770.5990537236696
+    }
+  ],
+  "rss": 3636101120,
+  "metal": 3219079168,
+  "setup": 6.293359333,
+  "finish": 2.9063104170002134,
+  "under900": false,
+  "coldRuns": 1,
+  "review": "pending",
+  "settings": {
+    "EB_SCENE": "12",
+    "EB_CULL": "1",
+    "EB_WEATHER": "0",
+    "EB_SCALE": "0",
+    "EB_PATHS": "1",
+    "EB_TIER": "1",
+    "EB_OPT": "7",
+    "EB_GRAPH": "4",
+    "EB_CLIP": "0",
+    "EB_BOTANY": "1",
+    "EB_LENS": "1",
+    "EB_VEIL": "1",
+    "EB_FLUX": "2",
+    "EB_SETTLE": "1",
+    "EB_SCAN": "1",
+    "EB_MSAA": "1",
+    "EB_HISTORY": "2",
+    "EB_BATCH": "2",
+    "EB_PENDING": "3"
+  }
+}

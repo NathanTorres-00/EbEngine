@@ -1,0 +1,32 @@
+[
+  {
+    "pair": "Behind-VeilA",
+    "index": 1053,
+    "local": 9,
+    "score": 25.25
+  },
+  {
+    "pair": "Behind-VeilB",
+    "index": 1051,
+    "local": 7,
+    "score": 26.72
+  },
+  {
+    "pair": "Fish-LensA",
+    "index": 1123,
+    "local": 19,
+    "score": 30.32
+  },
+  {
+    "pair": "Fish-LensB",
+    "index": 1123,
+    "local": 19,
+    "score": 31.08
+  },
+  {
+    "pair": "LensB-PhotonFilm",
+    "index": 1117,
+    "local": 13,
+    "score": 31.29
+  }
+]

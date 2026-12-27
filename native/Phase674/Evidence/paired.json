@@ -1,0 +1,804 @@
+{
+  "flow": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d",
+  "runs": [
+    {
+      "tag": "E",
+      "seconds": 15.935768625,
+      "before": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t52%; charging; 1:12 remaining present: true\n",
+      "after": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t53%; charging; 1:13 remaining present: true\n",
+      "rows": [
+        {
+          "builds": 1,
+          "gpu": 663.2682499475777,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 836.4412082592025
+          },
+          "peakPending": 3,
+          "point": 0,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 709.5766249112785
+        },
+        {
+          "builds": 1,
+          "gpu": 921.4527499862015,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1459.7023332025856
+          },
+          "peakPending": 3,
+          "point": 1,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 941.5242082905024
+        },
+        {
+          "builds": 2,
+          "gpu": 1068.8695416320115,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1797.8659584186971
+          },
+          "peakPending": 3,
+          "point": 2,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1086.9951250497252
+        },
+        {
+          "builds": 3,
+          "gpu": 1839.8740834090859,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 3016.9564163079485
+          },
+          "peakPending": 3,
+          "point": 3,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 44,
+          "submissions": 22,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1856.5293749561533
+        },
+        {
+          "builds": 4,
+          "gpu": 980.7903333567083,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1686.590583412908
+          },
+          "peakPending": 3,
+          "point": 4,
+          "read": 4.156026989221573e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1027.839916641824
+        },
+        {
+          "builds": 4,
+          "gpu": 964.9540833197534,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1527.1986251464114
+          },
+          "peakPending": 3,
+          "point": 5,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 984.3635000288486
+        },
+        {
+          "builds": 5,
+          "gpu": 516.8555000564083,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1158.7242084788159
+          },
+          "peakPending": 3,
+          "point": 6,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 12,
+          "submissions": 6,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 536.7660416522995
+        },
+        {
+          "builds": 6,
+          "gpu": 716.3480833405629,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 922.289541689679
+          },
+          "peakPending": 3,
+          "point": 7,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 9,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 732.9565417021513
+        },
+        {
+          "builds": 7,
+          "gpu": 639.9322916986421,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 864.2766666598618
+          },
+          "peakPending": 3,
+          "point": 8,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 659.653541748412
+        }
+      ]
+    },
+    {
+      "tag": "C",
+      "seconds": 16.084866749999996,
+      "before": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t53%; charging; 1:13 remaining present: true\n",
+      "after": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t53%; charging; 1:13 remaining present: true\n",
+      "rows": [
+        {
+          "builds": 1,
+          "gpu": 695.8336250390857,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 836.8985416600481
+          },
+          "peakPending": 3,
+          "point": 0,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 732.2871249634773
+        },
+        {
+          "builds": 1,
+          "gpu": 930.8150000870228,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1484.6983334282413
+          },
+          "peakPending": 3,
+          "point": 1,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 955.5088334018365
+        },
+        {
+          "builds": 2,
+          "gpu": 1140.3651250293478,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1891.6060415795073
+          },
+          "peakPending": 3,
+          "point": 2,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1163.420333294198
+        },
+        {
+          "builds": 3,
+          "gpu": 1868.852625018917,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 3019.7508751880378
+          },
+          "peakPending": 3,
+          "point": 3,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 44,
+          "submissions": 22,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1891.4512917399406
+        },
+        {
+          "builds": 4,
+          "gpu": 978.6906250519678,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1694.3485417868942
+          },
+          "peakPending": 3,
+          "point": 4,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1003.3455833327025
+        },
+        {
+          "builds": 4,
+          "gpu": 1014.4351250492036,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1606.843166751787
+          },
+          "peakPending": 3,
+          "point": 5,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1045.47745839227
+        },
+        {
+          "builds": 5,
+          "gpu": 497.73674993775785,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1106.5647082868963
+          },
+          "peakPending": 3,
+          "point": 6,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 12,
+          "submissions": 6,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 524.0327500505373
+        },
+        {
+          "builds": 6,
+          "gpu": 689.8843332892284,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 882.4385832995176
+          },
+          "peakPending": 3,
+          "point": 7,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 9,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 713.2926667109132
+        },
+        {
+          "builds": 7,
+          "gpu": 652.3212499450892,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 883.7451664730906
+          },
+          "peakPending": 3,
+          "point": 8,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 678.5553749650717
+        }
+      ]
+    },
+    {
+      "tag": "C",
+      "seconds": 15.969649458,
+      "before": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t53%; charging; 1:13 remaining present: true\n",
+      "after": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t53%; charging; 1:13 remaining present: true\n",
+      "rows": [
+        {
+          "builds": 1,
+          "gpu": 661.9524999987334,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 793.4922500280663
+          },
+          "peakPending": 3,
+          "point": 0,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 695.3722916077822
+        },
+        {
+          "builds": 1,
+          "gpu": 921.5589583618566,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1488.4433334227651
+          },
+          "peakPending": 3,
+          "point": 1,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 945.5560001078993
+        },
+        {
+          "builds": 2,
+          "gpu": 1135.4628750123084,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1861.4011666504666
+          },
+          "peakPending": 3,
+          "point": 2,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1158.6944166338071
+        },
+        {
+          "builds": 3,
+          "gpu": 2000.7014166330919,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 3239.6025414345786
+          },
+          "peakPending": 3,
+          "point": 3,
+          "read": 0.000125030055642128,
+          "rep": 0,
+          "spp": 44,
+          "submissions": 22,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 2023.7701250007376
+        },
+        {
+          "builds": 4,
+          "gpu": 996.4030833216384,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1688.0609998479486
+          },
+          "peakPending": 3,
+          "point": 4,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1019.3491249810904
+        },
+        {
+          "builds": 4,
+          "gpu": 1025.8752499939874,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1633.7965831626207
+          },
+          "peakPending": 3,
+          "point": 5,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1052.8851250419393
+        },
+        {
+          "builds": 5,
+          "gpu": 500.3774167271331,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 1089.9129584431648
+          },
+          "peakPending": 3,
+          "point": 6,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 12,
+          "submissions": 6,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 526.9892499782145
+        },
+        {
+          "builds": 6,
+          "gpu": 684.3598749255762,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 881.2156249769032
+          },
+          "peakPending": 3,
+          "point": 7,
+          "read": 8.323695510625839e-05,
+          "rep": 0,
+          "spp": 9,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 707.6169583015144
+        },
+        {
+          "builds": 7,
+          "gpu": 606.0123750939965,
+          "metal": 3185901568,
+          "passes": {
+            "frame": 823.9423333434388
+          },
+          "peakPending": 3,
+          "point": 8,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 632.5060416711494
+        }
+      ]
+    },
+    {
+      "tag": "E",
+      "seconds": 15.560499916000005,
+      "before": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t53%; charging; 1:13 remaining present: true\n",
+      "after": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t54%; charging; 1:11 remaining present: true\n",
+      "rows": [
+        {
+          "builds": 1,
+          "gpu": 665.5207916628569,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 807.0551250129938
+          },
+          "peakPending": 3,
+          "point": 0,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 702.1641249302775
+        },
+        {
+          "builds": 1,
+          "gpu": 952.3114999756217,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1504.2107499903068
+          },
+          "peakPending": 3,
+          "point": 1,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 8,
+          "submissions": 4,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 970.6395417451859
+        },
+        {
+          "builds": 2,
+          "gpu": 1123.2299166731536,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1878.6941665457562
+          },
+          "peakPending": 3,
+          "point": 2,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1139.711833326146
+        },
+        {
+          "builds": 3,
+          "gpu": 1795.3511667437851,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 2923.559084068984
+          },
+          "peakPending": 3,
+          "point": 3,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 44,
+          "submissions": 22,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1812.3022082727402
+        },
+        {
+          "builds": 4,
+          "gpu": 980.2551666507497,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1691.5440832963213
+          },
+          "peakPending": 3,
+          "point": 4,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1024.2382499855012
+        },
+        {
+          "builds": 4,
+          "gpu": 1002.8530000708997,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1552.5287499185652
+          },
+          "peakPending": 3,
+          "point": 5,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 1022.7032500552014
+        },
+        {
+          "builds": 5,
+          "gpu": 521.2269999319687,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 1148.5541666625068
+          },
+          "peakPending": 3,
+          "point": 6,
+          "read": 8.335337042808533e-05,
+          "rep": 0,
+          "spp": 12,
+          "submissions": 6,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 540.7974999397993
+        },
+        {
+          "builds": 6,
+          "gpu": 705.0833749817684,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 904.1984166251495
+          },
+          "peakPending": 3,
+          "point": 7,
+          "read": 4.156026989221573e-05,
+          "rep": 0,
+          "spp": 9,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 721.6731666121632
+        },
+        {
+          "builds": 7,
+          "gpu": 687.9342499887571,
+          "metal": 3141124096,
+          "passes": {
+            "frame": 939.7207917645574
+          },
+          "peakPending": 3,
+          "point": 8,
+          "read": 4.1676685214042664e-05,
+          "rep": 0,
+          "spp": 10,
+          "submissions": 5,
+          "surfaces": 241729536,
+          "transient": true,
+          "wall": 707.2906249668449
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "point": 0,
+      "E": 705.870374920778,
+      "C": 713.8297082856297,
+      "repeatE": {
+        "meanRGB": 0.0,
+        "peak": 0
+      },
+      "repeatC": {
+        "meanRGB": 0.0,
+        "peak": 0
+      },
+      "difference": {
+        "meanRGB": 0.45209076806841564,
+        "peak": 146
+      }
+    },
+    {
+      "point": 1,
+      "E": 956.0818750178441,
+      "C": 950.5324167548679,
+      "repeatE": {
+        "meanRGB": 8.037551440329219e-08,
+        "peak": 1
+      },
+      "repeatC": {
+        "meanRGB": 6.831918724279835e-07,
+        "peak": 1
+      },
+      "difference": {
+        "meanRGB": 1.438129983281893,
+        "peak": 162
+      }
+    },
+    {
+      "point": 2,
+      "E": 1113.3534791879356,
+      "C": 1161.0573749640025,
+      "repeatE": {
+        "meanRGB": 0.0002440602494855967,
+        "peak": 4
+      },
+      "repeatC": {
+        "meanRGB": 0.0006902247299382715,
+        "peak": 5
+      },
+      "difference": {
+        "meanRGB": 4.933947201324589,
+        "peak": 194
+      }
+    },
+    {
+      "point": 3,
+      "E": 1834.4157916144468,
+      "C": 1957.6107083703391,
+      "repeatE": {
+        "meanRGB": 0.00011095839763374486,
+        "peak": 1
+      },
+      "repeatC": {
+        "meanRGB": 0.0018843637474279834,
+        "peak": 3
+      },
+      "difference": {
+        "meanRGB": 1.1393487975823045,
+        "peak": 137
+      }
+    },
+    {
+      "point": 4,
+      "E": 1026.0390833136626,
+      "C": 1011.3473541568965,
+      "repeatE": {
+        "meanRGB": 0.00025483056841563785,
+        "peak": 2
+      },
+      "repeatC": {
+        "meanRGB": 3.809799382716049e-05,
+        "peak": 1
+      },
+      "difference": {
+        "meanRGB": 0.9989318094135803,
+        "peak": 162
+      }
+    },
+    {
+      "point": 5,
+      "E": 1003.533375042025,
+      "C": 1049.1812917171046,
+      "repeatE": {
+        "meanRGB": 0.00010914994855967077,
+        "peak": 1
+      },
+      "repeatC": {
+        "meanRGB": 3.114551183127572e-05,
+        "peak": 1
+      },
+      "difference": {
+        "meanRGB": 2.173305965470679,
+        "peak": 213
+      }
+    },
+    {
+      "point": 6,
+      "E": 538.7817707960494,
+      "C": 525.5110000143759,
+      "repeatE": {
+        "meanRGB": 7.635673868312757e-07,
+        "peak": 1
+      },
+      "repeatC": {
+        "meanRGB": 2.4112654320987655e-07,
+        "peak": 1
+      },
+      "difference": {
+        "meanRGB": 0.5435634082433127,
+        "peak": 119
+      }
+    },
+    {
+      "point": 7,
+      "E": 727.3148541571572,
+      "C": 710.4548125062138,
+      "repeatE": {
+        "meanRGB": 2.210326646090535e-06,
+        "peak": 1
+      },
+      "repeatC": {
+        "meanRGB": 1.2056327160493827e-06,
+        "peak": 1
+      },
+      "difference": {
+        "meanRGB": 0.542207835005144,
+        "peak": 122
+      }
+    },
+    {
+      "point": 8,
+      "E": 683.4720833576284,
+      "C": 655.5307083181106,
+      "repeatE": {
+        "meanRGB": 1.2056327160493827e-06,
+        "peak": 1
+      },
+      "repeatC": {
+        "meanRGB": 0.0,
+        "peak": 0
+      },
+      "difference": {
+        "meanRGB": 3.884733474794239,
+        "peak": 152
+      }
+    }
+  ]
+}

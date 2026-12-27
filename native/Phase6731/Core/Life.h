@@ -132,6 +132,23 @@ static void school(float t, bool fine) {
              18, 1, 10);
         oval(eye + right * (side * .014f) + up * .005f + f * .003f,
              right * .003f, up * .003f, f * .003f, 17, 1.4f, 6);
+        if(getenv("EB_BOTANY")){
+          // Flexible paired pelvic fins, short adipose and ventral anal fins.
+          V base=spine(.51f)+right*(side*.019f)-up*.048f;
+          for(int j=0;j<10;j++){
+            auto tip=[&](float u){
+              return spine(.54f+.14f*u)+right*(side*(.025f+.016f*s(2.85f*u)))-
+                     up*(.044f+(.019f+.006f*c(t*8+i))*s(2.92f*u));
+            };
+            tri(base,tip(j*.1f),tip((j+1)*.1f),21,.68f+.12f*(j%2));
+            if(side>0){
+              auto ridge=[&](float u){return spine(.69f+.12f*u)+up*(.026f+.023f*s(3.14f*u));};
+              auto vent=[&](float u){return spine(.68f+.15f*u)-up*(.026f+.026f*s(2.9f*u));};
+              tri(spine(.74f),ridge(j*.1f),ridge((j+1)*.1f),21,.72f);
+              tri(spine(.70f),vent(j*.1f),vent((j+1)*.1f),21,.78f);
+            }
+          }
+        }
         for (int j = 0; j < 14; j++) {
           auto tail = [&](float v) {
             return spine(1.07f + .107f * s(2.22f * v)) +
@@ -215,6 +232,26 @@ static void falls(float t, bool fine) {
     for(int i=0;i<256;i++)for(int j=-46;j<12;j++){
       node(i,j);node(i+1,j);node(i+1,j+1);
       node(i,j);node(i+1,j+1);node(i,j+1);
+    }
+  }
+#endif
+#ifdef EB_OPTICS
+  // A continuous inner sheet advects launch flux down the fall. The original
+  // two filament layers remain in front, breaking into spray at the edges.
+  if(fine && getenv("EB_VEIL")){
+    auto vertex=[](float x,float age,float clock){
+      float birth=clock-age,flux=Cascade::discharge(x,birth);
+      float vz=Cascade::speed(x,birth);
+      float y=Cascade::lip(x)-age*(.44f+4.905f*age);
+      float z=Cascade::launchZ(x)-age*vz+.045f;
+      float thickness=flux/sqrtf(vz*vz+powf(.44f+9.81f*age,2));
+      float tint=.45f+.23f*flux+.08f*s(x*17.f+birth*8.f);
+      data3D.push_back({F{x,y,z,12.44f},F{.05f*s(x*9.f),thickness,-1.f,tint}});
+    };
+    for(int i=0;i<144;i++)for(int j=0;j<38;j++){
+      float x=5.16f+.0256f*i,u=.126f+.020f*j;
+      vertex(x,u,t);vertex(x+.0256f,u,t);vertex(x+.0256f,u+.020f,t);
+      vertex(x,u,t);vertex(x+.0256f,u+.020f,t);vertex(x,u+.020f,t);
     }
   }
 #endif
@@ -338,6 +375,15 @@ extern "C" const void *life(int frame, int stage, int route, int *count) {
         tri(p, p + V{.004f, 0, 0}, p + V{0, .005f, 0}, 13, 1);
     }
   }
+#ifdef EB_OPTICS
+  if(stage>=12 && getenv("EB_LENS")){
+    // Bubbles directly precede the 12,000 spray triangles in falls().
+    // Identify them by material so changes to the other layers cannot offset the draw.
+    auto first=std::find_if(data3D.begin(),data3D.end(),[](const Vertex& v){return v.pos.w==23.f;});
+    if(first!=data3D.end() && data3D.end()-first>=21600)
+      std::rotate(first,first+21600,data3D.end());
+  }
+#endif
   *count = int(data3D.size());
   return data3D.data();
 }

@@ -201,7 +201,7 @@ do {
   ]
   print(boot)
   let width = number(1, 1920, 320...4096)
-  let samples = number(2, 1, 1...(args.first == "path" ? 2048 : 64))
+  let samples = number(2, 1, 1...((args.first == "path" || args.first == "valleypath") ? 2048 : 64))
   r.mode = number(3, 3, 0...6)
   switch args.first ?? "lab" {
   case "film", "study6": try film(r, study: args.first == "study6")

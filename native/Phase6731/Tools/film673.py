@@ -23,7 +23,10 @@ def trial(name, variant):
     candidate=build/(os.getenv('EB_APP','Candidate')+'.app')
     if sha(candidate/'Contents/MacOS/eblab')!=config['hashes']['eblab']:raise ValueError('rebuild the study with current binary')
     env=environment()
-    if active.get("EB_SCAN")=="1":env["EB_SCAN"]="1"
+    for k in ("EB_SCAN","EB_SETTLE","EB_LENS","EB_VEIL","EB_BOTANY"):
+        if active.get(k)=="1":env[k]="1"
+    if "EB_FLUX" in active:env["EB_FLUX"]=active["EB_FLUX"]
+    if active.get("EB_INSERT")=="1":raise ValueError("review camera")
     env.update({k:active[k] for k in ['EB_BATCH','EB_PENDING','EB_MSAA','EB_HISTORY']})
     assert __debug__ and name.startswith('film') and name.isalnum()
     path=results/name
@@ -55,7 +58,7 @@ def trial(name, variant):
         d=load(out/f'shot{i}.json')
         assert d['architecture']==4 and not d['scaled'] and d['shift']==0 and len(d['frames'])==n
         assert d['spp']==load(root/'Tools/budgets.json')['15'][i]
-    share(out.parent/'simulation15/flow.bin')
+    if variant!='FieldC':share(out.parent/'simulation15/flow.bin')
     print('MASTER',name,load(out/'delivery.json')['total'],flush=True)
 if __name__=='__main__':
     trial(*sys.argv[1:])

@@ -1,5 +1,7 @@
 # 6.7.4 · Native reference pilot
 
+[Study C evidence and pending gates](ACCEPTANCE.md) · [Separate Claude review](CLAUDE-REVIEW.md)
+
 [Current R00–R29 stage review](STAGES.md) · [Local dashboard](Results/Review.html)
 
 The original pilot below is preserved as a baseline.

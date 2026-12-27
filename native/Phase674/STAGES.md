@@ -1,5 +1,7 @@
 # River Valley • 6.7.4 staged review
 
+[Study C evidence and pending gates](ACCEPTANCE.md) · [Separate Claude review](CLAUDE-REVIEW.md)
+
 The owner restored R00–R29 in stages, with a 900-second limit on production. That supersedes the 14-item scope in the [December amendment](../../docs/Phase-6.7.4-review/Amendment-2026-12-23.md). The original [acceptance tests](../../docs/Phase-6.7.4-review/Phase-6.7.4.md) still apply. This working tree contains experiments at every milestone. A working demonstration alone does not close a milestone.
 
 [Local review](Results/Review.html) · [Motion](Results/Habitat.mp4) · [Inserts](Results/Inserts.mp4) · [Production](../Phase6731/Results/filmE3/Results/15/River-Valley.mp4)

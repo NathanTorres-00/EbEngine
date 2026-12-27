@@ -83,14 +83,37 @@ extension Renderer {
     var rows = [[String: Any]]()
     let label = ["path", "glass", "sun"][kind]
     let groupSize = max(1, min(8, 500000 / (width * canvas.h)))
+    if ProcessInfo.processInfo.environment["EB_PROBE"]=="1" {
+      let output=gpu.makeBuffer(length:width*canvas.h*32,options:.storageModeShared)!
+      let cmd=queue.makeCommandBuffer()!
+      let encoder=cmd.makeComputeCommandEncoder()!
+      encoder.setComputePipelineState(compute["primaryProbe"]!)
+      encoder.setAccelerationStructure(transport!.accel,bufferIndex:0)
+      encoder.setBuffer(mesh,offset:0,index:1)
+      encoder.setBytes(values,length:96,index:2)
+      encoder.setBuffer(output,offset:0,index:3)
+      encoder.dispatchThreads(MTLSize(width:width,height:canvas.h,depth:1),threadsPerThreadgroup:MTLSize(width:8,height:8,depth:1))
+      encoder.endEncoding()
+      try submit(cmd,"primary")
+      try Data(bytes:output.contents(),count:output.length).write(to:path("primary.bin"))
+      var tris=Data()
+      let words=output.contents().assumingMemoryBound(to:Float.self)
+      for i in 0..<(width*canvas.h) {
+        let id=Int(words[i*8])
+        guard id>=0 && id<=count/3 else {fail("invalid primitive")}
+        if id != 0 {tris.append(mesh.contents().advanced(by:(id-1)*96).assumingMemoryBound(to:UInt8.self),count:96)}
+      }
+      try tris.write(to:path("hits.bin"))
+    }
     times = [:]
     var elapsed = 0.0
     while n < limit {
       let t = uptimeSeconds()
-      let step = min(limit - n, min(max(1, n), groupSize))
+      let checkpointLimit = [1,4,16,32,64,128,256,512,1024,2048].first { $0 > n } ?? limit
+      let step = min(min(limit,checkpointLimit) - n, min(max(1, n), groupSize))
       let rowsPerTile = min(canvas.h, max(1, 900000 / (width * step)))
       let checkpoint =
-        n + step == limit || (target == nil && [1, 4, 16, 32, 64, 128].contains(n + step))
+        n + step == limit || (target == nil && [1, 4, 16, 32, 64, 128, 256, 512, 1024].contains(n + step))
       for y in stride(from: 0, to: canvas.h, by: rowsPerTile) {
         var settings = SIMD4<UInt32>(UInt32(n), UInt32(step), UInt32(kind), UInt32(y))
         let cmd = queue.makeCommandBuffer()!

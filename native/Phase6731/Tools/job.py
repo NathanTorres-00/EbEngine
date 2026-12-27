@@ -36,6 +36,8 @@ def run(name,cache):
     conf["EB_OPT"]=os.environ.get("EB_OPT","7")
     conf["EB_GRAPH"]=os.environ.get("EB_GRAPH","3")
     conf["EB_CLIP"]="0"
+    for key in ("EB_BOTANY","EB_LENS","EB_VEIL","EB_FLUX","EB_SETTLE","EB_SCAN","EB_MSAA","EB_HISTORY","EB_BATCH","EB_PENDING"):
+        if key in os.environ:conf[key]=os.environ[key]
     sources={p.name:sha(p) for p in [exe,build/'water',Path(__file__),*sorted(resources.glob('*'))] if p.is_file() and p.name!='flow.bin'}
     assert sources['grass_path_2.raw']==sha(build/'grass_path_2.raw')
     key=[sources['water'],sources['grass_path_2.raw']]

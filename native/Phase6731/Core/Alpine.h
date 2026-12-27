@@ -94,6 +94,7 @@ static void bloom(V p, float h, bool hero) {
   V top = p + V{h * .075f, h, 0};
   stick(p, top, .008f * h, .002f * h, 5);
   int count = hero ? 76 : 27;
+  bool botanical=hero && getenv("EB_BOTANY");
   for (int i = 0; i < count; i++) {
     float u = float(i) / count, a = i * 2.4f;
     V d = radial(a), side = {d.z, 0, -d.x};
@@ -118,15 +119,45 @@ static void bloom(V p, float h, bool hero) {
         float spread=(part?.235f:.52f)*x*(1.f+.22f*y);
         V at=center+side*w*spread+up*((part?.38f:.53f)*(y-notch))+d*w*fold;
         float stain=expf(-14.f*x*x-12.f*(y+.25f)*(y+.25f));
+        if(botanical && !part){
+          stain=expf(-6.f*x*x-8.f*(y+.21f)*(y+.21f));
+          at+=d*w*(.11f*cosf(4*x)*y-.10f*stain);
+        }
         float value=tint*(part?.74f:1.08f)*(.83f+.22f*radius+.08f*s(15*angle));
         V n=simd_normalize(d-side*(1.3f*x+.16f*c(5*x+a))+V{0,.42f,0});
         data3D.push_back({F{at.x,at.y,at.z,8.f+(part?0.f:.4f*stain)},F{n.x,n.y,n.z,value}});
       };
+      if(botanical){
+        for(int j=0;j<24;j++){
+          float a0=j*.26179939f,a1=a0+.26179939f;
+          petal(a0,0);petal(a0,.25f);petal(a1,.25f);
+          for(float radius:{.25f,.50f,.75f}){
+            petal(a0,radius);petal(a0,radius+.25f);petal(a1,radius+.25f);
+            petal(a0,radius);petal(a1,radius+.25f);petal(a1,radius);
+          }
+        }
+        continue;
+      }
       for(int j=0;j<16;j++){
         float a0=j*.39269908f,a1=a0+.39269908f;
         petal(a0,0);petal(a0,.55f);petal(a1,.55f);
         petal(a0,.55f);petal(a0,1);petal(a1,1);
         petal(a0,.55f);petal(a1,1);petal(a1,.55f);
+      }
+    }
+    if(botanical){
+      // Joined lower wings fold into a keel beneath the standard.
+      for(float sign:{-1.f,1.f})for(int j=0;j<10;j++){
+        auto emit=[&](float u,float v){
+          float bow=.19f*s(3.14159f*u);
+          V at=mid+d*w*(.44f*u-.16f)+side*(w*sign*v*bow)
+               +up*(.34f*u*u-.26f+v*.16f);
+          V n=simd_normalize(d*.35f+side*sign+V{0,.35f-v,0});
+          data3D.push_back({F{at.x,at.y,at.z,8.f},F{n.x,n.y,n.z,tint*(.55f+.29f*u)}});
+        };
+        float u=j*.1f;
+        emit(u,0);emit(u,1);emit(u+.1f,1);
+        emit(u,0);emit(u+.1f,1);emit(u+.1f,0);
       }
     }
     if (i % 5 == 0)
@@ -208,7 +239,9 @@ static void alpine() {
 #ifdef EB_CREST
   if(getenv("EB_SCAN")){
     Asset rock("stone-body");
-    rock.place(V{3.98f,.16f,5.25f}, V{.82f,.80f,.78f},-.48f,1.27f,.91f,1);
+    if(getenv("EB_SETTLE"))
+      rock.place(V{3.89f,.018f,5.36f}, V{.53f,.45f,.50f},-.71f,1.27f,.87f,1);
+    else rock.place(V{3.98f,.16f,5.25f}, V{.82f,.80f,.78f},-.48f,1.27f,.91f,1);
   }
 #endif
   opaqueEnd = int(data3D.size());
@@ -271,6 +304,13 @@ static void alpine() {
          p + d * .055f - side, 11, .5f + r());
   }
 
+  if(getenv("EB_BOTANY")){
+    rng.seed(747);
+    for(int i=0;i<24;i++){
+      float x=-9.72f+(i%2?1:-1)*(.48f+1.6f*r()),z=13.1f+6.5f*r();
+      fern(floorAt(x,z)-V{0,.016f,0},.30f+.38f*r(),r()*6.28f);
+    }
+  }
   rng.seed(7941);
   for (int i = 0; i < 1600; i++) {
     V p = floorAt(-7 + 2 * r(), -1 + 2 * r());

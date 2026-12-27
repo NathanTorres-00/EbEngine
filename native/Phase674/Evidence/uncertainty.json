@@ -1,0 +1,60 @@
+{
+  "cloud": {
+    "model": "piecewise constant, axial, reduced full grid",
+    "rays": 48,
+    "trialCount": 8192,
+    "majorantViolations": 0,
+    "maxAbs": 0.009111018520206238,
+    "rms": 0.0030653837225902768,
+    "events": 68374347,
+    "iterations": 1395,
+    "seconds": 3.052534249960445
+  },
+  "spectra": {
+    "film": {
+      "samples": 16,
+      "repetitions": 64,
+      "seconds": 0.016903167008422315,
+      "rmse": 0.12444813511189076,
+      "meanBias": -0.005223495438362491,
+      "meanStd": 0.11348217640048015,
+      "threeBandRMSE": 0.13820877916388855
+    },
+    "water": {
+      "samples": 16,
+      "repetitions": 64,
+      "seconds": 0.016994415898807347,
+      "rmse": 0.13321012474793217,
+      "meanBias": -0.008007598635467662,
+      "meanStd": 0.12434455672509823,
+      "threeBandRMSE": 0.056980845360373567
+    },
+    "air": {
+      "samples": 16,
+      "repetitions": 64,
+      "seconds": 0.016464333049952984,
+      "rmse": 0.1425870307001213,
+      "meanBias": 0.0008897204957929117,
+      "meanStd": 0.13752360563473792,
+      "threeBandRMSE": 0.02777739782488964
+    },
+    "leaf": {
+      "samples": 16,
+      "repetitions": 64,
+      "seconds": 0.019690125016495585,
+      "rmse": 0.028344580423312175,
+      "meanBias": -0.001456397632589144,
+      "meanStd": 0.023981237352562183,
+      "threeBandRMSE": 0.03453336930407665
+    },
+    "dispersion": {
+      "samples": 16,
+      "repetitions": 64,
+      "seconds": 0.019524707924574614,
+      "rmse": 0.06827972959117351,
+      "meanBias": -0.00132046994945676,
+      "meanStd": 0.03918856564574684,
+      "threeBandRMSE": 0.10603507674378426
+    }
+  }
+}

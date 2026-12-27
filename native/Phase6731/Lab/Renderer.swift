@@ -173,6 +173,15 @@ final class Surface {
 
 final class Renderer {
   let water: MTLTexture
+  private lazy var photons = gpu.makeBuffer(length:256*256*16,options:.storageModeShared)!
+  private lazy var irradianceMap:MTLTexture = {
+    let d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba16Float,width:256,height:256,mipmapped:false)
+    d.storageMode = .private
+    d.usage = [.shaderRead,.shaderWrite]
+    return gpu.makeTexture(descriptor:d)!
+  }()
+  private let fluxScale=Int(ProcessInfo.processInfo.environment["EB_FLUX"] ?? "0") ?? 0
+  private let saveFlux=ProcessInfo.processInfo.environment["EB_FLUX_CAPTURE"]=="1"
   let cache: Data
   private var dynamic: MTLBuffer
   private var spare: MTLBuffer?
@@ -314,17 +323,22 @@ final class Renderer {
         domain: "EBLab", code: 2,
         userInfo: [NSLocalizedDescriptionKey: "Expected River.metal entry points"])
     }
+    for name in ["poolPhotons","poolFilter","primaryProbe"] where lib.functionNames.contains(name) {
+      kernels[name] = try gpu.makeComputePipelineState(function:lib.makeFunction(name:name)!)
+    }
     var next = [String: MTLRenderPipelineState]()
-    for (name, vs) in [
+    var entries = [
       ("cover", "cover"), ("caster", "caster"), ("shade", "scene"), ("opaque", "scene"), ("resolve", "screen"),
       ("msOpaque","scene"), ("msShade","scene"), ("finish", "screen"), ("materialSheet", "screen"),
-    ] {
+    ]
+    if lib.functionNames.contains("bubbleMask") { entries.append(("bubbleMask","scene")) }
+    for (name,vs) in entries {
       let d = MTLRenderPipelineDescriptor()
       let multi = name == "msOpaque" || name == "msShade"
       if multi && coverageSamples == 1 { continue }
       if multi { d.rasterSampleCount = coverageSamples }
       d.vertexFunction = lib.makeFunction(name: vs)
-      if multi || name == "cover" || name == "caster" || name == "shade" || name == "opaque" {
+      if multi || name == "bubbleMask" || name == "cover" || name == "caster" || name == "shade" || name == "opaque" {
         d.depthAttachmentPixelFormat = .depth32Float
       }
       if name != "caster" && name != "cover" {
@@ -393,7 +407,7 @@ final class Renderer {
     e.setRenderPipelineState(pipelines[name]!)
     if depth != nil {
       e.setDepthStencilState(zTest)
-      if name == "shade" || name == "opaque" || name == "msOpaque" || name == "msShade" {
+      if name == "bubbleMask" || name == "shade" || name == "opaque" || name == "msOpaque" || name == "msShade" {
         var size = UInt32(normals.length)
         if name == "opaque" || name == "msOpaque" {
           e.setFragmentBuffer(mesh,offset:0,index:0)
@@ -512,6 +526,8 @@ final class Renderer {
       }
       prepared = nil
     }
+    let isolated = submerged && profile == 12 && pipelines["bubbleMask"] != nil && living>=21600 && coverageSamples==1 && architecture==4
+    var lensEnabled:UInt32 = isolated ? 1 : 0
     var u = [F]()
     var paths: UInt32 = usePaths && camera.pass == 0 && mode == 6 ? 1 : 0
     let layout = Layout(samples:samples,shadow:refresh,cull:visibilityMode>0,lighting:paths != 0,
@@ -527,6 +543,30 @@ final class Renderer {
     lastPlan = plan
     var cmd = queue.makeCommandBuffer()!
     encodeSky(cmd, camera)
+    if let photonPipeline=compute["poolPhotons"] {
+      precondition((1...6).contains(fluxScale))
+      let clear=cmd.makeBlitCommandEncoder()!
+      clear.fill(buffer:photons,range:0..<photons.length,value:0)
+      clear.endEncoding()
+      let view=camera.uniforms(Float(target.w)/Float(target.h),.zero,1,mirror:false)
+      var size=UInt32(320*fluxScale)
+      for (kernel,n) in [(photonPipeline,Int(size)),(compute["poolFilter"]!,256)] {
+        let encoder=cmd.makeComputeCommandEncoder()!
+        encoder.setComputePipelineState(kernel)
+        encoder.setBuffer(photons,offset:0,index:0)
+        encoder.setBytes(view,length:96,index:1)
+        encoder.setBytes(&size,length:4,index:2)
+        encoder.setTexture(water,index:0)
+        encoder.setTexture(irradianceMap,index:1)
+        encoder.dispatchThreads(MTLSize(width:n,height:n,depth:1),threadsPerThreadgroup:MTLSize(width:8,height:8,depth:1))
+        encoder.endEncoding()
+      }
+      if saveFlux {
+        try submit(cmd,"flux")
+        try Data(bytes:photons.contents(),count:photons.length).write(to:path("flux-\(tick).bin"))
+        cmd=queue.makeCommandBuffer()!
+      }
+    }
     for (index,step) in plan.steps.enumerated() {
       let i = step.sample
       switch step.work {
@@ -564,6 +604,7 @@ final class Renderer {
         let e = multi ? start(cmd,opaque ? "msOpaque":"msShade",target.msColor,target.msDepth,u,resolveTo:target.color)
                       : start(cmd, opaque ? "opaque" : "shade", reflected ? target.reflection : target.color, target.depth, u)
         e.setFragmentTexture(water,index:12)
+        if compute["poolPhotons"] != nil {e.setFragmentTexture(irradianceMap,index:13)}
         e.setFragmentTexture(transport!.grid, index: 10)
         e.setFragmentTexture(paths != 0 ? target.filteredGI : noLight, index: 11)
         e.setFragmentBuffer(skyField, offset: 0, index: 6)
@@ -586,12 +627,22 @@ final class Renderer {
           settings = SIMD2(0, UInt32(living))
           e.setVertexBuffer(dynamic, offset: 0, index: 0)
           e.setVertexBytes(&settings, length: 8, index: 5)
-          e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: Int(living))
+          e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: Int(living) - (isolated ? 21600 : 0))
         }
         e.endEncoding()
+        if isolated && !reflected {
+          // This camera has no mirror pass. Reuse its transient texture for frontmost bubbles.
+          let mask=start(cmd,"bubbleMask",target.reflection,target.depth,u)
+          mask.setVertexBuffer(dynamic,offset:0,index:0)
+          mask.setVertexBuffer(visibility!.lists[0],offset:0,index:4)
+          mask.setVertexBytes(&settings,length:8,index:5)
+          mask.drawPrimitives(type:.triangle,vertexStart:Int(living)-21600,vertexCount:21600)
+          mask.endEncoding()
+        }
       case .water:
         let e = start(cmd, "resolve", target.sum, nil, u, load: i > 0)
         e.setFragmentTexture(target.filteredGI,index:4)
+        if pipelines["bubbleMask"] != nil {e.setFragmentBytes(&lensEnabled,length:4,index:5)}
         e.setFragmentBytes(&paths,length:4,index:3)
         e.setFragmentTexture(water, index: 3)
         e.setFragmentBytes(&route, length: 4, index: 2)

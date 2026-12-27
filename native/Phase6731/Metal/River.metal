@@ -422,13 +422,82 @@ float rings(float2 p,float t){
 }
 float dielectric(float ci,float eta);
 #include "Water.metal"
+#if EB_FEATURES & 1048576
+fragment half4 bubbleMask(Raster a [[stage_in]],constant View& v [[buffer(1)]]){
+ float2 q=a.normal.xy;
+ if(dot(q,q)>=1.f||a.id<22.5f)discard_fragment();
+ return half4(half2(q),half(a.normal.z),half(dot(a.world-v.eye.xyz,v.fwd.xyz)));
+}
+// Water-air-water ray through a unit sphere in the viewer's tangent frame.
+// Trace to the first available screen-space depth. Missing rays use the pool environment.
+inline float4 bubbleRay(float4 m,float4 bg,float3 ray,float2 uv,constant View& v,texture2d<float> world){
+ float3 D=normalize(ray);
+ float3 X=normalize(cross(v.up.xyz,D)),Y=cross(D,X);
+ float3 n=normalize(m.x*X+m.y*Y-sqrt(max(0.f,1-dot(m.xy,m.xy)))*D);
+ float3 entry=ray*m.w-D*m.z*saturate(-dot(D,n));
+ if(bg.w>0&&bg.w<dot(entry,v.fwd.xyz))return bg;
+ float F=dielectric(saturate(-dot(n,D)),1.333f);
+ float3 R=reflect(D,n);
+ float3 refl=mix(float3(.021,.066,.075),float3(.31,.51,.55),smoothstep(-.45,.94,R.y))
+    +float3(3.2,3.,2.6)*pow(saturate(dot(R,v.light.xyz)),180.f);
+ float3 T=refract(D,n,1.333f);
+ float3 through=bg.a>0?bg.rgb:float3(.1,.24,.25);
+ if(F<1.f){
+   float chord=-2*dot(T,n);
+   float3 exitN=normalize(n+T*chord);
+   float3 outDir=refract(T,-exitN,1.f/1.333f);
+   float3 origin=entry+m.z*chord*T;
+   float footprint=clamp(.0025f/max(m.z,.002f),.08f,.65f);
+   float dist=bg.a>m.w?min(3.f,bg.a-m.w):.85f;
+   for(int j=0;j<2;j++){
+     float3 p=origin+outDir*dist;
+     float z=dot(p,v.fwd.xyz);
+     if(z<.04f)break;
+     float2 st=.5f+float2(.5,-.5)*(float2(dot(p,v.right.xyz)*v.right.w,dot(p,v.up.xyz)*v.up.w)/z+v.params.xy);
+     if(any(st<0)||any(st>1))break;
+     float4 h=world.sample(linearClamp,st);
+     if(h.w<=m.w)break;
+     // Bound the angular footprint near the critical ring. A bubble projects
+     // only a few image pixels, so a single remote texel shimmers in motion.
+     float2 span=float2(.56f,.83f)*footprint*.035f;
+     float3 filtered=h.rgb*.4;
+     for(int k=0;k<4;k++){
+       float4 tap=world.sample(linearClamp,st+span);
+       filtered+=.15f*(tap.a>m.w?tap.rgb:h.rgb);
+       span=float2(-span.y,span.x);
+     }
+     float confidence=1.f-smoothstep(.30f,.55f,dot(m.xy,m.xy));
+     float edge=min(min(st.x,st.y),min(1.f-st.x,1.f-st.y));
+     through=mix(bg.a>0?bg.rgb:float3(.10,.24,.25),filtered,
+                 (.42f+.35f*confidence)*smoothstep(.0f,.08f,edge));
+     dist=clamp((h.w-dot(origin,v.fwd.xyz))/max(.1f,dot(outDir,v.fwd.xyz)),.005f,4.f);
+   }
+   F=2*F/(1+F);
+ }
+ float3 lens=mix(through,refl,F);
+ float projected=m.z*v.up.w*float(world.get_height())/(2.f*m.w);
+ float3 original=bg.w>0?bg.rgb:float3(.10,.24,.25);
+ float contrast=.32f+.50f*smoothstep(2.f,15.f,projected);
+ return float4(mix(original,lens,contrast),dot(entry,v.fwd.xyz));
+}
+#endif
 fragment half4 resolve(float4 xy [[position]],constant View& v [[buffer(1)]],
- texture2d<float> world [[texture(0)]],texture2d<float> mirror [[texture(1)]],depth2d<float> shadow [[texture(2)]],texture2d<float> flow [[texture(3)]],constant uint& route [[buffer(2)]],texture2d<float> valley [[texture(4)]],constant uint& paths [[buffer(3)]]){
+ texture2d<float> world [[texture(0)]],texture2d<float> mirror [[texture(1)]],depth2d<float> shadow [[texture(2)]],texture2d<float> flow [[texture(3)]],constant uint& route [[buffer(2)]],texture2d<float> valley [[texture(4)]],constant uint& paths [[buffer(3)]]
+#if EB_FEATURES & 1048576
+ ,constant uint& lensEnabled [[buffer(5)]]
+#endif
+ ){
  float2 uv=xy.xy/float2(world.get_width(),world.get_height());
  float2 q=uv*float2(2,-2)+float2(-1,1)-v.params.xy;
  float3 ray=v.fwd.xyz+v.right.xyz*q.x/v.right.w+v.up.xyz*q.y/v.up.w;
  float3 L=v.light.xyz,dir=normalize(ray);
  float4 bg=world.read(uint2(xy.xy));
+#if EB_FEATURES & 1048576
+ if(lensEnabled){
+  float4 m=mirror.read(uint2(xy.xy));
+  if(m.z>0)bg=bubbleRay(m,bg,ray,uv,v,world);
+ }
+#endif
  float3 col=bg.a==0?sky(dir,L):bg.rgb;
  float4 radiance=0.;
  if(paths!=0){

@@ -120,9 +120,18 @@ inline float3 traced(texture2d<float> gi,float2 pixel,float z,float2 size,thread
  found=saturate(loose*2.+total);
  return sum/max(total,1e-4);
 }
+#if EB_FEATURES & 4194304
+#define OPTICAL_PARAM ,texture2d<float> fluxMap
+#define OPTICAL_BIND ,texture2d<float> fluxMap [[texture(13)]]
+#define OPTICAL_PASS ,fluxMap
+#else
+#define OPTICAL_PARAM
+#define OPTICAL_BIND
+#define OPTICAL_PASS
+#endif
 template<bool cutout>
 inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
- array<texture2d<float>,9> tex,constant SkyField& air,texture2d<float> gi,float4 target,texture2d<float> flowMap){
+ array<texture2d<float>,9> tex,constant SkyField& air,texture2d<float> gi,float4 target,texture2d<float> flowMap OPTICAL_PARAM){
  bool mirrored=v.eye.w<0;
  if(cutout&&mirrored&&a.world.y<0)discard_fragment();
  float3 p=a.world,V=v.eye.xyz-p,L=v.light.xyz;
@@ -370,6 +379,18 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
    float cover=smoothstep(.26,.80,.52*fibre+.22*fine+.34*froth+.22*aerated-(id>12.1?.10:.0));
    cover=saturate(cover+.9*(1.-smoothstep(.16,.52,age))); // water is still a closed sheet at the lip
    cover*=1.-smoothstep(.35,1.,edge)*.85;
+#if EB_FEATURES & 2097152
+   if(id>12.35){
+     float thickness=a.normal.y;
+     float mass=smoothstep(.008,.08,thickness);
+     float ripple=noise(float2(p.x*7.f+age*1.5f,(age-v.fwd.w)*4.f));
+     float cloud=noise(float2(p.x*16.f+2*ripple,(age-v.fwd.w)*7.f));
+     cover=mass;
+     aerated=saturate(.36+.19*cloud+.14*ripple+.09*age+.07*froth);
+     fibre=mix(.5,.66*ripple+.34*fibre,.5);
+     froth=mix(.5,froth,.35);
+   }
+#endif
    float order=fract(52.9829189*fract(dot(floor(a.clip.xy),float2(.06711056,.00583715))));
    float turn=(v.params.x*target.x+1.)*.5;
    if(cover<fract(order+turn))discard_fragment();
@@ -486,7 +507,20 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
   float ridge2=1.-abs(2.*noise(st*1.9-warp*.8+4.)-1.);
   float focus=pow(ridge,9.)*1.9+pow(ridge2,9.)*1.1;
   float deep=saturate(-p.y*3.5);
+#if EB_FEATURES & 4194304
+  float2 poolUV=(p.xz-float2(3,7))*.125f;
+  float2 fade=smoothstep(.06,.18,min(poolUV,1-poolUV));
+  float use=fade.x*fade.y*smoothstep(.04,.25,-p.y);
+  float4 density=fluxMap.sample(linearClamp,poolUV);
+  float layer=clamp(-4*p.y-1,0.f,3.f);
+  int plane=min(2,int(layer));
+  float focused=mix(density[plane],density[plane+1],layer-plane);
+  // Change direct light only. The existing sun already carries shadow visibility.
+  col+=use*surfaceDirect(s,L,V)*sun*(focused-1);
+  col*=1.+(1-use)*deep*(focus-.38)*(.25+.75*vis);
+#else
   col*=1.+deep*(focus-.38)*(.25+.75*vis);
+#endif
   col*=transmittance(riverWater,max(0.,-p.y)/max(.35,L.y));
  }
  // Aerial perspective in the valley air.
@@ -506,8 +540,8 @@ inline half4 valleySurface(Raster a,View v,depth2d<float> shadow,
 }
 #define VALLEY_INPUTS Raster a [[stage_in]],constant View& v [[buffer(1)]],\
  constant SkyField& air [[buffer(6)]],constant float4& target [[buffer(7)]],\
- depth2d<float> shadow [[texture(0)]],array<texture2d<float>,9> tex [[texture(1)]],texture2d<float> gi [[texture(11)]],texture2d<float> flowMap [[texture(12)]]
-fragment half4 valleyShade(VALLEY_INPUTS){return valleySurface<true>(a,v,shadow,tex,air,gi,target,flowMap);}
+ depth2d<float> shadow [[texture(0)]],array<texture2d<float>,9> tex [[texture(1)]],texture2d<float> gi [[texture(11)]],texture2d<float> flowMap [[texture(12)]] OPTICAL_BIND
+fragment half4 valleyShade(VALLEY_INPUTS){return valleySurface<true>(a,v,shadow,tex,air,gi,target,flowMap OPTICAL_PASS);}
 fragment half4 valleyOpaque(VALLEY_INPUTS
 #if EB_FEATURES & 32
  ,float3 weights [[barycentric_coord]],device const Vertex* verts [[buffer(0)]],device const float4* smoothN [[buffer(2)]],constant uint& bytes [[buffer(3)]]
@@ -520,4 +554,4 @@ fragment half4 valleyOpaque(VALLEY_INPUTS
  a.normal=tri[0].normal*weights.x+tri[1].normal*weights.y+tri[2].normal*weights.z;
  a.id=tri[0].id*weights.x+tri[1].id*weights.y+tri[2].id*weights.z;
 #endif
- return valleySurface<false>(a,v,shadow,tex,air,gi,target,flowMap);}
+ return valleySurface<false>(a,v,shadow,tex,air,gi,target,flowMap OPTICAL_PASS);}

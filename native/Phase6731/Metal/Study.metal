@@ -77,7 +77,11 @@ fragment half4 materialSheet(float4 xy [[position]],constant View& base [[buffer
  if(at.x==6){a.id=20.+.4*(n.x*.5+.5);a.normal.w=.9-.5*n.y;}
  if(at.x==7){a.id=6.+.9*(n.y*.5+.5);}
  float4 target=float4(size.xy,0,2.25/cell/59.);
+#if EB_FEATURES & 4194304
+ half4 col=at.y==0?shadeSurface<true>(a,v,shadow,tex,probes):valleySurface<true>(a,v,shadow,tex,air,gi,target,gi,gi);
+#else
  half4 col=at.y==0?shadeSurface<true>(a,v,shadow,tex,probes):valleySurface<true>(a,v,shadow,tex,air,gi,target,gi);
+#endif
  float3 x=float3(col.rgb);
  if(at.y<2)x=agx(x*EXPOSURE);else x=pow(saturate(at.y==5?x*.6:x),at.y==2?1./2.2:1.);
  return half4(half3(x),1);

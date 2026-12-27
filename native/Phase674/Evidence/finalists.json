@@ -1,0 +1,92 @@
+[
+  {
+    "tag": "ForestC",
+    "subject": "Forest",
+    "index": 468,
+    "samples": 10,
+    "baseline": {
+      "medianMS": 547.3909999709576,
+      "p95MS": 562.5119167380035,
+      "peakMetal": 3174301696,
+      "thermal": 0
+    },
+    "study": {
+      "medianMS": 580.4663333110511,
+      "p95MS": 605.4942082846537,
+      "peakMetal": 3219079168,
+      "thermal": 0
+    }
+  },
+  {
+    "tag": "LupineC",
+    "subject": "Lupine",
+    "index": 660,
+    "samples": 44,
+    "baseline": {
+      "medianMS": 1065.1990416226909,
+      "p95MS": 1113.4761249413714,
+      "peakMetal": 3174301696,
+      "thermal": 0
+    },
+    "study": {
+      "medianMS": 1157.7280833153054,
+      "p95MS": 1242.9851250490174,
+      "peakMetal": 3219079168,
+      "thermal": 0
+    }
+  },
+  {
+    "tag": "RockC",
+    "subject": "Rock",
+    "index": 852,
+    "samples": 10,
+    "baseline": {
+      "medianMS": 522.3111666273326,
+      "p95MS": 531.2459582928568,
+      "peakMetal": 3174301696,
+      "thermal": 0
+    },
+    "study": {
+      "medianMS": 565.3490624972619,
+      "p95MS": 585.437124944292,
+      "peakMetal": 3219079168,
+      "thermal": 0
+    }
+  },
+  {
+    "tag": "FallsC",
+    "subject": "Falls",
+    "index": 1044,
+    "samples": 10,
+    "baseline": {
+      "medianMS": 546.2890000198968,
+      "p95MS": 564.0552915865555,
+      "peakMetal": 3174301696,
+      "thermal": 0
+    },
+    "study": {
+      "medianMS": 575.2288958174177,
+      "p95MS": 613.9119582949206,
+      "peakMetal": 3219079168,
+      "thermal": 0
+    }
+  },
+  {
+    "tag": "TroutC",
+    "subject": "Trout",
+    "index": 1104,
+    "samples": 10,
+    "baseline": {
+      "medianMS": 400.55672911694273,
+      "p95MS": 404.77562497835606,
+      "peakMetal": 3174301696,
+      "thermal": 0
+    },
+    "study": {
+      "medianMS": 425.7046041311696,
+      "p95MS": 437.6890000421554,
+      "peakMetal": 3219079168,
+      "thermal": 0
+    }
+  }
+]

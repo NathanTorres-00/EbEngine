@@ -8,7 +8,9 @@ p.add_argument('tag')
 for name,val in dict(size=384,spp=128,seed=721,levels=2,depth=4).items():p.add_argument('--'+name,type=int,default=val)
 for name,val in dict(moisture=0.,angle=.24,zoom=1.,shutter=0.).items():p.add_argument('--'+name,type=float,default=val)
 p.add_argument('--diffuse',action='store_true')
+p.add_argument('--calibration',choices=['wet','thin'])
 a=p.parse_args()
+if a.calibration and (a.moisture or a.diffuse):p.error("calibration uses its own material")
 assert a.tag.isalnum() and 0<a.size<=1536 and 0<a.spp<=8192 and 0<=a.levels<=5 and 1<=a.depth<=16
 check(.18+3700*4**a.levels*96/2**30+a.size**2*64/2**30)
 d=Path('Results')/a.tag
@@ -26,7 +28,7 @@ for target,src in [('albedo','diff'),('normal','nor_gl')]:
 headers=Path('Trace.metal').read_text().split('kernel void trace(')[0].replace('#include "Conductor.metal"',Path('Conductor.metal').read_text())
 params=''.join(f'#define {k.upper()} ({getattr(a,k):.8f}f)\n' for k in ['angle','zoom','moisture','shutter'])
 source=Path('Field/Stone.metal').read_text()
-if a.diffuse:
+if a.diffuse or a.calibration:
  Image.frombytes('RGBA',(1024,1024),(d/'albedo.rgba').read_bytes()).save(d/'texture.png')
  source=source.replace('k<c.depth','k<=c.depth').replace('bool rock=h.type!=intersection_type::none&&h.distance<t;', 'bool rock=h.type!=intersection_type::none; t=100;').replace('beta*dome(d)','beta*float3(.51,.64,.81)')
  source=source[:source.index('   float3 l=disk')]+'''   if(k==c.depth)break;
@@ -34,6 +36,9 @@ if a.diffuse:
    d=cosineRay(g,sample1(key,dim+2),sample1(key,dim+3));
    o=p+g*.00005;
 '''+source[source.index('  }\n  float3 diff='):]
+ if a.calibration:
+  params+=f'#define CALIBRATION {1 if a.calibration=="wet" else 2}\n'
+  source=source[:source.index('   if(k==c.depth)break;')]+Path('Field/calibration.metal').read_text()+source[source.index('  }\n  float3 diff='):]
 (d/'Trace.metal').write_text(headers+params+source)
 exe=Path('build/fieldtrace').resolve()
 hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in [exe,*d.iterdir()]}
