@@ -9,12 +9,12 @@ root=Path('../Phase674/Speed')
 names=['Valley','Canopy','Forest','Lupine','River','Falls','Flight','Sunset','Trout']
 reference='filmFieldC1'
 def native(name):return R/name/'Results/15/River-Valley.mp4'
-def video(label,source,other,frames):
+def video(label,source,other,frames,left="STUDY C    /    ORIGINAL"):
     target=out/(label+'.mp4')
     if not target.exists():
         header=Image.new('RGB',(1920,60),'#112a2e')
         draw=ImageDraw.Draw(header)
-        for x,text in [(20,'STUDY C    /    ORIGINAL'),(980,label+'    /    SAME SAMPLES')]:
+        for x,text in [(20,left),(980,label+'    /    SAME SAMPLES')]:
             draw.text((x,14),text,fill='#e6f4df',font=ImageFont.truetype('/System/Library/Fonts/Helvetica.ttc',24))
         header.save(out/(label+'.png'))
         filters='[0:v]scale=960:540:flags=lanczos,setpts=PTS-STARTPTS[a];[1:v]scale=960:540:flags=lanczos,setpts=PTS-STARTPTS[b];[a][b]hstack=shortest=1,pad=1920:600:0:60[p];[p][2:v]overlay=0:0:eof_action=repeat'
@@ -64,6 +64,14 @@ def motion(label):
     return data
 def table(head,rows):
     return '<table><tr>'+''.join('<th>'+h+'</th>' for h in head)+'</tr>'+''.join('<tr>'+''.join(f'<td>{v}</td>' for v in r)+'</tr>' for r in rows)+'</table>'
+def joinPilot(name):
+    path=out/(name+'-cuts.mp4')
+    cuts=out/(name+'-cuts.txt')
+    cuts.write_text(''.join(f"file '../{name}/shot{i}.mp4'\n" for i in range(8)))
+    if not path.exists():
+        sp.run(['ffmpeg','-v','error','-nostdin','-xerror','-n','-f','concat','-safe','0','-i',cuts,'-c','copy',path],check=True)
+    return path
+
 def build(labels):
     summary={}
     data=read(R/reference/'Results/metrics.json')['15']
@@ -72,6 +80,10 @@ body{font:16px/1.6 system-ui;color:#eaf3ec;background:#0c1c20;margin:0 auto;padd
 <small>EB ENGINE &nbsp; / &nbsp; RIVER VALLEY &nbsp; / &nbsp; APPLE M1 PRO</small>
 <h1>Study C at 4K</h1>
 <p>60 seconds at 24 fps. All versions retain 8, 8, 10, 44, 10, 10, 12 and 9 spatial samples. The original Study C film is on the left. Each comparison is scaled to 960 × 540 per side. Open the masters for native detail.</p>"""
+    html+=table(['Cold export','Elapsed','Savings','15 min margin'],[
+        [f'<a href="#{label}">{label}</a>',f'{int(t//60)}m {t%60:05.2f}s',f"{100*(1-t/data['seconds']):.1f}%",f'{900-t:+.2f} s']
+        for label in labels for t in [read(R/label/'checked.json')['seconds']]])
+    html+='<p>These runs used the same StayCA renderer. GPU load and power varied. A4 includes extra verification and storage sharing of newly simulated water. One successful run demonstrates feasibility. Repeatability remains open.</p>'
     for label in labels:
         folder=R/label
         checkdata=read(folder/'checked.json')
@@ -89,7 +101,10 @@ body{font:16px/1.6 system-ui;color:#eaf3ec;background:#0c1c20;margin:0 auto;padd
         html+=table(['Shot','Samples','Original s','Candidate s','Saved s'],[[names[i],b['spp'],f"{a['seconds']:.2f}",f"{b['seconds']:.2f}",f"{a['seconds']-b['seconds']:.2f}"] for i,(a,b) in enumerate(zip(data['shots'],checkdata['shots']))])
         summary[label]=dict(measured=checkdata,decoded=error,initialLoad=read(folder/'idle.json'))
     html+='''<h2>Shader milestones</h2><p>Individual pass timing forces extra synchronization. Each series covers nine native stills. Background load varied between runs. Use the times to compare experiments, not to predict the film.</p>'''
-    for tag,title,notes in [('SwiftCA','Skip zero contributions','Cloud, gravel, sky, backlighting and haze work is skipped where its contribution is zero. Direct illumination is shared with the underwater light calculation.'),('SwiftCB','Tighter camera bounds','Added a sphere test along each camera plane. It lost time compared with A and was set aside.'),('SwiftCC','Specialize for beauty frames','C also skips fully shadowed direct light, inactive foam and submerged background shading. It excludes material debug views. Its short motion pilot took longer than A.')]:
+    tests=[('SwiftCA','Skip zero contributions','Cloud, gravel, sky, backlighting and haze work is skipped where its contribution is zero. Direct illumination is shared with the underwater light calculation.'),('SwiftCB','Tighter camera bounds','Added a sphere test along each camera plane. It lost time compared with A and was set aside.'),('SwiftCC','Specialize for beauty frames','C also skips fully shadowed direct light, inactive foam and submerged background shading. It excludes material debug views. Its short motion pilot took longer than A.')]
+    if Path('Evidence/SpeedBase-TileTest1.json').exists():
+        tests.append(('TileTest1','Shade visible foliage on tile','Store position and normal data on the GPU tile, then shade the frontmost foliage. Terrain keeps its triangle derivatives.'))
+    for tag,title,notes in tests:
         d=compare(tag)
         summary[tag]=d
         html+=f"""<h2>{title}</h2><p>{notes} Total instrumented time changed from {d['before']:.3f} to {d['after']:.3f} seconds. Peak absolute difference was {d['peak']} levels out of 255 across all nine PNG pairs.</p>
@@ -98,9 +113,32 @@ body{font:16px/1.6 system-ui;color:#eaf3ec;background:#0c1c20;margin:0 auto;padd
         html+=table(['Camera','Original ms','Test ms','Peak Δ','PSNR dB','Changed pixels'],[[f"""<a href="../SpeedBase/shot-{i}.png">{names[i]}</a><a href="../{tag}/shot-{i}.png">Test ↗</a>""",x['before'],x['after'],x['peak'],x['psnr'],x['changed']] for i,x in enumerate(d['rows'])])
         html+=f'</details><a href="../SpeedBase-{tag}.jpg">Five views side by side ↗</a>'
     html+='<h2>Persistent rendering across cuts</h2><p>The two pilots kept geometry and acceleration structures in memory and prepared the next animation while the GPU finished the current frame. Each shot started with a fresh lighting history. Each pilot sampled six central frames per shot. The projections extend the last five frames to each shot’s length and include an estimated nine seconds of setup and assembly.</p>'
-    pilots=[read(R/name/'pilot.json') for name in ('StayPilotA','StayPilotC')]
+    tags=['StayPilotA','StayPilotC']
+    for tag in ['ControlPilot1','TilePilot1']:
+        if (R/tag/'pilot.json').is_file():tags.append(tag)
+    pilots=[read(R/name/'pilot.json') for name in tags]
     summary['pilots']=pilots
-    html+=table(['Pilot','48 frames · s','Projected film · s','Prior GPU load'],[[name,f"{p['elapsed']:.2f}",f"{p['projected']:.1f}",f"{st.mean(p['idle']['gpu']):.0f}%"]for name,p in zip(['A','C'],pilots)])
+    html+=table(['Pilot','48 frames · s','Projected film · s','Prior GPU load'],[[name,f"{p['elapsed']:.2f}",f"{p['projected']:.1f}",f"{st.mean(p['idle']['gpu']):.0f}%"]for name,p in zip(tags,pilots)])
+    for a,b in [('StayPilotA','StayPilotC'),('ControlPilot1','TilePilot1')]:
+        if a in tags and b in tags:
+            video(b,joinPilot(a),joinPilot(b),48,a)
+            html+=f'<h2>{a} and {b}</h2><video id="{b}" src="{b}.mp4" controls muted playsinline loop preload="metadata"></video><button onclick="playAt(\'{b}\',.25)">Play at quarter speed</button>'
+    if (root/'sunset.json').exists():
+        sun=read(root/'sunset.json')
+        summary['sunset']=sun
+        html+='<h2>Sunset investigation</h2><p>Original on the left, experimental tile rendering on the right. One pixel at (613, 1475) changed by 22 levels in the blue channel. The feature remains excluded from the full exports. Click the crops for full 4K views.</p>'
+        titles=['StayCA','Tile repeat','Direct shading on tile','Facing sign','Surface noise','Sign and noise']
+        tags=['SunControl','SunRepeat','SunDecision4','SunDecision1','SunDecision2','SunDecision3']
+        rows=[]
+        for name,tag,d in zip(titles,tags,sun.values()):
+            rows.append([name,round(d['ms'],2),d['SpeedBase']['peak'],d['SpeedBase']['squared']])
+            html+=f'<details><summary>{name}</summary><div style="display:flex">'
+            for folder in ['SpeedBase',tag]:
+                img=Image.open(R/folder/'shot-7.png')
+                img.crop((581,1443,645,1507)).resize((512,512),Image.Resampling.NEAREST).save(out/(folder+'-crop.png'))
+                html+=f'<a style="width:50%" href="../{folder}/shot-7.png"><img loading="lazy" alt="{folder}" src="{folder}-crop.png"></a>'
+            html+='</div></details>'
+        html+=table(['Variant','Sunset ms','Peak Δ','RGB squared error'],rows)
     html+='''<p>Release E stays in production. No hardware settings were changed. <a href="../../../Phase674/Results/ReviewC.html">Earlier Study C review</a></p>
 <script>function playAt(id,speed){const v=document.getElementById(id);v.playbackRate=speed;v.play()}function jump(id,frame){const v=document.getElementById(id);v.pause();v.currentTime=(frame+.1)/24}</script></html>'''
     (root/'measurements.json').write_text(json.dumps(summary,indent=2))

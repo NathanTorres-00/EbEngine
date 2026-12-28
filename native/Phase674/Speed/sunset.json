@@ -1,0 +1,92 @@
+{
+  "Control": {
+    "ms": 874.6967082843184,
+    "SpeedBase": {
+      "peak": 1,
+      "squared": 75
+    },
+    "SwiftCA": {
+      "peak": 0,
+      "squared": 0
+    },
+    "TileTest1": {
+      "peak": 22,
+      "squared": 1992
+    }
+  },
+  "Repeat": {
+    "ms": 661.6558749228716,
+    "SpeedBase": {
+      "peak": 22,
+      "squared": 1969
+    },
+    "SwiftCA": {
+      "peak": 22,
+      "squared": 2042
+    },
+    "TileTest1": {
+      "peak": 1,
+      "squared": 98
+    }
+  },
+  "SunDecision4": {
+    "ms": 762.3709583422169,
+    "SpeedBase": {
+      "peak": 1,
+      "squared": 90
+    },
+    "SwiftCA": {
+      "peak": 1,
+      "squared": 15
+    },
+    "TileTest1": {
+      "peak": 22,
+      "squared": 1995
+    }
+  },
+  "SunDecision1": {
+    "ms": 661.3159166881815,
+    "SpeedBase": {
+      "peak": 22,
+      "squared": 2059
+    },
+    "SwiftCA": {
+      "peak": 22,
+      "squared": 1984
+    },
+    "TileTest1": {
+      "peak": 1,
+      "squared": 52
+    }
+  },
+  "SunDecision2": {
+    "ms": 689.0422500437126,
+    "SpeedBase": {
+      "peak": 22,
+      "squared": 3080
+    },
+    "SwiftCA": {
+      "peak": 22,
+      "squared": 3015
+    },
+    "TileTest1": {
+      "peak": 1,
+      "squared": 1083
+    }
+  },
+  "SunDecision3": {
+    "ms": 667.7626667078584,
+    "SpeedBase": {
+      "peak": 22,
+      "squared": 3083
+    },
+    "SwiftCA": {
+      "peak": 22,
+      "squared": 3018
+    },
+    "TileTest1": {
+      "peak": 1,
+      "squared": 1086
+    }
+  }
+}

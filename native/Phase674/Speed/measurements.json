@@ -1,4 +1,332 @@
 {
+  "filmStayA4": {
+    "measured": {
+      "name": "filmStayA4",
+      "sha": "b04e9da95a5d0238bf986e5291c332af673767c8666ffd9632658eca6f628c8b",
+      "frames": 1440,
+      "bytes": 987891831,
+      "invalidLinear": 0,
+      "restoredShot": 4,
+      "stream": {
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "24/1",
+        "duration": "60.000000",
+        "nb_frames": "1440"
+      },
+      "maxTimestampError": 3.333333342681044e-07,
+      "sources": {
+        "eblab": "82b48ab0c784919a5a10071ebe0ba7e6537157e689dda7ddf924bebbc5d2d801",
+        "water": "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+        "job.py": "f2ba67af184322315b475daf47b916daa5e5d53088cea4600dc3c5d631bf89c0",
+        "Cliff.metal": "9c3b1005fb466f0d749fab4b2f90027fa4ceebb49298fb8849a56f9bb6a04f80",
+        "Material.metal": "9a389f01256dc1a6da729ceb3c13f6ecd2c1a995ae8c299a4a8aa2da4e7e00e7",
+        "Materials.json": "90119d955733d567a780857ecad1ff10abab904f3f03d59dfbb0ff3d16c30342",
+        "River.metal": "ae599f075ebdb16968dc739938a59219453876ccd6a50c6d0000cb05dc25314b",
+        "Study.metal": "96bebfa2302f7ccd1102d6e9cc06581abbe9414f53dfb6803368ceba52938c32",
+        "Transport.metal": "d06fccb4870f29d80668e1ead80ac5ae093f4fac8c6cab3c49b69ba77ba7fdc5",
+        "Valley.metal": "4a981be23be9480b93240100127b10cac8b344a39b0638e12e88c089f2a3e22e",
+        "Visibility.metal": "72b1a9e0994b59a14dc4c040bb0bdaccd3033a943ec0a0b92a3dbba95980e58d",
+        "Water.metal": "400f80bbe8da19384b9d9666540fd9f270c058e7ce3db639e677d3c752d23a93",
+        "ash-body.bin": "35cf3f16b75b698ab2a6306664efb921bf88db2d1b1baaae68d12fb7a986ea44",
+        "ash-branch.bin": "45ca1afde0b66b09951200d890f745012763639d9ae2f864c2a975da861a9eeb",
+        "ash-leaves.bin": "7503f9a53eecc48d507b1732ea2ff2cdad1579a407f90be77f00c00ee2057bcc",
+        "bark_willow_02_arm_1k.jpg": "bd11e0f6c91a8e39062f187a17441e1fc7c44997f1d34f3f5323d9e00ea152b5",
+        "bark_willow_02_diff_1k.jpg": "95e1380566834aab220bd8ea9a5287f3bfff46910c18017fcb46ebbbe832024f",
+        "bark_willow_02_nor_gl_1k.jpg": "7d6f905fe7225d96741d191f6ee61c0681603570d28f14e7678df6a3019bc48d",
+        "grass_path_2.raw": "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273",
+        "grass_path_2_arm_1k.jpg": "0fd19818f13c18ef2c3621bc91a3aeda9262a964ffed0bb20611980fceb09fe3",
+        "grass_path_2_diff_1k.jpg": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab",
+        "grass_path_2_disp_1k.jpg": "259e38a84e4f715c81eed5ed7d675001a8580e3a4dbe03499e6892269ba38ebb",
+        "grass_path_2_nor_gl_1k.jpg": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa",
+        "legacy.bin": "50147d33fff363ef7116ad3e5effc204b54fe9d296ad052ae2bb0ca9d5891432",
+        "pages.bin": "746c25291b08f7c427397594c2fc86f3556a9f02bef1bb8c6a20423619b15946",
+        "rock_01.raw": "3120c6510c1526eabc4255dc8953ed8b51dd920cc6d509493253b61a45ec4d27",
+        "rock_01_arm_1k.jpg": "5fe5c725468001fb13bb408c22831ba712a0d4972167ab265155cae0337e98e0",
+        "rock_01_diff_1k.jpg": "0b5f0418eb1e686190c5d33bb54c400b1f9ed58813b5e34aa5e573a5197302b5",
+        "rock_01_disp_1k.jpg": "9083e0d7b67c493f4bc092df332667189e979dcf7fc6aa218f5366ee9a2770ca",
+        "rock_01_nor_gl_1k.jpg": "7a7146f51159a7667233c2c14c34ff18a9f4374cc8869d53a1162648d0941023",
+        "root.bin": "56b140124896207bf3fb65872fc84e9022771ed6c97e6e68b281fb5999889ddf",
+        "stone-body.bin": "3acd309ae7f0d06400880b7e24c074a502a86d5d0ed041c0ab9ba6098fdd7e1a",
+        "sun.json": "33a965c5fbc55d85b5d0d7a8cb45f5d181c117f385e3b57b66d25320830a164a"
+      },
+      "flow": {
+        "key": [
+          "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+          "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273"
+        ],
+        "sha": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d"
+      },
+      "seconds": 833.8543737499999,
+      "margin": 66.14562625000008,
+      "mean": {
+        "gpu": 557.5927947634126,
+        "wait": 533.8116111697067,
+        "render": 563.0274973353759,
+        "read": 0.00031678217864181433,
+        "pipe": 10.54194380768523,
+        "ms": 563.0566421872775
+      },
+      "quantiles": [
+        513.8720833929256,
+        1137.6625415869057,
+        1179.0814999258146,
+        2271.4797083754092
+      ],
+      "shots": [
+        {
+          "seconds": 96.66427812500001,
+          "spp": 8,
+          "gpu": 442.8282283000347,
+          "p95": 470.3505834331736
+        },
+        {
+          "seconds": 100.876667167,
+          "spp": 8,
+          "gpu": 519.4080256066323,
+          "p95": 545.1620416715741
+        },
+        {
+          "seconds": 109.92765204100002,
+          "spp": 10,
+          "gpu": 565.9346983490346,
+          "p95": 629.2012499179691
+        },
+        {
+          "seconds": 212.03663204100002,
+          "spp": 44,
+          "gpu": 1098.853111327723,
+          "p95": 1184.3270832905546
+        },
+        {
+          "seconds": 98.82499870800007,
+          "spp": 10,
+          "gpu": 508.578301437107,
+          "p95": 547.3046250408515
+        },
+        {
+          "seconds": 92.67120775000001,
+          "spp": 10,
+          "gpu": 476.27605186547345,
+          "p95": 585.7921249698848
+        },
+        {
+          "seconds": 57.560273999999936,
+          "spp": 12,
+          "gpu": 335.9882686033546,
+          "p95": 410.7330417027697
+        },
+        {
+          "seconds": 53.788822417000006,
+          "spp": 9,
+          "gpu": 441.72449409864686,
+          "p95": 464.07708327751607
+        }
+      ],
+      "thermal": [
+        0
+      ],
+      "windows": [
+        {
+          "count": 907,
+          "mean": 641.6332464617171
+        },
+        {
+          "count": 1005,
+          "mean": 591.4088470977152
+        }
+      ],
+      "rss": 3085500416,
+      "metal": 3252633600,
+      "setup": 7.632992459,
+      "finish": 3.8404608749999625
+    },
+    "decoded": {
+      "psnr": 52.26344628857771,
+      "ssim": 0.9974236208333334,
+      "minimum": 0.976104,
+      "frame": 479
+    },
+    "initialLoad": {
+      "gpu": [
+        99,
+        0,
+        0,
+        0,
+        7
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t57%; discharging; 1:09 remaining present: true\n",
+      "time": 1798436594.778108
+    }
+  },
+  "filmStayA3": {
+    "measured": {
+      "name": "filmStayA3",
+      "sha": "7f70fbe6fb1203dcf47cbf5e1bc23ecf7dd8a8752f1c22a6b87039f678f742a2",
+      "frames": 1440,
+      "bytes": 988131978,
+      "invalidLinear": 0,
+      "restoredShot": 4,
+      "stream": {
+        "width": 3840,
+        "height": 2160,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "r_frame_rate": "24/1",
+        "duration": "60.000000",
+        "nb_frames": "1440"
+      },
+      "maxTimestampError": 3.333333342681044e-07,
+      "sources": {
+        "eblab": "82b48ab0c784919a5a10071ebe0ba7e6537157e689dda7ddf924bebbc5d2d801",
+        "water": "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+        "job.py": "74d8c0c618e3d17ec7b3c1052147d50f7cf4206b609605fe72fc9b7bf468c28e",
+        "Cliff.metal": "9c3b1005fb466f0d749fab4b2f90027fa4ceebb49298fb8849a56f9bb6a04f80",
+        "Material.metal": "9a389f01256dc1a6da729ceb3c13f6ecd2c1a995ae8c299a4a8aa2da4e7e00e7",
+        "Materials.json": "90119d955733d567a780857ecad1ff10abab904f3f03d59dfbb0ff3d16c30342",
+        "River.metal": "ae599f075ebdb16968dc739938a59219453876ccd6a50c6d0000cb05dc25314b",
+        "Study.metal": "96bebfa2302f7ccd1102d6e9cc06581abbe9414f53dfb6803368ceba52938c32",
+        "Transport.metal": "d06fccb4870f29d80668e1ead80ac5ae093f4fac8c6cab3c49b69ba77ba7fdc5",
+        "Valley.metal": "4a981be23be9480b93240100127b10cac8b344a39b0638e12e88c089f2a3e22e",
+        "Visibility.metal": "72b1a9e0994b59a14dc4c040bb0bdaccd3033a943ec0a0b92a3dbba95980e58d",
+        "Water.metal": "400f80bbe8da19384b9d9666540fd9f270c058e7ce3db639e677d3c752d23a93",
+        "ash-body.bin": "35cf3f16b75b698ab2a6306664efb921bf88db2d1b1baaae68d12fb7a986ea44",
+        "ash-branch.bin": "45ca1afde0b66b09951200d890f745012763639d9ae2f864c2a975da861a9eeb",
+        "ash-leaves.bin": "7503f9a53eecc48d507b1732ea2ff2cdad1579a407f90be77f00c00ee2057bcc",
+        "bark_willow_02_arm_1k.jpg": "bd11e0f6c91a8e39062f187a17441e1fc7c44997f1d34f3f5323d9e00ea152b5",
+        "bark_willow_02_diff_1k.jpg": "95e1380566834aab220bd8ea9a5287f3bfff46910c18017fcb46ebbbe832024f",
+        "bark_willow_02_nor_gl_1k.jpg": "7d6f905fe7225d96741d191f6ee61c0681603570d28f14e7678df6a3019bc48d",
+        "grass_path_2.raw": "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273",
+        "grass_path_2_arm_1k.jpg": "0fd19818f13c18ef2c3621bc91a3aeda9262a964ffed0bb20611980fceb09fe3",
+        "grass_path_2_diff_1k.jpg": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab",
+        "grass_path_2_disp_1k.jpg": "259e38a84e4f715c81eed5ed7d675001a8580e3a4dbe03499e6892269ba38ebb",
+        "grass_path_2_nor_gl_1k.jpg": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa",
+        "legacy.bin": "50147d33fff363ef7116ad3e5effc204b54fe9d296ad052ae2bb0ca9d5891432",
+        "pages.bin": "746c25291b08f7c427397594c2fc86f3556a9f02bef1bb8c6a20423619b15946",
+        "rock_01.raw": "3120c6510c1526eabc4255dc8953ed8b51dd920cc6d509493253b61a45ec4d27",
+        "rock_01_arm_1k.jpg": "5fe5c725468001fb13bb408c22831ba712a0d4972167ab265155cae0337e98e0",
+        "rock_01_diff_1k.jpg": "0b5f0418eb1e686190c5d33bb54c400b1f9ed58813b5e34aa5e573a5197302b5",
+        "rock_01_disp_1k.jpg": "9083e0d7b67c493f4bc092df332667189e979dcf7fc6aa218f5366ee9a2770ca",
+        "rock_01_nor_gl_1k.jpg": "7a7146f51159a7667233c2c14c34ff18a9f4374cc8869d53a1162648d0941023",
+        "root.bin": "56b140124896207bf3fb65872fc84e9022771ed6c97e6e68b281fb5999889ddf",
+        "stone-body.bin": "3acd309ae7f0d06400880b7e24c074a502a86d5d0ed041c0ab9ba6098fdd7e1a",
+        "sun.json": "33a965c5fbc55d85b5d0d7a8cb45f5d181c117f385e3b57b66d25320830a164a"
+      },
+      "flow": {
+        "key": [
+          "bafb7bfe8812c1ef91bc2bd6c4b16b0634fd9435d7d8cad402988703868406b6",
+          "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273"
+        ],
+        "sha": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d"
+      },
+      "seconds": 925.9234599590001,
+      "margin": -25.92345995900007,
+      "mean": {
+        "gpu": 621.6071334768559,
+        "wait": 595.3871889743217,
+        "render": 627.5803031274538,
+        "read": 0.0006361105382287254,
+        "pipe": 12.631256598413326,
+        "ms": 627.6337537036549
+      },
+      "quantiles": [
+        581.7934166407213,
+        1168.1128749623895,
+        1234.8637083778158,
+        2643.1476667057723
+      ],
+      "shots": [
+        {
+          "seconds": 124.12402362499999,
+          "spp": 8,
+          "gpu": 580.9914210040006,
+          "p95": 670.8868750138208
+        },
+        {
+          "seconds": 137.82560479199998,
+          "spp": 8,
+          "gpu": 710.874160591023,
+          "p95": 856.2257916200906
+        },
+        {
+          "seconds": 108.38163504099998,
+          "spp": 10,
+          "gpu": 557.4700405801801,
+          "p95": 611.1834582407027
+        },
+        {
+          "seconds": 217.95140837499997,
+          "spp": 44,
+          "gpu": 1128.780243709116,
+          "p95": 1244.7490833001211
+        },
+        {
+          "seconds": 110.78823758299995,
+          "spp": 10,
+          "gpu": 569.8743973516684,
+          "p95": 653.8773333886638
+        },
+        {
+          "seconds": 104.37256412500005,
+          "spp": 10,
+          "gpu": 536.6757302460124,
+          "p95": 649.137125001289
+        },
+        {
+          "seconds": 57.88379050000003,
+          "spp": 12,
+          "gpu": 339.07897743310536,
+          "p95": 426.11445824149996
+        },
+        {
+          "seconds": 54.677258375000065,
+          "spp": 9,
+          "gpu": 449.1094437447221,
+          "p95": 479.37937499955297
+        }
+      ],
+      "thermal": [
+        0
+      ],
+      "windows": [
+        {
+          "count": 775,
+          "mean": 751.2840282275612
+        },
+        {
+          "count": 956,
+          "mean": 621.8960240583625
+        }
+      ],
+      "rss": 2639331328,
+      "metal": 3252633600,
+      "setup": 6.318684125,
+      "finish": 3.563644500000123
+    },
+    "decoded": {
+      "psnr": 51.64564498125186,
+      "ssim": 0.9970470118055555,
+      "minimum": 0.976119,
+      "frame": 479
+    },
+    "initialLoad": {
+      "gpu": [
+        22,
+        24,
+        20,
+        20,
+        22
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t76%; discharging; 1:26 remaining present: true\n",
+      "time": 1798435479.403161
+    }
+  },
   "filmStayA1": {
     "measured": {
       "name": "filmStayA1",
@@ -427,6 +755,94 @@
       }
     ]
   },
+  "TileTest1": {
+    "before": 12.77663,
+    "after": 7.678730000000001,
+    "peak": 22,
+    "rows": [
+      {
+        "point": 0,
+        "name": "Valley",
+        "before": 1002.06,
+        "after": 602.61,
+        "psnr": 94.194,
+        "peak": 6,
+        "changed": 206
+      },
+      {
+        "point": 1,
+        "name": "Canopy",
+        "before": 1459.45,
+        "after": 762.4,
+        "psnr": 88.743,
+        "peak": 11,
+        "changed": 568
+      },
+      {
+        "point": 2,
+        "name": "Forest",
+        "before": 1607.98,
+        "after": 933.7,
+        "psnr": 80.013,
+        "peak": 6,
+        "changed": 13435
+      },
+      {
+        "point": 3,
+        "name": "Lupine",
+        "before": 2948.44,
+        "after": 1780.01,
+        "psnr": 80.012,
+        "peak": 1,
+        "changed": 14730
+      },
+      {
+        "point": 4,
+        "name": "River",
+        "before": 1384.62,
+        "after": 956.55,
+        "psnr": 82.244,
+        "peak": 5,
+        "changed": 7355
+      },
+      {
+        "point": 5,
+        "name": "Falls",
+        "before": 1556.11,
+        "after": 986.98,
+        "psnr": 89.735,
+        "peak": 2,
+        "changed": 1682
+      },
+      {
+        "point": 6,
+        "name": "Flight",
+        "before": 793.35,
+        "after": 431.65,
+        "psnr": 88.17,
+        "peak": 10,
+        "changed": 745
+      },
+      {
+        "point": 7,
+        "name": "Sunset",
+        "before": 1085.76,
+        "after": 576.44,
+        "psnr": 88.936,
+        "peak": 22,
+        "changed": 406
+      },
+      {
+        "point": 8,
+        "name": "Trout",
+        "before": 938.86,
+        "after": 648.39,
+        "psnr": 103.765,
+        "peak": 1,
+        "changed": 67
+      }
+    ]
+  },
   "pilots": [
     {
       "idle": {
@@ -541,6 +957,212 @@
       ],
       "elapsed": 54.685767250000005,
       "projected": 1136.5173479531932
+    },
+    {
+      "idle": {
+        "gpu": [
+          99,
+          32,
+          20,
+          21
+        ],
+        "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t58%; discharging; 1:15 remaining present: true\n",
+        "time": 1798436517.8637881
+      },
+      "count": 6,
+      "shots": [
+        {
+          "index": 0,
+          "first": 2663.8237916631624,
+          "mean": 452.76935000438243
+        },
+        {
+          "index": 1,
+          "first": 814.1462915809825,
+          "mean": 507.22031665500253
+        },
+        {
+          "index": 2,
+          "first": 996.1940000066534,
+          "mean": 541.7564666830003
+        },
+        {
+          "index": 3,
+          "first": 1481.7735833348706,
+          "mean": 1049.972050008364
+        },
+        {
+          "index": 4,
+          "first": 834.1652083909139,
+          "mean": 512.5225916970521
+        },
+        {
+          "index": 5,
+          "first": 868.4097500517964,
+          "mean": 539.6263499977067
+        },
+        {
+          "index": 6,
+          "first": 429.2493750108406,
+          "mean": 305.2132583456114
+        },
+        {
+          "index": 7,
+          "first": 618.3420000597835,
+          "mean": 423.0929249897599
+        }
+      ],
+      "elapsed": 32.284166084,
+      "projected": 809.2805926432861
+    },
+    {
+      "idle": {
+        "gpu": [
+          99,
+          0,
+          0,
+          6
+        ],
+        "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t58%; discharging; 1:09 remaining present: true\n",
+        "time": 1798436554.4697049
+      },
+      "count": 6,
+      "shots": [
+        {
+          "index": 0,
+          "first": 2120.7112916745245,
+          "mean": 328.5059249959886
+        },
+        {
+          "index": 1,
+          "first": 702.6255417149514,
+          "mean": 399.31385836098343
+        },
+        {
+          "index": 2,
+          "first": 868.7027916312218,
+          "mean": 418.1723499670625
+        },
+        {
+          "index": 3,
+          "first": 1426.985124940984,
+          "mean": 989.1551083419472
+        },
+        {
+          "index": 4,
+          "first": 848.0313332984224,
+          "mean": 512.1500499779359
+        },
+        {
+          "index": 5,
+          "first": 910.6584583641961,
+          "mean": 574.3666166439652
+        },
+        {
+          "index": 6,
+          "first": 372.16162506956607,
+          "mean": 255.6772333336994
+        },
+        {
+          "index": 7,
+          "first": 507.12075002957135,
+          "mean": 314.1816083341837
+        }
+      ],
+      "elapsed": 28.5239585,
+      "projected": 713.9898605917026
     }
-  ]
+  ],
+  "sunset": {
+    "Control": {
+      "ms": 874.6967082843184,
+      "SpeedBase": {
+        "peak": 1,
+        "squared": 75
+      },
+      "SwiftCA": {
+        "peak": 0,
+        "squared": 0
+      },
+      "TileTest1": {
+        "peak": 22,
+        "squared": 1992
+      }
+    },
+    "Repeat": {
+      "ms": 661.6558749228716,
+      "SpeedBase": {
+        "peak": 22,
+        "squared": 1969
+      },
+      "SwiftCA": {
+        "peak": 22,
+        "squared": 2042
+      },
+      "TileTest1": {
+        "peak": 1,
+        "squared": 98
+      }
+    },
+    "SunDecision4": {
+      "ms": 762.3709583422169,
+      "SpeedBase": {
+        "peak": 1,
+        "squared": 90
+      },
+      "SwiftCA": {
+        "peak": 1,
+        "squared": 15
+      },
+      "TileTest1": {
+        "peak": 22,
+        "squared": 1995
+      }
+    },
+    "SunDecision1": {
+      "ms": 661.3159166881815,
+      "SpeedBase": {
+        "peak": 22,
+        "squared": 2059
+      },
+      "SwiftCA": {
+        "peak": 22,
+        "squared": 1984
+      },
+      "TileTest1": {
+        "peak": 1,
+        "squared": 52
+      }
+    },
+    "SunDecision2": {
+      "ms": 689.0422500437126,
+      "SpeedBase": {
+        "peak": 22,
+        "squared": 3080
+      },
+      "SwiftCA": {
+        "peak": 22,
+        "squared": 3015
+      },
+      "TileTest1": {
+        "peak": 1,
+        "squared": 1083
+      }
+    },
+    "SunDecision3": {
+      "ms": 667.7626667078584,
+      "SpeedBase": {
+        "peak": 22,
+        "squared": 3083
+      },
+      "SwiftCA": {
+        "peak": 22,
+        "squared": 3018
+      },
+      "TileTest1": {
+        "peak": 1,
+        "squared": 1086
+      }
+    }
+  }
 }

@@ -4,7 +4,25 @@
 
 Release E remains production. These are isolated derivatives of the frozen Study C film. Keep its apps and the earlier evidence unchanged. Run commands below in native/Phase6731. The measurements and source are in Git. App bundles, checkpoints and movies stay on this Mac.
 
-## December 27
+## December 27 evening
+
+**filmStayA4 took 833.854 seconds (13m 53.85s)** for a fresh 60-second 3840 × 2160 film at 24 fps on the M1 Pro. It saved 372.88 seconds (30.9%) against Study C and finished 66.15 seconds inside budget. Reaching ten minutes still needs a 28.05% reduction from A4. All eight shot budgets, water simulation, acceleration structure, lighting and encoding settings remain in place. Verification decoded 1,440 frames, checked timestamps, found zero invalid scene-linear samples and verified restored shot 4. The independent release review remains separate.
+
+| Run | Seconds | Mean SSIM | PSNR dB | Lowest SSIM |
+|---|---:|---:|---:|---:|
+| A1 | 978.62 | 0.997628 | 52.60 | 0.976151 |
+| A3 | 925.92 | 0.997047 | 51.65 | 0.976119 |
+| A4 | 833.85 | 0.997424 | 52.26 | 0.976104 |
+
+The minimum occurred at frame 479 in each comparison. Metrics cover all decoded 4K frames, including independent compression. The A4 preview at that frame shows similar grass and forest detail. The three completed exports used the same StayCA renderer. Only A4 met the budget. GPU contention varied and A4 began on battery. The display was left alone. A4 also counts digest verification and APFS sharing of freshly computed water inside delivery. Keep 15 GiB free throughout. Treat A4 as a demonstrated time, with repeatability still open.
+
+### Foliage experiment
+
+TileTest1 took 7.679 seconds for nine instrumented stills. ControlPilot1 took 32.28 seconds for 48 frames and TilePilot1 took 28.52. The GPU was less busy before the tile run. Neither that difference nor the single-frame timings establish a sustained speedup. At native resolution the sunset maximum changed from 1 to 22 levels. One pixel at (613, 1475) accounts for the peak. The full-film candidate excludes this path.
+
+Claude supplied a source review and four experimental shader variants in the adjacent ClaudeTileReview directory. Running sunset.py with those local files reproduced the 22-level peak. Direct shading with the same tile attachments brought it down to 1. Moving the facing decision, the surface noise selection or both back to the first fragment stage left the peak at 22. The cause remains unresolved. See [measurements](sunset.json). Each test used a separate app copy with the same executable. Run sunset.py in a fresh workspace to regenerate them. Existing results are read on subsequent runs.
+
+## December 27 earlier runs
 
 The original export took 1,206.73 s. The completed cold trial filmStayA1 took **978.62 s**, 228.11 s faster and 78.62 s over budget. It needs another 8.04% reduction in total elapsed time for 15 minutes and 38.69% for 10 minutes. Both numbers are targets. Production qualification remains open.
 
@@ -37,6 +55,6 @@ python3 -Bu ../Phase674/Speed/sequence.py FreshPilot StayCFresh 6
 caffeinate -i python3 -Bu ../Phase674/Speed/deliver.py filmStayFresh FreshPilot
 ```
 
-To repeat the selected full timing on the existing build, use `caffeinate -i python3 -Bu ../Phase674/Speed/deliver.py filmStayA3 StayPilotA` with the lid open, power connected and other GPU work paused. The screen can idle normally. A lid closure suspends the Mac even under caffeinate. Confirm the power log and an uninterrupted interval separately. load.py reports machine-wide GPU utilization. busy.py prints app-level Metal time deltas for diagnosis. Neither controls other apps.
+To repeat the selected full timing on the existing build, use `caffeinate -i python3 -Bu ../Phase674/Speed/deliver.py filmStayA5 StayPilotA` with the lid open, power connected and other GPU work paused. The screen can idle normally. A lid closure suspends the Mac even under caffeinate. Confirm the power log and an uninterrupted interval separately. load.py reports machine-wide GPU utilization. busy.py prints app-level Metal time deltas for diagnosis. Neither controls other apps.
 
-The combined report is produced by `python3 -B ../Phase674/Speed/report.py filmStayA1` using the fixed study labels. Additional verified films can be appended to that command. It writes local review files and measurements.json. Use a separate checkout to preserve the original reports.
+The combined report is produced by `python3 -B ../Phase674/Speed/report.py filmStayA4 filmStayA3 filmStayA1` using the fixed study labels. Additional verified films can be appended to that command. It writes local review files and measurements.json. Use a separate checkout to preserve the original reports.
