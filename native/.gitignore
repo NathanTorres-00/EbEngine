@@ -1,0 +1,4 @@
+build/
+Results/*.mp4
+Results/*.png
+Results/*.mov

@@ -1,0 +1,10 @@
+build/
+Results/*.png
+Results/*.jpg
+Results/*.mp4
+Results/*.bgra
+Results/*/*.mp4
+Results/*/*.bin
+Results/*/*.raw
+Tools/__pycache__/
+build6.log

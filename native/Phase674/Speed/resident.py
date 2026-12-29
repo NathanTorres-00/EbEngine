@@ -3,8 +3,8 @@ from build import change
 from trial import *
 here=Path('../Phase674/Speed')
 def make(name,source,variant="base"):
-    import tile
-    assert variant in ("base","tile")
+    import tile, packed
+    assert variant in ("base","tile","packed","select")
     assert name.isalnum() and source.isalnum() and name.startswith('StayC')
     check(.5)
     dest=Path('build')/(name+'.app')
@@ -26,11 +26,18 @@ def make(name,source,variant="base"):
         elif path.name=='Renderer.swift':
             s=change(s,'guard architecture >= 5, profile >= 8','guard profile >= 8')
             if variant=='tile':s=tile.renderer(s)
+            if variant=='select':
+                s=change(tile.renderer(s),'camera.route >= 10','[10,11,12,16,17].contains(camera.route)')
+            if variant=='packed':s=packed.renderer(s)
+        elif path.name=='Transport.swift' and variant=='packed':s=packed.swift(s)
         (local/path.name).write_text(s)
     sp.run(['cp','-cR','build/'+source+'.app',dest],check=True)
     if variant=='tile':
         path=dest/'Contents/Resources/Valley.metal'
         path.write_text(tile.shader(path.read_text()))
+    if variant=='packed':
+        path=dest/'Contents/Resources/Transport.metal'
+        path.write_text(packed.transport(path.read_text()))
     obj=local/'scene.o'
     sp.run(['clang++','-std=c++17','-O3','-DEB_CREST','-DEB_OPTICS','-c','Core/Scene.cpp','-o',obj],check=True)
     sp.run(['swiftc','-j','5','-module-cache-path','build/modules','-O',*sorted(local.glob('*.swift')),here/'worker.swift',obj,'-lc++','-o',dest/'Contents/MacOS/eblab'],check=True)

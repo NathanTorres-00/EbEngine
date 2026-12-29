@@ -1,0 +1,271 @@
+#include <metal_stdlib>
+using namespace metal;
+struct Vertex {float4 p,n;};
+struct View {float4 eye, fwd, right, up, light, params;};
+struct Raster {
+ float4 clip [[position]];
+ float3 world;
+ float4 normal;
+ float id;
+};
+constexpr sampler tiled(address::repeat,filter::linear,mip_filter::linear);
+constexpr sampler linearClamp(address::clamp_to_edge,filter::linear);
+constexpr sampler shadowTest(address::clamp_to_edge,filter::linear,compare_func::less_equal);
+float3 hash3(float3 p){p=fract(p*float3(.1031,.103,.0973));p+=dot(p,p.yzx+33.33);return fract((p.xxy+p.yxx)*p.zyx);}
+float hash(float2 p){return hash3(p.xyx).x;}
+float noise(float2 p){
+ float2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
+ return mix(mix(hash(i),hash(i+float2(1,0)),u.x),mix(hash(i+float2(0,1)),hash(i+1.),u.x),u.y);
+}
+float3 sunProject(float3 p,float3 L){
+ float3 x=normalize(cross(float3(0,1,0),L)),y=cross(L,x);
+ // The wider River Light shot needs shadow coverage along its full path.
+ if(L.x<0){
+   p.z-=27.;
+   return float3(dot(p,x)/52.,dot(p,y)/52.,.50-dot(p,L)/156.);
+ }
+ return float3(dot(p,x)/13.,dot(p,y)/13.,.50-dot(p,L)/96.);
+}
+vertex float4 caster(uint id [[vertex_id]],device const Vertex* verts [[buffer(0)]],constant View& v [[buffer(1)]]){
+ return float4(sunProject(verts[id].p.xyz,v.light.xyz),1);
+}
+vertex Raster scene(uint index [[vertex_id]],device const Vertex* verts [[buffer(0)]],constant View& v [[buffer(1)]],device const float4* smoothN [[buffer(2)]],constant uint& bytes [[buffer(3)]],device const uint* list [[buffer(4)]],constant uint2& settings [[buffer(5)]]){
+ uint id=settings.x==0?index:list[index/288]+index%288;
+ if(id>=settings.y)id=0;
+ Vertex a=verts[id];float3 p=a.p.xyz-v.eye.xyz;
+ float z=dot(p,v.fwd.xyz);
+ Raster o;
+ o.clip=float4(float2(dot(p,v.right.xyz)*v.right.w,dot(p,v.up.xyz)*v.up.w)+z*v.params.xy,z-.035,z);
+ o.world=a.p.xyz;o.normal=a.n;o.id=a.p.w;
+ if(v.light.w>=2 && v.light.w!=5 && id<bytes/16 && smoothN[id].w>0)o.normal.xyz=smoothN[id].xyz;
+ return o;
+}
+float shadowAt(float3 p,float3 L,depth2d<float> shadow){
+ float3 q=sunProject(p,L);float2 uv=q.xy*float2(.5,-.5)+.5;
+ if(any(abs(q.xy)>.995))return .67;
+ float sum=0;
+ for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)
+   sum+=shadow.sample_compare(shadowTest,uv+float2(x,y)*.00034,q.z-.00012);
+ return sum/9.;
+}
+float3 fog(float3 col,float3 ray,float z,float3 L){
+ float mu=saturate(dot(ray,L));
+ float3 haze=mix(float3(.46,.63,.73),float3(1.65,1.19,.62),pow(mu,6.));
+ return mix(col,haze,1.-exp(-max(z-1.,0.)*(.011+.008*pow(mu,8.))));
+}
+float3 sky(float3 d,float3 L){
+ float u=saturate(dot(d,L));
+ return mix(float3(.98,1.33,1.56),float3(.14,.44,.84),saturate(d.y*2.))+float3(1,.7,.37)*(pow(u,18.)*3.+pow(u,480.)*24.);
+}
+fragment half4 shade(Raster a [[stage_in]],constant View& v [[buffer(1)]],
+ depth2d<float> shadow [[texture(0)]],array<texture2d<float>,9> tex [[texture(1)]],texture3d<half> probes [[texture(10)]]){
+ if(v.eye.w<0&&a.world.y<0)discard_fragment();
+ float3 p=a.world,N=normalize(a.normal.xyz),V=normalize(v.eye.xyz-p),L=v.light.xyz;
+ if(dot(N,V)<0)N=-N;
+ float t=a.normal.w,id=a.id,rough=.72,ao=1.,trans=0.;
+ float3 base;
+ if(id<2.5){
+  int idx=clamp(int(id+.5),0,2)*3;
+  float3 axis=abs(N);
+  float2 uv=axis.y>max(axis.x,axis.z)?p.xz:axis.x>axis.z?p.zy:p.xy;
+  uv*=id<.5?.48:id<1.5?.95:.36;
+  float3 map=tex[idx].sample(tiled,uv).rgb;
+  float3 bump=tex[idx+1].sample(tiled,uv).rgb*2.-1.;
+  float3 arm=tex[idx+2].sample(tiled,uv).rgb;
+  float3 tangent=axis.x>max(axis.y,axis.z)?float3(0,0,1):float3(1,0,0);
+  tangent=normalize(tangent-dot(tangent,N)*N);
+  N=normalize(N+.64*(tangent*bump.x+cross(N,tangent)*bump.y));
+  ao=arm.r;rough=clamp(arm.g,.28,.96);
+  float wet=1.-smoothstep(.01,.28,p.y+.08*(noise(p.xz*6.)-.5));
+  if(id<.5 && id>.1 && p.y>.01)map=mix(map,map*float3(.49,1.24,.33),smoothstep(.01,.35,p.y));
+  base=map*t*(1.-wet*.55);rough=mix(rough,.15,wet);
+  if(id>.5&&id<1.5){
+   float moss=smoothstep(.62,.88,noise(p.xz*4.)*.45+N.y*.5+.2*noise(p.xy*28.))*smoothstep(.1,.37,p.y);
+   base=mix(base,base*float3(.57,1.13,.17),moss);
+  }
+ }else{
+  base=(id<3.5?float3(.185,.30,.026):id<4.9?float3(.094,.255,.021):float3(.024,.082,.041))*t;
+  trans=id<4.9?.76:.26;
+ }
+ if(id>3.9&&id<4.9){
+  float u=(id-4.)*1.25,w=abs(t);
+  float vein=abs(fract((u-.112*w)*10.)-.5);
+  float stripes=1.-smoothstep(.02,.105,vein);
+  float spine=1.-smoothstep(.012,.043,w);
+  base=mix(float3(.016,.064,.005),float3(.25,.38,.035),.22+.42*u+.16*noise(p.xy*78.)+.11*stripes+.42*spine);
+  rough=.39;trans=.97;
+ }
+ if(id>5.5){
+   float mottling=noise(p.xz*47.+p.y*26.)*.28+noise(p.xy*9.)*.43;
+   base=(id<6.5?float3(.125,.19,.016):float3(.14,.255,.018))*(.45+mottling)*t;
+   trans=.84;rough=.5;
+ }
+ bool optical=v.light.w>=2&&v.light.w!=5;
+ if(optical&&id>.5&&id<1.5){
+  float3 weights=pow(abs(N),float3(4));weights/=dot(weights,float3(1));
+  float3 stone=tex[3].sample(tiled,p.zy*.92).rgb*weights.x+tex[3].sample(tiled,p.xz*.92).rgb*weights.y+tex[3].sample(tiled,p.xy*.92).rgb*weights.z;
+  float wet=1.-smoothstep(.02,.32,p.y+.09*noise(p.xz*8));
+  base=mix(base,stone*t*(1.-wet*.58),.64);
+  rough=mix(rough,.115,wet);
+ }
+ float ndl=saturate(dot(N,L));
+ float vis=shadowAt(p+N*.004,L,shadow);
+ float3 halfDir=normalize(L+V);
+ float a2=pow(rough,4.),d=saturate(dot(N,halfDir));
+ float D=a2/(M_PI_F*pow(1.+d*d*(a2-1.),2.)+.00001);
+ float ndv=max(.001,dot(N,V)),k=.125*(rough+1)*(rough+1);
+ float F=.035+.965*pow(1.-saturate(dot(V,halfDir)),5.);
+ float spec=D*F*.25/(mix(ndl,1.f,k)*mix(ndv,1.f,k));
+ float3 direct=(base*(ndl+trans*max(0.,-dot(N,L))*float3(1.28,1.,.37))/M_PI_F+spec*ndl)*vis*float3(7.4,5.57,3.44);
+ float3 amb=base*mix(float3(.10,.103,.075),float3(.39,.54,.69),.5+.5*N.y)*ao;
+ if(optical&&id>2.5&&id<4.9){
+  // Thin-sheet diffusion approximation. Average backlight over a small footprint.
+  float3 T=normalize(cross(N,abs(N.y)<.9?float3(0,1,0):float3(1,0,0)));
+  float wrap=0;
+  for(int k=0;k<6;k++){
+   float a=k*1.0472;
+   float3 offset=(T*cos(a)+cross(N,T)*sin(a))*.018;
+   float3 uvw=sunProject(p+offset+.009*L,L);
+   wrap+=shadow.sample_compare(shadowTest,uvw.xy*float2(.5,-.5)+.5,uvw.z-.00012);
+  }
+  float scattering=.14+.86*pow(saturate(dot(-V,L)),3.);
+  float vein=1.-smoothstep(.01,.072,abs(t));
+  float3 transmission=base*float3(1.54,1.12,.26)*(1.-.39*vein);
+  direct+=transmission*(wrap/6.)*scattering*(.8+2.4*saturate(dot(-N,L)));
+  amb+=transmission*.16;
+ }
+ if(v.light.w>0&&v.light.w!=5){
+  float3 coord=(p+N*.145+float3(6,1.2,5.1))/float3(12,3.6,13.2);
+  float4 cache=float4(probes.sample(linearClamp,coord));
+  float valid=saturate(15.*(.5-max(max(abs(coord.x-.5),abs(coord.y-.5)),abs(coord.z-.5))));
+  float3 hemi=mix(float3(.055,.05,.041),float3(.40,.61,.92),.5+.5*N.y);
+  float3 indirect=cache.rgb*1.48+hemi*(.055+.94*cache.a);
+  amb=mix(amb,base*ao*indirect,valid);
+ }
+ if(v.light.w==5)amb=0;
+ float3 col=amb+direct;
+ if(optical&&id>.5&&id<1.5)col+=min(sky(reflect(-V,N),L),2.)*(.028+.24*pow(1.-ndv,5.))*(1.-smoothstep(.0,.25,p.y))*.55;
+ if(p.y<0.){
+  float2 st=p.xz*9.+v.fwd.w*.5;
+  float caustic=smoothstep(.73,.99,1.-abs(sin(st.x+sin(st.y*1.4))+cos(st.y*1.21+sin(st.x))));
+  col*=1.+caustic*1.7*vis;
+ }
+ float z=dot(p-v.eye.xyz,v.fwd.xyz);
+ if(v.light.w<3||v.light.w==5||v.eye.w<0)col=fog(col,-V,z,L);
+ if(v.params.z==1)col=base;
+ if(v.params.z==2)col=N*.5+.5;
+ if(v.params.z==3)col=vis;
+ if(v.params.z==4)col=z*.08;
+ if(v.params.z==5)col=direct;
+ return half4(half3(col),half(z));
+}
+vertex float4 screen(uint id [[vertex_id]]){
+ return float4(id==1?3.:-1.,id==2?3.:-1.,0,1);
+}
+float ripples(float2 p,float t){
+ p.x+=.08*sin(3.*p.y+t);
+ return .47*noise(p*float2(3.,12.)+float2(0,t*1.3))+.27*noise(p*float2(12.,22.)+t*float2(-.6,2.))+.17*noise(p*float2(32.,48.)+t*float2(1.,3.))+.09*noise(p*float2(55.,89.)+t*float2(1.4,4.));
+}
+fragment half4 resolve(float4 xy [[position]],constant View& v [[buffer(1)]],
+ texture2d<float> world [[texture(0)]],texture2d<float> mirror [[texture(1)]],depth2d<float> shadow [[texture(2)]]){
+ float2 uv=xy.xy/float2(world.get_width(),world.get_height());
+ float2 q=uv*float2(2,-2)+float2(-1,1)-v.params.xy;
+ float3 ray=v.fwd.xyz+v.right.xyz*q.x/v.right.w+v.up.xyz*q.y/v.up.w;
+ float3 L=v.light.xyz,dir=normalize(ray);
+ float4 bg=world.read(uint2(xy.xy));
+ float3 col=bg.a==0?sky(dir,L):bg.rgb;
+ if(v.params.z==0&&bg.a>0){
+  float ao=0.;
+  for(int k=0;k<12;k++){
+   float2 off=float2(sin(k*2.4),cos(k*2.4))*(k+1)*.006/max(1.,bg.a);
+   float delta=bg.a-world.sample(linearClamp,uv+off).a;
+   ao+=smoothstep(.01,.09,delta)*(1.-smoothstep(.12,.56,delta));
+  }
+  col*=1.-ao*.062;
+ }
+ float z=-v.eye.y/min(-.0001,ray.y);
+ if(z>0.&&z<(bg.a==0?100.:bg.a)&&z<44.&&v.params.z==0){
+  float3 p=v.eye.xyz+z*ray;
+  float t=v.fwd.w;
+  float h=ripples(p.xz,t);
+  float2 slope=float2(h-ripples(p.xz+float2(.012,0),t),h-ripples(p.xz+float2(0,.012),t));
+  float3 N=normalize(float3(slope.x*.51,1,slope.y*.52));
+  float3 R=reflect(dir,N);
+  float4 refl=mirror.sample(linearClamp,uv+slope*.31);
+  float3 reflected=refl.a==0?sky(R,L):refl.rgb;
+  float4 bed=world.sample(linearClamp,uv+slope*.105);
+  if(bed.a<z)bed=bg;
+  float depth=clamp(bed.a-z,0.,3.);
+  float3 atten=exp(-depth*float3(1.46,.68,.46));
+  float sh=shadowAt(p,L,shadow);
+  float3 water=mix(float3(.014,.138,.125)*(.4+.6*sh),bed.rgb,atten);
+  float fres=.025+.975*pow(1.-saturate(dot(-dir,N)),5.);
+  col=mix(water,reflected,fres)+float3(14,10,5)*pow(saturate(dot(R,L)),680.)*sh;
+  if(v.light.w>=2&&v.light.w!=5){
+    float3 D=refract(dir,N,1./1.333);
+    float3 coord=p-v.eye.xyz;
+    float travel=1.4;
+    float3 through=bed.rgb;
+    // Trace the refracted ray against the camera depth buffer.
+    for(int i=1;i<=14;i++){
+      float len=float(i*i)*.0075;
+      float3 pos=coord+D*len;
+      float tview=dot(pos,v.fwd.xyz);
+      float2 st=float2(dot(pos,v.right.xyz)*v.right.w,dot(pos,v.up.xyz)*v.up.w)/tview;
+      float2 sampleUV=.5+float2(.5,-.5)*(st+v.params.xy);
+      if(any(sampleUV<0)||any(sampleUV>1))break;
+      float4 sampleBed=world.sample(linearClamp,sampleUV);
+      if(sampleBed.a>z-.012&&sampleBed.a<=tview){
+        through=sampleBed.rgb;travel=len;break;
+      }
+    }
+    float3 ext=exp(-float3(2.85,1.06,.76)*travel);
+    water=mix(float3(.014,.106,.098)*(.46+.54*sh),through,ext);
+    float3 mirrorRay=R*float3(1,-1,1);
+    float2 proj=float2(dot(mirrorRay,v.right.xyz)*v.right.w,dot(mirrorRay,v.up.xyz)*v.up.w);
+    float2 rv=.5+float2(.5,-.5)*(proj/max(.08,dot(mirrorRay,v.fwd.xyz))+v.params.xy);
+    float4 actual=mirror.sample(linearClamp,rv);
+    reflected=actual.a==0?sky(R,L):actual.rgb;
+    float ci=saturate(dot(-dir,N)),ct=sqrt(1.-(1.-ci*ci)/1.777);
+    float rs=(ci-1.333*ct)/(ci+1.333*ct),rp=(1.333*ci-ct)/(1.333*ci+ct);
+    col=mix(water,reflected,.5*(rs*rs+rp*rp))+float3(16,11,6)*pow(saturate(dot(R,L)),900.)*sh;
+  }
+ }
+ if(v.params.z==0){
+  float dist=min(min(bg.a==0?32.:bg.a,z),18.);
+  float vSun=0.;
+  if(v.light.w<3||v.light.w==5)for(int j=0;j<22;j++){
+   float3 point=v.eye.xyz+ray*(dist*(j+hash(xy.xy))/22.);
+   float3 lightUV=sunProject(point,L);
+   float2 coord=lightUV.xy*float2(.5,-.5)+.5;
+   vSun+=shadow.sample_compare(shadowTest,coord,lightUV.z);
+  }
+  if(v.light.w>=3&&v.light.w!=5){
+    float phase=.77,powTerm=1.+phase*phase-2.*phase*dot(dir,L);
+    float hg=(1.-phase*phase)/pow(max(.02,powTerm),1.5);
+    float3 trans=1.,scatter=0.;
+    int steps=v.light.w==6?12:36;
+    float dt=dist/float(steps);
+    for(int k=0;k<steps;k++){
+      float3 sampleP=v.eye.xyz+ray*(dt*(k+hash(xy.xy+v.params.xy*620.)));
+      float3 lc=sunProject(sampleP,L);
+      float visible=shadow.sample_compare(shadowTest,lc.xy*float2(.5,-.5)+.5,lc.z-.00008);
+      float density=smoothstep(.0,4.,dt*(k+.5))*(.018+.062*exp(-max(0.,sampleP.y)*1.8)*(.37+noise(sampleP.xz*.52)));
+      float3 Tr=exp(-density*dt*float3(.95,1.,1.12));
+      scatter+=trans*(1.-Tr)*(float3(.12,.175,.238)+float3(1.12,.78,.36)*visible*(.38+.65*hg));
+      trans*=Tr;
+    }
+    col=col*trans+scatter;
+  }else col+=float3(1.,.65,.28)*vSun*(dist*.0019)*pow(saturate(dot(dir,L)),4.);
+ }
+ return half4(half3(min(col,16.)),1)*half(v.params.w);
+}
+fragment half4 finish(float4 xy [[position]],texture2d<float> input [[texture(0)]],constant View& v [[buffer(1)]]){
+ float3 x=input.read(uint2(xy.xy)).rgb;
+ if(v.params.z==0){
+  float2 uv=xy.xy/float2(input.get_width(),input.get_height())-.5;
+  x*=1.11*(1.-.68*dot(uv,uv));
+  x=saturate(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14));
+ }
+ return half4(half3(pow(saturate(x),float3(1./2.2))),1);
+}

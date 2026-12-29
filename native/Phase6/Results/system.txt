@@ -1,0 +1,11 @@
+      Chipset Model: Apple M1 Pro
+      Total Number of Cores: 16
+          Resolution: 3456 x 2234 Retina
+      Model Name: MacBook Pro
+      Chip: Apple M1 Pro
+      Total Number of Cores: 10 (8 Performance and 2 Efficiency)
+      Memory: 16 GB
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers

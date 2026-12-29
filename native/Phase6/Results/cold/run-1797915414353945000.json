@@ -1,0 +1,112 @@
+{
+  "seconds": 572.760222917,
+  "join": 1.1382571670000061,
+  "setup": 5.012653042,
+  "reusedFlow": false,
+  "shots": [
+    {
+      "shot": 0,
+      "reuse": false,
+      "seconds": 85.90006575,
+      "elapsed": 90.912739375
+    },
+    {
+      "shot": 1,
+      "reuse": false,
+      "seconds": 82.11471604200001,
+      "elapsed": 173.027498084
+    },
+    {
+      "shot": 2,
+      "reuse": false,
+      "seconds": 60.492416666999986,
+      "elapsed": 233.519942375
+    },
+    {
+      "shot": 3,
+      "reuse": false,
+      "seconds": 108.690611125,
+      "elapsed": 342.210574625
+    },
+    {
+      "shot": 4,
+      "reuse": false,
+      "seconds": 69.226781125,
+      "elapsed": 411.4373805
+    },
+    {
+      "shot": 5,
+      "reuse": false,
+      "seconds": 68.65459208300001,
+      "elapsed": 480.09199108400003
+    },
+    {
+      "shot": 6,
+      "reuse": false,
+      "seconds": 43.51814812499998,
+      "elapsed": 523.610170042
+    },
+    {
+      "shot": 7,
+      "reuse": false,
+      "seconds": 48.01170816700005,
+      "elapsed": 571.621918625
+    }
+  ],
+  "sources": {
+    "eblab": "c40b0feeac5c4813a8bf707ad63b42cd18cf84e3506599f4f6c00b379ec43940",
+    "water": "9b126768fc169236fc1674b6d73459068ad879082a8c8c8ef14822521176d41f",
+    "job.py": "818377193894c306fbd8dc32c707f0d967744ffce2c9e954907ee5d5fadbf4c7",
+    "Cliff.metal": "9c3b1005fb466f0d749fab4b2f90027fa4ceebb49298fb8849a56f9bb6a04f80",
+    "Materials.json": "90119d955733d567a780857ecad1ff10abab904f3f03d59dfbb0ff3d16c30342",
+    "River.metal": "7923d7214f92aee974c199365836cae3bcb32a869b98666d417cf74c85af5c89",
+    "Transport.metal": "f48f81aea3d78474b6f54df3da24d50466702342a299e3392130064a8ff142dc",
+    "Visibility.metal": "6adab98911c6c6417feef8858285a2798793034aaea2b17e1386bee2ba010281",
+    "ash-body.bin": "35cf3f16b75b698ab2a6306664efb921bf88db2d1b1baaae68d12fb7a986ea44",
+    "ash-branch.bin": "45ca1afde0b66b09951200d890f745012763639d9ae2f864c2a975da861a9eeb",
+    "ash-leaves.bin": "7503f9a53eecc48d507b1732ea2ff2cdad1579a407f90be77f00c00ee2057bcc",
+    "bark_willow_02_arm_1k.jpg": "bd11e0f6c91a8e39062f187a17441e1fc7c44997f1d34f3f5323d9e00ea152b5",
+    "bark_willow_02_diff_1k.jpg": "95e1380566834aab220bd8ea9a5287f3bfff46910c18017fcb46ebbbe832024f",
+    "bark_willow_02_nor_gl_1k.jpg": "7d6f905fe7225d96741d191f6ee61c0681603570d28f14e7678df6a3019bc48d",
+    "grass_path_2.raw": "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273",
+    "grass_path_2_arm_1k.jpg": "0fd19818f13c18ef2c3621bc91a3aeda9262a964ffed0bb20611980fceb09fe3",
+    "grass_path_2_diff_1k.jpg": "7f30b163739435c11f500f3818c7bb4922bab5f2734cc9ba6dd36817f0c9a8ab",
+    "grass_path_2_disp_1k.jpg": "259e38a84e4f715c81eed5ed7d675001a8580e3a4dbe03499e6892269ba38ebb",
+    "grass_path_2_nor_gl_1k.jpg": "4f6e911619d4c79a6bc340a64eac1e5fcbae8e54ea2674ed1892f6a9a1dfb5fa",
+    "legacy.bin": "50147d33fff363ef7116ad3e5effc204b54fe9d296ad052ae2bb0ca9d5891432",
+    "pages.bin": "746c25291b08f7c427397594c2fc86f3556a9f02bef1bb8c6a20423619b15946",
+    "rock_01.raw": "3120c6510c1526eabc4255dc8953ed8b51dd920cc6d509493253b61a45ec4d27",
+    "rock_01_arm_1k.jpg": "5fe5c725468001fb13bb408c22831ba712a0d4972167ab265155cae0337e98e0",
+    "rock_01_diff_1k.jpg": "0b5f0418eb1e686190c5d33bb54c400b1f9ed58813b5e34aa5e573a5197302b5",
+    "rock_01_disp_1k.jpg": "9083e0d7b67c493f4bc092df332667189e979dcf7fc6aa218f5366ee9a2770ca",
+    "rock_01_nor_gl_1k.jpg": "7a7146f51159a7667233c2c14c34ff18a9f4374cc8869d53a1162648d0941023",
+    "root.bin": "56b140124896207bf3fb65872fc84e9022771ed6c97e6e68b281fb5999889ddf",
+    "stone-body.bin": "3acd309ae7f0d06400880b7e24c074a502a86d5d0ed041c0ab9ba6098fdd7e1a",
+    "sun.json": "33a965c5fbc55d85b5d0d7a8cb45f5d181c117f385e3b57b66d25320830a164a"
+  },
+  "flow": {
+    "key": [
+      "9b126768fc169236fc1674b6d73459068ad879082a8c8c8ef14822521176d41f",
+      "47baf1f522ed7f671bafd9d73af684fe8732cffa157ca73574be076f6c6ee273"
+    ],
+    "sha": "c2e7804ed4225ac21e68bd5917640713075b0cdc757c362204850d2faf02f9a6"
+  },
+  "before": {
+    "sysctl vm.swapusage": "vm.swapusage: total = 10240.00M  used = 9361.75M  free = 878.25M  (encrypted)",
+    "pmset -g batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t100%; charged; 0:00 remaining present: true",
+    "df -h .": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   767Gi   127Gi    86%    5.6M  1.3G    0%   /System/Volumes/Data",
+    "memory_pressure -Q": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 59%"
+  },
+  "after": {
+    "sysctl vm.swapusage": "vm.swapusage: total = 7168.00M  used = 5546.50M  free = 1621.50M  (encrypted)",
+    "pmset -g batt": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=23003235)\t100%; charged; 0:00 remaining present: true",
+    "df -h .": "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on\n/dev/disk3s5   926Gi   769Gi   127Gi    86%    5.6M  1.3G    0%   /System/Volumes/Data",
+    "memory_pressure -Q": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 46%"
+  },
+  "settings": {
+    "EB_SCENE": "12",
+    "EB_CULL": "1",
+    "EB_WEATHER": "0",
+    "EB_SCALE": "0"
+  }
+}

@@ -1,0 +1,241 @@
+import Foundation
+import MetalKit
+import simd
+
+@_silgen_name("makeScene") private func makeScene(_ count: UnsafeMutablePointer<Int32>)
+  -> UnsafeRawPointer
+@_silgen_name("releaseScene") private func releaseScene()
+typealias V = SIMD3<Float>
+typealias F = SIMD4<Float>
+let resourceRoot = Bundle.main.resourceURL!
+func uptimeSeconds() -> Double { ProcessInfo.processInfo.systemUptime }
+
+struct Camera {
+  var angle: Float = 0
+  var height: Float = 0.86
+  var distance: Float = 4.0
+  var aim: Float = 0.47
+  var offset: Float = 0
+  var time: Float = 0
+  var pass: Float = 0
+
+  func uniforms(_ aspect: Float, _ jitter: SIMD2<Float>, _ weight: Float, mirror: Bool) -> [F] {
+    let eye = V(offset + sin(angle) * distance, height, -cos(angle) * distance)
+    let forward = normalize(V(offset, aim, 0) - eye)
+    let right = normalize(cross(V(0, 1, 0), forward))
+    let sign = V(1, mirror ? -1 : 1, 1)
+    return [
+      F(eye * sign, sign.y), F(forward * sign, time), F(right * sign, 2.5 / aspect),
+      F(cross(forward, right) * sign, 2.5), F(normalize(V(0.62, 0.49, 0.72)), 0),
+      F(jitter.x, jitter.y, pass, weight),
+    ]
+  }
+}
+
+func texture(_ device: MTLDevice, _ w: Int, _ h: Int, _ format: MTLPixelFormat, cpu: Bool = false)
+  -> MTLTexture
+{
+  let d = MTLTextureDescriptor.texture2DDescriptor(
+    pixelFormat: format, width: w, height: h, mipmapped: false)
+  d.storageMode = cpu ? .shared : .private
+  d.usage = [.renderTarget, .shaderRead]
+  return device.makeTexture(descriptor: d)!
+}
+
+final class Surface {
+  let w: Int, h: Int
+  let color: MTLTexture, reflection: MTLTexture, depth: MTLTexture, sum: MTLTexture,
+    output: MTLTexture
+  init(_ d: MTLDevice, _ width: Int, _ height: Int) {
+    w = width
+    h = height
+    color = texture(d, w, h, .rgba16Float)
+    reflection = texture(d, w, h, .rgba16Float)
+    depth = texture(d, w, h, .depth32Float)
+    sum = texture(d, w, h, .rgba16Float)
+    output = texture(d, w, h, .bgra8Unorm, cpu: true)
+  }
+  func pixels() -> Data {
+    var result = Data(count: w * h * 4)
+    result.withUnsafeMutableBytes { ptr in
+      output.getBytes(
+        ptr.baseAddress!, bytesPerRow: w * 4, from: MTLRegionMake2D(0, 0, w, h), mipmapLevel: 0)
+    }
+    return result
+  }
+  func image() -> CGImage {
+    let info =
+      CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue
+    return CGImage(
+      width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: w * 4,
+      space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGBitmapInfo(rawValue: info),
+      provider: CGDataProvider(data: pixels() as CFData)!, decode: nil, shouldInterpolate: true,
+      intent: .defaultIntent)!
+  }
+  func save(_ url: URL) throws {
+    guard let dest = CGImageDestinationCreateWithURL(url as CFURL, "public.png" as CFString, 1, nil)
+    else { throw CocoaError(.fileWriteUnknown) }
+    CGImageDestinationAddImage(dest, image(), nil)
+    if !CGImageDestinationFinalize(dest) { throw CocoaError(.fileWriteUnknown) }
+  }
+}
+
+final class Renderer {
+  let gpu: MTLDevice, queue: MTLCommandQueue
+  let shadow: MTLTexture, mesh: MTLBuffer, count: Int, zTest: MTLDepthStencilState
+  var maps = [MTLTexture]()
+  var pipelines = [String: MTLRenderPipelineState]()
+  var times = [String: Double]()
+  var trace = false
+  init() throws {
+    guard let d = MTLCreateSystemDefaultDevice() else {
+      throw NSError(domain: "Metal unavailable", code: 1)
+    }
+    gpu = d
+    queue = d.makeCommandQueue()!
+    var n: Int32 = 0
+    let pointer = makeScene(&n)
+    count = Int(n)
+    mesh = d.makeBuffer(bytes: pointer, length: count * 32, options: .storageModeShared)!
+    releaseScene()
+    shadow = texture(d, 4096, 4096, .depth32Float)
+    let depth = MTLDepthStencilDescriptor()
+    depth.depthCompareFunction = .less
+    depth.isDepthWriteEnabled = true
+    zTest = d.makeDepthStencilState(descriptor: depth)!
+    let loader = MTKTextureLoader(device: d)
+    for surface in ["grass_path_2", "rock_01", "bark_willow_02"] {
+      for type in ["diff", "nor_gl", "arm"] {
+        let url = resourceRoot.appendingPathComponent(surface + "_" + type + "_1k.jpg")
+        maps.append(
+          try loader.newTexture(URL: url, options: [.SRGB: type == "diff", .generateMipmaps: true]))
+      }
+    }
+    try reload()
+  }
+  func reload(_ file: URL? = nil) throws {
+    let source = try String(
+      contentsOf: file ?? resourceRoot.appendingPathComponent("River.metal"), encoding: .utf8)
+    let lib = try gpu.makeLibrary(source: source, options: nil)
+    guard
+      Set(["caster", "scene", "shade", "screen", "resolve", "finish"]).isSubset(
+        of: Set(lib.functionNames))
+    else {
+      throw NSError(
+        domain: "EBLab", code: 2,
+        userInfo: [NSLocalizedDescriptionKey: "Expected River.metal entry points"])
+    }
+    var next = [String: MTLRenderPipelineState]()
+    for (name, vs) in [
+      ("caster", "caster"), ("shade", "scene"), ("resolve", "screen"), ("finish", "screen"),
+    ] {
+      let d = MTLRenderPipelineDescriptor()
+      d.vertexFunction = lib.makeFunction(name: vs)
+      if name == "caster" || name == "shade" { d.depthAttachmentPixelFormat = .depth32Float }
+      if name != "caster" {
+        d.fragmentFunction = lib.makeFunction(name: name)
+        let att = d.colorAttachments[0]!
+        att.pixelFormat = name == "finish" ? .bgra8Unorm : .rgba16Float
+        if name == "resolve" {
+          att.isBlendingEnabled = true
+          att.destinationRGBBlendFactor = .one
+          att.destinationAlphaBlendFactor = .one
+        }
+      }
+      next[name] = try gpu.makeRenderPipelineState(descriptor: d)
+    }
+    pipelines = next
+    try bake()
+  }
+  func submit(_ cmd: MTLCommandBuffer, _ label: String) throws {
+    cmd.commit()
+    cmd.waitUntilCompleted()
+    if let err = cmd.error { throw err }
+    times[label, default: 0] += (cmd.gpuEndTime - cmd.gpuStartTime) * 1000
+  }
+  func bake() throws {
+    let cmd = queue.makeCommandBuffer()!
+    let u = Camera().uniforms(1, .zero, 1, mirror: false)
+    let encoder = start(cmd, "caster", nil, shadow, u)
+    encoder.setDepthBias(1, slopeScale: 1, clamp: 0)
+    encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: count)
+    encoder.endEncoding()
+    try submit(cmd, "shadow")
+  }
+  func start(
+    _ cmd: MTLCommandBuffer, _ name: String, _ color: MTLTexture?, _ depth: MTLTexture?, _ u: [F],
+    load: Bool = false
+  ) -> MTLRenderCommandEncoder {
+    let d = MTLRenderPassDescriptor()
+    if let c = color {
+      let a = d.colorAttachments[0]!
+      a.texture = c
+      a.loadAction = load ? .load : .clear
+      a.storeAction = .store
+      a.clearColor = MTLClearColorMake(0, 0, 0, 0)
+    }
+    if let z = depth {
+      d.depthAttachment.texture = z
+      d.depthAttachment.clearDepth = 1
+      d.depthAttachment.loadAction = .clear
+      d.depthAttachment.storeAction = name == "caster" ? .store : .dontCare
+    }
+    let e = cmd.makeRenderCommandEncoder(descriptor: d)!
+    e.label = name
+    e.setRenderPipelineState(pipelines[name]!)
+    if depth != nil {
+      e.setDepthStencilState(zTest)
+      e.setVertexBuffer(mesh, offset: 0, index: 0)
+      e.setVertexBytes(u, length: 96, index: 1)
+    }
+    if name != "caster" { e.setFragmentBytes(u, length: 96, index: 1) }
+    return e
+  }
+  func render(_ target: Surface, _ camera: Camera, samples: Int = 1) throws -> Double {
+    times = [:]
+    var cmd = queue.makeCommandBuffer()!
+    func next(_ label: String) throws {
+      if trace {
+        try submit(cmd, label)
+        cmd = queue.makeCommandBuffer()!
+      }
+    }
+    var u = [F]()
+    for i in 0..<samples {
+      let j = Float(i) + 0.5
+      let jitter =
+        samples == 1
+        ? SIMD2<Float>.zero
+        : SIMD2(
+          (2 * j / Float(samples) - 1) / Float(target.w),
+          (2 * fmod(j * 0.618034, 1) - 1) / Float(target.h))
+      for reflected in [true, false] {
+        if reflected && camera.pass != 0 { continue }
+        u = camera.uniforms(
+          Float(target.w) / Float(target.h), jitter, 1 / Float(samples), mirror: reflected)
+        let e = start(cmd, "shade", reflected ? target.reflection : target.color, target.depth, u)
+        e.setFragmentTexture(shadow, index: 0)
+        e.setFragmentTextures(maps, range: 1..<10)
+        e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: count)
+        e.endEncoding()
+        try next(reflected ? "reflection" : "geometry")
+      }
+      let e = start(cmd, "resolve", target.sum, nil, u, load: i > 0)
+      e.setFragmentTextures([target.color, target.reflection, shadow], range: 0..<3)
+      e.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+      e.endEncoding()
+      try next("water")
+      // Bound the geometry workload in each submission on M1 Pro.
+      if !trace && (i + 1) % 4 == 0 && i + 1 < samples {
+        try submit(cmd, "frame")
+        cmd = queue.makeCommandBuffer()!
+      }
+    }
+    let finish = start(cmd, "finish", target.output, nil, u)
+    finish.setFragmentTexture(target.sum, index: 0)
+    finish.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+    finish.endEncoding()
+    try submit(cmd, trace ? "grade" : "frame")
+    return times.values.reduce(0, +)
+  }
+}

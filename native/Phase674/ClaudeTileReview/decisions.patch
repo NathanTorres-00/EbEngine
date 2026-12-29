@@ -1,0 +1,75 @@
+--- a/native/Phase674/Speed/tile.py
++++ b/native/Phase674/Speed/tile.py
+@@ -1,11 +1,27 @@
+ """Native Apple tile experiment. Compile this only for the isolated worker."""
++import os
+ from pathlib import Path
+ 
++# 0 matches TileTest1. 1 carries the facing sign, 2 carries the leaf and needle
++# hash, 3 carries both, 4 is the undeferred control.
++TEST=int(os.environ.get('TILE_TEST','0'))
++def change(s,a,b):
++    if s.count(a)!=1:raise ValueError((a,s.count(a)))
++    return s.replace(a,b)
++
+ def shader(s):
+     s=s.replace('template<bool cutout>\ninline half4 valleySurface','template<bool cutout,int group=0>\ninline half4 valleySurface')
+     assert 'int group=0' in s
+     s=s.replace('if(id<.5){','if(group!=2 && id<.5){').replace('}else if(id<1.5){','}else if(group!=2 && id<1.5){').replace('}else if(id<2.5){','}else if(group!=2 && id<2.5){')
+     s=s.replace('}else if(id<3.5){','}else if(group==1){return half4(0);\n }else if(id<3.5){')
++    if TEST not in (0,1,2,3,4):raise ValueError(TEST)
++    if TEST&1:
++        s=change(s,' if(dot(N,V)<0)N=-N;',' if(group!=2 && dot(N,V)<0)N=-N;')
++    if TEST&2:
++        s=change(s,'texture2d<float> flowMap OPTICAL_PARAM){','texture2d<float> flowMap OPTICAL_PARAM,half3 carried=half3(0)){')
++        for a in ('hash3(floor(p*mix(40.,120.,detail)))','hash3(floor(p*28.))'):
++            s=change(s,a,'(group==2?float3(carried):'+a+')')
++    s=f'#define TILE_TEST {TEST}\n'+s
+     return s+'\n'+Path(__file__).with_name('foliage.metal').read_text()
+ 
+ def renderer(s):
+--- a/native/Phase674/Speed/foliage.metal
++++ b/native/Phase674/Speed/foliage.metal
+@@ -7,11 +7,32 @@
+ };
+ fragment FoliageTile classify(VALLEY_INPUTS) {
+   FoliageTile t={};
++#if TILE_TEST & 4
++  // Control. Same attachments and passes, but nothing is deferred.
++  t.color=valleySurface<false>(a,v,shadow,tex,air,gi,target,flowMap OPTICAL_PASS);
++  return t;
++#endif
+   if (a.id<2.5f) {
+     t.color=valleySurface<false,1>(a,v,shadow,tex,air,gi,target,flowMap OPTICAL_PASS);
+   } else {
+     t.positionID=float4(a.world,a.id);
+     t.normalTint=a.normal;
++#if TILE_TEST & 3
++    // Take discontinuous decisions from the raster inputs. Mirrors valleySurface.
++    float3 V=v.eye.xyz-a.world;
++    float dist=length(V);
++#endif
++#if TILE_TEST & 1
++    V/=dist;
++    if(dot(normalize(a.normal.xyz),V)<0)t.normalTint.xyz=-a.normal.xyz;
++#endif
++#if TILE_TEST & 2
++    // Color is unused until the foliage draw replaces it, so no tile space is added.
++    if(a.id>=4.9f&&a.id<5.5f){
++      float detail=1.-smoothstep(.004,.03,dist*target.w);
++      t.color.rgb=half3(hash3(floor(a.world*mix(40.,120.,detail))));
++    }else if(a.id>=6.95f&&a.id<7.5f)t.color.rgb=half3(hash3(floor(a.world*28.)));
++#endif
+   }
+   return t;
+ }
+@@ -28,5 +49,9 @@
+   a.world=t.positionID.xyz;
+   a.normal=t.normalTint;
+   a.id=t.positionID.w;
++#if TILE_TEST & 2
++  return valleySurface<false,2>(a,v,shadow,tex,air,gi,target,flowMap OPTICAL_PASS,t.color.rgb);
++#else
+   return valleySurface<false,2>(a,v,shadow,tex,air,gi,target,flowMap OPTICAL_PASS);
++#endif
+ }

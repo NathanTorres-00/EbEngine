@@ -1,0 +1,5 @@
+Results/*.png
+Results/*.mp4
+Results/*.f32
+Results/*.bgra
+Results/run*/*.mp4

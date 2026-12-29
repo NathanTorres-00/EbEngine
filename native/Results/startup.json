@@ -1,0 +1,11 @@
+{
+  "device" : "Apple M1 Pro",
+  "memory" : {
+    "peakRSSBytes" : 579485696,
+    "thermalState" : 0
+  },
+  "metalBytes" : 374964224,
+  "readySeconds" : 0.24559329159092158,
+  "shadowMS" : 15.78575000166893,
+  "triangles" : 2663710
+}

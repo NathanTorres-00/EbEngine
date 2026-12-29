@@ -1,0 +1,696 @@
+{
+  "CurrentA": {
+    "idle": {
+      "gpu": [
+        30,
+        10,
+        17,
+        31
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t53%; discharging; 1:38 remaining present: true\n",
+      "time": 1798489689.821725
+    },
+    "count": 6,
+    "shots": [
+      {
+        "index": 0,
+        "first": 2559.5778333954513,
+        "mean": 483.912174962461
+      },
+      {
+        "index": 1,
+        "first": 849.7987083392218,
+        "mean": 548.1118416646495
+      },
+      {
+        "index": 2,
+        "first": 1014.4940833561122,
+        "mean": 564.2298000166193
+      },
+      {
+        "index": 3,
+        "first": 1525.4432916408405,
+        "mean": 1097.6939000189304
+      },
+      {
+        "index": 4,
+        "first": 850.542625063099,
+        "mean": 549.513674993068
+      },
+      {
+        "index": 5,
+        "first": 892.0114166103303,
+        "mean": 553.3703999826685
+      },
+      {
+        "index": 6,
+        "first": 432.9471249366179,
+        "mean": 314.37919170130044
+      },
+      {
+        "index": 7,
+        "first": 614.0183750540018,
+        "mean": 438.8969416730106
+      }
+    ],
+    "elapsed": 35.606974875,
+    "projected": 851.7813685260757
+  },
+  "CurrentB": {
+    "idle": {
+      "gpu": [
+        98,
+        27,
+        20,
+        28
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t44%; discharging; 0:45 remaining present: true\n",
+      "time": 1798490209.990756
+    },
+    "count": 6,
+    "shots": [
+      {
+        "index": 0,
+        "first": 2802.402083296329,
+        "mean": 464.8526666453108
+      },
+      {
+        "index": 1,
+        "first": 845.9784582955763,
+        "mean": 532.0826750481501
+      },
+      {
+        "index": 2,
+        "first": 1019.0856666304171,
+        "mean": 590.7033499795943
+      },
+      {
+        "index": 3,
+        "first": 1573.0655416846275,
+        "mean": 1102.4391083512455
+      },
+      {
+        "index": 4,
+        "first": 869.1474166698754,
+        "mean": 553.6985666491091
+      },
+      {
+        "index": 5,
+        "first": 895.0663332361728,
+        "mean": 566.2449083290994
+      },
+      {
+        "index": 6,
+        "first": 444.86841675825417,
+        "mean": 324.08490835223347
+      },
+      {
+        "index": 7,
+        "first": 629.5342916855589,
+        "mean": 449.7252333210781
+      }
+    ],
+    "elapsed": 33.920554540999994,
+    "projected": 855.3549434431314
+  },
+  "PilotP1": {
+    "idle": {
+      "gpu": [
+        90,
+        8,
+        9,
+        8
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t51%; discharging; 1:21 remaining present: true\n",
+      "time": 1798489757.6563342
+    },
+    "count": 6,
+    "shots": [
+      {
+        "index": 0,
+        "first": 2531.9231667090207,
+        "mean": 453.934416687116
+      },
+      {
+        "index": 1,
+        "first": 853.4704999765381,
+        "mean": 563.782108342275
+      },
+      {
+        "index": 2,
+        "first": 1007.8018333297223,
+        "mean": 573.45314999111
+      },
+      {
+        "index": 3,
+        "first": 1583.9404166908935,
+        "mean": 1149.6347666485235
+      },
+      {
+        "index": 4,
+        "first": 910.6304165907204,
+        "mean": 546.0461833514273
+      },
+      {
+        "index": 5,
+        "first": 869.8567083338276,
+        "mean": 558.5321583319455
+      },
+      {
+        "index": 6,
+        "first": 422.14024998247623,
+        "mean": 322.16571662575006
+      },
+      {
+        "index": 7,
+        "first": 629.564041737467,
+        "mean": 441.5237749926746
+      }
+    ],
+    "elapsed": 44.236467542,
+    "projected": 871.0022216880824
+  },
+  "Packed1": {
+    "before": 12.77663,
+    "after": 8.19518,
+    "peak": 3,
+    "rows": [
+      {
+        "point": 0,
+        "name": "Valley",
+        "before": 1002.06,
+        "after": 703.68,
+        "psnr": 110.629,
+        "peak": 1,
+        "changed": 14
+      },
+      {
+        "point": 1,
+        "name": "Canopy",
+        "before": 1459.45,
+        "after": 921.37,
+        "psnr": 98.607,
+        "peak": 1,
+        "changed": 223
+      },
+      {
+        "point": 2,
+        "name": "Forest",
+        "before": 1607.98,
+        "after": 1092.73,
+        "psnr": 79.696,
+        "peak": 2,
+        "changed": 13201
+      },
+      {
+        "point": 3,
+        "name": "Lupine",
+        "before": 2948.44,
+        "after": 1778.63,
+        "psnr": 75.657,
+        "peak": 3,
+        "changed": 21395
+      },
+      {
+        "point": 4,
+        "name": "River",
+        "before": 1384.62,
+        "after": 963.35,
+        "psnr": 89.832,
+        "peak": 1,
+        "changed": 1620
+      },
+      {
+        "point": 5,
+        "name": "Falls",
+        "before": 1556.11,
+        "after": 946.37,
+        "psnr": 91.117,
+        "peak": 1,
+        "changed": 1191
+      },
+      {
+        "point": 6,
+        "name": "Flight",
+        "before": 793.35,
+        "after": 480.12,
+        "psnr": 108.868,
+        "peak": 1,
+        "changed": 21
+      },
+      {
+        "point": 7,
+        "name": "Sunset",
+        "before": 1085.76,
+        "after": 700.49,
+        "psnr": 102.134,
+        "peak": 1,
+        "changed": 96
+      },
+      {
+        "point": 8,
+        "name": "Trout",
+        "before": 938.86,
+        "after": 608.44,
+        "psnr": 104.381,
+        "peak": 1,
+        "changed": 58
+      }
+    ]
+  },
+  "PilotBound1": {
+    "idle": {
+      "gpu": [
+        98,
+        28,
+        26,
+        40
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t45%; discharging; 0:49 remaining present: true\n",
+      "time": 1798490171.8109472
+    },
+    "count": 6,
+    "shots": [
+      {
+        "index": 0,
+        "first": 2790.148958330974,
+        "mean": 470.89764168486
+      },
+      {
+        "index": 1,
+        "first": 857.7771666459739,
+        "mean": 543.104949966073
+      },
+      {
+        "index": 2,
+        "first": 1043.8904584152624,
+        "mean": 588.5241666808724
+      },
+      {
+        "index": 3,
+        "first": 1524.733958300203,
+        "mean": 1095.6194666447118
+      },
+      {
+        "index": 4,
+        "first": 850.5929582752287,
+        "mean": 530.434750020504
+      },
+      {
+        "index": 5,
+        "first": 880.2217500051484,
+        "mean": 562.4778000172228
+      },
+      {
+        "index": 6,
+        "first": 452.3048750124872,
+        "mean": 317.9457666585222
+      },
+      {
+        "index": 7,
+        "first": 646.1702915839851,
+        "mean": 453.97463333792984
+      }
+    ],
+    "elapsed": 33.900870083,
+    "projected": 851.2981246348539
+  },
+  "Bound1": {
+    "before": 12.77663,
+    "after": 9.00506,
+    "peak": 3,
+    "rows": [
+      {
+        "point": 0,
+        "name": "Valley",
+        "before": 1002.06,
+        "after": 757.58,
+        "psnr": 115.1,
+        "peak": 1,
+        "changed": 5
+      },
+      {
+        "point": 1,
+        "name": "Canopy",
+        "before": 1459.45,
+        "after": 1039.93,
+        "psnr": 99.513,
+        "peak": 1,
+        "changed": 181
+      },
+      {
+        "point": 2,
+        "name": "Forest",
+        "before": 1607.98,
+        "after": 1116.91,
+        "psnr": 79.439,
+        "peak": 2,
+        "changed": 14897
+      },
+      {
+        "point": 3,
+        "name": "Lupine",
+        "before": 2948.44,
+        "after": 1944.24,
+        "psnr": 74.251,
+        "peak": 3,
+        "changed": 29448
+      },
+      {
+        "point": 4,
+        "name": "River",
+        "before": 1384.62,
+        "after": 981.91,
+        "psnr": 86.618,
+        "peak": 1,
+        "changed": 3265
+      },
+      {
+        "point": 5,
+        "name": "Falls",
+        "before": 1556.11,
+        "after": 991.68,
+        "psnr": 89.936,
+        "peak": 1,
+        "changed": 1608
+      },
+      {
+        "point": 6,
+        "name": "Flight",
+        "before": 793.35,
+        "after": 517.64,
+        "psnr": 109.08,
+        "peak": 1,
+        "changed": 20
+      },
+      {
+        "point": 7,
+        "name": "Sunset",
+        "before": 1085.76,
+        "after": 764.82,
+        "psnr": 103.005,
+        "peak": 1,
+        "changed": 79
+      },
+      {
+        "point": 8,
+        "name": "Trout",
+        "before": 938.86,
+        "after": 890.35,
+        "psnr": 104.381,
+        "peak": 1,
+        "changed": 58
+      }
+    ]
+  },
+  "PilotWhole": {
+    "idle": {
+      "gpu": [
+        74,
+        48,
+        42,
+        36
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t46%; discharging; 0:51 remaining present: true\n",
+      "time": 1798490135.09549
+    },
+    "count": 6,
+    "shots": [
+      {
+        "index": 0,
+        "first": 2816.79416669067,
+        "mean": 358.2288916921243
+      },
+      {
+        "index": 1,
+        "first": 723.4306250466034,
+        "mean": 431.7590666934848
+      },
+      {
+        "index": 2,
+        "first": 913.623750093393,
+        "mean": 470.1851166319102
+      },
+      {
+        "index": 3,
+        "first": 1532.2044583735988,
+        "mean": 1097.3595749819651
+      },
+      {
+        "index": 4,
+        "first": 889.662874978967,
+        "mean": 552.3255916545168
+      },
+      {
+        "index": 5,
+        "first": 934.0945000294596,
+        "mean": 614.191741682589
+      },
+      {
+        "index": 6,
+        "first": 401.4037916203961,
+        "mean": 286.9301750557497
+      },
+      {
+        "index": 7,
+        "first": 531.7708749789745,
+        "mean": 349.8034416465089
+      }
+    ],
+    "elapsed": 32.361041875,
+    "projected": 783.1946194823392
+  },
+  "Whole": {
+    "before": 12.77663,
+    "after": 9.21152,
+    "peak": 2,
+    "rows": [
+      {
+        "point": 0,
+        "name": "Valley",
+        "before": 1002.06,
+        "after": 689.92,
+        "psnr": 113.639,
+        "peak": 1,
+        "changed": 7
+      },
+      {
+        "point": 1,
+        "name": "Canopy",
+        "before": 1459.45,
+        "after": 859.71,
+        "psnr": 100.851,
+        "peak": 1,
+        "changed": 133
+      },
+      {
+        "point": 2,
+        "name": "Forest",
+        "before": 1607.98,
+        "after": 1295.43,
+        "psnr": 81.22,
+        "peak": 2,
+        "changed": 8959
+      },
+      {
+        "point": 3,
+        "name": "Lupine",
+        "before": 2948.44,
+        "after": 2170.92,
+        "psnr": 77.404,
+        "peak": 2,
+        "changed": 19705
+      },
+      {
+        "point": 4,
+        "name": "River",
+        "before": 1384.62,
+        "after": 1271.73,
+        "psnr": 80.886,
+        "peak": 2,
+        "changed": 8281
+      },
+      {
+        "point": 5,
+        "name": "Falls",
+        "before": 1556.11,
+        "after": 1170.9,
+        "psnr": 92.391,
+        "peak": 1,
+        "changed": 921
+      },
+      {
+        "point": 6,
+        "name": "Flight",
+        "before": 793.35,
+        "after": 463.17,
+        "psnr": 106.775,
+        "peak": 1,
+        "changed": 32
+      },
+      {
+        "point": 7,
+        "name": "Sunset",
+        "before": 1085.76,
+        "after": 600.33,
+        "psnr": 103.282,
+        "peak": 1,
+        "changed": 74
+      },
+      {
+        "point": 8,
+        "name": "Trout",
+        "before": 938.86,
+        "after": 689.41,
+        "psnr": 103.765,
+        "peak": 1,
+        "changed": 67
+      }
+    ]
+  },
+  "PilotSelect": {
+    "idle": {
+      "gpu": [
+        90,
+        52,
+        51,
+        44
+      ],
+      "power": "Now drawing from 'Battery Power'\n -InternalBattery-0 (id=23003235)\t43%; discharging; 0:53 remaining present: true\n",
+      "time": 1798490301.593832
+    },
+    "count": 6,
+    "shots": [
+      {
+        "index": 0,
+        "first": 2841.052583302371,
+        "mean": 350.45719996560365
+      },
+      {
+        "index": 1,
+        "first": 742.6402083365247,
+        "mean": 425.52855832036585
+      },
+      {
+        "index": 2,
+        "first": 929.6865833457559,
+        "mean": 444.1427583107725
+      },
+      {
+        "index": 3,
+        "first": 1498.935041599907,
+        "mean": 1115.4729249654338
+      },
+      {
+        "index": 4,
+        "first": 939.2997499089688,
+        "mean": 550.5126750329509
+      },
+      {
+        "index": 5,
+        "first": 912.306833313778,
+        "mean": 598.9382916595787
+      },
+      {
+        "index": 6,
+        "first": 411.5459166932851,
+        "mean": 290.4100333340466
+      },
+      {
+        "index": 7,
+        "first": 548.133583390154,
+        "mean": 356.334516662173
+      }
+    ],
+    "elapsed": 31.709270875,
+    "projected": 776.5975791099785
+  },
+  "Select": {
+    "before": 12.77663,
+    "after": 7.9166,
+    "peak": 4,
+    "rows": [
+      {
+        "point": 0,
+        "name": "Valley",
+        "before": 1002.06,
+        "after": 690.55,
+        "psnr": 110.049,
+        "peak": 1,
+        "changed": 16
+      },
+      {
+        "point": 1,
+        "name": "Canopy",
+        "before": 1459.45,
+        "after": 798.34,
+        "psnr": 100.884,
+        "peak": 1,
+        "changed": 132
+      },
+      {
+        "point": 2,
+        "name": "Forest",
+        "before": 1607.98,
+        "after": 1013.33,
+        "psnr": 75.224,
+        "peak": 4,
+        "changed": 18940
+      },
+      {
+        "point": 3,
+        "name": "Lupine",
+        "before": 2948.44,
+        "after": 1828.11,
+        "psnr": 80.168,
+        "peak": 1,
+        "changed": 14239
+      },
+      {
+        "point": 4,
+        "name": "River",
+        "before": 1384.62,
+        "after": 953.9,
+        "psnr": 86.425,
+        "peak": 1,
+        "changed": 3423
+      },
+      {
+        "point": 5,
+        "name": "Falls",
+        "before": 1556.11,
+        "after": 972.29,
+        "psnr": 92.857,
+        "peak": 1,
+        "changed": 827
+      },
+      {
+        "point": 6,
+        "name": "Flight",
+        "before": 793.35,
+        "after": 451.09,
+        "psnr": 106.775,
+        "peak": 1,
+        "changed": 32
+      },
+      {
+        "point": 7,
+        "name": "Sunset",
+        "before": 1085.76,
+        "after": 586.95,
+        "psnr": 103.282,
+        "peak": 1,
+        "changed": 74
+      },
+      {
+        "point": 8,
+        "name": "Trout",
+        "before": 938.86,
+        "after": 622.04,
+        "psnr": 104.381,
+        "peak": 1,
+        "changed": 58
+      }
+    ]
+  }
+}

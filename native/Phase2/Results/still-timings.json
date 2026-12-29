@@ -1,0 +1,5 @@
+{
+  "hybrid32":{"mode":3,"gpuMS":1134.648916660808,"bakeSeconds":1.1599080415908247,"pngSecondsIncludingBake":2.8253779583610594},
+  "final64":{"mode":6,"gpuMS":1534.6666249679402,"bakeSeconds":0.7780189166078344,"pngSecondsIncludingBake":2.7351809582905844},
+  "lens16":{"mode":4,"gpuMS":1308.2057499559596,"bakeSeconds":2.157540624961257,"pngSecondsIncludingBake":3.9477690416388214}
+}

@@ -1,0 +1,5 @@
+build/
+Results/*.png
+Results/*.jpg
+Results/*.mp4
+Results/*.bgra

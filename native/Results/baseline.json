@@ -1,0 +1,661 @@
+{
+  "electron": "45.8.2",
+  "chrome": "156.0.8078.159",
+  "chip": "Apple M1 Pro",
+  "tests": {},
+  "view": [
+    1920,
+    1080,
+    "apple",
+    "metal-3",
+    true
+  ],
+  "seed": 120491,
+  "fixture": {
+    "version": 1,
+    "scene": {
+      "name": "River Valley",
+      "empty": false,
+      "items": [],
+      "env": null,
+      "sky": false,
+      "intensity": 1,
+      "angle": 0,
+      "background": "#263037",
+      "fill": 1,
+      "key": 2
+    },
+    "assets": [],
+    "controls": {
+      "pace": 2,
+      "sprint": 2.5,
+      "airSpeed": 12,
+      "acceleration": 9,
+      "eyeLevel": 1.6,
+      "collide": 1,
+      "gait": 0.2,
+      "sensitivity": 1,
+      "orbitRadius": 6,
+      "transition": 1.5,
+      "segment": 6,
+      "ease": 0.8,
+      "trackPoint": 0,
+      "loopPath": 0,
+      "focusAt": 10,
+      "grassPress": 0.9,
+      "plantPress": 0.6,
+      "recovery": 5,
+      "footsteps": 0.6,
+      "wading": 0.5,
+      "waterline": 0.8,
+      "driftLeaves": 0.7,
+      "driftRate": 1,
+      "localWind": 0.6,
+      "windAngle": 15,
+      "farTrees": 0.8,
+      "streamGrass": 0.8,
+      "worldSize": 250,
+      "tracedGloss": 0.6,
+      "glossSteps": 8,
+      "layers": 1,
+      "feedback": 0.65,
+      "bleed": 1.2,
+      "skylight": 0.55,
+      "leak": 0.75,
+      "converge": 0.7,
+      "spatialGI": 0.8,
+      "traceRadius": 3,
+      "thickness": 0.3,
+      "backs": 0.32,
+      "bladeLight": 0.8,
+      "senescence": 0.65,
+      "leafVeil": 0.7,
+      "leafNormals": 0.8,
+      "patina": 0.75,
+      "soilOcclusion": 0.65,
+      "softMask": 0.55,
+      "roots": 1,
+      "litter": 1,
+      "flow": 0.85,
+      "wakes": 1,
+      "waveHeight": 0.75,
+      "foam": 0.45,
+      "sediment": 0.5,
+      "splash": 0.85,
+      "drops": 0.85,
+      "opticalDepth": 0.85,
+      "waterScatter": 0.5,
+      "mirrorRough": 0.3,
+      "waterBelow": 1,
+      "flowOnly": 0,
+      "hour": 10.5,
+      "cloudBounce": 0.7,
+      "silver": 0.45,
+      "skyBlue": 0.65,
+      "weather": 0.05,
+      "fogBank": 0.35,
+      "erosion": 0.65,
+      "strata": 0.85,
+      "snowpack": 0.65,
+      "gusts": 0.6,
+      "specimens": 1,
+      "leafDetail": 1,
+      "ssgi": 1.25,
+      "giSteps": 8,
+      "giHistory": 8,
+      "giOnly": 0,
+      "cliffs": 1,
+      "micro": 1,
+      "moving": 1,
+      "displacement": 1,
+      "blades": 0.85,
+      "atmosphere": 0.6,
+      "subsurface": 1,
+      "scanned": 0.93,
+      "willow": 1,
+      "branching": 1,
+      "habitat": 1,
+      "footprint": 1,
+      "pbr": 1,
+      "rough": 1,
+      "wet": 0.9,
+      "bark": 1,
+      "plants": 1,
+      "caustic": 1.2,
+      "lupines": 0.7,
+      "daisies": 0.8,
+      "ferns": 0.8,
+      "reeds": 0.75,
+      "bounce": 1.2,
+      "rays": 16,
+      "foliage": 1,
+      "transmission": 1,
+      "history": 6,
+      "film": 1,
+      "ev": 0.12,
+      "knee": 0.61,
+      "mist": 1,
+      "steps": 40,
+      "cover": 1,
+      "trace": 1,
+      "sun": 1,
+      "canopy": 1,
+      "contact": 0.76,
+      "texture": 1,
+      "reflection": 1,
+      "cloudSize": 1,
+      "density": 1.2,
+      "haze": 0.00215,
+      "tilt": 7,
+      "blur": 3,
+      "wind": 1,
+      "adaptive": true,
+      "ceiling": 0.85,
+      "floor": 0.75,
+      "budget": 12,
+      "msaa": false,
+      "reproject": true,
+      "rejection": 1,
+      "refine": true,
+      "lockScale": false,
+      "lockGI": false,
+      "lockMask": false,
+      "debugLOD": false,
+      "terrainTiles": false,
+      "rockTiles": true,
+      "screenLOD": true,
+      "gpuCull": false,
+      "occlusion": false,
+      "lod": 0.93,
+      "range": 39,
+      "mirrorScale": 0.75,
+      "maskSize": 512
+    },
+    "camera": [
+      0,
+      4.2,
+      0,
+      -0.045,
+      7,
+      48,
+      3,
+      10
+    ],
+    "bookmarks": [],
+    "film": {
+      "lens": {
+        "enabled": true,
+        "sensor": 36,
+        "mm": 23,
+        "fstop": 5.6,
+        "focus": 25,
+        "tracking": 0,
+        "aim": false,
+        "roll": 0,
+        "shutter": 180,
+        "blur": true,
+        "dof": true,
+        "temperature": 6900,
+        "saturation": 1,
+        "contrast": 1.04,
+        "exposure": 0,
+        "guide": "Off"
+      },
+      "shots": [
+        {
+          "name": "First light",
+          "rig": "Crane",
+          "amount": 0.85,
+          "radius": 12,
+          "duration": 4,
+          "ease": "Linear",
+          "keys": [
+            {
+              "at": 0,
+              "curve": "Ease",
+              "pose": [
+                0,
+                4.2,
+                0,
+                -0.045,
+                7,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 23,
+                "fstop": 5.6,
+                "focus": 25,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            },
+            {
+              "at": 1,
+              "curve": "Ease",
+              "pose": [
+                0,
+                4.2,
+                0,
+                0.04,
+                5,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 23,
+                "fstop": 5.6,
+                "focus": 45,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            }
+          ]
+        },
+        {
+          "name": "Wildflowers",
+          "rig": "Dolly",
+          "amount": 0.5,
+          "radius": 12,
+          "duration": 4,
+          "ease": "Linear",
+          "keys": [
+            {
+              "at": 0,
+              "curve": "Ease",
+              "pose": [
+                -8.43,
+                1.28,
+                -20.3,
+                0.33,
+                -6,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 32,
+                "fstop": 2.8,
+                "focus": 1.8,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            },
+            {
+              "at": 1,
+              "curve": "Ease",
+              "pose": [
+                -8.43,
+                1.28,
+                -20.3,
+                0.22,
+                1,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 32,
+                "fstop": 2.8,
+                "focus": 24,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            }
+          ]
+        },
+        {
+          "name": "Waterline",
+          "rig": "Free",
+          "amount": 0,
+          "radius": 12,
+          "duration": 4,
+          "ease": "Linear",
+          "keys": [
+            {
+              "at": 0,
+              "curve": "Ease",
+              "pose": [
+                -1.45,
+                1.32,
+                -20,
+                0.44,
+                -17,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 24,
+                "fstop": 5.6,
+                "focus": 4,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            },
+            {
+              "at": 1,
+              "curve": "Ease",
+              "pose": [
+                -0.65,
+                1.48,
+                -21,
+                0.32,
+                -8,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 24,
+                "fstop": 5.6,
+                "focus": 14,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            }
+          ]
+        },
+        {
+          "name": "The valley",
+          "rig": "Orbit",
+          "amount": 6,
+          "radius": 12,
+          "duration": 4,
+          "ease": "Linear",
+          "keys": [
+            {
+              "at": 0,
+              "curve": "Ease",
+              "pose": [
+                -7,
+                2.4,
+                -34,
+                0.48,
+                4,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 23,
+                "fstop": 5.6,
+                "focus": 18,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            },
+            {
+              "at": 1,
+              "curve": "Ease",
+              "pose": [
+                -7,
+                2.4,
+                -34,
+                0.48,
+                10,
+                48,
+                3,
+                10
+              ],
+              "lens": {
+                "enabled": true,
+                "sensor": 36,
+                "mm": 23,
+                "fstop": 5.6,
+                "focus": 50,
+                "tracking": 0,
+                "aim": false,
+                "roll": 0,
+                "shutter": 180,
+                "blur": true,
+                "dof": true,
+                "temperature": 6900,
+                "saturation": 1,
+                "contrast": 1.04,
+                "exposure": 0,
+                "guide": "Off"
+              },
+              "objects": {}
+            }
+          ]
+        }
+      ],
+      "playhead": 0
+    },
+    "quality": "216",
+    "look": "photo"
+  },
+  "runs": [
+    {
+      "name": "stillHD.png",
+      "trial": 1,
+      "seconds": 1.3130520410000008,
+      "info": {
+        "codec_name": "png",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "25/1",
+        "nb_read_frames": "1"
+      }
+    },
+    {
+      "name": "still4K.png",
+      "trial": 1,
+      "seconds": 4.379510291999999,
+      "info": {
+        "codec_name": "png",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "25/1",
+        "nb_read_frames": "1"
+      }
+    },
+    {
+      "name": "riverHD.mp4",
+      "trial": 1,
+      "seconds": 23.122705999999997,
+      "info": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "384"
+      }
+    },
+    {
+      "name": "move4K.mp4",
+      "trial": 1,
+      "seconds": 3.6178222920000045,
+      "info": {
+        "codec_name": "h264",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "24"
+      }
+    },
+    {
+      "name": "stillHD.png",
+      "trial": 2,
+      "seconds": 0.2371163749999978,
+      "info": {
+        "codec_name": "png",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "25/1",
+        "nb_read_frames": "1"
+      }
+    },
+    {
+      "name": "still4K.png",
+      "trial": 2,
+      "seconds": 3.0445440000000015,
+      "info": {
+        "codec_name": "png",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "25/1",
+        "nb_read_frames": "1"
+      }
+    },
+    {
+      "name": "riverHD.mp4",
+      "trial": 2,
+      "seconds": 20.323550833000002,
+      "info": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "384"
+      }
+    },
+    {
+      "name": "move4K.mp4",
+      "trial": 2,
+      "seconds": 3.4698955840000125,
+      "info": {
+        "codec_name": "h264",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "24"
+      }
+    },
+    {
+      "name": "stillHD.png",
+      "trial": 3,
+      "seconds": 0.21102404200000455,
+      "info": {
+        "codec_name": "png",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "25/1",
+        "nb_read_frames": "1"
+      }
+    },
+    {
+      "name": "still4K.png",
+      "trial": 3,
+      "seconds": 2.604630124999996,
+      "info": {
+        "codec_name": "png",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "25/1",
+        "nb_read_frames": "1"
+      }
+    },
+    {
+      "name": "riverHD.mp4",
+      "trial": 3,
+      "seconds": 23.758057959,
+      "info": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "384"
+      }
+    },
+    {
+      "name": "move4K.mp4",
+      "trial": 3,
+      "seconds": 3.9975504169999914,
+      "info": {
+        "codec_name": "h264",
+        "width": 3840,
+        "height": 2160,
+        "r_frame_rate": "24/1",
+        "nb_read_frames": "24"
+      }
+    }
+  ]
+}
