@@ -1,0 +1,23 @@
+{
+  "id": "perf-model-001",
+  "title": "Quantitative model of the A4 833.854 s delivery from historical evidence",
+  "owner": "perf",
+  "date": "2026-12-30",
+  "label": "estimated",
+  "summary": "A4 = 7.63 s setup + 822.35 s shots + 3.84 s finish. The GPU span is 802.9 s; per-sample work (geometry + resolve, repeated spp times) is ~682 s and per-frame GPU work ~121 s (estimated). Lupine is 212.0 s (25.4%), frame ~129 ms + 20.67 ms/spp. Stills overweight indirect light 8x (cold history). StayCA films spread 17.4% (A4/A3/A1); Release E masters 1.0%. Of the 372.9 s saved against Study C, ~54.7 s is CPU-GPU overlap, <=64 s code-attributable GPU work, >=245 s unexplained (load/power).",
+  "hardware": {"cpu": null, "cores": null, "os": "analysis of M1 Pro records", "gpu": "Apple M1 Pro (historical records only)"},
+  "revision": "e3515ace95772193f605b6806382495084b0275f",
+  "command": "python3 native/CloudResearch/Architecture/model.py && python3 native/CloudResearch/Architecture/test_model.py",
+  "metrics": {
+    "a4_total_s": 833.854, "setup_s": 7.633, "finish_s": 3.840, "shots_s": 822.351,
+    "gpu_span_s": 802.93, "cpu_gpu_gap_s": 7.87, "shot_transitions_s": 11.55,
+    "per_sample_gpu_s_estimated": 682.1, "per_frame_gpu_s_estimated": 120.9,
+    "lupine_s": 212.04, "lupine_share": 0.2543, "lupine_per_sample_ms": 20.67, "lupine_base_ms": 129.4,
+    "stayca_film_range_pct": 17.36, "releaseE_film_range_pct": 1.04,
+    "studyC_to_a4_saved_s": 372.88, "cpu_overlap_s": 54.65, "code_gpu_upper_s": 64.08, "unexplained_gpu_s": 244.47,
+    "required_for_600s_pct": 28.04
+  },
+  "baseline": null,
+  "images": [],
+  "notes": "model.json holds every table, the profile correction for fresh fractions 0.1/0.3/0.5, repeatability spreads and the labelled candidate savings (it reads Evidence/perf-sampling-lupine-001 and perf-disocclusion-001 when present). Per-sample shares for Canopy, Forest, Flight and Sunset are low-confidence (no profile row). Candidate savings overlap and are not additive."
+}

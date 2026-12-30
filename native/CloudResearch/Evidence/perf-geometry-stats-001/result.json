@@ -1,0 +1,28 @@
+{
+  "id": "perf-geometry-stats-001",
+  "title": "Real Study C / Release E geometry statistics from Core/Scene.cpp compiled unmodified on Linux via a simd shim",
+  "owner": "perf",
+  "date": "2026-12-30",
+  "label": "measured",
+  "summary": "native/Phase6731/Core/Scene.cpp builds unmodified on clang 18 with Geometry/shim/simd/simd.h. With -mfma -ffp-contract=on (arm64 clang's default contraction) the static triangle counts equal the Mac-recorded 9,511,188 (Release E) and 9,669,620 (Study C/StayCA); without FMA 489 near-degenerate triangles are dropped differently. Study C: 9.67 M non-indexed triangles, 928 MB vertex buffer, 2.1-6.9 M triangles inside each shot frustum at mid-shot, summed projected area 10-26x the 4K pixel count, 17-42% of in-frustum triangles under one pixel.",
+  "hardware": {"cpu": "Intel Xeon @ 2.60GHz (cloud)", "cores": 4, "os": "Linux x86_64", "gpu": null},
+  "revision": "e3515ace95772193f605b6806382495084b0275f",
+  "command": "bash native/CloudResearch/Geometry/build.sh && EB_BOTANY=1 EB_SCAN=1 EB_SETTLE=1 EB_VEIL=1 EB_LENS=1 native/CloudResearch/Geometry/out/geomstats native/CloudResearch/Geometry/out/assets; test: python3 native/CloudResearch/Geometry/test_geometry.py",
+  "metrics": {
+    "studyC_static_triangles": 9669620,
+    "studyC_static_vertex_bytes": 928236576,
+    "releaseE_static_triangles": 9511188,
+    "historical_studyC_triangles": 9669620,
+    "historical_releaseE_triangles": 9511188,
+    "triangle_count_delta_without_fma": -489,
+    "clusters_96_vertices": 302176,
+    "studyC_living_triangles_mid_shot": [127342, 127342, 127342, 127342, 127342, 168262, 168262, 127342],
+    "studyC_in_frustum_triangles_mid_shot": [6864228, 5513614, 4055795, 4592951, 3052026, 4021958, 2077900, 5605188],
+    "studyC_projected_depth_complexity_mid_shot": [11.83, 15.39, 18.07, 24.61, 17.99, 26.39, 10.19, 12.47],
+    "studyC_subpixel_share_mid_shot": [0.4246, 0.2913, 0.1827, 0.2199, 0.1798, 0.2219, 0.1723, 0.3525],
+    "scene_build_seconds_linux_cpu": 2.45
+  },
+  "baseline": null,
+  "images": [],
+  "notes": "Counts are exact; timings are Linux CPU and say nothing about the Mac. 'depthComplexity' is the summed screen area of in-frustum triangles divided by 3840x2160, with no occlusion and no back-face culling (the Metal pipelines use the default cull mode none): an upper bound on rasterized fragments before hidden-surface removal, not shaded fragments. Near-plane straddling triangles are skipped. Cameras are transcribed from Lab/Expedition.swift at each shot's middle frame (EB_INSERT unset). clusters_96_vertices is for the Study C config ((29,008,860 + 95)/96). The FMA finding matters for any cross-platform geometry digest: the vertex digest differs between FMA and non-FMA builds. stats-studyC.json and stats-releaseE.json hold the full per-shot, per-material breakdown."
+}

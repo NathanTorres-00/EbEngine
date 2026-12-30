@@ -1,0 +1,24 @@
+{
+  "id": "perf-disocclusion-001",
+  "title": "How many 'fresh' indirect cells are actually disoccluded? Engine rule vs ground truth on a foliage fixture",
+  "owner": "perf",
+  "date": "2026-12-30",
+  "label": "measured",
+  "summary": "On the lupine fixture's foliage field with the film's per-frame camera motions, the engine's single-cell reprojection test (Transport.metal valleyPaths) marks 10.9% (lupine-like), 38.5% (forest-like) and 38.7% (river-like) of 320x180 probe cells fresh, but only 2.8%, 18.6% and 21.4% are genuinely hidden from the previous eye. 47-88% of fresh cells are false positives from thin geometry aliasing at the cell centre. A 3x3 neighbourhood test halves false-fresh but raises missed disocclusions from 1.5-2.5% to 1.9-5.6%.",
+  "hardware": {"cpu": "Intel Xeon @ 2.60GHz (cloud)", "cores": 4, "os": "Linux x86_64", "gpu": null},
+  "revision": "e3515ace95772193f605b6806382495084b0275f",
+  "command": "bash native/CloudResearch/Reconstruction/build.sh && native/CloudResearch/Reconstruction/out/disocclusion --frames 8",
+  "metrics": {
+    "fresh_engine": {"lupine": 0.1094, "forest": 0.3852, "river": 0.3873},
+    "fresh_nbhd3": {"lupine": 0.0569, "forest": 0.2353, "river": 0.2513},
+    "disoccluded_truth": {"lupine": 0.0275, "forest": 0.1858, "river": 0.2142},
+    "missed_engine": {"lupine": 0.0147, "forest": 0.0233, "river": 0.0248},
+    "missed_nbhd3": {"lupine": 0.0185, "forest": 0.0518, "river": 0.0557},
+    "rays_per_cell": {"engine": [4.875, 7.082, 7.099], "nbhd3": [4.455, 5.882, 6.011], "truth": [4.22, 5.486, 5.714]},
+    "extra_ray_recoverable_nbhd3": [0.48, 0.39, 0.35],
+    "extra_ray_recoverable_ideal": [0.75, 0.52, 0.45]
+  },
+  "baseline": null,
+  "images": [],
+  "notes": "Synthetic scene: cylinders modelled as flat ribbons with one face normal each, petals as spheres, no river cells (river cells use only 2 rays and a different sign test). Camera steps are the per-frame displacements of Lab/Expedition.swift shots 3, 2 and 4 applied in the fixture field, not the real cameras. 'Truth' is visibility from the previous eye; it does not say whether the previous frame's light at a neighbouring blade is an acceptable estimate, which is what a quality test on the Mac must decide. The engine's own 6.7.3.1 finding stands: stricter rejection WITHOUT the extra rays was worse on fresh river pixels, so any change must keep extra rays on genuine disocclusions."
+}
