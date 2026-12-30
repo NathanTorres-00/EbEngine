@@ -58,8 +58,8 @@ The durations below come from the handoffs and from `Lab/history.jsonl`. All are
 
 | Task | Command (from repo root) | Duration |
 |---|---|---|
-| All suites | `native/CloudResearch/Tests/run-all.sh` | 15 suites, 420 s in total (history entry 1: Sampling 114.8 s, waterfall 69.0 s, atmosphere 67.9 s, water 46.6 s) |
-| Quick suites | `native/CloudResearch/Tests/run-all.sh --quick` | Skips `Lighting/atmosphere` (`.slow`), so about 352 s by subtraction. Round one's smaller tree took ~2.5 min. |
+| All suites | `native/CloudResearch/Tests/run-all.sh` | 18 suites today; a full run has not been timed since three were added. History entry 1 had 15 suites, 420 s (Sampling 114.8 s, waterfall 69.0 s, atmosphere 67.9 s, water 46.6 s) |
+| Quick suites | `native/CloudResearch/Tests/run-all.sh --quick` | 18 suites: 17 pass, 1 skipped (`Lighting/atmosphere`, `.slow`); 335 s of suite time, 5 min 37 s wall with `--regress` (history entry 3) |
 | Regression entry | `native/CloudResearch/Tests/run-all.sh --regress` | Same as a full run, plus probes. It appends to `Lab/history.jsonl`. |
 | One area | `run-all.sh --quick --filter Sampling` | ~1.5 min (perf handoff) |
 | Evidence check | `python3 native/CloudResearch/Lab/evidence.py validate` | 52 checked, 0 failed, < 0.1 s |
@@ -114,7 +114,7 @@ The runner stops at the first failure unless you pass `--keep-going`. Exit codes
 | 3 | `perf/20`, `lab/20`, `lab/25`, `realism/20` | all tests pass | any assertion |
 | 4 | `perf/30`, `realism/30`, `lab/35` | fixtures agree with the cloud evidence; screenshots written | a mismatch, or no Chromium (exit 2) |
 | 5 | `perf/40`, `realism/40` | with `EB_PATTERN` unset, the output equals StayCA's PNG exactly (peak 0) | any difference |
-| 6 | `perf/50`, `perf/55`, `realism/50` | a variant reaches Sunset peak ≤ 3 levels; a pattern ≥ engine-44 on all five metrics in every view | exit 3 |
+| 6 | `perf/50`, `perf/55`, `realism/50` | a variant reaches Sunset peak ≤ 3 levels; a pattern whose lupine linear RMSE and max error are ≤ engine-44 and SSIM ≥ engine-44 against a Halton-1024 reference (Forest at 10 spp is reported as a guard, not gated) | exit 3 |
 | 7 | `perf/60` (`--allow-expensive`) | the split is recorded; no invalid samples | drift > 5% between repeats |
 | 8 | `perf/70`, `perf/71`, `lab/70` (`--allow-expensive`) | `resolved = true`; `film_metrics` equals PSNR 52.2634 / SSIM 0.9974236 | unresolved runs are reported, never claimed |
 | 9 | `perf/80` (`--allow-film`) | resolved film A-B-B-A, every row labelled strict | — |
@@ -149,10 +149,6 @@ the quick levels without `--allow-expensive`. Stage 80's film exposure check run
 - **Scene digests need FMA.** Without `-mfma -ffp-contract=on`, the triangle count is off by 489.
 - **The repository does not hold the A4 shaders.** River, Transport, Valley and Material differ
   from the A4 source hashes; the A4 copies live in the Mac-only `Results/FieldC`.
-- **Stale documents.**
-  - `Workspace/README.md` still says "40 tests"; the current count is 49.
-  - PERFORMANCE-MODEL §6 names `perf/30-pass-split`; the real stage is `perf/60-perf-pass-split.sh`.
-  - ADVISOR-1 quotes a lupine fit of "115 ms + 20.8 ms"; the model fit is 129.4 ms + 20.67 ms.
 
 ## 7. What not to repeat
 

@@ -1,9 +1,11 @@
 # Ranked optimization roadmap · Study C / StayCA
 
 Baseline: A4, 833.854 s (historical, one run; its own build spread 17.4%).
-Savings are from [`model.json`](../Evidence/perf-model-001/model.json) and
+Savings are from
 [`perf-model-projected-001`](../Evidence/perf-model-projected-001/result.json)
-(low / mid / high, seconds vs A4). Every saving is **projected** or weaker;
+(low / mid / high, seconds vs A4); the full candidate table is stored in
+[`model.json`](../Evidence/perf-model-001/model.json), whose mixed-label record
+`perf-model-001` is superseded. Every saving is **projected** or weaker;
 nothing here has been timed on the Mac. Scores: 1 (poor) – 5 (good).
 
 ## 0. Prerequisite: make speed measurable
@@ -37,14 +39,15 @@ pattern, and with SSIM it needs 40 spp.
 | 9 | **Back-face culling for closed opaque meshes** (terrain, rocks; not foliage) | unknown | none for closed meshes | trivial | 0 | 5 | low | hypothesized | 2.2 |
 | 10 | **Temporal reuse of the beauty image** (history reprojection + 3×3 variance clip, disocclusion reset) | 0 / 0 / 15.9 | measured quality gain at equal spp (engine-44: SSIM 0.940 → 0.962, PSNR +0.8 dB, ghost RMSE lower); no supported spp cut (engine-40 + clip ≈ engine-44 alone, ghosting slightly worse) | medium (motion vectors exist for indirect) | +history target | 4 | medium (ghosting under defocus) | low–medium (fixture, ideal masks) | 2.1 |
 | 11 | Half-resolution defocus layer for lupine | 0 / 0 / 18.5 | approximation | high | +layer | 4 | high | fixture: no gain | 1.2 — drop |
-| — | Water solver OPT1 (bed-slope term hoisted; bit-exact) | 0 / 0 / ≤ 7.6 | none (hash-identical) | trivial | 0 | 5 | low | measured on Linux (−33%); Mac saving only on a cache miss, and 0 once #3 overlaps setup | hygiene, not ranked |
+| — | Water solver OPT1 (bed-slope term hoisted; bit-exact) | 0 / 0 / ≤ ≈ 2.5 (7.63 s setup × 33% if it were all solver time) | none (hash-identical) | trivial | 0 | 5 | low | measured on Linux (−33%); Mac saving only on a cache miss, and 0 once #3 overlaps setup | hygiene, not ranked |
 | — | Packed1, Bound1 (indirect traversal) | ≈ 0 in pilots | — | — | — | — | — | pilots | drop (still gains were cold-indirect artefacts) |
 | — | Lower lupine spp with the current pattern | — | rejected for quality | — | — | — | — | Phase6731 README | drop |
 
 Score = weighted mean (gain 0.35, evidence 0.2, risk 0.15, quality 0.15,
 complexity 0.1, Apple fit 0.05), rounded; it orders the work, it is not a
 measurement. A pure quality option rides along with #1: `prog` at the current
-44 spp beats engine-44 on every still and sequence metric at no cost.
+44 spp beats engine-44 on every still and sequence metric at equal cost on the
+cloud CPU fixture; its Metal cost is unmeasured (perf/70).
 
 ## 2. Why this order
 
@@ -55,7 +58,7 @@ measurement. A pure quality option rides along with #1: `prog` at the current
    (fixture: 44 → 88 spp gains 0.8 dB). Fixing it needs *both* the Halton
    jitter and the progressive lens: each change alone needs 64 spp to beat
    engine-44 everywhere, and the one-expression R2 jitter is not enough.
-   Validation: perf/40, perf/55 (now with SSIM and every view), perf/70.
+   Validation: perf/40, perf/55 (lupine RMSE, max error and SSIM against a Halton-1024 reference; Forest at 10 spp reported, not gated), perf/70 (cost at equal spp), perf/71 (44 → 40 saving).
    Gate it to the lupine shot: under the Forest lens it raises max error.
 2. **#2–#3 are low-risk engineering** worth ≈ 14 s mid, ≤ 19 s together
    (DES upper bound); overlap alone can never reach 600 s.
@@ -80,7 +83,7 @@ measurement. A pure quality option rides along with #1: `prog` at the current
 | #4 tile / visibility-buffer shading (outlier fixed) | 61.4 | 742.7 |
 | #5 fresh-cell budget | 12.9 | 729.8 |
 | #6 resolve bandwidth | 27.3 | 702.5 |
-| #8 MSAA coverage on pinhole shots, or shading reuse across samples | 56–171 | 531–646 |
+| #8 MSAA coverage on pinhole shots, or shading reuse across samples (low–mid) | 68–171 | ≈ 532–634 |
 
 After round two's corrections the low-risk items plus the tile path reach
 ≈ 703 s (mid, projected), not ≈ 656 s. The remaining ≈ 103 s needs one

@@ -108,24 +108,31 @@ The workspace prototype (brief §15–23) is in `Workspace/` (see its README).
 - **Measured counts match the Mac exactly.** The shim reproduces the Mac counts, 9,511,188
   (Release E) and 9,669,620 (Study C) triangles, but only with FMA contraction. Without it, 489
   triangles differ.
-- **The performance model closes on A4.** It reproduces A4 serially (−0.03 s) and explains why
-  Packed1 and Bound1 failed in pilots: the stills run eight cold indirect rounds, while the film
-  runs one.
+- **The performance model is consistent with A4.** The delivery model reproduces A4 serially
+  (−0.03 s), but by construction, because it holds A4's own durations. Its explanation of why
+  Packed1 and Bound1 failed in pilots (the stills run eight cold indirect rounds, while the film
+  runs one) is estimated.
 - **Lupine `prog` pattern at 40 spp.** It matches or beats engine-44 on all five still metrics
-  in three seeds. In motion it is better on SSIM, worst frame and flicker. At 44 spp it is a free
-  quality gain.
-- **BVH refit.** A refit costs about 3% of a rebuild, with identical hits on 200,000 rays. Moving
-  foliage in the acceleration structure is therefore affordable.
+  in three seeds. In motion it is better on SSIM, worst frame and flicker. At 44 spp it is a
+  quality gain at equal cost on the cloud CPU fixture; its Metal cost is unmeasured (perf/70).
+- **BVH refit.** A refit costs about 3% of a single-thread CPU rebuild, with identical hits on
+  200,000 rays. Its GPU cost for moving foliage is unmeasured.
 - **Water OPT1 is bit-exact**, and 33% faster on Linux.
-- **Temporal reuse with a variance clip** improves quality at equal spp. Engine-44 goes from
-  SSIM 0.9402 to 0.9615.
-- **Realism candidates measurably closer to their references:**
+- **Temporal reuse with a variance clip** improves quality at equal spp (CPU fixture, ideal
+  G-buffer masks). Engine-44 goes from SSIM 0.9402 to 0.9615.
+- **Realism candidates measurably closer to their references** (references are hypothesized
+  physical models, not footage):
   - bubble candidate2 brings the core luminance to 0.984 (close-up) and 0.986 (scene);
   - the leaf candidate's relative RMSE is 0.13–0.29, against 1.86–3.25 for the Valley rule;
-  - the falls volume pass has RMSE 0.075, against 0.141 for the raster candidate;
-  - the ridge-core patch brings the ridge index to within ±0.01;
+  - the falls volume pass has RMSE 0.075, against 0.141 for the raster candidate, but it is
+    farther from the reference than the raster candidate on 7 of 15 metrics (sub-4 px share,
+    fine contrast, the std luma of all three bands, and the middle and bottom B/R);
+  - the ridge-core patch brings the ridge index of the discharge envelope (0.0002) and of the
+    inner-sheet coverage (−0.009) to within ±0.01; the crest offset (−0.069) and the veil
+    reflectance (−0.072) overshoot to about −0.07;
   - the lupine prefilter cuts the distant petal shift from +9.8% to under 0.3%;
-  - the atmosphere LUTs are within 4.5% mean of Monte Carlo at a sun elevation of 22°.
+  - the atmosphere LUTs are within 4.5% mean (max 12%) of Monte Carlo at a sun elevation of
+    22°; the worst case, a 5° sun, is 6.2% mean and 30% max.
 - **Lab tools.** `film_metrics` equals a numpy recompute within 2e-5 dB. The sweep runner, the
   regression history and the sequence viewer all run end to end.
 - **The workspace CPU renderer found a hidden defect.** The template cameras faced valley walls,
@@ -172,14 +179,14 @@ from perf/15. Integration is a separate, reviewed change to a copy of the render
 | # | Change | Gate stages | Claim allowed after the gate |
 |---|---|---|---|
 | 0 | Strict spec with verified settings; Mac history entry | perf/15 (after `strict.py spec --settings-from …`), lab/25 | comparable baselines |
-| 1 | `EB_PATTERN=halton` (`prog`) on the **lupine shot only**, 44 → 40 spp | perf/10 → perf/40 (default bit-identical) → perf/55 (all five metrics at 4K) → perf/70 → perf/80 | up to ≈ 15.9 s, if resolved. perf/70 measures the pattern's cost at equal spp; perf/71 measures the 44 → 40 saving. |
+| 1 | `EB_PATTERN=halton` (`prog`) on the **lupine shot only**, 44 → 40 spp | perf/10 → perf/40 (default bit-identical) → perf/55 (lupine linear RMSE and max error ≤ engine-44 and SSIM ≥ engine-44 against a Halton-1024 reference at 4K; Forest at 10 spp reported as a guard) → perf/70 → perf/80 | up to ≈ 15.9 s, if resolved. perf/70 measures the pattern's cost at equal spp; perf/71 measures the 44 → 40 saving. |
 | 2 | Leaf transmission energy fix (`leaf-transmission.patch`), so the raster and path-traced leaves agree | realism/70 compile + side-by-side review; perf/80 for cost | bug fix (look) |
 | 3 | Bubble lens candidate2 (`bubble-lens-2.patch`) | realism/20 | look |
 | 4 | Waterfall `ridge-core.patch` + `waterfall-sheet.patch` (interim, until a volume pass exists) | realism/10, realism/30 | look |
 | 5 | Lupine petal prefilter (`lupine-prefilter.patch`) | realism/40 | look (distant petals) |
 | 6 | Camera smoothing (`expedition-smooth.patch`) | realism/80 (compile; exposure gate with `EB_FILM`) | look |
 | 7 | Frame pipelining and setup beside shot 0 (not yet written) | bit-identical film + perf/80 | ≤ 18.8 s (DES bound) |
-| 8 | Water OPT1 | perf/20 + a Mac hash identical to its own unmodified build | ≤ 7.6 s, only on a cache miss |
+| 8 | Water OPT1 | perf/20 + a Mac hash identical to its own unmodified build | ≤ ≈ 2.5 s if setup were all solver time (Linux ratio, 33%); 0 on a cache hit |
 | 9 | Tile / visibility-buffer shading | perf/50 must explain the outlier (peak ≤ 3 levels) → perf/80 | 34–102 s projected |
 | 10 | 3×3 fresh-cell test | needs a new Mac stage for missed disocclusions → perf/80 | 11–24 s projected |
 
@@ -254,8 +261,8 @@ historical record. A **projection** is a forecast of M1 Pro time. No M1 Pro time
 this work, because none was measured.
 
 **The path to under 10 minutes is not demonstrated.** The roadmap projects ≈ 702.5 s (mid) after
-items #1–#6. Its last step, #8, is hypothesized at 56–171 s and would bring the total to
-531–646 s. All steps overlap and must each be re-measured.
+items #1–#6. Its last step, #8, is hypothesized at 68–171 s (low–mid) and would bring the total
+to ≈ 532–634 s. All steps overlap and must each be re-measured.
 
 ### Demonstrated
 
@@ -277,7 +284,7 @@ items #1–#6. Its last step, #8, is hypothesized at 56–171 s and would bring 
 | Vertex buffer; lupine load | 928 MB; 4.59 M tris in frustum, depth complexity 24.6 | measured (cloud CPU) | perf-geometry-stats-001 |
 | BVH refit vs build | 0.128 vs 4.361 s (ratio 0.029); 0 hit mismatches | measured (cloud CPU) | perf-bvh-refit-001 |
 | False-fresh indirect cells | 51–88%; a 3×3 test raises missed cells from 1.5–2.5% to 1.9–5.6% | measured (cloud CPU) | perf-disocclusion-001 |
-| Lupine engine-44 vs prog-32 vs prog-40 | PSNR_tm 35.84 / 36.16 / 37.25 dB; SSIM 0.9445 / 0.9400 / 0.9507 | measured (cloud CPU fixture) | perf-sampling-lupine-002 |
+| Lupine engine-44 vs prog-32 vs prog-40 | mean of 3 seeds: PSNR_tm 35.84 / 36.16 / 37.25 dB; SSIM 0.9445 / 0.9400 / 0.9507. Worst seed: PSNR_tm 31.80 / 31.11 / 32.22 dB; SSIM 0.9177 / 0.9125 / 0.9242 | measured (cloud CPU fixture) | perf-sampling-lupine-002 |
 | Lupine sequence, engine-44 vs prog-40 | SSIM 0.9402 vs 0.9499; worst 0.9339 vs 0.9422; flicker 0.0274 vs 0.0263 (floor 0.0138) | measured (cloud CPU fixture) | perf-sampling-lupine-seq-001 |
 | Forest lens, prog-10 vs engine-10 | SSIM 0.9007 vs 0.8692; worse max/p99.9 in 2 of 3 seeds | measured (cloud CPU fixture) | perf-sampling-forest-001 |
 | Temporal reuse with clip on engine-44 | SSIM 0.9402 → 0.9615; PSNR 33.39 → 34.22 dB; ghost RMSE 0.0259 → 0.0236 | measured (cloud CPU fixture) | perf-temporal-reprojection-001 |
@@ -287,15 +294,19 @@ items #1–#6. Its last step, #8, is hypothesized at 56–171 s and would bring 
 | Falls volume pass | RMSE 0.075; 7.2 s per 256×144 frame on one cloud core | measured (cloud CPU) | realism-falls-volume-001 |
 | Bubble core luminance (exact 1.0) | close-up: current 0.919, round-one candidate 0.887, candidate2 0.984; scene candidate2 0.986 | measured (cloud CPU) | realism-bubble-002 |
 | Leaf transmittance (green) | raster 0.242, path tracer 0.046 (5.3×), lamina 0.078; candidate rel. RMSE 0.13/0.23/0.29 vs 1.86/2.19/3.25 | measured (cloud CPU) vs hypothesized lamina | realism-leaf-001 |
-| Lupine petal | 0.27% texture variance at 44 spp; LOD shift +9.8% → < 0.3% | measured (cloud CPU) | realism-lupine-001 |
-| Atmosphere LUT vs Monte Carlo | sun 22°: mean 4.5%, max 12% | measured (cloud CPU) | realism-atmosphere-001 |
+| Lupine petal | 0.27% texture noise (relative std) at 44 spp; LOD shift +9.8% → < 0.3% | measured (cloud CPU) | realism-lupine-001 |
+| Atmosphere LUT vs Monte Carlo | sun 22°: mean 4.5%, max 12%; worst case sun 5°: mean 6.2%, max 30%; sun 60°: mean 2.8%, max 7.4% | measured (cloud CPU) | realism-atmosphere-001 |
 | Terrain | 49% closed depressions; erosion change 2.88 m, of which 2.53 m is infill | measured (cloud CPU) vs hypothesized erosion | realism-terrain-001 |
 | Camera | Dive jerk 22.1 → 9.24 m/s³ (smootherstep); Branches 67 → 20; DOF −5.4% at lupine focus | measured (cloud CPU port) | realism-camera-001 |
 | Reference set half-vs-half | 58.4 / 48.2 / 55.6 / 38.5 dB | measured (cloud CPU) | realism-reference-set-001 |
 | `film_metrics` vs numpy | within 2e-5 dB | measured (cloud CPU) | lab-metrics-selfcheck-001 |
 | Workspace CPU frame | median 4.0 s at 320×180, 4 spp | measured (cloud CPU) | lab-workspace-cpu-render-001 |
 | Temporal demo (naive EMA) | flicker 0.059 → 0.024; ghost alpha −0.01 → 0.60 | measured (cloud CPU) | lab-temporal-demo-001 |
-| Test suites | 15/15 pass, 420 s in total | measured (cloud CPU) | Lab/history.jsonl entry 1 |
+| Test suites (`--quick`) | 18 suites: 17 pass, 0 fail, 1 skipped (`Lighting/atmosphere`, slow); 335 s of suite time | measured (cloud CPU) | Lab/history.jsonl entry 3 |
+
+Brief §10 metrics not evaluated here: CPU time per film, peak memory, encoding time, silhouette
+preservation and motion consistency. The only memory figures are A4's own, historical: peak RSS
+3.09 GB and Metal allocation 3.25 GB (`Phase674/Speed/measurements.json`, filmStayA4).
 
 ### Estimates and projections
 
@@ -313,8 +324,26 @@ items #1–#6. Its last step, #8, is hypothesized at 56–171 s and would bring 
 | #6 resolve bandwidth | 13.6 / 27.3 / 47.7 s | estimated | PERFORMANCE-MODEL §5 |
 | #8 MSAA coverage | 68 / 171 / 273 s | hypothesized | PERFORMANCE-MODEL §5 |
 | Roadmap total, #1–#6 | ≈ 702.5 s (mid) | projected | ROADMAP §3 |
-| With #8 | 531–646 s | projected on a hypothesized item | ROADMAP §3 |
+| With #8 (low–mid) | ≈ 532–634 s | projected on a hypothesized item | ROADMAP §3 |
 | Every GPU cost of the patches and every Metal compile | — | requires-apple-silicon | MacValidation/ |
+
+## Progress against the success criteria (brief §26)
+
+| Criterion | Status | What exists |
+|---|---|---|
+| Faster cinematic rendering | projected only; nothing demonstrated | No M1 Pro time was measured or saved. Lupine pattern ≈ 15.9 s and roadmap ≈ 703 s (mid) are projections. |
+| Higher visual fidelity | measured (cloud CPU, against hypothesized references) | Bubble candidate2, leaf, falls volume, ridge-core and lupine prefilter are closer to their references by the metrics above; none is integrated or seen at 4K. |
+| More physically convincing environments | measured diagnostics (cloud CPU) | Terrain depressions (49%), atmosphere LUT error, leaf 5.3× mismatch, camera jerk; references are models, not footage. |
+| Better GPU efficiency | nothing yet | The per-sample diagnosis (≈ 682 s) is estimated; the GPU split waits for perf/60. |
+| Better memory utilization | nothing yet | Peak memory was not measured. The 928 MB vertex buffer is measured; the −66 MB of roadmap #6 is estimated. |
+| More intelligent sampling | measured (cloud CPU fixture) | `prog` at 40 spp ≥ engine-44 in 3 seeds and in motion; worse under the Forest lens. Unverified at 4K (perf/55). |
+| Improved rendering architecture | analysis only | Audit, performance model and the EB Hybrid outline (ROADMAP §4); nothing integrated. |
+| Reproducible performance measurements | tooling built; cloud history only | A-B-B-A harness, strict A4 gate, `Lab/history.jsonl` (3 cloud entries); no Mac run. |
+| Automated quality verification | measured (cloud) | 18 suites (17 pass, 1 skipped in quick mode), evidence validation 52/0, `film_metrics` within 2e-5 dB. |
+| A functional rendering research environment | measured (cloud) | Metrics, evidence validator, sweep runner, regression history, dashboard, `ebref`. |
+| A clear path toward native integration | written; not validated | Ordered integration list with gate stages; the Mac package has only had a Linux dry run. |
+| A professional creative workspace prototype | prototype; structure tested only | Ten workspace panels, 49 structural tests, CPU preview frames; no pixel review (lab/35). |
+| An increasingly capable independent rendering engine | CPU tools only | `ebref` reference tracer and the workspace CPU renderer; the native engine is unchanged. |
 
 ## Integrity corrections
 

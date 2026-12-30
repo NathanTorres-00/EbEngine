@@ -161,5 +161,12 @@
   "../../Materials/bubble/plots/bubble-closeup-after.png",
   "../../Materials/bubble/plots/bubble-closeup-reference.png"
  ],
- "notes": "Fixture: clear analytic pool (rock wall 2 m, floor -0.5 m, surface +0.4 m), poolShade medium (riverWater, scatter*1.9, absorb*1.35, default-branch glow with mean shaft). The exact tracer is deterministic (Fresnel splitting, TIR, 14 events) and sees off-screen geometry that a screen-space shader cannot; the remaining candidate error is mostly that (floor reflections, the minified wide-angle view in the core). Valley-material ports omit surfaceAmbient's small e.y term and the sun-path transmittance. Timing is cloud CPU for the whole study (all variants), not a shader cost. Looks requires-apple-silicon: MacValidation/stages/realism/20-bubble-lens.sh."
+ "notes": "Fixture: clear analytic pool (rock wall 2 m, floor -0.5 m, surface +0.4 m), poolShade medium (riverWater, scatter*1.9, absorb*1.35, default-branch glow with mean shaft). The exact tracer is deterministic (Fresnel splitting, TIR, 14 events) and sees off-screen geometry that a screen-space shader cannot; the remaining candidate error is mostly that (floor reflections, the minified wide-angle view in the core). Valley-material ports omit surfaceAmbient's small e.y term and the sun-path transmittance. Timing is cloud CPU for the whole study (all variants), not a shader cost. Looks requires-apple-silicon: MacValidation/stages/realism/20-bubble-lens.sh.",
+ "corrections": {
+  "date": "2026-12-30",
+  "source": "ADVISOR-2.md",
+  "original_summary": "Exact spheroid tracer under poolShade's own water model vs CPU ports. The current screen-space lens returns the bubble entry depth, so the exit-to-background water path (haze and absorption) is lost: core luminance 1.04x exact and core G/R 1.26 vs 1.91 (dark, brownish bead). The candidate carries the exit path, reads the surface/bed for reflections and drops the fixed teal ramp: core 0.98x, G/R 1.90.",
+  "text": "This summary reports the five-bubble scene only. The close-up view in the same metrics shows a regression: the round-one candidate's core luminance is 0.887 of exact against the current shader's 0.919, because the bubble is a diverging lens whose core is a minified wide view and 91% of close-up core exit rays leave the screen. 'core 0.98x' holds for the scene only (0.982). realism-bubble-002 adds candidate2 (Shaders/Look/bubble-lens-2.patch), which fixes both views (core 0.984 close-up, 0.986 scene); the round-one bubble-lens.patch is superseded."
+ },
+ "superseded_by": ["realism-bubble-002"]
 }

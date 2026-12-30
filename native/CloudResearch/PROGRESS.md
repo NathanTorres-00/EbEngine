@@ -27,8 +27,7 @@ Cloud work is complete for this assignment. Mac validation has not run. Start wi
 - [x] Phase 2 optimization prototypes. These are CPU prototypes and Metal/Swift candidates;
       **nothing was compiled for Metal or measured on the M1 Pro.**
 - [x] Phase 3–4 realism experiments and research (CPU references and patch candidates)
-- [x] Research lab and dashboard. `Dashboard/data.js` needs a rebuild: it lists 43 of the 52
-      records.
+- [x] Research lab and dashboard. `Dashboard/data.js` has been rebuilt with all 52 records.
 - [x] Workspace prototype. Structural tests only; pixel review waits for Mac stage lab/35.
 - [x] Mac validation package (`MacValidation/`, `QUICKSTART.md`). Only a dry run on Linux has
       been done.
@@ -68,6 +67,7 @@ Headline results (labels and sources in REPORT.md, Numbers):
     (≤ 18.8 s), temporal reuse, strict A4 gate.
   - Realism: reference set, falls volume, leaf, terrain, camera.
   - Lab: CPU preview frames, sweep runner, regression history, temporal tools.
-  - Status: 15/15 suites and 52 valid evidence records.
+  - Status: 15/15 suites (history entry 1) and 52 valid evidence records. The final quick run
+    (history entry 3) had 18 suites: 17 pass, 1 skipped (`Lighting/atmosphere`), 335 s.
 - Final: REPORT.md, CONTINUATION.md, MacValidation/QUICKSTART.md and this update written for the
   lead to commit.
