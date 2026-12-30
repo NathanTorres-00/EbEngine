@@ -50,3 +50,8 @@ environment, so this review ran on Opus. Read-only review of the repository.
   (Speed/report.py:49-63); keep that convention separate from linear-light metrics.
 - Delivery uses h264_videotoolbox at 130 Mb/s; libx264 timings on Linux mean nothing for it.
 - Fewer lupine samples is a quality trade (a 0.568 dB loss was rejected); label it adaptive.
+
+## Later correction (lead)
+
+The lupine frame-time fit in Architecture/model.py is 129.4 ms + 20.67 ms per sample;
+the 115 + 20.8 figure above was the advisor's rough reading.

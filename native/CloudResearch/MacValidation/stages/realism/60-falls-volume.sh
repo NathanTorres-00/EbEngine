@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# level: 3
+# platform: any
+# description: 60-falls-volume: CPU gates plus Metal compile check (compile step skips off macOS)
 # Realism stage 60: volume pass for the falls and spray (Evidence/realism-falls-volume-001).
 #   1. CPU gates (C++ + python3/numpy; ~1 min): furnace test of the diffusion model (uniform
 #      surroundings must give 1.0 within 1e-3) and the fixture test in

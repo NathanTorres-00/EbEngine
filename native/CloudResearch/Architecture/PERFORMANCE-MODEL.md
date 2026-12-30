@@ -217,7 +217,7 @@ matter on a cache miss with no overlap.
 - The split of a sample into vertex, raster, fragment and resolve time, and
   hence how much of 682 s is shading that could be reused. Needs Metal GPU
   counters or a per-pass timestamp run in film mode (MacValidation stage
-  `perf/30-pass-split`).
+  `perf/60-perf-pass-split.sh`).
 - How much of the 17% spread is GPU contention vs power state. Needs the
   A-B-B-A harness with logged load.
 - Non-profiled shots (Canopy, Forest, Flight, Sunset) use the mean of the

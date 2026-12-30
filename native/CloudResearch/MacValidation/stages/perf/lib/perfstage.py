@@ -172,8 +172,10 @@ def abba_order(pairs):
     return order
 
 
-def abba(name, a, b, kind, pairs, gpu_idle, settle_s, run_args):
-    """Alternate A and B, gate before each run, compute paired differences."""
+def abba(name, a, b, kind, pairs, gpu_idle, settle_s, run_args, run_args_b=None):
+    """Alternate A and B, gate before each run, compute paired differences.
+
+    run_args_b, if given, replaces run_args for arm B (e.g. B at 40 spp vs A at 44)."""
     rows = []
     for k, which in enumerate(abba_order(pairs)):
         waited = 0
@@ -190,7 +192,7 @@ def abba(name, a, b, kind, pairs, gpu_idle, settle_s, run_args):
         app = a if which == "A" else b
         tag = f"{name}{which}{k}"
         if kind == "clip":
-            rec = clip(tag, app, *run_args, {})
+            rec = clip(tag, app, *(run_args_b if (which == "B" and run_args_b) else run_args), {})
             value = rec["gpu_ms"]
         else:
             sp.run(["caffeinate", "-i", sys.executable, "-Bu", str(SPEED / "deliver.py"), "filmStay" + tag, app],
@@ -247,7 +249,8 @@ def main(argv):
         kind = args[args.index("--kind") + 1]
         pairs = int(args[args.index("--pairs") + 1]) if "--pairs" in args else 2
         run_args = [int(x) for x in args[args.index("--clip") + 1].split(",")] if "--clip" in args else []
-        out(abba(args[0], args[1], args[2], kind, pairs, 10, 60, run_args))
+        run_args_b = [int(x) for x in args[args.index("--clip-b") + 1].split(",")] if "--clip-b" in args else None
+        out(abba(args[0], args[1], args[2], kind, pairs, 10, 60, run_args, run_args_b))
     else:
         print(__doc__)
         return 2

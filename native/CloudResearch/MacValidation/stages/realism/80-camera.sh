@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# level: 3
+# platform: any
+# description: 80-camera: CPU gates plus Metal compile check (compile step skips off macOS)
 # Realism stage 80: cinematography (Evidence/realism-camera-001).
 #   1. CPU audit gates: Simulation/camera/test_camera.py (port, derivatives, smootherstep lowers the
 #      Dive jerk, thin-lens ratio, exposure analysis)                                  [hard gates];

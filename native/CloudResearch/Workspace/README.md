@@ -40,7 +40,7 @@ npm run typecheck      # tsc --noEmit (strict, erasable TypeScript only)
 npm run screenshots    # needs `npx playwright install chromium`; writes Screenshots/*.png
 ```
 
-`npm test` runs 40 deterministic tests in about 4 s without a browser: the jsdom smoke test
+`npm test` runs 49 deterministic tests in about 4 s without a browser: the jsdom smoke test
 mounts the whole shell with a stand-in renderer, visits every workspace, drives the palette,
 keyboard, hierarchy, inspector scrubbing and playback, and checks that a camera made in Cinema
 appears in World and a material edit reaches every assigned object. It does not check pixels.

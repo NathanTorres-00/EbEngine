@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# level: 3
+# platform: any
+# description: 70-leaf: CPU gates plus Metal compile check (compile step skips off macOS)
 # Realism stage 70: leaf transmission (Evidence/realism-leaf-001).
 #   1. CPU gates: Materials/leaf/test_leaf.py (selftest; Valley leaf T > 2x the ebref lamina,
 #      Valley/Transport mismatch > 3x, candidate angular error < half the Valley rule's) [hard gates];
