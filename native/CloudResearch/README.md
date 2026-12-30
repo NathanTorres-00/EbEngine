@@ -25,6 +25,9 @@ Every number in this directory carries one of these labels:
 | `hypothesized` | An untested idea. |
 | `requires-apple-silicon` | Cannot be confirmed without running on the Mac. See MacValidation/. |
 
+Some write-ups also say `historical-derived` for arithmetic done directly on historical
+numbers (sums, shares, ratios); in Evidence records such results carry `estimated`.
+
 A cloud CPU timing is never presented as an M1 Pro GPU timing.
 
 ## Layout and ownership
