@@ -11,6 +11,7 @@ export * from "./animation.ts";
 export * from "./terrain.ts";
 export * from "./estimate.ts";
 export * from "./deps.ts";
+export * from "./cpu-render.ts";
 
 import { Store } from "./store.ts";
 import { registerBuiltins } from "./commands.ts";

@@ -226,16 +226,57 @@ test("sun position: equinox noon elevation = 90 - latitude, east in the morning"
   assert.equal(core.sunState({ ...core.riverValleyProject().light, timeOfDay: 0 }).elevation < 0, true);
 });
 
-test("render estimate reproduces the historical A4 film within 2% and labels itself", () => {
+test("render estimate: lupine slope, frames-weighted per-shot base, honest leave-one-shot-out error", () => {
+  // per-sample slope is the historical lupine sweep, recomputed from the committed JSON
+  const pts = {};
+  for (const f of ["Film3-Lupine32.json", "Film3-Lupine32B.json", "Film3-Lupine44.json"])
+    for (const r of JSON.parse(fs.readFileSync(path.join(repo, "native/Phase6731/Evidence", f), "utf8"))) pts[r.tag] = r;
+  assert.deepEqual(Object.keys(pts).sort(), ["Film3", "Lupine32", "Lupine32B", "Lupine44"]);
+  for (const q of core.LUPINE_SWEEP.points) assert.equal(q.gpuMs, pts[q.tag].gpu);
+  // per-shot inputs are the committed A4 decomposition (perf-model-001), not retyped numbers
+  const a4 = JSON.parse(fs.readFileSync(path.join(repo, "native/CloudResearch/Evidence/perf-model-001/model.json"), "utf8")).a4;
+  a4.per_shot.forEach((s, i) => {
+    assert.equal(core.A4.shots[i].gpuMs, s.gpu_ms_per_frame);
+    assert.equal(core.A4.shots[i].seconds, s.seconds);
+    assert.equal(core.A4.shots[i].wallMinusGpuMs, s.wall_minus_gpu_ms);
+  });
+  assert.equal(core.A4.cpuGpuGapMs, a4.cpu_gpu_gap_ms_per_frame);
+  const m = core.estimateModel();
+  assert.ok(Math.abs(m.perSampleMs - 20.667) < 0.01, String(m.perSampleMs));
+  // base is frames-weighted (Flight 168 and Sunset 120 frames count less)
+  const unweighted = m.shotBaseMs.reduce((a, s) => a + s.baseMs, 0) / 8;
+  assert.ok(Math.abs(m.baseMs - unweighted) > 1, "weighting changes the base");
+  // in-sample: reproduces A4 (by construction; not an accuracy claim)
   const e = core.estimateShots(core.A4.shots.map((s) => ({ frames: s.frames, spp: s.spp })), "hybrid", 3840, 2160);
-  assert.ok(Math.abs(e.seconds - core.A4.wallSeconds) / core.A4.wallSeconds < 0.02, String(e.seconds));
-  assert.ok(e.low < e.seconds && e.high > core.A4.spreadRuns[2], JSON.stringify(e));
+  assert.ok(Math.abs(e.seconds - core.A4.wallSeconds) < 0.1, String(e.seconds));
+  assert.ok(e.low < core.A4.wallSeconds && e.high > core.A4.spreadRuns[2], JSON.stringify([e.low, e.high]));
   assert.equal(e.label, "estimated");
   assert.match(e.basis, /measurements\.json/);
+  assert.match(e.basis, /Film3-Lupine44/);
+  // leave-one-shot-out: every shot predicted from the other seven; errors reported, not hidden
+  const loo = core.looCheck();
+  assert.equal(loo.rows.length, 8);
+  assert.ok(loo.weightedMapePct > 5 && loo.weightedMapePct < 20, String(loo.weightedMapePct));
+  assert.ok(loo.maxOverPct > 50, "Flight is badly over-predicted and the report says so");
+  assert.ok(loo.legacy.weightedMapePct > 2 * loo.weightedMapePct, "round-one fit is worse out of sample");
+  assert.ok(loo.legacy.rows.find((r) => r.name === "Lupine").errorPct < -100, "round-one fit without lupine predicts nonsense");
+  assert.equal(e.looMapePct, loo.weightedMapePct);
+  assert.ok(e.warnings.some((w) => /Scene content does not change this estimate/.test(w)));
+  // only pixel-dependent work scales: 4x fewer pixels is not 4x faster, and fixed costs stay
+  const q = core.estimateShots(core.A4.shots.map((s) => ({ frames: s.frames, spp: s.spp })), "hybrid", 1920, 1080);
+  assert.ok(q.seconds > e.seconds / 4 && q.seconds < e.seconds, String(q.seconds));
+  assert.ok(q.low < q.seconds && q.high > q.seconds);
+  assert.ok(q.warnings.some((w) => /hypothesized/.test(w)));
+  const tiny = core.estimateRender({ mode: "hybrid", width: 2, height: 2, frames: 1, spp: 1 });
+  assert.ok(tiny.seconds > m.jobFixedSeconds, "setup and first-shot build do not shrink with pixels");
+  // spp scaling uses the lupine slope
+  const a = core.estimateRender({ mode: "hybrid", width: 3840, height: 2160, frames: 100, spp: 10 });
+  const b = core.estimateRender({ mode: "hybrid", width: 3840, height: 2160, frames: 100, spp: 20 });
+  assert.ok(Math.abs((b.seconds - a.seconds) - (100 * 10 * m.perSampleMs) / 1000) < 1e-6);
   const rt = core.estimateRender({ mode: "realtime", width: 1920, height: 1080, frames: 1440, spp: 1 });
   assert.equal(rt.label, "hypothesized");
-  const path = core.estimateRender({ mode: "path", width: 3840, height: 2160, frames: 24, spp: 512 });
-  assert.ok(path.warnings.some((w) => /outside the historical range/.test(w)));
+  const p512 = core.estimateRender({ mode: "path", width: 3840, height: 2160, frames: 24, spp: 512 });
+  assert.ok(p512.warnings.some((w) => /outside the historical range/.test(w)));
   assert.equal(core.formatDuration(833.85), "13m 54s");
 });
 

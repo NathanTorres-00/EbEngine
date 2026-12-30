@@ -27,6 +27,8 @@ sys.path.insert(0, str(ROOT / "Lab"))
 import evidence as ev  # noqa: E402
 
 MEASUREMENTS = REPO / "native/Phase674/Speed/measurements.json"
+SEQ = re.compile(r"^(?P<stem>.+?)-(?P<variant>[A-Za-z0-9_.]+)-(?P<idx>\d{3,})\.(?P<ext>png|jpe?g)$", re.I)
+HISTORY = ROOT / "Lab" / "history.jsonl"
 PAIR = re.compile(r"^(?P<stem>.+?)[-_](?P<role>reference|ref|candidate|cand)\.(?P<ext>png|jpe?g|pfm)$", re.I)
 
 
@@ -123,6 +125,51 @@ def historical_tables(path=MEASUREMENTS):
             "hardware": "Apple M1 Pro", "films": films, "stills": stills, "pilots": pilots, "sunset": sunset}
 
 
+def find_sequences(images, metrics=None):
+    """Frame sequences among a record's images: `<stem>-<variant>-<NNN>.png`, at least two frames
+    per variant and one variant named reference/ref.  Per-frame metrics and heatmaps come from the
+    record's metrics["sequence"] when its stem matches."""
+    groups = {}
+    for name in images:
+        m = SEQ.match(Path(name).name) if isinstance(name, str) else None
+        if m:
+            groups.setdefault(str(Path(name).parent / m["stem"]), {}).setdefault(m["variant"], []).append((int(m["idx"]), name))
+    out = []
+    for stem, variants in sorted(groups.items()):
+        ref = next((v for v in variants if v.lower() in ("reference", "ref")), None)
+        if ref is None or len(variants[ref]) < 2:
+            continue
+        frames = {v: [n for _, n in sorted(fs)] for v, fs in variants.items() if len(fs) == len(variants[ref])}
+        seq = {"stem": stem, "reference": ref, "variants": [v for v in frames if v != ref], "files": frames}
+        meta = (metrics or {}).get("sequence")
+        if isinstance(meta, dict) and Path(stem).name == meta.get("stem"):
+            seq.update({k: meta[k] for k in ("frames", "per_frame", "heatmaps") if k in meta})
+        out.append(seq)
+    return out
+
+
+def history_entries(path=HISTORY):
+    """Lab/history.jsonl entries with each one's regression check against its predecessor."""
+    try:
+        import regress
+    except ImportError:
+        return {"entries": [], "thresholds": {}}
+    entries = regress.load(path)
+    th = json.loads(regress.THRESHOLDS.read_text()) if regress.THRESHOLDS.exists() else {}
+    out = []
+    for i, e in enumerate(entries):
+        c = regress.check(entries[: i + 1], th)
+        suites = e.get("suites", {})
+        out.append({"time": e.get("time"), "sha": (e.get("revision") or {}).get("sha"), "dirty": (e.get("revision") or {}).get("dirty"),
+                    "hardware_key": e.get("hardware_key"), "cpu": (e.get("hardware") or {}).get("cpu"), "note": e.get("note", ""),
+                    "suites_pass": sum(1 for v in suites.values() if v.get("result") == "PASS"), "suites_total": len(suites),
+                    "failed_suites": sorted(k for k, v in suites.items() if v.get("result") in ("FAIL", "TIMEOUT")),
+                    "probes": e.get("probes", {}), "tracked": {k: v.get("value") for k, v in (e.get("tracked") or {}).items()},
+                    "evidence": e.get("evidence", {}), "status": c["status"], "regressions": c["regressions"], "warnings": c["warnings"],
+                    "compared_with": c.get("compared_with")})
+    return {"entries": out, "source": "Lab/history.jsonl", "thresholds": th.get("metrics", [])}
+
+
 def build(evidence_dir=ev.EVIDENCE, heat_dir=HERE / "out" / "heatmaps"):
     records = []
     for folder, rec, err in ev.load_all(evidence_dir):
@@ -139,8 +186,10 @@ def build(evidence_dir=ev.EVIDENCE, heat_dir=HERE / "out" / "heatmaps"):
         except ValueError:
             item["folder"] = str(folder)
         imgs = rec.get("images") if isinstance(rec.get("images"), list) else []
+        item["sequences"] = find_sequences(imgs, rec.get("metrics") if isinstance(rec.get("metrics"), dict) else None)
+        in_seq = {n for sq in item["sequences"] for fs in sq["files"].values() for n in fs}
         item["pairs"] = []
-        for p in find_pairs([i for i in imgs if isinstance(i, str)]):
+        for p in find_pairs([i for i in imgs if isinstance(i, str) and i not in in_seq]):
             p["metrics"] = pair_metrics(folder, p, heat_dir, folder.name)
             item["pairs"].append(p)
         records.append(item)
@@ -150,6 +199,7 @@ def build(evidence_dir=ev.EVIDENCE, heat_dir=HERE / "out" / "heatmaps"):
         "labels": list(ev.LABELS), "owners": list(ev.OWNERS),
         "records": records,
         "historical": historical_tables(),
+        "history": history_entries(),
     })
 
 
@@ -165,7 +215,8 @@ def main(argv=None):
     n = len(data["records"])
     bad = sum(1 for r in data["records"] if r["invalid"])
     print(f"wrote {a.out}: {n} records ({bad} invalid), "
-          f"{sum(len(r.get('pairs', [])) for r in data['records'])} image pairs")
+          f"{sum(len(r.get('pairs', [])) for r in data['records'])} image pairs, "
+          f"{sum(len(r.get('sequences', [])) for r in data['records'])} sequences, {len(data['history']['entries'])} history entries")
     return 0
 
 

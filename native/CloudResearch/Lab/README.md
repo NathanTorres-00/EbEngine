@@ -69,3 +69,42 @@ include an image whose name contains `reference` and siblings with the same stem
   window above, which is another reason the two SSIM numbers are not interchangeable.
 
 EXR is not read (no new dependencies); convert to PFM.
+
+## Temporal tools (round two)
+
+- `flicker_map(frames, reference)`: per-pixel RMS of the excess luma step (candidate change minus
+  reference change); `ghosting_map(candidates, references)`: per-pixel least-squares alpha in
+  `c[t] - r[t] = alpha (r[t-1] - r[t])` — the share of the previous reference frame the candidate
+  still shows — over pixels where the reference changed by more than 5% of its range.
+- `sequence_report(...)` adds both maps, per-step ghost alpha and the worst frames (PSNR, SSIM,
+  flicker step, ghost step) to `sequence_metrics`; `python3 Lab/metrics.py sequence CAND_DIR REF_DIR
+  --heatmaps DIR --stem NAME` runs it on two folders of frames.
+- `Lab/temporal_demo.py` → `Evidence/lab-temporal-demo-001` (CPU-rendered orbit frames, 1 spp and
+  a naive moving average vs a 16-spp reference). Frames named `<stem>-<variant>-NNN.png` show up in
+  the dashboard's sequence viewer.
+
+## Sweeps and the budgeted optimizer (round two)
+
+```sh
+python3 native/CloudResearch/Lab/sweep.py run native/CloudResearch/Lab/sweeps/lupine-pattern-spp.json --budget 1.5 [--no-prune] [--dry-run]
+python3 native/CloudResearch/Lab/sweep.py pareto lab-sweep-lupine --quality psnr_tm:max --cost cpu_s:min
+python3 native/CloudResearch/Lab/sweep.py optimize lab-sweep-lupine --budget 2.5
+```
+A spec (JSON, see the docstring) names another agent's binary, an argument template, a grid,
+which parameters are batched into one invocation, how to parse its JSON-lines output, and the
+quality and cost metrics. One evidence record per point (`<prefix>-<values>`), one summary
+(`<prefix>-summary`) with the Pareto front and the best point under the budget. With
+`cost_model` and `--budget`, points predicted (linear in that parameter) to exceed 1.25x the
+budget are pruned. Usage errors stop the sweep (`cli_mismatch`), missing output keys mark the
+point `output_format_changed`, and the binary's SHA-256 is checked after every run. The target is
+never modified; if its binary is missing the spec's `fallback` compiles its unmodified source into
+`Lab/out/bin`.
+
+## Regression history (round two)
+
+`Tests/run-all.sh --regress` → `Lab/regress.py record --suites … --check`: appends one line to
+`Lab/history.jsonl` (never rewritten) keyed by git revision and a hardware fingerprint, with suite
+results, live CPU probes (median of 5, pinned) and tracked evidence metrics, then compares it with
+the previous entry on the same hardware using `Lab/regress-thresholds.json`. `python3
+Lab/regress.py show` lists entries. Mac stage `MacValidation/stages/lab/25-regress-history.sh`
+adds the Mac's own entries.

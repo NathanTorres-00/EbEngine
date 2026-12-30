@@ -383,6 +383,17 @@ kbd { font: 500 var(--fs-micro)/1 var(--font-mono); color: var(--t-3); border: 1
 .est-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); margin-top: 6px; }
 .est-table th, .est-table td { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--line); }
 .est-table th { color: var(--t-3); font-weight: 500; }
+.est-error { color: var(--t-1); margin: 0 0 6px; }
+.est-scene { color: var(--warn); margin: 0 0 8px; line-height: 15px; }
+.cpu-preview { display: flex; flex-direction: column; min-height: 0; }
+.cpu-preview .row-actions { flex-wrap: wrap; gap: 6px; align-items: center; }
+.cpu-body { display: flex; gap: var(--s-4); padding: 0 var(--s-4); min-height: 0; }
+.cpu-canvas { width: 320px; aspect-ratio: 16 / 9; height: auto; background: var(--g-4); image-rendering: pixelated; border: 1px solid var(--line); flex: none; }
+.cpu-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cpu-frames { overflow: auto; max-height: 150px; }
+.cpu-row { display: flex; gap: 8px; align-items: center; padding: 2px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-small); }
+.cpu-row.warn .mono:first-child { color: var(--warn); }
+.cpu-preview .note { padding: 0 var(--s-4); }
 .est-table td.mono { text-align: right; }
 .preflight { padding: 6px var(--s-4); }
 .check { display: flex; gap: 6px; align-items: flex-start; font-size: var(--fs-small); padding: 3px 0; color: var(--t-2); }

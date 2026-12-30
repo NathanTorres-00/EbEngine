@@ -28,3 +28,11 @@ This folder's own suites: `test_metrics.py` (known-answer tests for every metric
 ffmpeg film convention on a generated H.264 clip cross-checked against numpy), `test_metrics_hpp.py`
 (compiles Lab/metrics.hpp and compares with Python), `test_evidence.py` (validator, baselines,
 cross-hardware refusal), `test_dashboard.py` and `test_run_all.py` (this runner on a synthetic tree).
+
+## Round two
+
+- `run-all.sh --regress` appends to `Lab/history.jsonl` and fails when `Lab/regress.py check`
+  finds a regression (suite PASS→FAIL, bound exceeded, timing worse than tolerance on the same
+  hardware). `EB_REGRESS_HISTORY` points it at another file; `EB_REGRESS_NO_PROBES=1` skips probes.
+- New suites: `test_sweep.py` (fake target in `fixtures/`), `test_regress.py`, `test_temporal.py`;
+  `test_dashboard.py` covers sequence detection and history entries.

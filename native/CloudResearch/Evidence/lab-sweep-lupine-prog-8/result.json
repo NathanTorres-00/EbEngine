@@ -1,0 +1,39 @@
+{
+  "id": "lab-sweep-lupine-prog-8",
+  "title": "Lupine fixture sweep (pattern x samples, small fast configuration): pattern=prog, spp=8",
+  "owner": "lab",
+  "date": "2026-12-30",
+  "label": "measured",
+  "summary": "psnr_tm 30.507 at cpu_s 1.16 (pattern=prog, spp=8) on this machine's CPU.",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "cores": 4,
+    "os": "Linux 6.18.44-fc-v5796",
+    "gpu": null
+  },
+  "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d+dirty",
+  "command": "taskset -c 2 native/CloudResearch/Sampling/out/lupine_v2 still --config lupine --seed 7 --ref-spp 64 --spps 2,4,8,16 --patterns prog --out native/CloudResearch/Lab/out/sweep-9ebgoqd4 --threads 1",
+  "metrics": {
+    "psnr_tm": 30.507,
+    "cpu_s": 1.16,
+    "cpu_s_min": 1.14,
+    "cpu_s_max": 1.16,
+    "repeats": 5,
+    "quality_deterministic": "yes",
+    "rmse": 0.301367,
+    "relmse": 0.0408836,
+    "max_tm": 0.88241,
+    "p999_tm": 0.52269,
+    "param_pattern": "prog",
+    "param_spp": 8,
+    "context_spp": 64,
+    "context_halves_psnr_tm": 34.902,
+    "context_seconds": 9.92,
+    "context_prims": 10744,
+    "process_wall_s": 14.463,
+    "status": "ok"
+  },
+  "baseline": null,
+  "images": [],
+  "notes": "Sweep point run by Lab/sweep.py (native/CloudResearch/Lab/sweeps/lupine-pattern-spp.json); target binary native/CloudResearch/Sampling/out/lupine_v2 sha256 785162ae595b8b03bc934c6b3fe6389e2bdbebacb338a2619a605f11a9efc5e3. Cost is measured on the cloud CPU (shared 4 cores; pinned with 'taskset -c 2'), not an M1 Pro GPU time. Usage from Sampling/lupine_v2.cpp header (perf agent): 'lupine_v2 still --config lupine|forest --seed S --ref-spp R --spps 8,16 --out DIR [--threads 2]' plus --patterns. Small configuration: 512x288 crop, 64-spp reference (its two halves agree only to context_halves_psnr_tm dB, so differences below ~1 dB between points are within reference noise), one seed, one thread, 5 runs per invocation (cost = median). Quality psnr_tm is the fixture's tone-mapped PSNR against that reference; cost cpu_s is the fixture's own render time for the point on the cloud CPU."
+}

@@ -30,6 +30,38 @@ class DashboardBuild(unittest.TestCase):
         p = build.find_pairs(["reference.png", "uniform-44.png", "adaptive-8-22.png", "adaptive-8-22-samples.png"])
         self.assertEqual(sorted(x["candidate"] for x in p), ["adaptive-8-22.png", "uniform-44.png"])
 
+    def test_sequence_detection_excludes_frames_from_pairs(self):
+        imgs = [f"orbit-{v}-{i:03d}.png" for v in ("reference", "raw", "ema") for i in range(4)] + ["orbit-raw-flicker.png", "solo-reference.png", "solo-after.png"]
+        seqs = build.find_sequences(imgs, {"sequence": {"stem": "orbit", "frames": [1, 2, 3, 4], "per_frame": {"raw": {"psnr_db": [1, 2, 3, 4]}}}})
+        self.assertEqual(len(seqs), 1)
+        q = seqs[0]
+        self.assertEqual(q["reference"], "reference")
+        self.assertEqual(sorted(q["variants"]), ["ema", "raw"])
+        self.assertEqual(q["files"]["raw"], [f"orbit-raw-{i:03d}.png" for i in range(4)])
+        self.assertEqual(q["frames"], [1, 2, 3, 4])
+        self.assertEqual(build.find_sequences(["a-reference-000.png", "a-x-000.png"]), [], "one frame is not a sequence")
+
+    def test_history_entries_carry_checks(self):
+        import regress
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            h = tmp / "h.jsonl"
+            base = {"time": "t1", "revision": {"sha": "a", "dirty": False}, "hardware_key": "k", "hardware": {"cpu": "c"},
+                    "suites": {"s": {"result": "PASS", "seconds": 1}}, "probes": {"x_ms": 10}, "evidence": {}, "tracked": {}}
+            regress.append(base, h)
+            regress.append({**base, "time": "t2", "suites": {"s": {"result": "FAIL", "seconds": 1}}}, h)
+            out = build.history_entries(h)
+            self.assertEqual([e["status"] for e in out["entries"]], ["ok", "regression"])
+            self.assertEqual(out["entries"][1]["failed_suites"], ["s"])
+            self.assertEqual(build.history_entries(tmp / "missing.jsonl")["entries"], [])
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_page_has_sequence_and_history_views(self):
+        html = (CR / "Dashboard" / "index.html").read_text()
+        for needle in ('id="seqviewer"', 'id="seqframe"', 'data-smode="flicker"', 'data-smode="ghost"', 'id="seqstrip"', 'id="histtable"', "renderSeqs()", "renderHistory()"):
+            self.assertIn(needle, html)
+
     def test_build_from_temp_evidence(self):
         tmp = Path(tempfile.mkdtemp())
         try:

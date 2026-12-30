@@ -1,0 +1,97 @@
+{
+  "id": "lab-workspace-cpu-render-001",
+  "title": "Workspace CPU preview renderer: River Valley frames at 320x180, 4 spp",
+  "owner": "lab",
+  "date": "2026-12-30",
+  "label": "measured",
+  "summary": "9 frames of the River Valley template rendered on the cloud CPU by the Workspace prototype ray tracer; median 4018 ms per frame (min 2669, max 4398).",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "cores": 4,
+    "os": "Linux 6.18.44-fc-v5796",
+    "gpu": null
+  },
+  "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+  "command": "taskset -c 3 node native/CloudResearch/Workspace/Tools/render-frames.mjs --width 320 --height 180 --spp 4 --step 48 --repeat 5 --evidence lab-workspace-cpu-render-001",
+  "metrics": {
+    "width": 320,
+    "height": 180,
+    "spp": 4,
+    "frames": 9,
+    "repeat_per_frame": 5,
+    "frame_ms_median": 4017.6,
+    "frame_ms_min": 2669,
+    "frame_ms_max": 4397.5,
+    "primitives": 1155,
+    "per_frame": [
+      {
+        "frame": 0,
+        "shot": "Valley reveal",
+        "ms_median": 3720.5,
+        "ms_min": 3220.6,
+        "ms_max": 4544.3
+      },
+      {
+        "frame": 48,
+        "shot": "Valley reveal",
+        "ms_median": 3119.7,
+        "ms_min": 3072.4,
+        "ms_max": 3676.4
+      },
+      {
+        "frame": 95,
+        "shot": "Valley reveal",
+        "ms_median": 2669,
+        "ms_min": 2652.2,
+        "ms_max": 2726.4
+      },
+      {
+        "frame": 96,
+        "shot": "Along the river",
+        "ms_median": 4352,
+        "ms_min": 4260.7,
+        "ms_max": 4470.5
+      },
+      {
+        "frame": 144,
+        "shot": "Along the river",
+        "ms_median": 4321.6,
+        "ms_min": 4313.6,
+        "ms_max": 4414.1
+      },
+      {
+        "frame": 191,
+        "shot": "Along the river",
+        "ms_median": 4397.5,
+        "ms_min": 4384.7,
+        "ms_max": 4499.3
+      },
+      {
+        "frame": 192,
+        "shot": "Boulder orbit",
+        "ms_median": 3237.3,
+        "ms_min": 3221.1,
+        "ms_max": 3256.7
+      },
+      {
+        "frame": 240,
+        "shot": "Boulder orbit",
+        "ms_median": 4373.6,
+        "ms_min": 3121,
+        "ms_max": 4833.8
+      },
+      {
+        "frame": 287,
+        "shot": "Boulder orbit",
+        "ms_median": 4017.6,
+        "ms_min": 3293.6,
+        "ms_max": 4163.5
+      }
+    ]
+  },
+  "baseline": null,
+  "images": [
+    "contact-sheet.png"
+  ],
+  "notes": "Prototype CPU ray tracer in TypeScript (single thread, Node); it is not EB Engine Hybrid/Path and its times say nothing about M1 Pro GPU cost. Lighting: sun + one sky-visibility sample + one water reflection per sample; no GI bounce. Full-size frames went to Workspace/out/ (ignored); the contact sheet is a half-size preview of the first, middle and last rendered frame of each shot. Other agents share the 4 cores, so pin with taskset and expect a few percent of noise."
+}

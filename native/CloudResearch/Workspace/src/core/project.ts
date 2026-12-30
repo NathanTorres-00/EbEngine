@@ -2,6 +2,7 @@
 import type { Id, Material, ObjectKind, Project, SceneObject, Shot, Vec3 } from "./types.ts";
 import { defaultLens } from "./lens.ts";
 import { GRAPH, nodeHash } from "./deps.ts";
+import { heightAt, riverCenter } from "./terrain.ts";
 
 export const SCHEMA = "eb.project" as const;
 export const VERSION = 1;
@@ -104,12 +105,18 @@ export function riverValleyProject(): Project {
   meadow.parent = env.id; meadow.material = mMoss.id;
   meadow.scatter = { kind: "meadow", count: 220, seed: 5, minScale: 0.6, maxScale: 1.1, slopeLimit: 18, riverClearance: 2 };
 
+  // Placement follows the generated terrain (round two: the round-one cameras sat inside the
+  // valley walls and the crane went underground — found by the CPU preview renderer).
+  const ground = (x: number, z: number) => heightAt(p.world, x, z);
+  const rc = (z: number) => riverCenter(p.world, z);
   const hero = put(p, makeObject(newId(p, "obj"), "group", "Hero Set"));
-  const boulder = put(p, makeObject(newId(p, "obj"), "mesh", "Boulder", [6, 0, 8]));
+  const bx = rc(20) + 6.5, bz = 20;
+  const boulder = put(p, makeObject(newId(p, "obj"), "mesh", "Boulder", [bx, ground(bx, bz) - 0.3, bz]));
   boulder.parent = hero.id; boulder.material = mStone.id;
   boulder.mesh = { primitive: "rock", segments: 24, bevel: 0, subdivision: 1, modifiers: [{ id: "mod1", type: "noise", enabled: true, amount: 0.35 }] };
   boulder.transform.scale = [2.2, 1.4, 1.8];
-  const pine = put(p, makeObject(newId(p, "obj"), "mesh", "Lone Pine", [-9, 0, 14]));
+  const px = rc(14) + 9, pz = 14;
+  const pine = put(p, makeObject(newId(p, "obj"), "mesh", "Lone Pine", [px, ground(px, pz) - 0.1, pz]));
   pine.parent = hero.id; pine.material = mBark.id;
   pine.mesh = { primitive: "tree", segments: 12, bevel: 0, subdivision: 0, modifiers: [] };
   pine.transform.scale = [1.6, 1.6, 1.6];
@@ -122,20 +129,37 @@ export function riverValleyProject(): Project {
     c.camera = { ...c.camera!, focal, fstop, focus };
     return c;
   };
-  const camA = mk("CAM A · Valley Wide", [0, 16, 58], [-8, 0, 0], 24, 8, 60);
-  const camB = mk("CAM B · River Low", [10, 1.6, 22], [-2, 25, 0], 50, 2.8, 14);
-  const camC = mk("CAM C · Boulder Orbit", [6, 3, 20], [-6, 0, 0], 35, 4, 12);
+  // A: high above the far end of the valley looking down its length, craning up 12 m
+  const camA = mk("CAM A · Valley Wide", [rc(95), 22, 95], [-14, 0, 0], 24, 8, 60);
+  // B: low over the water, aimed down the river toward the next bend, dollying 10 m
+  const bz0 = 58, bAim = 40;
+  const byaw = (Math.atan2(-(rc(bAim) - rc(bz0)), bz0 - bAim) * 180) / Math.PI;
+  const camB = mk("CAM B · River Low", [rc(bz0), 2.2, bz0], [-3, byaw, 0], 50, 2.8, 14);
+  // C: over the river 12 m from the boulder, orbiting it by 50 degrees
+  const cyaw = -60, cr = 12;
+  const cf: Vec3 = [-Math.sin((cyaw * Math.PI) / 180), 0, -Math.cos((cyaw * Math.PI) / 180)];
+  const cpx = bx - cf[0] * cr, cpz = bz - cf[2] * cr;
+  // height: 2.5 m above the highest ground the 50-degree orbit passes over, pitched at the boulder
+  const orbit = -50;
+  let cy = 3.5;
+  for (let i = 0; i <= 20; i++) {
+    const a = ((orbit * i) / 20) * (Math.PI / 180), dx = cpx - bx, dz = cpz - bz;
+    cy = Math.max(cy, ground(bx + dx * Math.cos(a) + dz * Math.sin(a), bz - dx * Math.sin(a) + dz * Math.cos(a)) + 2.5);
+  }
+  const cpitch = (-Math.atan2(cy - (ground(bx, bz) + 0.8), cr) * 180) / Math.PI;
+  const camC = mk("CAM C · Boulder Orbit", [cpx, cy, cpz], [cpitch, cyaw, 0], 35, 4, 12);
   camB.camera!.focusTarget = boulder.id;
   p.cinema.activeCamera = camA.id;
   const shot = (name: string, camera: Id, start: number, end: number, rig: Shot["rig"], amount: number, color: string): Shot => ({
-    id: newId(p, "shot"), name, camera, start, end, rig, rigAmount: amount, rigRadius: 12, ease: "ease", notes: "", color,
+    id: newId(p, "shot"), name, camera, start, end, rig, rigAmount: amount, rigRadius: cr, ease: "ease", notes: "", color,
   });
   p.cinema.shots = [
-    shot("Valley reveal", camA.id, 0, 95, "crane", -6, "#5aa7d8"),
-    shot("Along the river", camB.id, 96, 191, "dolly", 8, "#7fc29b"),
-    shot("Boulder orbit", camC.id, 192, 287, "orbit", 50, "#d8a15a"),
+    shot("Valley reveal", camA.id, 0, 95, "crane", 12, "#5aa7d8"),
+    shot("Along the river", camB.id, 96, 191, "dolly", 10, "#7fc29b"),
+    shot("Boulder orbit", camC.id, 192, 287, "orbit", orbit, "#d8a15a"),
   ];
-  const sun = put(p, makeObject(newId(p, "obj"), "light", "Campfire Practical", [-4, 0.6, 12]));
+  const fx = rc(12) + 7, fz = 12;
+  const sun = put(p, makeObject(newId(p, "obj"), "light", "Campfire Practical", [fx, ground(fx, fz) + 0.6, fz]));
   sun.light = { type: "point", power: 400, temperature: 1900, radius: 0.4, cone: 60 };
   sun.visible = false;
   // the template ships with its derived data marked valid, so the first edit shows what it invalidates

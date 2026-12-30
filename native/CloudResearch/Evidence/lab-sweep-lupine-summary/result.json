@@ -1,0 +1,87 @@
+{
+  "id": "lab-sweep-lupine-summary",
+  "title": "Lupine fixture sweep (pattern x samples, small fast configuration): Pareto front and budget pick",
+  "owner": "lab",
+  "date": "2026-12-30",
+  "label": "measured",
+  "summary": "12/12 points ok; Pareto front has 7 point(s); best under cpu_s <= 1.5: lab-sweep-lupine-engine-8.",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "cores": 4,
+    "os": "Linux 6.18.44-fc-v5796",
+    "gpu": null
+  },
+  "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d+dirty",
+  "command": "python3 native/CloudResearch/Lab/sweep.py run native/CloudResearch/Lab/sweeps/lupine-pattern-spp.json --budget 1.5 --no-prune",
+  "metrics": {
+    "points": 12,
+    "ok": 12,
+    "failed": 0,
+    "quality": "psnr_tm:max",
+    "cost": "cpu_s:min",
+    "pareto": [
+      {
+        "id": "lab-sweep-lupine-prog-2",
+        "pattern": "prog",
+        "spp": 2,
+        "psnr_tm": 26.857,
+        "cpu_s": 0.29
+      },
+      {
+        "id": "lab-sweep-lupine-engine-2",
+        "pattern": "engine",
+        "spp": 2,
+        "psnr_tm": 26.888,
+        "cpu_s": 0.3
+      },
+      {
+        "id": "lab-sweep-lupine-prog-4",
+        "pattern": "prog",
+        "spp": 4,
+        "psnr_tm": 28.1,
+        "cpu_s": 0.58
+      },
+      {
+        "id": "lab-sweep-lupine-engine-4",
+        "pattern": "engine",
+        "spp": 4,
+        "psnr_tm": 29.026,
+        "cpu_s": 0.59
+      },
+      {
+        "id": "lab-sweep-lupine-prog-8",
+        "pattern": "prog",
+        "spp": 8,
+        "psnr_tm": 30.507,
+        "cpu_s": 1.16
+      },
+      {
+        "id": "lab-sweep-lupine-engine-8",
+        "pattern": "engine",
+        "spp": 8,
+        "psnr_tm": 31.207,
+        "cpu_s": 1.21
+      },
+      {
+        "id": "lab-sweep-lupine-prog-16",
+        "pattern": "prog",
+        "spp": 16,
+        "psnr_tm": 34.131,
+        "cpu_s": 2.35
+      }
+    ],
+    "budget": 1.5,
+    "best_under_budget": {
+      "id": "lab-sweep-lupine-engine-8",
+      "pattern": "engine",
+      "spp": 8,
+      "psnr_tm": 31.207,
+      "cpu_s": 1.21
+    },
+    "events": [],
+    "stopped": null
+  },
+  "baseline": null,
+  "images": [],
+  "notes": "Summary of a Lab/sweep.py run; every point is its own evidence record. 0 point(s) pruned by the budget cost model. Usage from Sampling/lupine_v2.cpp header (perf agent): 'lupine_v2 still --config lupine|forest --seed S --ref-spp R --spps 8,16 --out DIR [--threads 2]' plus --patterns. Small configuration: 512x288 crop, 64-spp reference (its two halves agree only to context_halves_psnr_tm dB, so differences below ~1 dB between points are within reference noise), one seed, one thread, 5 runs per invocation (cost = median). Quality psnr_tm is the fixture's tone-mapped PSNR against that reference; cost cpu_s is the fixture's own render time for the point on the cloud CPU. Reading the result: at equal spp the patterns cost the same within run noise (<5%), so the front mostly trades samples for quality; with a 64-spp reference (halves agree to ~34.9 dB) quality gaps under ~1 dB, and every point above ~33 dB, are not resolved. This is a demonstration of the runner, not a sampling result; the perf agent's v2 study (2048-spp references, three seeds) is the evidence for pattern choice."
+}

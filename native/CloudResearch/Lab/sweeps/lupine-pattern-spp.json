@@ -1,0 +1,90 @@
+{
+  "id_prefix": "lab-sweep-lupine",
+  "title": "Lupine fixture sweep (pattern x samples, small fast configuration)",
+  "binary": "native/CloudResearch/Sampling/out/lupine_v2",
+  "fallback": {
+    "binary": "{lab_out}/bin/lupine_v2",
+    "build": [
+      "g++",
+      "-std=c++17",
+      "-O2",
+      "-pthread",
+      "{repo}/native/CloudResearch/Sampling/lupine_v2.cpp",
+      "-o",
+      "{lab_out}/bin/lupine_v2"
+    ]
+  },
+  "args": [
+    "still",
+    "--config",
+    "lupine",
+    "--seed",
+    "7",
+    "--ref-spp",
+    "64",
+    "--spps",
+    "{spp}",
+    "--patterns",
+    "{pattern}",
+    "--out",
+    "{workdir}",
+    "--threads",
+    "1"
+  ],
+  "grid": {
+    "pattern": [
+      "engine",
+      "prog",
+      "engine-r2"
+    ],
+    "spp": [
+      2,
+      4,
+      8,
+      16
+    ]
+  },
+  "batch": {
+    "spp": ","
+  },
+  "parse": {
+    "select": {
+      "kind": "result"
+    },
+    "match": {
+      "pattern": "pattern",
+      "spp": "spp"
+    }
+  },
+  "context": {
+    "select": {
+      "kind": "reference"
+    },
+    "keep": [
+      "spp",
+      "halves_psnr_tm",
+      "seconds",
+      "prims"
+    ]
+  },
+  "quality": {
+    "metric": "psnr_tm",
+    "goal": "max"
+  },
+  "cost": {
+    "metric": "cpu_s",
+    "goal": "min",
+    "label": "measured"
+  },
+  "metrics": [
+    "rmse",
+    "relmse",
+    "max_tm",
+    "p999_tm"
+  ],
+  "cost_model": "spp",
+  "pin": "taskset -c 2",
+  "timeout_s": 600,
+  "notes": "Usage from Sampling/lupine_v2.cpp header (perf agent): 'lupine_v2 still --config lupine|forest --seed S --ref-spp R --spps 8,16 --out DIR [--threads 2]' plus --patterns. Small configuration: 512x288 crop, 64-spp reference (its two halves agree only to context_halves_psnr_tm dB, so differences below ~1 dB between points are within reference noise), one seed, one thread, 5 runs per invocation (cost = median). Quality psnr_tm is the fixture's tone-mapped PSNR against that reference; cost cpu_s is the fixture's own render time for the point on the cloud CPU. Reading the result: at equal spp the patterns cost the same within run noise (<5%), so the front mostly trades samples for quality; with a 64-spp reference (halves agree to ~34.9 dB) quality gaps under ~1 dB, and every point above ~33 dB, are not resolved. This is a demonstration of the runner, not a sampling result; the perf agent's v2 study (2048-spp references, three seeds) is the evidence for pattern choice.",
+  "repeat": 5
+}

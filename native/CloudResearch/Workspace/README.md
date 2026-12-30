@@ -82,3 +82,23 @@ tools, F frame, H hide, ⌘D duplicate, ⌘G group, ⌫ delete, I key transform,
 | `Documentation/` | Native migration roadmap, workflow walkthroughs |
 | `Tests/` | node --test suites and the screenshot script |
 | `Screenshots/` | Empty: no browser was available in the build environment (see its README) |
+
+## Round two
+
+- **Render estimate** (`src/core/estimate.ts`, label estimated): per-sample slope 20.67 ms/spp from
+  the historical lupine sweep (`native/Phase6731/Evidence/Film3-Lupine*.json`), frames-weighted
+  per-shot base from the eight A4 shots, fixed per-job/per-shot/per-frame costs that do not scale
+  with resolution, hypothesized pixel shares for GPU work (bracketed in the range), and a
+  leave-one-shot-out check (14.9% frames-weighted, worst −19%/+58%) shown in the panel with a
+  warning that scene content does not change the estimate. `node Tools/estimate-evidence.mjs`
+  writes `Evidence/lab-estimate-loso-001`.
+- **CPU preview renderer** (`src/core/cpu-render.ts`): real low-resolution frames of the project
+  on the CPU (Node and browser). Render workspace → *CPU preview frames* renders the current frame
+  or every Nth frame of each shot, labels each frame's time *measured* (this machine's CPU), and
+  downloads PNG/ZIP. `node Tools/render-frames.mjs --help`-style options are in the file header;
+  `--evidence <id>` writes a measured evidence record with a contact sheet.
+- The River Valley template's cameras were recomposed from the terrain: the round-one cameras faced
+  valley walls and the Valley-reveal crane went below the ground (found by the CPU renderer).
+  Preflight now warns when a camera is below the terrain.
+- `Tests/creative-milestone.test.mjs`: construct → inspect → modify → direct a shot → render frames
+  to `out/milestone/` (the brief's first creative milestone, end to end in Node).

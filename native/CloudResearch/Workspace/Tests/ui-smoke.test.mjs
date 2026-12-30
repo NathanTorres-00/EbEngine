@@ -167,6 +167,25 @@ test("light changes move the sun and exposure; Render estimates and queues", asy
   assert.ok($(".panel-queue, .panel-tabs"));
 });
 
+test("Render workspace renders real CPU frames, labels their time measured and warns about scene content", async () => {
+  app.switchWorkspace("render");
+  await tick(20);
+  assert.match($(".panel-estimate").textContent, /leave-one-shot-out/);
+  assert.match($(".panel-estimate").textContent, /Scene content does not change this estimate/);
+  const panel = $(".cpu-preview");
+  assert.ok(panel, "CPU preview panel mounted");
+  const small = [...panel.querySelectorAll(".segmented button")].find((b) => b.textContent === "160×90");
+  small.click();
+  await tick(20);
+  const btn = [...document.querySelectorAll(".cpu-preview button")].find((b) => /Render current frame/.test(b.textContent));
+  btn.click();
+  for (let i = 0; i < 200 && !/frame\(s\) at 160×90/.test($(".cpu-preview").textContent); i++) await tick(25);
+  const text = $(".cpu-preview").textContent;
+  assert.match(text, /1\/1 frame\(s\) at 160×90/);
+  assert.match(text, /measured, this browser's CPU/);
+  assert.ok($(".cpu-row .badge-measured"), "per-frame time carries a MEASURED badge");
+});
+
 test("command palette lists registered commands and runs one", async () => {
   key("k", { metaKey: true });
   await tick(10);

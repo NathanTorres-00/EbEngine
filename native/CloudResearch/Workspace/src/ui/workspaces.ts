@@ -10,11 +10,13 @@ import { PANELS, cameraSections, timeline, buildCache, onProject, onSel, either,
 import { PROGRAM } from "./viewport.ts";
 import { sunState, sunAngles } from "../core/sun.ts";
 import { meteredEV100, timecode } from "../core/lens.ts";
-import { estimateShots, estimateRender, formatDuration, A4, fitA4 } from "../core/estimate.ts";
+import { estimateShots, formatDuration, A4, estimateModel, looCheck, lupineSlope, PIXEL_SHARE, shotSeconds } from "../core/estimate.ts";
 import { report, GRAPH } from "../core/deps.ts";
 import { TEMPLATES } from "../core/project.ts";
 import { serialize } from "../core/serialize.ts";
 import { stableHash } from "../core/math.ts";
+import { buildScene, newFrame, renderRows, encodePNG, zipStored, framesToRender, camerasBelowTerrain, type CpuFrame } from "../core/cpu-render.ts";
+import { sequenceRange } from "../core/animation.ts";
 
 export interface WorkspaceDef {
   id: WorkspaceId;
@@ -41,7 +43,7 @@ export const WORKSPACES: WorkspaceDef[] = [
   { id: "composite", label: "Composite", icon: "composite", key: "8", left: ["renderLayers"], right: ["grade"], bottom: ["timeline"],
     onEnter: (app) => { if (!app.store.session.lookThrough && app.store.project.cinema.shots.length) app.store.setSession({ lookThrough: PROGRAM }); } },
   { id: "develop", label: "Develop", icon: "develop", key: "9", left: ["hierarchy", "commandLog"], right: ["diagnostics"], bottom: ["console", "history"] },
-  { id: "render", label: "Render", icon: "render", key: "0", left: ["renderShots"], right: ["renderSettings", "estimate", "preflight"], bottom: ["queue", "exportHistory"], sizes: { right: 340, bottom: 200 } },
+  { id: "render", label: "Render", icon: "render", key: "0", left: ["renderShots"], right: ["renderSettings", "estimate", "preflight"], bottom: ["cpuPreview", "queue", "exportHistory"], sizes: { right: 340, bottom: 230 } },
 ];
 
 const set = (app: App, section: string, path: (string | number)[]) => {
@@ -616,21 +618,27 @@ function estimate(app: App): HTMLElement {
   const shots = shotFrames(app);
   const e = estimateShots(shots, r.mode, r.width, r.height);
   const frames = shots.reduce((a, s) => a + s.frames, 0);
-  const fit = fitA4();
+  const m = estimateModel(), loo = looCheck(), lup = lupineSlope();
   const budget = 900; // 15-minute production ceiling for the 60 s film (docs/Phase-6.7.md)
   const scaledBudget = (budget * frames) / 1440;
+  const sceneWarn = e.warnings.find((w) => w.startsWith("Scene content"));
   return h("div", { class: "estimate" },
     h("div", { class: "est-big" }, h("span", { class: "mono" }, formatDuration(e.seconds)), badge(e.label === "estimated" ? "estimated" : "hypothesized")),
     h("div", { class: "est-range mono dim" }, `range ${formatDuration(e.low)} – ${formatDuration(e.high)} · ${frames} frames · ${fmtNum(e.perFrameMs, 0)} ms/frame`),
+    e.looMapePct !== undefined ? h("div", { class: "est-error small", title: "Each historical A4 shot predicted from the other seven" },
+      `Model error (leave-one-shot-out on 8 historical shots): ${e.looMapePct.toFixed(1)}% frames-weighted, worst ${e.looRangePct![0].toFixed(0)}% / +${e.looRangePct![1].toFixed(0)}%`) : null,
+    sceneWarn ? h("p", { class: "warn small est-scene" }, `⚠ ${sceneWarn}`) : null,
     h("div", { class: "est-bar" }, h("div", { class: "est-fill", style: { width: `${Math.min(100, (e.seconds / Math.max(1, scaledBudget * 2)) * 100)}%` } }), h("div", { class: "est-budget", style: { left: "50%" }, title: "15-minute production ceiling scaled to this frame count" })),
     h("div", { class: "dim small" }, `Budget line: 15 min per 1,440 frames (Phase 6.7 ceiling) → ${formatDuration(scaledBudget)} for this range`),
     h("details", { class: "est-basis" }, h("summary", {}, "Basis and caveats"),
       h("p", {}, e.basis),
-      h("p", {}, `Historical A4 (M1 Pro): ${A4.wallSeconds.toFixed(2)} s for 1,440 frames at 3840×2160 with shot budgets 8/8/10/44/10/10/12/9 spp; same build also ran ${A4.spreadRuns[1].toFixed(2)} s and ${A4.spreadRuns[2].toFixed(2)} s. Fit: ${fit.baseMs.toFixed(1)} ms + ${fit.perSampleMs.toFixed(2)} ms/spp per frame, residual ${fit.residualMs.toFixed(0)} ms.`),
-      ...e.warnings.map((w) => h("p", { class: "warn" }, `⚠ ${w}`)),
-      h("p", {}, "This is not a measurement of this project and the browser renders nothing; it projects the historical renderer's cost onto these settings.")),
+      h("p", {}, `Per-sample slope ${lup.perSampleMs.toFixed(2)} ms/spp: least squares over the historical lupine clips at 22/32/32/44 spp (the two 32 spp repeats differ by ${lup.repeatSpreadPct.toFixed(1)}%). Per-frame base ${m.baseMs.toFixed(0)} ms is the frames-weighted mean of the eight shots after removing that slope; per shot it ranged ${Math.min(...m.shotBaseMs.map((s) => s.baseMs)).toFixed(0)}–${Math.max(...m.shotBaseMs.map((s) => s.baseMs)).toFixed(0)} ms, which is the scene-content effect this model cannot see.`),
+      h("p", {}, `Historical A4 (M1 Pro): ${A4.wallSeconds.toFixed(2)} s for 1,440 frames at 3840×2160 with shot budgets 8/8/10/44/10/10/12/9 spp; the same build also ran ${A4.spreadRuns[1].toFixed(2)} s and ${A4.spreadRuns[2].toFixed(2)} s, so the high end includes that ${((100 * A4.spreadRuns[2]) / A4.spreadRuns[0] - 100).toFixed(0)}% spread. Round-one fit for comparison: leave-one-shot-out ${loo.legacy.weightedMapePct.toFixed(1)}%, worst ${loo.legacy.maxAbsPct.toFixed(0)}% (lupine held out).`),
+      h("p", {}, `Resolution: only ${PIXEL_SHARE.sample.mid * 100}% of per-sample and ${PIXEL_SHARE.base.mid * 100}% of per-frame GPU work is assumed to grow with pixel count (hypothesized; no resolution sweep exists). Setup, the first-shot build (${m.firstShotBuildSeconds.toFixed(1)} s), shot transitions and the CPU–GPU gap stay fixed.`),
+      ...e.warnings.filter((w) => w !== sceneWarn).map((w) => h("p", { class: "warn" }, `⚠ ${w}`)),
+      h("p", {}, "This is not a measurement of this project. The CPU preview frames in the Render panel are measured on this machine and are not comparable to the M1 Pro film renderer.")),
     h("table", { class: "est-table" }, h("thead", {}, h("tr", {}, h("th", {}, "Shot"), h("th", {}, "Frames"), h("th", {}, "spp"), h("th", {}, "Estimate"))),
-      h("tbody", {}, ...shots.map((s) => { const x = estimateRender({ mode: r.mode, width: r.width, height: r.height, frames: s.frames, spp: s.spp }); return h("tr", {}, h("td", {}, s.name), h("td", { class: "mono" }, String(s.frames)), h("td", { class: "mono" }, String(s.spp)), h("td", { class: "mono" }, formatDuration(x.seconds - (r.mode === "realtime" ? 0 : A4.setupSeconds + A4.finishSeconds)))); }))));
+      h("tbody", {}, ...shots.map((s) => h("tr", {}, h("td", {}, s.name), h("td", { class: "mono" }, String(s.frames)), h("td", { class: "mono" }, String(s.spp)), h("td", { class: "mono" }, formatDuration(shotSeconds(s, r.mode, r.width, r.height))))))));
 }
 
 function preflight(app: App): HTMLElement {
@@ -646,6 +654,9 @@ function preflight(app: App): HTMLElement {
   if (gaps) checks.push({ ok: "warn", text: "Gaps between shots (Cinema → Ripple)" });
   const stale = report(p).filter((x) => x.status !== "valid");
   checks.push({ ok: stale.length ? "warn" : true, text: stale.length ? `${stale.length} cache(s) not valid: ${stale.map((s) => s.key).join(", ")}` : "All caches valid" });
+  const seq = sequenceRange(p);
+  const under = camerasBelowTerrain(p, framesToRender(seq.start, seq.end, 4));
+  if (under.length) checks.push({ ok: "warn", text: `Camera below the terrain at frame${under.length > 1 ? "s" : ""} ${under.slice(0, 4).join(", ")}${under.length > 4 ? ` … (${under.length} sampled)` : ""}` });
   checks.push({ ok: r.width % 2 === 0 && r.height % 2 === 0, text: `Resolution ${r.width}×${r.height}${r.width % 2 || r.height % 2 ? " (must be even)" : ""}` });
   if (r.mode === "path" && r.spp.path > 44) checks.push({ ok: "warn", text: `Path spp ${r.spp.path} is far outside the historical range; estimate is extrapolated` });
   checks.push({ ok: app.store.dirty ? "warn" : true, text: app.store.dirty ? "Unsaved changes (the job uses the current project state)" : "Project saved" });
@@ -716,6 +727,107 @@ function deliveryReport(app: App, j: RenderJob): void {
   document.body.append(a); a.click(); setTimeout(() => a.remove(), 0);
 }
 
+
+// ---------------------------------------------------------------- CPU preview render (real frames)
+// Renders actual low-resolution frames of the project with the CPU ray tracer in core/cpu-render.ts,
+// in row chunks between paints. Times are wall time in this browser on this machine (measured), not
+// EB Engine or M1 Pro numbers.  State is per app and survives panel re-renders.
+interface CpuJob { frames: number[]; done: { frame: number; ms: number; png: Uint8Array; img: CpuFrame; below: boolean }[]; running: boolean; cancel: boolean; current: number; rows: number; total: number; width: number; height: number; spp: number }
+const cpuJobs = new WeakMap<App, CpuJob>();
+const cpuOpts = new WeakMap<App, { scale: string; spp: number; step: number }>();
+const cpuPaint = new WeakMap<App, () => void>(); // the mounted panel's painter (panels re-render)
+const CPU_SIZES: [string, string][] = [["160x90", "160×90"], ["320x180", "320×180"], ["480x270", "480×270"]];
+
+function download(name: string, data: Uint8Array, type: string): void {
+  const a = h("a", { href: URL.createObjectURL(new Blob([data as BlobPart], { type })), download: name });
+  document.body.append(a); a.click(); setTimeout(() => a.remove(), 0);
+}
+
+export function runCpuPreview(app: App, frames: number[], width: number, height: number, spp: number, onUpdate: () => void, chunkRows = 6): Promise<CpuJob> {
+  const prev = cpuJobs.get(app);
+  if (prev?.running) prev.cancel = true;
+  const job: CpuJob = { frames, done: [], running: true, cancel: false, current: 0, rows: 0, total: height, width, height, spp };
+  cpuJobs.set(app, job);
+  return new Promise((resolve) => {
+    let i = 0;
+    let scene: ReturnType<typeof buildScene> | null = null, img: CpuFrame | null = null, t0 = 0, y = 0;
+    const step = () => {
+      if (job.cancel) { job.running = false; onUpdate(); resolve(job); return; }
+      if (!scene) {
+        if (i >= frames.length) { job.running = false; onUpdate(); resolve(job); return; }
+        t0 = performance.now();
+        job.current = frames[i];
+        scene = buildScene(app.store.project, { width, height, spp, frame: frames[i] });
+        img = newFrame(scene, spp); y = 0;
+      }
+      const y1 = Math.min(height, y + chunkRows);
+      renderRows(scene, img!, y, y1);
+      y = y1; job.rows = y;
+      if (y >= height) {
+        const ms = performance.now() - t0; // includes the idle gaps between chunks (<1 ms each)
+        img!.stats.ms = ms;
+        job.done.push({ frame: frames[i], ms, png: encodePNG(img!), img: img!, below: scene.cameraBelowTerrain });
+        scene = null; i++;
+      }
+      onUpdate();
+      setTimeout(step, 0);
+    };
+    setTimeout(step, 0);
+  });
+}
+
+function cpuPreview(app: App, ctx: { actions: HTMLElement }): HTMLElement {
+  const p = app.store.project;
+  const o = cpuOpts.get(app) ?? { scale: "320x180", spp: 2, step: 24 };
+  cpuOpts.set(app, o);
+  const [w, hgt] = o.scale.split("x").map(Number);
+  const root = h("div", { class: "cpu-preview" });
+  const canvas = h("canvas", { class: "cpu-canvas", width: w, height: hgt }) as HTMLCanvasElement;
+  const status = h("div", { class: "dim small mono" });
+  const list = h("div", { class: "cpu-frames" });
+  const paint = () => {
+    const job = cpuJobs.get(app);
+    clear(list);
+    if (!job) { status.textContent = "No CPU frames yet. Renders real pixels of this project on this machine's CPU (prototype ray tracer, not EB Engine)."; return; }
+    const last = job.done[job.done.length - 1];
+    const ms = job.done.map((d) => d.ms).sort((a, b) => a - b);
+    status.textContent = job.running
+      ? `rendering frame ${job.current} (${job.done.length + 1}/${job.frames.length}) · row ${job.rows}/${job.total}`
+      : `${job.done.length}/${job.frames.length} frame(s) at ${job.width}×${job.height}, ${job.spp} spp${ms.length ? ` · median ${ms[Math.floor(ms.length / 2)].toFixed(0)} ms/frame (measured, this browser's CPU)` : ""}${job.cancel ? " · cancelled" : ""}`;
+    const g = canvas.getContext ? canvas.getContext("2d") : null;
+    if (last && g) {
+      canvas.width = last.img.width; canvas.height = last.img.height;
+      g.putImageData(new ImageData(new Uint8ClampedArray(last.img.rgba), last.img.width, last.img.height), 0, 0);
+    }
+    for (const d of job.done) list.append(h("div", { class: `cpu-row${d.below ? " warn" : ""}` },
+      h("span", { class: "mono" }, `#${d.frame}`), h("span", { class: "mono dim" }, `${d.ms.toFixed(0)} ms`), badge("measured", "MEASURED · CPU"),
+      d.below ? h("span", { class: "warn small" }, "camera below terrain") : null, h("span", { class: "spacer" }),
+      h("button", { class: "btn small", onclick: () => download(`${p.meta.name.replace(/[^\w.-]+/g, "-")}-f${String(d.frame).padStart(4, "0")}.png`, d.png, "image/png") }, "PNG")));
+  };
+  const frameNow = () => [app.store.session.frame];
+  const shotFramesList = () => {
+    const ranges = p.cinema.shots.length ? p.cinema.shots.map((s) => [s.start, s.end]) : [[p.animation.start, p.animation.end]];
+    return [...new Set(ranges.flatMap(([a, b]) => framesToRender(a, b, o.step)))];
+  };
+  cpuPaint.set(app, paint);
+  const start = (frames: number[]) => { void runCpuPreview(app, frames, w, hgt, o.spp, () => cpuPaint.get(app)?.()); paint(); };
+  const job = cpuJobs.get(app);
+  ctx.actions.append(
+    h("button", { class: "btn small", disabled: !job?.running, onclick: () => { const j = cpuJobs.get(app); if (j) j.cancel = true; } }, "Cancel"),
+    h("button", { class: "btn small", disabled: !job?.done.length, onclick: () => { const j = cpuJobs.get(app)!; download(`${p.meta.name.replace(/[^\w.-]+/g, "-")}-cpu-frames.zip`, zipStored(j.done.map((d) => ({ name: `frame-${String(d.frame).padStart(4, "0")}.png`, data: d.png }))), "application/zip"); } }, "Download ZIP"));
+  root.append(
+    h("div", { class: "row-actions pad" },
+      segmented(CPU_SIZES, o.scale, (v) => { o.scale = v; app.refresh("cpuPreview"); }),
+      selectField("spp", String(o.spp), ["1", "2", "4", "8", "16"], (v) => { o.spp = Number(v); }),
+      selectField("every", String(o.step), ["1", "6", "12", "24", "48"], (v) => { o.step = Number(v); }),
+      h("button", { class: "btn small primary", onclick: () => start(frameNow()) }, svg(icon("render")), "Render current frame"),
+      h("button", { class: "btn small", onclick: () => start(shotFramesList()) }, "Render shot frames")),
+    h("div", { class: "cpu-body" }, canvas, h("div", { class: "cpu-side" }, status, list)),
+    h("p", { class: "note" }, "CPU preview: sun, sky visibility, water reflection, fog and the Composite grade on the procedural scene. Times are measured on this machine and do not predict EB Engine or M1 Pro cost; see Estimate."));
+  paint();
+  return root;
+}
+
 Object.assign(PANELS, {
   worldSettings: { title: "World", flex: 3, render: (a: App) => worldSettings(a), when: onProject("world") },
   modelStats: { title: "Model", flex: 2, render: (a: App) => modelStats(a), when: either(onSel, onProject("objects")) },
@@ -737,6 +849,7 @@ Object.assign(PANELS, {
   estimate: { title: "Estimate", flex: 2, render: (a: App) => estimate(a), when: onProject("render.mode", "render.width", "render.height", "render.spp", "cinema", "animation") },
   preflight: { title: "Preflight", flex: 2, render: (a: App) => preflight(a), when: (e: any) => meaningful(e) || onProject("simulate.caches")(e) },
   renderShots: { title: "Render selection", render: (a: App) => renderShots(a), when: onProject("cinema") },
+  cpuPreview: { title: "CPU preview frames", render: (a: App, c: any) => cpuPreview(a, c), when: onProject("render.width") },
   queue: { title: "Render queue", render: (a: App, c: any) => queue(a, c), when: onProject("render.queue", "render.history") },
   exportHistory: { title: "Export history", render: (a: App, c: any) => exportHistory(a, c), when: onProject("render.history") },
 });

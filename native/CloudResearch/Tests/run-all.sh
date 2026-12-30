@@ -10,13 +10,17 @@
 #   4. The evidence validator (Lab/evidence.py validate)
 # Skipped paths: node_modules, out, build, dist, .git, __pycache__.
 #
-# Usage: native/CloudResearch/Tests/run-all.sh [--quick] [--json report.json] [--filter substring]
+# Usage: native/CloudResearch/Tests/run-all.sh [--quick] [--json report.json] [--filter substring] [--regress]
 #   --quick skips suites marked slow (a file named .slow next to them).
+#   --regress appends an entry (suites, live probes, tracked evidence metrics) to Lab/history.jsonl
+#     via Lab/regress.py and compares it with the previous entry on the same hardware; a
+#     regression counts as one more failed suite. EB_REGRESS_HISTORY overrides the history file.
 # Each suite is capped at ${SUITE_TIMEOUT:-600} seconds. Exit code: number of failed suites (max 125).
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "${EB_TEST_ROOT:-$HERE/..}" && pwd)"   # EB_TEST_ROOT is for the runner's own test
 QUICK=0
+REGRESS=0
 JSON=""
 FILTER=""
 while [ $# -gt 0 ]; do
@@ -24,7 +28,8 @@ while [ $# -gt 0 ]; do
     --quick) QUICK=1 ;;
     --json) JSON="$2"; shift ;;
     --filter) FILTER="$2"; shift ;;
-    -h|--help) sed -n '2,15p' "$0"; exit 0 ;;
+    --regress) REGRESS=1 ;;
+    -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
     *) echo "unknown option $1" >&2; exit 2 ;;
   esac
   shift
@@ -32,6 +37,7 @@ done
 TIMEOUT="${SUITE_TIMEOUT:-600}"
 LOGDIR="$(mktemp -d)"
 trap 'rm -rf "$LOGDIR"' EXIT
+if [ "$REGRESS" = 1 ] && [ -z "$JSON" ]; then JSON="$LOGDIR/report.json"; fi
 PRUNE=( -name node_modules -o -name out -o -name build -o -name dist -o -name .git -o -name __pycache__ )
 
 names=(); results=(); times=(); logs=()
@@ -114,6 +120,10 @@ if [ -n "$JSON" ]; then
     done
     printf ']}\n'
   } > "$JSON"
+fi
+if [ "$REGRESS" = 1 ]; then
+  echo "---- regression tracking"
+  if python3 "$HERE/../Lab/regress.py" record --suites "$JSON" --check ${EB_REGRESS_NO_PROBES:+--no-probes}; then :; else fail=$((fail+1)); fi
 fi
 [ $fail -gt 125 ] && fail=125
 exit $fail

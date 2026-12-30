@@ -1,0 +1,156 @@
+{
+  "id": "lab-estimate-loso-001",
+  "title": "Render workspace estimate: per-shot model with lupine per-sample slope, leave-one-shot-out check",
+  "owner": "lab",
+  "date": "2026-12-30",
+  "label": "estimated",
+  "summary": "Per-shot model (265.2 ms base + 20.67 ms/spp, frames-weighted) predicts each held-out A4 shot with 14.9% frames-weighted error (worst -19.5% / +58.4%); the round-one fit scored 34.9% (worst 154%).",
+  "hardware": {
+    "cpu": "Apple M1 Pro",
+    "cores": null,
+    "os": "macOS",
+    "gpu": "Apple M1 Pro (integrated)"
+  },
+  "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+  "command": "node native/CloudResearch/Workspace/Tools/estimate-evidence.mjs",
+  "metrics": {
+    "per_sample_ms": 20.667,
+    "lupine_intercept_ms": 129.439,
+    "lupine_repeat_spread_pct": 2.26,
+    "base_ms": 265.155,
+    "cpu_gpu_gap_ms": 5.464,
+    "shot_transition_s": 0.137,
+    "job_fixed_s": 21.929,
+    "first_shot_build_s": 10.456,
+    "loo_weighted_mape_pct": 14.88,
+    "loo_max_over_pct": 58.44,
+    "loo_max_under_pct": -19.49,
+    "legacy_loo_weighted_mape_pct": 34.95,
+    "legacy_loo_max_abs_pct": 154.09,
+    "a4_in_sample_s": 833.82,
+    "a4_range_low_s": 534.8,
+    "a4_range_high_s": 1209,
+    "a4_at_1080p_s": 438,
+    "a4_at_1080p_low_s": 154.7,
+    "a4_at_1080p_high_s": 895.3,
+    "loo": [
+      {
+        "shot": "Valley",
+        "frames": 192,
+        "spp": 8,
+        "actual_s": 86.21,
+        "predicted_s": 83.48,
+        "error_pct": -3.2
+      },
+      {
+        "shot": "Canopy",
+        "frames": 192,
+        "spp": 8,
+        "actual_s": 100.88,
+        "predicted_s": 81.21,
+        "error_pct": -19.5
+      },
+      {
+        "shot": "Forest",
+        "frames": 192,
+        "spp": 10,
+        "actual_s": 109.93,
+        "predicted_s": 89,
+        "error_pct": -19
+      },
+      {
+        "shot": "Lupine",
+        "frames": 192,
+        "spp": 44,
+        "actual_s": 212.04,
+        "predicted_s": 228.92,
+        "error_pct": 8
+      },
+      {
+        "shot": "River",
+        "frames": 192,
+        "spp": 10,
+        "actual_s": 98.82,
+        "predicted_s": 90.69,
+        "error_pct": -8.2
+      },
+      {
+        "shot": "Dive",
+        "frames": 192,
+        "spp": 10,
+        "actual_s": 92.67,
+        "predicted_s": 91.64,
+        "error_pct": -1.1
+      },
+      {
+        "shot": "Flight",
+        "frames": 168,
+        "spp": 12,
+        "actual_s": 57.56,
+        "predicted_s": 91.2,
+        "error_pct": 58.4
+      },
+      {
+        "shot": "Sunset",
+        "frames": 120,
+        "spp": 9,
+        "actual_s": 53.79,
+        "predicted_s": 55.03,
+        "error_pct": 2.3
+      }
+    ],
+    "legacy_loo": [
+      {
+        "shot": "Valley",
+        "actual_s": 96.66,
+        "predicted_s": 86.57,
+        "error_pct": -10.4
+      },
+      {
+        "shot": "Canopy",
+        "actual_s": 100.88,
+        "predicted_s": 85.78,
+        "error_pct": -15
+      },
+      {
+        "shot": "Forest",
+        "actual_s": 109.93,
+        "predicted_s": 92.43,
+        "error_pct": -15.9
+      },
+      {
+        "shot": "Lupine",
+        "actual_s": 212.04,
+        "predicted_s": -114.7,
+        "error_pct": -154.1
+      },
+      {
+        "shot": "River",
+        "actual_s": 98.82,
+        "predicted_s": 94.22,
+        "error_pct": -4.7
+      },
+      {
+        "shot": "Dive",
+        "actual_s": 92.67,
+        "predicted_s": 95.22,
+        "error_pct": 2.8
+      },
+      {
+        "shot": "Flight",
+        "actual_s": 57.56,
+        "predicted_s": 93.49,
+        "error_pct": 62.4
+      },
+      {
+        "shot": "Sunset",
+        "actual_s": 53.79,
+        "predicted_s": 57.79,
+        "error_pct": 7.4
+      }
+    ]
+  },
+  "baseline": "lab-hist-filmstaya4",
+  "images": [],
+  "notes": "Inputs: A4 per-shot GPU/wall times (historical, Phase674/Speed/measurements.json via perf-model-001) and the four lupine film clips (historical, Phase6731/Evidence/Film3-Lupine*.json). The per-sample slope is lupine content only; other shots' GPU ms/frame / spp bound their slope at up to ~65 ms, so spp changes on non-lupine shots may be under-estimated. Flight is over-predicted by ~58% when held out: scene content (geometry, materials) is not an input, and the UI says so. Pixel scaling uses hypothesized shares (per-sample 0.8 [0.5-1.0], per-frame base 0.5 [0.2-1.0]); no resolution sweep exists, so the 1080p numbers carry that bracket. In-sample reproduction of A4 is exact by construction and is not an accuracy claim. The high end includes the 17.4% A1/A3/A4 run spread."
+}

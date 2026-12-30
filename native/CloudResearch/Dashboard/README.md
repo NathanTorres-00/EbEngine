@@ -29,3 +29,14 @@ What it shows
 Seed data: `Lab/seed_historical.py` writes `Evidence/lab-hist-*` (label `historical`) from
 measurements.json; no cloud number is shown until an agent writes measured evidence.
 `data.js` is generated; rebuild it before committing.
+
+## Round two
+
+- **Sequence comparison**: records whose images include `<stem>-reference-NNN.png` and
+  `<stem>-<variant>-NNN.png` get a frame scrubber (slider, play, step), sequence wipe, side by
+  side, precomputed flicker and ghosting heatmaps, and a per-frame PSNR strip with each variant's
+  worst frame circled (click to jump). Per-frame metrics come from `metrics.sequence` in the record
+  (written by `Lab/temporal_demo.py` / `metrics.sequence_report`). Sequence frames are excluded from
+  pair detection.
+- **Regression history**: `Lab/history.jsonl` entries with their check result (regressions in red)
+  and a sparkline of any probe or tracked metric over entries on the newest entry's hardware.

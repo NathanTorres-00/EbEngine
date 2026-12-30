@@ -397,6 +397,95 @@ def sequence_metrics(candidates, references, space, **kw):
     return out
 
 
+def flicker_map(frames, reference=None):
+    """Per-pixel temporal instability (HxW): RMS over steps of luma(f[t]) - luma(f[t-1]), minus the
+    reference's own change when a reference sequence is given (so real motion does not count)."""
+    f = [luma(x) for x in frames]
+    if len(f) < 2:
+        return np.zeros_like(f[0]) if f else np.zeros((0, 0))
+    r = [luma(x) for x in reference] if reference is not None else None
+    if r is not None and len(r) != len(f):
+        raise ValueError("reference sequence length differs")
+    acc = np.zeros_like(f[0])
+    for t in range(1, len(f)):
+        d = f[t] - f[t - 1]
+        if r is not None:
+            d = d - (r[t] - r[t - 1])
+        acc += d * d
+    return np.sqrt(acc / (len(f) - 1))
+
+
+def ghosting_map(candidates, references, min_change=None):
+    """History retention per pixel: the least-squares alpha in c[t] - r[t] = alpha (r[t-1] - r[t]),
+    i.e. how much of the previous reference frame the candidate still shows (0 = none, 1 = the
+    whole previous frame; negative = overshoot).  Accumulated over steps where the reference
+    changed by more than ``min_change`` (default: 5% of the reference range); pixels where it
+    never did are NaN-free 0 with weight 0.  Returns (alpha map, weight map, per-step mean alpha)."""
+    if len(candidates) != len(references):
+        raise ValueError("sequence lengths differ")
+    c = [luma(x) for x in candidates]
+    r = [luma(x) for x in references]
+    if len(r) < 2:
+        z = np.zeros_like(r[0]) if r else np.zeros((0, 0))
+        return z, z, []
+    if min_change is None:
+        rng = float(max(x.max() for x in r) - min(x.min() for x in r)) or 1.0
+        min_change = 0.05 * rng
+    num = np.zeros_like(r[0])
+    den = np.zeros_like(r[0])
+    steps = []
+    for t in range(1, len(r)):
+        g = r[t - 1] - r[t]
+        m = np.abs(g) > min_change
+        e = c[t] - r[t]
+        num += np.where(m, e * g, 0.0)
+        den += np.where(m, g * g, 0.0)
+        steps.append(float((e * g)[m].sum() / (g * g)[m].sum()) if m.any() else 0.0)
+    alpha = np.where(den > 0, num / np.maximum(den, 1e-30), 0.0)
+    return alpha, den, steps
+
+
+def scalar_heatmap(m, scale=None, path=None, signed=False):
+    """Colour-map a scalar map (absolute value unless ``signed``) like diff_heatmap. Returns (rgb, scale)."""
+    m = np.asarray(m, dtype=np.float64)
+    z = np.zeros(m.shape + (1,))
+    return diff_heatmap(np.abs(m)[..., None] if not signed else np.clip(m, 0, None)[..., None], z, scale=scale, path=path)
+
+
+def sequence_report(candidates, references, space, heat_dir=None, stem="seq", **kw):
+    """sequence_metrics plus flicker and ghosting maps, per-step ghosting and every worst frame.
+
+    Worst-frame detection covers: lowest PSNR, lowest SSIM, largest excess flicker step and the
+    step with the most history retention.  With ``heat_dir`` writes <stem>-flicker.png and
+    <stem>-ghost.png heatmaps (the scales go in the report)."""
+    out = sequence_metrics(candidates, references, space, **kw)
+    fm = flicker_map(candidates, references)
+    alpha, weight, gsteps = ghosting_map(candidates, references)
+    w = weight > 0
+    out["flicker_map_mean"] = float(fm.mean())
+    out["flicker_map_p99"] = float(np.percentile(fm, 99))
+    out["ghost_alpha_mean"] = float(alpha[w].mean()) if w.any() else 0.0
+    out["ghost_alpha_p99"] = float(np.percentile(alpha[w], 99)) if w.any() else 0.0
+    out["ghost_alpha_per_step"] = gsteps
+    out["ghost_coverage"] = float(w.mean())
+    fl = out["flicker"]
+    out["worst"] = {
+        "psnr": out["worst_psnr"],
+        "ssim": out.get("worst_ssim"),
+        "flicker_step": {"frame": None if fl["worst_step"] is None else fl["worst_step"] + 1, "value": fl["max"]},
+        "ghost_step": worst_frame(gsteps, higher_is_better=False) if gsteps else {"frame": None, "value": None},
+    }
+    if out["worst"]["ghost_step"]["frame"] is not None:
+        out["worst"]["ghost_step"]["frame"] += 1   # step i is frame i -> i+1; report the later frame
+    if heat_dir is not None:
+        heat_dir = Path(heat_dir)
+        heat_dir.mkdir(parents=True, exist_ok=True)
+        _, s1 = scalar_heatmap(fm, path=heat_dir / f"{stem}-flicker.png")
+        _, s2 = scalar_heatmap(alpha, scale=1.0, path=heat_dir / f"{stem}-ghost.png", signed=True)
+        out["heatmaps"] = {"flicker": f"{stem}-flicker.png", "flicker_white_at": s1, "ghost": f"{stem}-ghost.png", "ghost_white_at": s2}
+    return out
+
+
 # ---------------------------------------------------------------- film convention (ffmpeg)
 
 
@@ -477,7 +566,25 @@ def main(argv=None):
     v.add_argument("candidate")
     v.add_argument("--frames", type=int)
     v.add_argument("--per-frame", action="store_true")
+    q = sub.add_parser("sequence", help="per-frame, flicker and ghosting metrics for two frame folders (candidate, reference)")
+    q.add_argument("candidate_dir")
+    q.add_argument("reference_dir")
+    q.add_argument("--glob", default="*.png")
+    q.add_argument("--heatmaps", help="folder for <stem>-flicker.png / <stem>-ghost.png")
+    q.add_argument("--stem", default="seq")
     args = ap.parse_args(argv)
+    if args.cmd == "sequence":
+        cs = sorted(Path(args.candidate_dir).glob(args.glob))
+        rs = sorted(Path(args.reference_dir).glob(args.glob))
+        if len(cs) != len(rs) or not cs:
+            raise SystemExit(f"need equal, non-empty sequences ({len(cs)} vs {len(rs)})")
+        ca = [read_image(p) for p in cs]
+        ra = [read_image(p) for p in rs]
+        res = sequence_report([x[0] for x in ca], [x[0] for x in ra], ca[0][1], args.heatmaps, args.stem)
+        res["candidate_files"] = [p.name for p in cs]
+        json.dump(_jsonable(res), sys.stdout, indent=2)
+        sys.stdout.write("\n")
+        return 0
     if args.cmd == "compare":
         a, sa = read_image(args.candidate)
         b, sb = read_image(args.reference)
