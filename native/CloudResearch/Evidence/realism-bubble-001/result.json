@@ -1,0 +1,165 @@
+{
+ "id": "realism-bubble-001",
+ "title": "Air bubble in water: exact optics vs current and corrected shaders",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "Exact spheroid tracer under poolShade's own water model vs CPU ports. The current screen-space lens returns the bubble entry depth, so the exit-to-background water path (haze and absorption) is lost: core luminance 1.04x exact and core G/R 1.26 vs 1.91 (dark, brownish bead). The candidate carries the exit path, reads the surface/bed for reflections and drops the fixed teal ramp: core 0.98x, G/R 1.90.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "e3515ac",
+ "command": "python3 native/CloudResearch/Materials/bubble/analyze.py",
+ "metrics": {
+  "closeup": {
+   "bubbles": 1,
+   "current": {
+    "rmse_inside": 0.13527674360891068,
+    "mean_signed_luma_inside": -0.00032794949086689673,
+    "core_luma_ratio": 0.9186053496039124,
+    "ring_luma_ratio": 1.182682337220254,
+    "core_g_over_r": 1.2221348100973257,
+    "max_abs_inside": 2.587818056344986,
+    "psnr_frame_db": 19.076946843020554,
+    "rmse_frame_linear": 0.08454818000290205,
+    "ssim_frame_luma": 0.7242052910906404
+   },
+   "candidate": {
+    "rmse_inside": 0.07801050453758952,
+    "mean_signed_luma_inside": -0.014467946351142454,
+    "core_luma_ratio": 0.8869256401342256,
+    "ring_luma_ratio": 1.0032355880435648,
+    "core_g_over_r": 1.8960452869041404,
+    "max_abs_inside": 0.49353525042533875,
+    "psnr_frame_db": 21.596923355263566,
+    "rmse_frame_linear": 0.04876213027934985,
+    "ssim_frame_luma": 0.7555331688166885
+   },
+   "valley": {
+    "rmse_inside": 0.17210367952911068,
+    "mean_signed_luma_inside": -0.019439997299266265,
+    "core_luma_ratio": 0.8776880888931731,
+    "ring_luma_ratio": 0.9070671405540184,
+    "core_g_over_r": 1.865573601048701,
+    "max_abs_inside": 2.1945253908634186,
+    "psnr_frame_db": 17.74545816734046,
+    "rmse_frame_linear": 0.10756473329877479,
+    "ssim_frame_luma": 0.7089297677304803
+   },
+   "valleyfix": {
+    "rmse_inside": 0.07243005109245026,
+    "mean_signed_luma_inside": -0.02390013792391677,
+    "core_luma_ratio": 0.8776880888931731,
+    "ring_luma_ratio": 0.958172902523295,
+    "core_g_over_r": 1.865573601048701,
+    "max_abs_inside": 0.4869675487279892,
+    "psnr_frame_db": 22.133001142088915,
+    "rmse_frame_linear": 0.04527573798010376,
+    "ssim_frame_luma": 0.7556514825206447
+   },
+   "exact_core_g_over_r": 1.8864403517841855,
+   "background_core_g_over_r": 1.865573601048701,
+   "per_bubble_core_luma_ratio": {
+    "current": [
+     0.9186053496039124
+    ],
+    "candidate": [
+     0.8869256401342256
+    ]
+   }
+  },
+  "scene": {
+   "bubbles": 5,
+   "current": {
+    "rmse_inside": 0.11932576783436814,
+    "mean_signed_luma_inside": 0.007125845279605416,
+    "core_luma_ratio": 1.0353037483251657,
+    "ring_luma_ratio": 1.1346164937056087,
+    "core_g_over_r": 1.264161982367354,
+    "max_abs_inside": 2.101248800754547,
+    "psnr_frame_db": 30.762164626493373,
+    "rmse_frame_linear": 0.024166268255642623,
+    "ssim_frame_luma": 0.9647201233640352
+   },
+   "candidate": {
+    "rmse_inside": 0.06892917685241028,
+    "mean_signed_luma_inside": -0.006020749266589141,
+    "core_luma_ratio": 0.9824299988747144,
+    "ring_luma_ratio": 0.9762516705466211,
+    "core_g_over_r": 1.9011316213567606,
+    "max_abs_inside": 0.4628065675497055,
+    "psnr_frame_db": 33.20583716369803,
+    "rmse_frame_linear": 0.01397663568718705,
+    "ssim_frame_luma": 0.9772690706749709
+   },
+   "valley": {
+    "rmse_inside": 0.16693746208194213,
+    "mean_signed_luma_inside": -0.009964314222413182,
+    "core_luma_ratio": 0.9821853774743841,
+    "ring_luma_ratio": 0.9374479132534024,
+    "core_g_over_r": 1.869723883542405,
+    "max_abs_inside": 1.9825540408492088,
+    "psnr_frame_db": 28.177107180406598,
+    "rmse_frame_linear": 0.0337941061825331,
+    "ssim_frame_luma": 0.960020529704008
+   },
+   "valleyfix": {
+    "rmse_inside": 0.0683414797165384,
+    "mean_signed_luma_inside": -0.015429462500982826,
+    "core_luma_ratio": 0.9821853774743841,
+    "ring_luma_ratio": 0.9444656036296993,
+    "core_g_over_r": 1.869723883542405,
+    "max_abs_inside": 0.4710911512374878,
+    "psnr_frame_db": 33.27787622479173,
+    "rmse_frame_linear": 0.013859039478936928,
+    "ssim_frame_luma": 0.9756423757759513
+   },
+   "exact_core_g_over_r": 1.908156200105954,
+   "background_core_g_over_r": 1.869723883542405,
+   "per_bubble_core_luma_ratio": {
+    "current": [
+     0.9017906195847198,
+     0.9590346517777661,
+     1.1102327273555406,
+     1.142223687343174,
+     0.9336022214630433
+    ],
+    "candidate": [
+     0.9648629180808557,
+     0.9735147822073171,
+     1.0005057507708934,
+     1.0058922574238418,
+     0.9576401168367165
+    ]
+   }
+  },
+  "timing_cloud_cpu": {
+   "closeup": {
+    "median_s": 3.465261746000124,
+    "min_s": 3.450526035999701,
+    "max_s": 3.4996106899998267,
+    "runs": 5
+   },
+   "scene": {
+    "median_s": 4.392859193999811,
+    "min_s": 4.342762444000073,
+    "max_s": 4.454318753999814,
+    "runs": 5
+   }
+  }
+ },
+ "baseline": null,
+ "images": [
+  "../../Materials/bubble/plots/bubble-profiles.png",
+  "../../Materials/bubble/plots/bubble-scene-before.png",
+  "../../Materials/bubble/plots/bubble-scene-after.png",
+  "../../Materials/bubble/plots/bubble-scene-reference.png",
+  "../../Materials/bubble/plots/bubble-closeup-before.png",
+  "../../Materials/bubble/plots/bubble-closeup-after.png",
+  "../../Materials/bubble/plots/bubble-closeup-reference.png"
+ ],
+ "notes": "Fixture: clear analytic pool (rock wall 2 m, floor -0.5 m, surface +0.4 m), poolShade medium (riverWater, scatter*1.9, absorb*1.35, default-branch glow with mean shaft). The exact tracer is deterministic (Fresnel splitting, TIR, 14 events) and sees off-screen geometry that a screen-space shader cannot; the remaining candidate error is mostly that (floor reflections, the minified wide-angle view in the core). Valley-material ports omit surfaceAmbient's small e.y term and the sun-path transmittance. Timing is cloud CPU for the whole study (all variants), not a shader cost. Looks requires-apple-silicon: MacValidation/stages/realism/20-bubble-lens.sh."
+}

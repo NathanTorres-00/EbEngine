@@ -1,0 +1,174 @@
+{
+ "id": "realism-waterfall-sheet-001",
+ "title": "Waterfall strand look: current port vs aerated-sheet candidate vs volume reference",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "Production falls geometry (Scene.cpp life(), unmodified, shim) rasterised with a CPU port of the Valley.metal cutout shading, against an ebref volumetric aerated sheet with breakup and spray. At 256x144, share of lateral luminance power below 4 px: current 0.17, candidate 0.05, reference 0.10 (noise removed); fine contrast (high-pass std / mean) 0.230 / 0.185 / 0.234 (reference noise removed with a second seed: 0.178). Falls-region linear RMSE vs reference: candidate 0.147, current 0.178; mean luminance of the middle band 0.197 / 0.210 / 0.314.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "e3515ac",
+ "command": "python3 native/CloudResearch/Simulation/waterfall/sheet_study.py",
+ "metrics": {
+  "current": {
+   "lateral_power_share": {
+    "lt4px": 0.16832911288041863,
+    "4to16px": 0.46777769213208903,
+    "ge16px": 0.36389319498749234
+   },
+   "gradient_anisotropy": 3.262877995454715,
+   "bands": {
+    "top": {
+     "mean_luma": 0.19708751650317793,
+     "std_luma": 0.09491157165255741,
+     "b_over_r": 1.3059932433573613
+    },
+    "middle": {
+     "mean_luma": 0.1966301015826629,
+     "std_luma": 0.05231480595243175,
+     "b_over_r": 1.5486649716552303
+    },
+    "bottom": {
+     "mean_luma": 0.20509543456846596,
+     "std_luma": 0.058465370684536874,
+     "b_over_r": 1.5335411546532682
+    }
+   },
+   "fine_contrast": 0.2302229417597065,
+   "column_ridge_index": 0.12027771621514294,
+   "vs_reference_falls": {
+    "psnr_db": 22.956264979451003,
+    "rmse_linear": 0.17790760512201573,
+    "ssim_luma": 0.5338514488568742,
+    "relative_error": 0.38539625589500504,
+    "peak": 2.50039005279541
+   },
+   "vs_reference_frame": {
+    "psnr_db": 24.123701943774847,
+    "ssim_luma": 0.6571640205347258
+   },
+   "full_res_lateral_power_share": {
+    "lt4px": 0.16382700070496534,
+    "4to16px": 0.31699905218940144,
+    "ge16px": 0.5191739471056331
+   }
+  },
+  "candidate": {
+   "lateral_power_share": {
+    "lt4px": 0.04623969127800811,
+    "4to16px": 0.25112232319020666,
+    "ge16px": 0.7026379855317849
+   },
+   "gradient_anisotropy": 0.8496725069794974,
+   "bands": {
+    "top": {
+     "mean_luma": 0.28637733096175466,
+     "std_luma": 0.1589217274219704,
+     "b_over_r": 1.1295107392078445
+    },
+    "middle": {
+     "mean_luma": 0.2099375559740739,
+     "std_luma": 0.03394732797498785,
+     "b_over_r": 1.4602353355147957
+    },
+    "bottom": {
+     "mean_luma": 0.237122115957131,
+     "std_luma": 0.051511030885481555,
+     "b_over_r": 1.462301287905137
+    }
+   },
+   "fine_contrast": 0.18463098944550418,
+   "column_ridge_index": 0.07654251938739587,
+   "vs_reference_falls": {
+    "psnr_db": 24.61437713071815,
+    "rmse_linear": 0.1469903777389552,
+    "ssim_luma": 0.6336602113476945,
+    "relative_error": 0.3142470769877651,
+    "peak": 2.50039005279541
+   },
+   "vs_reference_frame": {
+    "psnr_db": 24.970403773389943,
+    "ssim_luma": 0.697945924842607
+   },
+   "full_res_lateral_power_share": {
+    "lt4px": 0.03723634299795259,
+    "4to16px": 0.15099060772859932,
+    "ge16px": 0.8117730492734481
+   }
+  },
+  "reference": {
+   "lateral_power_share": {
+    "lt4px": 0.19123297933303127,
+    "4to16px": 0.4025373178198367,
+    "ge16px": 0.406229702847132
+   },
+   "gradient_anisotropy": 2.3776494189712873,
+   "bands": {
+    "top": {
+     "mean_luma": 0.3657066100780732,
+     "std_luma": 0.1670659683387507,
+     "b_over_r": 1.2449137714109997
+    },
+    "middle": {
+     "mean_luma": 0.3138164655471271,
+     "std_luma": 0.0572355307977775,
+     "b_over_r": 1.4510019168547157
+    },
+    "bottom": {
+     "mean_luma": 0.304057936633538,
+     "std_luma": 0.05767602516266243,
+     "b_over_r": 1.4567168737048202
+    }
+   },
+   "fine_contrast": 0.2340982729681627,
+   "column_ridge_index": 0.024369590379173856,
+   "noise_floor": {
+    "fine_contrast_noise": 0.1522646995647237,
+    "fine_contrast_denoised": 0.17781299916806095,
+    "lt4px_share_denoised": 0.10346010835055151,
+    "seeds": [
+     2027,
+     99
+    ]
+   }
+  },
+  "timing_cloud_cpu": {
+   "port_current": {
+    "median_s": 4.440744572999392,
+    "min_s": 4.253214684000341,
+    "max_s": 6.337913905000278,
+    "runs": 5,
+    "threads": 1
+   },
+   "port_candidate": {
+    "median_s": 3.794553743000506,
+    "min_s": 3.6206319430002623,
+    "max_s": 6.5289084190008,
+    "runs": 5,
+    "threads": 1
+   },
+   "reference": {
+    "grid_s": 1.212,
+    "render_s": 163.407,
+    "spp": 128,
+    "threads": 2,
+    "width": 256,
+    "height": 144,
+    "majorant_violations": 0,
+    "note": "from refhalf.log of the render reused here (single run)"
+   }
+  }
+ },
+ "baseline": "realism-waterfall-ridge-001",
+ "images": [
+  "../../Simulation/waterfall/plots/sheet-structure.png",
+  "../../Simulation/waterfall/plots/sheet-before.png",
+  "../../Simulation/waterfall/plots/sheet-after.png",
+  "../../Simulation/waterfall/plots/sheet-reference.png"
+ ],
+ "notes": "The reference is a physically motivated model (sheet_model.h: hypothesized aeration law, bubble radius, phase functions, breakup statistics), not ground truth or footage; it shows what a volumetric aerated sheet looks like under the same sun, sky, cliff shadow and camera. Monte Carlo noise in the reference lowers full-resolution PSNR for both ports equally; the half-resolution numbers reduce it. The raster candidate cannot produce the spray halo or volumetric glow at the edges (needs a volume pass). Port shading omits fuzz/wet lobes (unused by these ids), aerial fog and resolve-stage effects; shadow visibility is the analytic cliff test. Timings are cloud CPU for whole fixtures, never GPU cost. Look on the Mac requires-apple-silicon: MacValidation/stages/realism/30-waterfall-sheet.sh."
+}

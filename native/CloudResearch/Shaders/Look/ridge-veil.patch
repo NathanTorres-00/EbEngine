@@ -1,0 +1,18 @@
+--- a/native/Phase6731/Metal/Valley.metal
++++ b/native/Phase6731/Metal/Valley.metal
+@@ -381,8 +381,14 @@
+    cover*=1.-smoothstep(.35,1.,edge)*.85;
+ #if EB_FEATURES & 2097152
+    if(id>12.35){
++     // Requires the Core patch: a.normal.y is the physical sheet thickness in
++     // metres (q/|v|). Opacity follows the optical depth of aerated water,
++     // tau = 1.5 alpha / r * b with bubble radius r = 1.5 mm, instead of a
++     // smoothstep of flux that kept the sheet only at the centre.
+      float thickness=a.normal.y;
+-     float mass=smoothstep(.008,.08,thickness);
++     float bank=smoothstep(5.08,5.54,p.x)*(1.-smoothstep(8.48,8.94,p.x));
++     float voids=.01+.33*(1.-exp(-age/(.15+.20*bank)));
++     float mass=1.-exp(-1000.*voids*thickness);
+      float ripple=noise(float2(p.x*7.f+age*1.5f,(age-v.fwd.w)*4.f));
+      float cloud=noise(float2(p.x*16.f+2*ripple,(age-v.fwd.w)*7.f));
+      cover=mass;

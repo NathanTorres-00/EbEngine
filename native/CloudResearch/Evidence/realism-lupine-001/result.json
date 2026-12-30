@@ -1,0 +1,244 @@
+{
+ "id": "realism-lupine-001",
+ "title": "Lupine petal: shading variance and prefiltering vs pixel footprint",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "At the 4K macro footprint (0.14-0.23 mm/px) the petal texture is resolved: one-sample shading std is 1.8% of the mean, so at 44 spp material variance is ~0.27% and prefiltering cannot cut the sample budget there (candidate needs 44 spp to match). Beyond 0.5 mm the current LOD fade fades terms to zero and shifts the petal mean by +9.8% at 1.8 mm; the prefiltered candidate keeps it within -0.30% and beats current@44 spp with 1 spp (rel. RMSE 0.071 vs 0.142).",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "e3515ac",
+ "command": "python3 native/CloudResearch/Materials/lupine/analyze.py",
+ "metrics": {
+  "noise_box_response": {
+   "w_cells": [
+    0.25,
+    0.5,
+    1,
+    2,
+    4,
+    8
+   ],
+   "measured": [
+    1.0024,
+    0.9855,
+    0.8804,
+    0.7317,
+    0.5451,
+    0.4015
+   ],
+   "model": "(1 + w^2 / (2.47 + 1.14 w))^-1/2"
+  },
+  "footprints": [
+   {
+    "fw_mm": 0.1,
+    "rel_std_truth": 0.006484610960796796,
+    "rel_std_current": 0.006475666161689076,
+    "rel_std_candidate": 0.0064741603654356284,
+    "rel_bias_current": 2.2611367170677723e-06,
+    "rel_bias_candidate": 3.9242805835987526e-05,
+    "mean_shift_current": 0.0,
+    "mean_shift_candidate": 2.003486065715876e-06,
+    "rel_rmse_current_at_44": 0.0009762460242984123,
+    "rel_rmse_candidate_at_1": 0.006474279298515587,
+    "rel_rmse_candidate_at_4": 0.0032373180423236575,
+    "rel_rmse_candidate_at_16": 0.0016190157581524587,
+    "rel_rmse_candidate_at_44": 0.0009768049998593788,
+    "candidate_samples_to_match_current_44": 44.050482732383905
+   },
+   {
+    "fw_mm": 0.15,
+    "rel_std_truth": 0.011171852428446857,
+    "rel_std_current": 0.01115747148339202,
+    "rel_std_candidate": 0.011153707881993423,
+    "rel_bias_current": 5.785612988307122e-06,
+    "rel_bias_candidate": 8.088597162829352e-05,
+    "mean_shift_current": 0.0,
+    "mean_shift_candidate": 0.0,
+    "rel_rmse_current_at_44": 0.0016820620646362144,
+    "rel_rmse_candidate_at_1": 0.011154001168067378,
+    "rel_rmse_candidate_at_4": 0.0055774404900112385,
+    "rel_rmse_candidate_at_16": 0.00278959988353328,
+    "rel_rmse_candidate_at_44": 0.0016834290714242471,
+    "candidate_samples_to_match_current_44": 44.07171222378806
+   },
+   {
+    "fw_mm": 0.23,
+    "rel_std_truth": 0.0178925768449896,
+    "rel_std_current": 0.017870833091689627,
+    "rel_std_candidate": 0.01785513077154093,
+    "rel_bias_current": 1.0876548830221383e-05,
+    "rel_bias_candidate": 0.00018501989668017548,
+    "mean_shift_current": 0.0,
+    "mean_shift_candidate": 2.040183453289046e-06,
+    "rel_rmse_current_at_44": 0.0026941514120273112,
+    "rel_rmse_candidate_at_1": 0.01785608935996332,
+    "rel_rmse_candidate_at_4": 0.008929482408257182,
+    "rel_rmse_candidate_at_16": 0.004467615503987478,
+    "rel_rmse_candidate_at_44": 0.0026981134773131923,
+    "candidate_samples_to_match_current_44": 44.13012315688905
+   },
+   {
+    "fw_mm": 0.35,
+    "rel_std_truth": 0.02725446242596727,
+    "rel_std_current": 0.027130971731291996,
+    "rel_std_candidate": 0.027162122368061283,
+    "rel_bias_current": 0.0005150500737628564,
+    "rel_bias_candidate": 0.00042403787961794645,
+    "mean_shift_current": 0.000345303157674115,
+    "mean_shift_candidate": -4.110751877117735e-06,
+    "rel_rmse_current_at_44": 0.004122449063959606,
+    "rel_rmse_candidate_at_1": 0.027165432072044905,
+    "rel_rmse_candidate_at_4": 0.01358767938272517,
+    "rel_rmse_candidate_at_16": 0.006803757332860045,
+    "rel_rmse_candidate_at_44": 0.00411674090249737,
+    "candidate_samples_to_match_current_44": 43.876932805621195
+   },
+   {
+    "fw_mm": 0.5,
+    "rel_std_truth": 0.04063592071061957,
+    "rel_std_current": 0.03845083347610755,
+    "rel_std_candidate": 0.040423049437741644,
+    "rel_bias_current": 0.008000303421604774,
+    "rel_bias_candidate": 0.0008572419240590937,
+    "mean_shift_current": 0.005078008417209734,
+    "mean_shift_candidate": 4.3253904746798355e-06,
+    "rel_rmse_current_at_44": 0.009879593532156849,
+    "rel_rmse_candidate_at_1": 0.040432138078049615,
+    "rel_rmse_candidate_at_4": 0.020229695874577326,
+    "rel_rmse_candidate_at_16": 0.01014205583605938,
+    "rel_rmse_candidate_at_44": 0.006154002632001803,
+    "candidate_samples_to_match_current_44": 16.867942041847325
+   },
+   {
+    "fw_mm": 0.8,
+    "rel_std_truth": 0.057394294401319094,
+    "rel_std_current": 0.04100026167725702,
+    "rel_std_candidate": 0.055744834426609685,
+    "rel_bias_current": 0.04297985444723541,
+    "rel_bias_candidate": 0.002132216949123184,
+    "mean_shift_current": 0.026199168523816097,
+    "mean_shift_candidate": -0.0002904821771755328,
+    "rel_rmse_current_at_44": 0.04342203267274455,
+    "rel_rmse_candidate_at_1": 0.05578559773246368,
+    "rel_rmse_candidate_at_4": 0.027953854661399748,
+    "rel_rmse_candidate_at_16": 0.014098377901243152,
+    "rel_rmse_candidate_at_44": 0.008670123631350583,
+    "candidate_samples_to_match_current_44": 1.6521041336695526
+   },
+   {
+    "fw_mm": 1.2,
+    "rel_std_truth": 0.07345068384418686,
+    "rel_std_current": 0.02524601701551038,
+    "rel_std_candidate": 0.06333815908175867,
+    "rel_bias_current": 0.10483573951144869,
+    "rel_bias_candidate": 0.0076005101491674045,
+    "mean_shift_current": 0.0668937957760889,
+    "mean_shift_candidate": -0.00256383075758726,
+    "rel_rmse_current_at_44": 0.10490480334432323,
+    "rel_rmse_candidate_at_1": 0.06379255560325017,
+    "rel_rmse_candidate_at_4": 0.03256836430486092,
+    "rel_rmse_candidate_at_16": 0.017564179578597808,
+    "rel_rmse_candidate_at_44": 0.012204231377868706,
+    "candidate_samples_to_match_current_44": 0.36645937492377695
+   },
+   {
+    "fw_mm": 1.8,
+    "rel_std_truth": 0.09040113298416919,
+    "rel_std_current": 0.022360878433325227,
+    "rel_std_candidate": 0.07035644835501838,
+    "rel_bias_current": 0.14214802098603754,
+    "rel_bias_candidate": 0.011385877097467939,
+    "mean_shift_current": 0.098186514556315,
+    "mean_shift_candidate": -0.0030054350750685632,
+    "rel_rmse_current_at_44": 0.1421879872159626,
+    "rel_rmse_candidate_at_1": 0.07127178980782659,
+    "rel_rmse_candidate_at_4": 0.03697493277291707,
+    "rel_rmse_candidate_at_16": 0.020952686256168158,
+    "rel_rmse_candidate_at_44": 0.01556081216140605,
+    "candidate_samples_to_match_current_44": 0.2464198864708414
+   },
+   {
+    "fw_mm": 2.7,
+    "rel_std_truth": 0.10342489301372992,
+    "rel_std_current": 0.029332400257971285,
+    "rel_std_candidate": 0.07467747806509491,
+    "rel_bias_current": 0.12655212728067483,
+    "rel_bias_candidate": 0.011004860160984174,
+    "mean_shift_current": 0.09466206472058958,
+    "mean_shift_candidate": -0.0014421352758496875,
+    "rel_rmse_current_at_44": 0.126629361645469,
+    "rel_rmse_candidate_at_1": 0.07548398954298552,
+    "rel_rmse_candidate_at_4": 0.03892670522537836,
+    "rel_rmse_candidate_at_16": 0.021671462924730933,
+    "rel_rmse_candidate_at_44": 0.01574327519156748,
+    "candidate_samples_to_match_current_44": 0.3504313735768875
+   }
+  ],
+  "images": {
+   "0.23mm_current": {
+    "psnr_db": 45.27942582839357,
+    "rmse_linear": 0.004893374227038188,
+    "ssim_luma": 0.9966490237136366,
+    "mean_ratio": 1.000004869785028
+   },
+   "0.23mm_candidate": {
+    "psnr_db": 45.279539014727,
+    "rmse_linear": 0.004893310433152558,
+    "ssim_luma": 0.9966773310561594,
+    "mean_ratio": 1.0000156163563236
+   },
+   "1.8mm_current": {
+    "psnr_db": 20.68913207897761,
+    "rmse_linear": 0.08112136056079432,
+    "ssim_luma": 0.6067835752280463,
+    "mean_ratio": 1.1143500236006885
+   },
+   "1.8mm_candidate": {
+    "psnr_db": 35.943043873050954,
+    "rmse_linear": 0.014010022068210054,
+    "ssim_luma": 0.9761501728385117,
+    "mean_ratio": 1.0008791628802036
+   }
+  },
+  "timing_cloud_cpu": {
+   "study": {
+    "median_s": 36.607335263000095,
+    "min_s": 36.607335263000095,
+    "max_s": 36.607335263000095,
+    "runs": 1
+   },
+   "image_0.23mm": {
+    "median_s": 26.640968945999703,
+    "min_s": 26.640968945999703,
+    "max_s": 26.640968945999703,
+    "runs": 1
+   },
+   "image_1.8mm": {
+    "median_s": 25.387887472999864,
+    "min_s": 25.387887472999864,
+    "max_s": 25.387887472999864,
+    "runs": 1
+   }
+  },
+  "macro_footprint_mm": [
+   0.139,
+   0.227
+  ]
+ },
+ "baseline": null,
+ "images": [
+  "../../Materials/lupine/plots/lupine-footprint.png",
+  "../../Materials/lupine/plots/lupine-fw0.23-before.png",
+  "../../Materials/lupine/plots/lupine-fw0.23-after.png",
+  "../../Materials/lupine/plots/lupine-fw0.23-reference.png",
+  "../../Materials/lupine/plots/lupine-fw1.8-before.png",
+  "../../Materials/lupine/plots/lupine-fw1.8-after.png",
+  "../../Materials/lupine/plots/lupine-fw1.8-reference.png"
+ ],
+ "notes": "Material-only study: planar tilted petal, pinhole, no DOF, no indirect light, sun suns[0] and the engine sky SH; noise variance is the within-pixel variance of the shading function, i.e. what film samples must average for the petal texture alone. It says nothing about DOF, geometry or indirect noise, which dominate the lupine's 44 spp (see Perf agent's sampling study). Truth = the same material with every detail term at full strength, box-filtered with 1024 samples. Footprint derivatives are the exact plane Jacobian (dfdx/dfdy on the Mac). Timing is cloud CPU for the study, not shader cost. On the Mac: MacValidation/stages/realism/40-lupine-prefilter.sh (requires-apple-silicon)."
+}
