@@ -1,0 +1,244 @@
+{
+ "id": "realism-bubble-002",
+ "title": "Air bubble in water: exact optics vs current, round-one and round-two candidates",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "Scene (5 bubbles): core luminance vs exact current 1.035, candidate 0.982, candidate2 0.986; core G/R 1.26 / 1.90 / 1.91 (exact 1.91); in-bubble RMSE 0.119 / 0.069 / 0.068. Close-up (one 6 mm bubble, narrow view): core luminance current 0.919, round-one candidate 0.887 (a regression: darker than current), candidate2 0.984; G/R 1.22 / 1.90 / 1.89 (exact 1.89); in-bubble RMSE 0.135 / 0.078 / 0.076. Cause of the regression: the bubble is a diverging lens whose core is a minified wide view; 91% of close-up core exit rays leave the screen and round one used the patch straight behind. candidate2 averages a wide stencil at the nearest on-screen point.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "b4ec3b0",
+ "command": "python3 native/CloudResearch/Materials/bubble/analyze.py",
+ "metrics": {
+  "closeup": {
+   "bubbles": 1,
+   "current": {
+    "rmse_inside": 0.13527674360891068,
+    "mean_signed_luma_inside": -0.00032794949086689673,
+    "core_luma_ratio": 0.9186053496039124,
+    "ring_luma_ratio": 1.182682337220254,
+    "core_g_over_r": 1.2221348100973257,
+    "max_abs_inside": 2.587818056344986,
+    "psnr_frame_db": 19.076946843020554,
+    "rmse_frame_linear": 0.08454818000290205,
+    "ssim_frame_luma": 0.7242052910906404
+   },
+   "candidate": {
+    "rmse_inside": 0.07801050453758952,
+    "mean_signed_luma_inside": -0.014467946351142454,
+    "core_luma_ratio": 0.8869256401342256,
+    "ring_luma_ratio": 1.0032355880435648,
+    "core_g_over_r": 1.8960452869041404,
+    "max_abs_inside": 0.49353525042533875,
+    "psnr_frame_db": 21.596923355263566,
+    "rmse_frame_linear": 0.04876213027934985,
+    "ssim_frame_luma": 0.7555331688166885
+   },
+   "valley": {
+    "rmse_inside": 0.17210367952911068,
+    "mean_signed_luma_inside": -0.019439997299266265,
+    "core_luma_ratio": 0.8776880888931731,
+    "ring_luma_ratio": 0.9070671405540184,
+    "core_g_over_r": 1.865573601048701,
+    "max_abs_inside": 2.1945253908634186,
+    "psnr_frame_db": 17.74545816734046,
+    "rmse_frame_linear": 0.10756473329877479,
+    "ssim_frame_luma": 0.7089297677304803
+   },
+   "valleyfix": {
+    "rmse_inside": 0.07243005109245026,
+    "mean_signed_luma_inside": -0.02390013792391677,
+    "core_luma_ratio": 0.8776880888931731,
+    "ring_luma_ratio": 0.958172902523295,
+    "core_g_over_r": 1.865573601048701,
+    "max_abs_inside": 0.4869675487279892,
+    "psnr_frame_db": 22.133001142088915,
+    "rmse_frame_linear": 0.04527573798010376,
+    "ssim_frame_luma": 0.7556514825206447
+   },
+   "candidate2": {
+    "rmse_inside": 0.07591892960180277,
+    "mean_signed_luma_inside": -0.007332976570177534,
+    "core_luma_ratio": 0.9836166019765654,
+    "ring_luma_ratio": 1.0032355880435648,
+    "core_g_over_r": 1.8909438206542388,
+    "max_abs_inside": 0.49353525042533875,
+    "psnr_frame_db": 21.860747489451278,
+    "rmse_frame_linear": 0.0474552562846544,
+    "ssim_frame_luma": 0.7555308119615494
+   },
+   "exact_core_g_over_r": 1.8864403517841855,
+   "background_core_g_over_r": 1.865573601048701,
+   "per_bubble_core_luma_ratio": {
+    "current": [
+     0.9186053496039124
+    ],
+    "candidate": [
+     0.8869256401342256
+    ],
+    "candidate2": [
+     0.9836166019765654
+    ]
+   }
+  },
+  "scene": {
+   "bubbles": 5,
+   "current": {
+    "rmse_inside": 0.11932576783436814,
+    "mean_signed_luma_inside": 0.007125845279605416,
+    "core_luma_ratio": 1.0353037483251657,
+    "ring_luma_ratio": 1.1346164937056087,
+    "core_g_over_r": 1.264161982367354,
+    "max_abs_inside": 2.101248800754547,
+    "psnr_frame_db": 30.762164626493373,
+    "rmse_frame_linear": 0.024166268255642623,
+    "ssim_frame_luma": 0.9647201233640352
+   },
+   "candidate": {
+    "rmse_inside": 0.06892917685241028,
+    "mean_signed_luma_inside": -0.006020749266589141,
+    "core_luma_ratio": 0.9824299988747144,
+    "ring_luma_ratio": 0.9762516705466211,
+    "core_g_over_r": 1.9011316213567606,
+    "max_abs_inside": 0.4628065675497055,
+    "psnr_frame_db": 33.20583716369803,
+    "rmse_frame_linear": 0.01397663568718705,
+    "ssim_frame_luma": 0.9772690706749709
+   },
+   "valley": {
+    "rmse_inside": 0.16693746208194213,
+    "mean_signed_luma_inside": -0.009964314222413182,
+    "core_luma_ratio": 0.9821853774743841,
+    "ring_luma_ratio": 0.9374479132534024,
+    "core_g_over_r": 1.869723883542405,
+    "max_abs_inside": 1.9825540408492088,
+    "psnr_frame_db": 28.177107180406598,
+    "rmse_frame_linear": 0.0337941061825331,
+    "ssim_frame_luma": 0.960020529704008
+   },
+   "valleyfix": {
+    "rmse_inside": 0.0683414797165384,
+    "mean_signed_luma_inside": -0.015429462500982826,
+    "core_luma_ratio": 0.9821853774743841,
+    "ring_luma_ratio": 0.9444656036296993,
+    "core_g_over_r": 1.869723883542405,
+    "max_abs_inside": 0.4710911512374878,
+    "psnr_frame_db": 33.27787622479173,
+    "rmse_frame_linear": 0.013859039478936928,
+    "ssim_frame_luma": 0.9756423757759513
+   },
+   "candidate2": {
+    "rmse_inside": 0.06834307094333919,
+    "mean_signed_luma_inside": -0.0070744555555852726,
+    "core_luma_ratio": 0.9864605352456095,
+    "ring_luma_ratio": 0.9762471050987604,
+    "core_g_over_r": 1.9118310999035821,
+    "max_abs_inside": 0.4628065675497055,
+    "psnr_frame_db": 33.2796797629518,
+    "rmse_frame_linear": 0.013858375565788497,
+    "ssim_frame_luma": 0.9781087414556128
+   },
+   "exact_core_g_over_r": 1.908156200105954,
+   "background_core_g_over_r": 1.869723883542405,
+   "per_bubble_core_luma_ratio": {
+    "current": [
+     0.9017906195847198,
+     0.9590346517777661,
+     1.1102327273555406,
+     1.142223687343174,
+     0.9336022214630433
+    ],
+    "candidate": [
+     0.9648629180808557,
+     0.9735147822073171,
+     1.0005057507708934,
+     1.0058922574238418,
+     0.9576401168367165
+    ],
+    "candidate2": [
+     0.9839278264332773,
+     0.9757852981602626,
+     0.9935209869849557,
+     0.9885077333175202,
+     0.9838809675663976
+    ]
+   }
+  },
+  "timing_cloud_cpu": {
+   "closeup": {
+    "median_s": 3.8402407530002165,
+    "min_s": 3.81563388900031,
+    "max_s": 3.8946258670002862,
+    "runs": 5
+   },
+   "scene": {
+    "median_s": 5.0857662759999585,
+    "min_s": 4.6281282380004996,
+    "max_s": 6.835927809000168,
+    "runs": 5
+   }
+  },
+  "candidate2_spread_sweep": {
+   "note": "candidate2 core luminance ratio and in-bubble RMSE vs the wide stencil spread (screen fraction); .18 was chosen before the sweep",
+   "values": {
+    "closeup@0.06": [
+     1.066,
+     0.0758
+    ],
+    "scene@0.06": [
+     0.9848,
+     0.0684
+    ],
+    "closeup@0.12": [
+     1.0222,
+     0.0759
+    ],
+    "scene@0.12": [
+     0.9848,
+     0.0687
+    ],
+    "closeup@0.18": [
+     0.9836,
+     0.0759
+    ],
+    "scene@0.18": [
+     0.9865,
+     0.0683
+    ],
+    "closeup@0.25": [
+     0.9954,
+     0.0766
+    ],
+    "scene@0.25": [
+     0.9879,
+     0.0682
+    ],
+    "closeup@0.32": [
+     0.9923,
+     0.0759
+    ],
+    "scene@0.32": [
+     0.9948,
+     0.0685
+    ]
+   }
+  }
+ },
+ "baseline": "realism-bubble-001",
+ "images": [
+  "../../Materials/bubble/plots/bubble-profiles.png",
+  "../../Materials/bubble/plots/bubble-scene-before.png",
+  "../../Materials/bubble/plots/bubble-scene-after.png",
+  "../../Materials/bubble/plots/bubble-scene-after2.png",
+  "../../Materials/bubble/plots/bubble-scene-reference.png",
+  "../../Materials/bubble/plots/bubble-closeup-before.png",
+  "../../Materials/bubble/plots/bubble-closeup-after.png",
+  "../../Materials/bubble/plots/bubble-closeup-after2.png",
+  "../../Materials/bubble/plots/bubble-closeup-reference.png"
+ ],
+ "notes": "Supersedes the summary of realism-bubble-001, which reported the scene only and omitted the close-up core regression (0.887 vs current 0.919, exact 1.0). Ring metrics: see ring_luma_ratio (round-one candidate rings are closer to exact than current in both views). Fixture: clear analytic pool, poolShade medium; the exact tracer is deterministic and sees off-screen geometry (the close-up core also sees 1.7%% floor) that no screen-space shader can. candidate2 is insensitive to the stencil spread between .12 and .32 (core 0.98-1.02); at .06 it overshoots (1.07). Patch: Shaders/Look/bubble-lens-2.patch (supersedes bubble-lens.patch). Diagnostic: Materials/bubble/tools/core_diag.cpp. Timing is cloud CPU for the whole study, not a shader cost. Looks requires-apple-silicon: MacValidation/stages/realism/20-bubble-lens.sh."
+}

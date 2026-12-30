@@ -1,0 +1,1032 @@
+{
+ "id": "realism-camera-001",
+ "title": "Cinematography audit: camera motion, depth of field, exposure",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "EB_INSERT Branches follows the ground 0.42 m up, so 1 m ground relief shakes it: jerk 67 m/s^3, view acceleration 93 deg/s^2; averaging groundY over +-0.5 m gives 20 and 31. EB_INSERT Dive holds an unlisted cut at its frame 120. Camera paths are linear in time within each shot except Branches (sine sway) and Dive (smoothstep descent). Dive's descent starts and stops with a jerk step of 22.1 m/s^3 (p99 20.19); smootherstep makes jerk continuous and lowers its peak to 9.24. EB_INSERT Dew racks focus with a linear ramp (a velocity step: 12 dioptre/s^2 in one frame), 5 with smootherstep. DOF: the eye-shift/shear model is a thin lens without the s/(s-f) term: at the 0.57 m lupine focus it under-blurs by 5.4% (full-frame-equivalent f 29 mm, f/1.8), 9.2% with the 4.0 insert lens. Lupine background blur is 74 px wide at 4K with 44 aperture samples: discrete copies 11 px apart. Exposure across cuts is not measurable here (fixed exposure, no frames; stage 80).",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "b4ec3b0",
+ "command": "python3 native/CloudResearch/Simulation/camera/camera_audit.py",
+ "metrics": {
+  "fps": 24.0,
+  "production": {
+   "shots": [
+    {
+     "shot": 0,
+     "trail": "Cloud",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 3.87904059654864,
+      "max": 3.8790405965487085
+     },
+     "accel_m_s2_max": 2.109342780759047e-12,
+     "jerk_m_s3_max": 5.062422673821713e-11,
+     "jerk_m_s3_p99": 4.95900109601615e-11,
+     "jerk_peak_frame": 93,
+     "view_rate_deg_s": {
+      "mean": 2.737367459314481,
+      "max": 3.6671935645635014
+     },
+     "view_accel_deg_s2_max": 0.2540214603387021,
+     "fov_deg": [
+      52.00669168902289,
+      52.00669168902289
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 1,
+     "trail": "Canopy",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 2.638743455497382,
+      "max": 2.638743455497411
+     },
+     "accel_m_s2_max": 7.673861546209082e-13,
+     "jerk_m_s3_max": 1.8417267710901797e-11,
+     "jerk_m_s3_p99": 1.5231643895844598e-11,
+     "jerk_peak_frame": 67,
+     "view_rate_deg_s": {
+      "mean": 1.651431565022337,
+      "max": 2.84425274470265
+     },
+     "view_accel_deg_s2_max": 0.4860871884258682,
+     "fov_deg": [
+      52.00669168902289,
+      52.00669168902289
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 2,
+     "trail": "Branches",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.8911206261208692,
+      "max": 0.8995037705021843
+     },
+     "accel_m_s2_max": 0.06394035672948917,
+     "jerk_m_s3_max": 0.05081383659648964,
+     "jerk_m_s3_p99": 0.02407735971033162,
+     "jerk_peak_frame": 189,
+     "view_rate_deg_s": {
+      "mean": 0.46215889724954895,
+      "max": 0.759054728154501
+     },
+     "view_accel_deg_s2_max": 0.15076915698288307,
+     "fov_deg": [
+      49.28332399911668,
+      49.28332399911668
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      11.0,
+      11.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.009
+    },
+    {
+     "shot": 3,
+     "trail": "Dew",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.03829884981142162,
+      "max": 0.03829884981142514
+     },
+     "accel_m_s2_max": 1.2988072065262848e-13,
+     "jerk_m_s3_max": 3.117137295663084e-12,
+     "jerk_m_s3_p99": 3.099375685010094e-12,
+     "jerk_peak_frame": 25,
+     "view_rate_deg_s": {
+      "mean": 2.1092121023003916,
+      "max": 2.375592001654292
+     },
+     "view_accel_deg_s2_max": 0.07474690239905968,
+     "fov_deg": [
+      44.406957064114785,
+      44.406957064114785
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      0.57,
+      0.9099999999999999
+     ],
+     "focus_rate_dioptre_s_max": 0.131577530612339,
+     "focus_accel_dioptre_s2_max": 0.09692892559422717,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.008
+    },
+    {
+     "shot": 4,
+     "trail": "River",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.7235820001113339,
+      "max": 0.723582000111339
+     },
+     "accel_m_s2_max": 2.028549734661412e-13,
+     "jerk_m_s3_max": 4.478702540326314e-12,
+     "jerk_m_s3_p99": 3.463579753123325e-12,
+     "jerk_peak_frame": 180,
+     "view_rate_deg_s": {
+      "mean": 2.4983798422265004,
+      "max": 3.3384002679932796
+     },
+     "view_accel_deg_s2_max": 0.23666466398096375,
+     "fov_deg": [
+      52.00669168902289,
+      52.00669168902289
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 5,
+     "trail": "Dive",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.5812765980659682,
+      "max": 1.466087062180815
+     },
+     "accel_m_s2_max": 2.4025548078285794,
+     "jerk_m_s3_max": 22.07822154937726,
+     "jerk_m_s3_p99": 20.18610860096804,
+     "jerk_peak_frame": 88,
+     "view_rate_deg_s": {
+      "mean": 0.8138668342354669,
+      "max": 1.521235133757893
+     },
+     "view_accel_deg_s2_max": 0.3213884712638162,
+     "fov_deg": [
+      57.046237212624064,
+      57.046237212624064
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 6,
+     "trail": "Flight",
+     "frames": 168,
+     "speed_m_s": {
+      "mean": 1.14574168687874,
+      "max": 1.145741686878763
+     },
+     "accel_m_s2_max": 5.283041729481565e-13,
+     "jerk_m_s3_max": 1.2679300150755759e-11,
+     "jerk_m_s3_p99": 1.0020132022129335e-11,
+     "jerk_peak_frame": 157,
+     "view_rate_deg_s": {
+      "mean": 4.333602309187022,
+      "max": 4.449293542760888
+     },
+     "view_accel_deg_s2_max": 0.18073879666845727,
+     "fov_deg": [
+      42.82593894974353,
+      42.82593894974353
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 7,
+     "trail": "Sunset",
+     "frames": 120,
+     "speed_m_s": {
+      "mean": 4.196702933785171,
+      "max": 4.196702933785221
+     },
+     "accel_m_s2_max": 7.673861546209082e-13,
+     "jerk_m_s3_max": 1.8417267710901797e-11,
+     "jerk_m_s3_p99": 1.7633191357222903e-11,
+     "jerk_peak_frame": 114,
+     "view_rate_deg_s": {
+      "mean": 2.351652029738125,
+      "max": 3.0319764182507063
+     },
+     "view_accel_deg_s2_max": 0.3378028055073159,
+     "fov_deg": [
+      48.88790956083307,
+      56.78603884276598
+     ],
+     "fov_rate_deg_s_max": 1.8267665308288201,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    }
+   ],
+   "cuts": [
+    {
+     "cut": "Cloud->Canopy",
+     "frame": 192,
+     "speed_before_after_m_s": [
+      3.879040596548568,
+      2.638743455497411
+     ],
+     "view_change_deg": 11.271566923286935,
+     "eye_jump_m": 5.0
+    },
+    {
+     "cut": "Canopy->Branches",
+     "frame": 384,
+     "speed_before_after_m_s": [
+      2.638743455497356,
+      0.8995037705021843
+     ],
+     "view_change_deg": 9.844787200816274,
+     "eye_jump_m": 4.317406628984581
+    },
+    {
+     "cut": "Branches->Dew",
+     "frame": 576,
+     "speed_before_after_m_s": [
+      0.899150107086659,
+      0.038298849811424784
+     ],
+     "view_change_deg": 9.268168503250386,
+     "eye_jump_m": 15.61095691704686
+    },
+    {
+     "cut": "Dew->River",
+     "frame": 768,
+     "speed_before_after_m_s": [
+      0.038298849811424784,
+      0.7235820001113333
+     ],
+     "view_change_deg": 46.98888515379099,
+     "eye_jump_m": 5.622198779208457
+    },
+    {
+     "cut": "River->Dive",
+     "frame": 960,
+     "speed_before_after_m_s": [
+      0.7235820001113253,
+      0.4093558947514257
+     ],
+     "view_change_deg": 25.372607312458598,
+     "eye_jump_m": 4.550791140010713
+    },
+    {
+     "cut": "Dive->Flight",
+     "frame": 1152,
+     "speed_before_after_m_s": [
+      0.4093558947514045,
+      1.1457416868787285
+     ],
+     "view_change_deg": 19.137881379979405,
+     "eye_jump_m": 21.953790105583135
+    },
+    {
+     "cut": "Flight->Sunset",
+     "frame": 1320,
+     "speed_before_after_m_s": [
+      1.1457416868787447,
+      4.196702933785161
+     ],
+     "view_change_deg": 34.27954151654915,
+     "eye_jump_m": 8.317601817831868
+    }
+   ]
+  },
+  "insert": {
+   "shots": [
+    {
+     "shot": 0,
+     "trail": "Cloud",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 3.87904059654864,
+      "max": 3.8790405965487085
+     },
+     "accel_m_s2_max": 2.109342780759047e-12,
+     "jerk_m_s3_max": 5.062422673821713e-11,
+     "jerk_m_s3_p99": 4.95900109601615e-11,
+     "jerk_peak_frame": 93,
+     "view_rate_deg_s": {
+      "mean": 2.737367459314481,
+      "max": 3.6671935645635014
+     },
+     "view_accel_deg_s2_max": 0.2540214603387021,
+     "fov_deg": [
+      52.00669168902289,
+      52.00669168902289
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 1,
+     "trail": "Canopy",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 2.638743455497382,
+      "max": 2.638743455497411
+     },
+     "accel_m_s2_max": 7.673861546209082e-13,
+     "jerk_m_s3_max": 1.8417267710901797e-11,
+     "jerk_m_s3_p99": 1.5231643895844598e-11,
+     "jerk_peak_frame": 67,
+     "view_rate_deg_s": {
+      "mean": 1.651431565022337,
+      "max": 2.84425274470265
+     },
+     "view_accel_deg_s2_max": 0.4860871884258682,
+     "fov_deg": [
+      52.00669168902289,
+      52.00669168902289
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 2,
+     "trail": "Branches",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.25776137853860087,
+      "max": 0.31710071459454886
+     },
+     "accel_m_s2_max": 2.8900909423828125,
+     "jerk_m_s3_max": 67.22314453125,
+     "jerk_m_s3_p99": 46.59548400878903,
+     "jerk_peak_frame": 32,
+     "view_rate_deg_s": {
+      "mean": 1.719085702352414,
+      "max": 8.575442425291847
+     },
+     "view_accel_deg_s2_max": 93.16736955741246,
+     "fov_deg": [
+      62.43680552869275,
+      62.43680552869275
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      1.65,
+      1.65
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.009
+    },
+    {
+     "shot": 3,
+     "trail": "Dew",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.03829884981142162,
+      "max": 0.03829884981142514
+     },
+     "accel_m_s2_max": 1.2988072065262848e-13,
+     "jerk_m_s3_max": 3.117137295663084e-12,
+     "jerk_m_s3_p99": 3.099375685010094e-12,
+     "jerk_peak_frame": 25,
+     "view_rate_deg_s": {
+      "mean": 2.1092121023003916,
+      "max": 2.375592001654292
+     },
+     "view_accel_deg_s2_max": 0.07474690239905968,
+     "fov_deg": [
+      28.072486935852957,
+      28.072486935852957
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      0.57,
+      0.9099999999999999
+     ],
+     "focus_rate_dioptre_s_max": 1.0178626885728672,
+     "focus_accel_dioptre_s2_max": 12.214352262874407,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.008
+    },
+    {
+     "shot": 4,
+     "trail": "River",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.12565445026178002,
+      "max": 0.12565445026178423
+     },
+     "accel_m_s2_max": 1.2789769243681803e-13,
+     "jerk_m_s3_max": 3.069544618483633e-12,
+     "jerk_m_s3_p99": 3.069544618483633e-12,
+     "jerk_peak_frame": 160,
+     "view_rate_deg_s": {
+      "mean": 4.822150228628442,
+      "max": 5.374363691626778
+     },
+     "view_accel_deg_s2_max": 0.32743136708033305,
+     "fov_deg": [
+      41.34884952174778,
+      41.34884952174778
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 5,
+     "trail": "Dive",
+     "frames": 192,
+     "speed_m_s": {
+      "mean": 0.12565445026178024,
+      "max": 0.12565445026180555
+     },
+     "accel_m_s2_max": 2.5579538487363607e-13,
+     "jerk_m_s3_max": 6.139089236967266e-12,
+     "jerk_m_s3_p99": 6.139089236967266e-12,
+     "jerk_peak_frame": 120,
+     "view_rate_deg_s": {
+      "mean": 1.8539871810484865,
+      "max": 2.3277317613002335
+     },
+     "view_accel_deg_s2_max": 0.17153903437239748,
+     "fov_deg": [
+      43.60281897270362,
+      73.05771073397034
+     ],
+     "fov_rate_deg_s_max": 353.4587011352006,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [
+      120
+     ],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 6,
+     "trail": "Flight",
+     "frames": 168,
+     "speed_m_s": {
+      "mean": 1.14574168687874,
+      "max": 1.145741686878763
+     },
+     "accel_m_s2_max": 5.283041729481565e-13,
+     "jerk_m_s3_max": 1.2679300150755759e-11,
+     "jerk_m_s3_p99": 1.0020132022129335e-11,
+     "jerk_peak_frame": 157,
+     "view_rate_deg_s": {
+      "mean": 4.333602309187022,
+      "max": 4.449293542760888
+     },
+     "view_accel_deg_s2_max": 0.18073879666845727,
+     "fov_deg": [
+      42.82593894974353,
+      42.82593894974353
+     ],
+     "fov_rate_deg_s_max": 0.0,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    },
+    {
+     "shot": 7,
+     "trail": "Sunset",
+     "frames": 120,
+     "speed_m_s": {
+      "mean": 4.196702933785171,
+      "max": 4.196702933785221
+     },
+     "accel_m_s2_max": 7.673861546209082e-13,
+     "jerk_m_s3_max": 1.8417267710901797e-11,
+     "jerk_m_s3_p99": 1.7633191357222903e-11,
+     "jerk_peak_frame": 114,
+     "view_rate_deg_s": {
+      "mean": 2.351652029738125,
+      "max": 3.0319764182507063
+     },
+     "view_accel_deg_s2_max": 0.3378028055073159,
+     "fov_deg": [
+      48.88790956083307,
+      56.78603884276598
+     ],
+     "fov_rate_deg_s_max": 1.8267665308288201,
+     "focus_m": [
+      64.0,
+      64.0
+     ],
+     "focus_rate_dioptre_s_max": 0.0,
+     "focus_accel_dioptre_s2_max": 0.0,
+     "in_shot_cuts_at_frame": [],
+     "aperture_radius_m": 0.0
+    }
+   ],
+   "cuts": [
+    {
+     "cut": "Cloud->Canopy",
+     "frame": 192,
+     "speed_before_after_m_s": [
+      3.879040596548568,
+      2.638743455497411
+     ],
+     "view_change_deg": 11.271566923286935,
+     "eye_jump_m": 5.0
+    },
+    {
+     "cut": "Canopy->Branches",
+     "frame": 384,
+     "speed_before_after_m_s": [
+      2.638743455497356,
+      0.2545025191299431
+     ],
+     "view_change_deg": 11.153862365861151,
+     "eye_jump_m": 9.891796654059169
+    },
+    {
+     "cut": "Branches->Dew",
+     "frame": 576,
+     "speed_before_after_m_s": [
+      0.2520045007031462,
+      0.038298849811424784
+     ],
+     "view_change_deg": 7.032794550081517,
+     "eye_jump_m": 15.467396545553097
+    },
+    {
+     "cut": "Dew->River",
+     "frame": 768,
+     "speed_before_after_m_s": [
+      0.038298849811424784,
+      0.12565445026178423
+     ],
+     "view_change_deg": 37.00531578935808,
+     "eye_jump_m": 10.073550614185386
+    },
+    {
+     "cut": "River->Dive",
+     "frame": 960,
+     "speed_before_after_m_s": [
+      0.12565445026176292,
+      0.12565445026178423
+     ],
+     "view_change_deg": 158.94996352629823,
+     "eye_jump_m": 10.279907587133263
+    },
+    {
+     "cut": "Dive->Flight",
+     "frame": 1152,
+     "speed_before_after_m_s": [
+      0.12565445026176292,
+      1.1457416868787285
+     ],
+     "view_change_deg": 11.521474552553704,
+     "eye_jump_m": 21.685930923066227
+    },
+    {
+     "cut": "Flight->Sunset",
+     "frame": 1320,
+     "speed_before_after_m_s": [
+      1.1457416868787447,
+      4.196702933785161
+     ],
+     "view_change_deg": 34.27954151654915,
+     "eye_jump_m": 8.317601817831868
+    }
+   ]
+  },
+  "candidate_fix": {
+   "production_shot5": {
+    "shot": 5,
+    "trail": "Dive",
+    "frames": 192,
+    "speed_m_s": {
+     "mean": 0.5889261408275632,
+     "max": 1.8055730756260848
+    },
+    "accel_m_s2_max": 2.508786718456168,
+    "jerk_m_s3_max": 9.242066102341028,
+    "jerk_m_s3_p99": 8.936747525611967,
+    "jerk_peak_frame": 138,
+    "view_rate_deg_s": {
+     "mean": 0.8138668342354669,
+     "max": 1.521235133757893
+    },
+    "view_accel_deg_s2_max": 0.3213884712638162,
+    "fov_deg": [
+     57.046237212624064,
+     57.046237212624064
+    ],
+    "fov_rate_deg_s_max": 0.0,
+    "focus_m": [
+     64.0,
+     64.0
+    ],
+    "focus_rate_dioptre_s_max": 0.0,
+    "focus_accel_dioptre_s2_max": 0.0,
+    "in_shot_cuts_at_frame": [],
+    "aperture_radius_m": 0.0
+   },
+   "insert_shot3": {
+    "shot": 3,
+    "trail": "Dew",
+    "frames": 192,
+    "speed_m_s": {
+     "mean": 0.03829884981142162,
+     "max": 0.03829884981142514
+    },
+    "accel_m_s2_max": 1.2988072065262848e-13,
+    "jerk_m_s3_max": 3.117137295663084e-12,
+    "jerk_m_s3_p99": 3.099375685010094e-12,
+    "jerk_peak_frame": 25,
+    "view_rate_deg_s": {
+     "mean": 2.1092121023003916,
+     "max": 2.375592001654292
+    },
+    "view_accel_deg_s2_max": 0.07474690239905968,
+    "fov_deg": [
+     28.072486935852957,
+     28.072486935852957
+    ],
+    "fov_rate_deg_s_max": 0.0,
+    "focus_m": [
+     0.57,
+     0.9099999999999999
+    ],
+    "focus_rate_dioptre_s_max": 1.3242301825152252,
+    "focus_accel_dioptre_s2_max": 5.3933474613743115,
+    "in_shot_cuts_at_frame": [],
+    "aperture_radius_m": 0.008
+   },
+   "insert_shot2": {
+    "shot": 2,
+    "trail": "Branches",
+    "frames": 192,
+    "speed_m_s": {
+     "mean": 0.25508091794036614,
+     "max": 0.2677701056875424
+    },
+    "accel_m_s2_max": 0.9341400146484631,
+    "jerk_m_s3_max": 19.954522705078432,
+    "jerk_m_s3_p99": 17.303087768558374,
+    "jerk_peak_frame": 32,
+    "view_rate_deg_s": {
+     "mean": 0.8855888957707941,
+     "max": 2.9162056459327963
+    },
+    "view_accel_deg_s2_max": 31.05957959377284,
+    "fov_deg": [
+     62.43680552869275,
+     62.43680552869275
+    ],
+    "fov_rate_deg_s_max": 0.0,
+    "focus_m": [
+     1.65,
+     1.65
+    ],
+    "focus_rate_dioptre_s_max": 0.0,
+    "focus_accel_dioptre_s2_max": 0.0,
+    "in_shot_cuts_at_frame": [],
+    "aperture_radius_m": 0.009
+   }
+  },
+  "dof": [
+   {
+    "shot": "Branches",
+    "insert": false,
+    "lens": 2.18,
+    "focus_m": 11.0,
+    "aperture_radius_m": 0.009,
+    "full_frame": {
+     "focal_mm": 26.160000000000004,
+     "f_number": 1.4533333333333336,
+     "thin_lens_over_engine_blur": 1.0023838510494048
+    },
+    "super35": {
+     "focal_mm": 20.383000000000003,
+     "f_number": 1.1323888888888891,
+     "thin_lens_over_engine_blur": 1.001856439983289
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 3.8526545454545453,
+     "aperture_samples": 10,
+     "sample_spacing_px": 1.218316340143707
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 1.9263272727272727,
+     "aperture_samples": 10,
+     "sample_spacing_px": 0.6091581700718535
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 3.8526545454545453,
+     "aperture_samples": 10,
+     "sample_spacing_px": 1.218316340143707
+    }
+   },
+   {
+    "shot": "Branches",
+    "insert": false,
+    "lens": 2.18,
+    "focus_m": 11.0,
+    "aperture_radius_m": 0.009,
+    "full_frame": {
+     "focal_mm": 26.160000000000004,
+     "f_number": 1.4533333333333336,
+     "thin_lens_over_engine_blur": 1.0023838510494048
+    },
+    "super35": {
+     "focal_mm": 20.383000000000003,
+     "f_number": 1.1323888888888891,
+     "thin_lens_over_engine_blur": 1.001856439983289
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 3.8526545454545453,
+     "aperture_samples": 10,
+     "sample_spacing_px": 1.218316340143707
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 1.9263272727272727,
+     "aperture_samples": 10,
+     "sample_spacing_px": 0.6091581700718535
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 3.8526545454545453,
+     "aperture_samples": 10,
+     "sample_spacing_px": 1.218316340143707
+    }
+   },
+   {
+    "shot": "Dew",
+    "insert": false,
+    "lens": 2.4499999999999997,
+    "focus_m": 0.57,
+    "aperture_radius_m": 0.008,
+    "full_frame": {
+     "focal_mm": 29.4,
+     "f_number": 1.8375,
+     "thin_lens_over_engine_blur": 1.0543840177580466
+    },
+    "super35": {
+     "focal_mm": 22.907500000000002,
+     "f_number": 1.43171875,
+     "thin_lens_over_engine_blur": 1.0418713471670695
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 74.27368421052631,
+     "aperture_samples": 44,
+     "sample_spacing_px": 11.19717919653
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 37.136842105263156,
+     "aperture_samples": 44,
+     "sample_spacing_px": 5.598589598265
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 74.27368421052631,
+     "aperture_samples": 44,
+     "sample_spacing_px": 11.19717919653
+    }
+   },
+   {
+    "shot": "Dew",
+    "insert": false,
+    "lens": 2.4499999999999997,
+    "focus_m": 0.9099999999999999,
+    "aperture_radius_m": 0.008,
+    "full_frame": {
+     "focal_mm": 29.4,
+     "f_number": 1.8375,
+     "thin_lens_over_engine_blur": 1.0333863275039745
+    },
+    "super35": {
+     "focal_mm": 22.907500000000002,
+     "f_number": 1.43171875,
+     "thin_lens_over_engine_blur": 1.0258231244205085
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 46.52307692307693,
+     "aperture_samples": 44,
+     "sample_spacing_px": 7.013617738485825
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 23.261538461538464,
+     "aperture_samples": 44,
+     "sample_spacing_px": 3.5068088692429127
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 46.52307692307693,
+     "aperture_samples": 44,
+     "sample_spacing_px": 7.013617738485825
+    }
+   },
+   {
+    "shot": "Branches",
+    "insert": true,
+    "lens": 1.6499999999999997,
+    "focus_m": 1.65,
+    "aperture_radius_m": 0.009,
+    "full_frame": {
+     "focal_mm": 19.799999999999997,
+     "f_number": 1.1,
+     "thin_lens_over_engine_blur": 1.0121457489878543
+    },
+    "super35": {
+     "focal_mm": 15.427499999999998,
+     "f_number": 0.8570833333333333,
+     "thin_lens_over_engine_blur": 1.0094382476152022
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 19.439999999999994,
+     "aperture_samples": 10,
+     "sample_spacing_px": 6.147467771367327
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 9.719999999999997,
+     "aperture_samples": 10,
+     "sample_spacing_px": 3.0737338856836636
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 19.439999999999994,
+     "aperture_samples": 10,
+     "sample_spacing_px": 6.147467771367327
+    }
+   },
+   {
+    "shot": "Branches",
+    "insert": true,
+    "lens": 1.6499999999999997,
+    "focus_m": 1.65,
+    "aperture_radius_m": 0.009,
+    "full_frame": {
+     "focal_mm": 19.799999999999997,
+     "f_number": 1.1,
+     "thin_lens_over_engine_blur": 1.0121457489878543
+    },
+    "super35": {
+     "focal_mm": 15.427499999999998,
+     "f_number": 0.8570833333333333,
+     "thin_lens_over_engine_blur": 1.0094382476152022
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 19.439999999999994,
+     "aperture_samples": 10,
+     "sample_spacing_px": 6.147467771367327
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 9.719999999999997,
+     "aperture_samples": 10,
+     "sample_spacing_px": 3.0737338856836636
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 19.439999999999994,
+     "aperture_samples": 10,
+     "sample_spacing_px": 6.147467771367327
+    }
+   },
+   {
+    "shot": "Dew",
+    "insert": true,
+    "lens": 4.0,
+    "focus_m": 0.57,
+    "aperture_radius_m": 0.008,
+    "full_frame": {
+     "focal_mm": 48.0,
+     "f_number": 3.0,
+     "thin_lens_over_engine_blur": 1.0919540229885059
+    },
+    "super35": {
+     "focal_mm": 37.400000000000006,
+     "f_number": 2.3375,
+     "thin_lens_over_engine_blur": 1.0702215546376268
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 121.26315789473686,
+     "aperture_samples": 44,
+     "sample_spacing_px": 18.281108892293883
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 60.63157894736843,
+     "aperture_samples": 44,
+     "sample_spacing_px": 9.140554446146941
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 121.26315789473686,
+     "aperture_samples": 44,
+     "sample_spacing_px": 18.281108892293883
+    }
+   },
+   {
+    "shot": "Dew",
+    "insert": true,
+    "lens": 4.0,
+    "focus_m": 0.9099999999999999,
+    "aperture_radius_m": 0.008,
+    "full_frame": {
+     "focal_mm": 48.0,
+     "f_number": 3.0,
+     "thin_lens_over_engine_blur": 1.0556844547563806
+    },
+    "super35": {
+     "focal_mm": 37.400000000000006,
+     "f_number": 2.3375,
+     "thin_lens_over_engine_blur": 1.0428604171441669
+    },
+    "background_inf": {
+     "blur_diameter_px_4k": 75.95604395604397,
+     "aperture_samples": 44,
+     "sample_spacing_px": 11.450804470997268
+    },
+    "2x_focus": {
+     "blur_diameter_px_4k": 37.978021978021985,
+     "aperture_samples": 44,
+     "sample_spacing_px": 5.725402235498634
+    },
+    "half_focus": {
+     "blur_diameter_px_4k": 75.95604395604397,
+     "aperture_samples": 44,
+     "sample_spacing_px": 11.450804470997268
+    }
+   }
+  ],
+  "exposure": {
+   "engine": "fixed EXPOSURE 2.1 for every shot (River.metal), vignette 1 - .42 |uv|^2, AgX (Study.metal); no per-shot exposure and no adaptation",
+   "measurable_here": false,
+   "reason": "no rendered frames of the 1,440-frame film are committed and Metal is unavailable; MacValidation/stages/realism/80-camera.sh renders the frames on both sides of each cut and measures log-average luminance jumps (requires-apple-silicon)"
+  }
+ },
+ "baseline": null,
+ "images": [
+  "../../Simulation/camera/plots/camera-motion.png"
+ ],
+ "notes": "Port of Expedition.swift checked frame by frame in test_camera.py (only shot 3 and the EB_INSERT shot 2 call groundY, taken from the production Scene.cpp). Derivatives are central differences at 24 fps; the two frames at each end of a shot are excluded from acceleration/jerk maxima. Sensor sizes are assumptions (the engine has no sensor); f and N are equivalents. The Swift patch Simulation/camera/expedition-smooth.patch is not compiled here (no Swift toolchain; requires-apple-silicon)."
+}

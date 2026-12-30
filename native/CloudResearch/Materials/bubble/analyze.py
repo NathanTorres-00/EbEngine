@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bubble study: render (Reference build of Materials/bubble/src/bubble.cpp),
 measure every variant against the exact tracer, plot radial profiles, write
-previews and Evidence/realism-bubble-001.
+previews and Evidence/realism-bubble-002 (round two; -001 is kept as written).
 
 Usage: python3 analyze.py [--skip-render] [--threads N]
 """
@@ -24,7 +24,7 @@ import metrics  # noqa: E402  (Lab agent's shared metrics)
 
 OUT = os.path.join(ROOT, "Experiments", "realism", "out", "bubble")
 BIN = os.path.join(ROOT, "Experiments", "realism", "out", "bin", "bubble")
-VARIANTS = ["current", "candidate", "valley", "valleyfix", "nobubble"]
+VARIANTS = ["current", "candidate", "valley", "valleyfix", "candidate2", "nobubble"]
 LUMA = np.array([0.2126, 0.7152, 0.0722])
 
 
@@ -77,7 +77,7 @@ def region_metrics(view):
     nb = load(view, "nobubble")
     out["background_core_g_over_r"] = float(nb[core][:, 1].mean() / nb[core][:, 0].mean())
     # Per-bubble core ratio (worst case beside the mean)
-    per = {v: [] for v in ("current", "candidate")}
+    per = {v: [] for v in ("current", "candidate", "candidate2")}
     for b in range(1, int(idx.max()) + 1):
         c = (idx == b) & (rho < 0.4)
         if c.sum() < 3:
@@ -121,18 +121,19 @@ def plot(path):
     colors = {"exact": "#222222", "current": "#c0504d", "candidate": "#2f6fb0", "valley": "#d69a2d",
               "valleyfix": "#3a9a5b", "nobubble": "#999999"}
     fig, ax = plt.subplots(1, 4, figsize=(17, 4.2), dpi=80)
-    for name in ["nobubble", "exact", "current", "candidate", "valley", "valleyfix"]:
+    colors["candidate2"] = "#7b3fb0"
+    for name in ["nobubble", "exact", "current", "candidate", "candidate2", "valley", "valleyfix"]:
         r, p = radial("closeup", name)
-        ax[0].plot(r, p, color=colors[name], lw=2 if name in ("exact", "candidate", "current") else 1.2,
+        ax[0].plot(r, p, color=colors[name], lw=2 if name in ("exact", "candidate", "candidate2", "current") else 1.2,
                    ls="--" if name == "nobubble" else "-", label=name)
         q, l = vertical("closeup", name)
-        ax[1].plot(q, l, color=colors[name], lw=2 if name in ("exact", "candidate", "current") else 1.2,
+        ax[1].plot(q, l, color=colors[name], lw=2 if name in ("exact", "candidate", "candidate2", "current") else 1.2,
                    ls="--" if name == "nobubble" else "-", label=name)
         r, p = radial("scene", name)
-        ax[2].plot(r, p, color=colors[name], lw=2 if name in ("exact", "candidate", "current") else 1.2,
+        ax[2].plot(r, p, color=colors[name], lw=2 if name in ("exact", "candidate", "candidate2", "current") else 1.2,
                    ls="--" if name == "nobubble" else "-", label=name)
         r, p = radial("scene", name, chroma=True)
-        ax[3].plot(r, p, color=colors[name], lw=2 if name in ("exact", "candidate", "current") else 1.2,
+        ax[3].plot(r, p, color=colors[name], lw=2 if name in ("exact", "candidate", "candidate2", "current") else 1.2,
                    ls="--" if name == "nobubble" else "-", label=name)
     ax[0].set_title("Close-up bubble (a=6 mm, 86 px): radial luminance")
     ax[0].set_xlabel("normalised radius rho")
@@ -155,7 +156,7 @@ def previews(dest):
     from PIL import Image
     os.makedirs(dest, exist_ok=True)
     for view, crop in (("scene", (190, 40, 500, 210)), ("closeup", None)):
-        for name, tag in (("current", "before"), ("candidate", "after"), ("exact", "reference")):
+        for name, tag in (("current", "before"), ("candidate", "after"), ("candidate2", "after2"), ("exact", "reference")):
             im = Image.open(os.path.join(OUT, f"{view}-{name}.png"))
             if crop:
                 im = im.crop(crop)
@@ -175,30 +176,49 @@ def main(argv=None):
     os.makedirs(plots, exist_ok=True)
     plot(os.path.join(plots, "bubble-profiles.png"))
     previews(plots)
+    sweep = os.path.join(ROOT, "Experiments", "realism", "out", "bubble2", "spread-sweep.json")
+    if os.path.exists(sweep):
+        res["candidate2_spread_sweep"] = {"note": "candidate2 core luminance ratio and in-bubble RMSE vs the wide "
+                                          "stencil spread (screen fraction); .18 was chosen before the sweep",
+                                          "values": json.load(open(sweep))}
     if not a.no_evidence:
         import evidence_util
         rel = "native/CloudResearch/Materials/bubble/plots/"
-        c = res["scene"]
+        sc, cu = res["scene"], res["closeup"]
         evidence_util.write(
-            "realism-bubble-001", "Air bubble in water: exact optics vs current and corrected shaders", "measured",
-            "Exact spheroid tracer under poolShade's own water model vs CPU ports. The current screen-space lens "
-            "returns the bubble entry depth, so the exit-to-background water path (haze and absorption) is lost: "
-            "core luminance %.2fx exact and core G/R %.2f vs %.2f (dark, brownish bead). The candidate carries the "
-            "exit path, reads the surface/bed for reflections and drops the fixed teal ramp: core %.2fx, "
-            "G/R %.2f." % (c["current"]["core_luma_ratio"], c["current"]["core_g_over_r"], c["exact_core_g_over_r"],
-                           c["candidate"]["core_luma_ratio"], c["candidate"]["core_g_over_r"]),
+            "realism-bubble-002", "Air bubble in water: exact optics vs current, round-one and round-two candidates",
+            "measured",
+            "Scene (5 bubbles): core luminance vs exact current %.3f, candidate %.3f, candidate2 %.3f; core G/R "
+            "%.2f / %.2f / %.2f (exact %.2f); in-bubble RMSE %.3f / %.3f / %.3f. Close-up (one 6 mm bubble, narrow "
+            "view): core luminance current %.3f, round-one candidate %.3f (a regression: darker than current), "
+            "candidate2 %.3f; G/R %.2f / %.2f / %.2f (exact %.2f); in-bubble RMSE %.3f / %.3f / %.3f. Cause of the "
+            "regression: the bubble is a diverging lens whose core is a minified wide view; 91%% of close-up core "
+            "exit rays leave the screen and round one used the patch straight behind. candidate2 averages a wide "
+            "stencil at the nearest on-screen point." % (
+                sc["current"]["core_luma_ratio"], sc["candidate"]["core_luma_ratio"], sc["candidate2"]["core_luma_ratio"],
+                sc["current"]["core_g_over_r"], sc["candidate"]["core_g_over_r"], sc["candidate2"]["core_g_over_r"],
+                sc["exact_core_g_over_r"],
+                sc["current"]["rmse_inside"], sc["candidate"]["rmse_inside"], sc["candidate2"]["rmse_inside"],
+                cu["current"]["core_luma_ratio"], cu["candidate"]["core_luma_ratio"], cu["candidate2"]["core_luma_ratio"],
+                cu["current"]["core_g_over_r"], cu["candidate"]["core_g_over_r"], cu["candidate2"]["core_g_over_r"],
+                cu["exact_core_g_over_r"],
+                cu["current"]["rmse_inside"], cu["candidate"]["rmse_inside"], cu["candidate2"]["rmse_inside"]),
             "python3 native/CloudResearch/Materials/bubble/analyze.py",
             res,
             images=[rel + "bubble-profiles.png", rel + "bubble-scene-before.png", rel + "bubble-scene-after.png",
-                    rel + "bubble-scene-reference.png", rel + "bubble-closeup-before.png",
-                    rel + "bubble-closeup-after.png", rel + "bubble-closeup-reference.png"],
-            notes="Fixture: clear analytic pool (rock wall 2 m, floor -0.5 m, surface +0.4 m), poolShade medium "
-                  "(riverWater, scatter*1.9, absorb*1.35, default-branch glow with mean shaft). The exact tracer is "
-                  "deterministic (Fresnel splitting, TIR, 14 events) and sees off-screen geometry that a "
-                  "screen-space shader cannot; the remaining candidate error is mostly that (floor reflections, "
-                  "the minified wide-angle view in the core). Valley-material ports omit surfaceAmbient's small "
-                  "e.y term and the sun-path transmittance. Timing is cloud CPU for the whole study (all variants), "
-                  "not a shader cost. Looks requires-apple-silicon: MacValidation/stages/realism/20-bubble-lens.sh.")
+                    rel + "bubble-scene-after2.png", rel + "bubble-scene-reference.png", rel + "bubble-closeup-before.png",
+                    rel + "bubble-closeup-after.png", rel + "bubble-closeup-after2.png",
+                    rel + "bubble-closeup-reference.png"],
+            baseline="realism-bubble-001",
+            notes="Supersedes the summary of realism-bubble-001, which reported the scene only and omitted the "
+                  "close-up core regression (0.887 vs current 0.919, exact 1.0). Ring metrics: see ring_luma_ratio "
+                  "(round-one candidate rings are closer to exact than current in both views). Fixture: clear "
+                  "analytic pool, poolShade medium; the exact tracer is deterministic and sees off-screen geometry "
+                  "(the close-up core also sees 1.7%% floor) that no screen-space shader can. candidate2 is "
+                  "insensitive to the stencil spread between .12 and .32 (core 0.98-1.02); at .06 it overshoots "
+                  "(1.07). Patch: Shaders/Look/bubble-lens-2.patch (supersedes bubble-lens.patch). Diagnostic: "
+                  "Materials/bubble/tools/core_diag.cpp. Timing is cloud CPU for the whole study, not a shader "
+                  "cost. Looks requires-apple-silicon: MacValidation/stages/realism/20-bubble-lens.sh.")
     return res
 
 

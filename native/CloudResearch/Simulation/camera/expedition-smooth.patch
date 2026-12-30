@@ -1,0 +1,43 @@
+diff -ru a/native/Phase6731/Lab/Expedition.swift b/native/Phase6731/Lab/Expedition.swift
+--- a/native/Phase6731/Lab/Expedition.swift	2026-12-30 05:30:11.896526238 +0000
++++ b/native/Phase6731/Lab/Expedition.swift	2026-12-30 05:30:11.912127809 +0000
+@@ -10,6 +10,13 @@
+ let trails = ["Cloud", "Canopy", "Branches", "Dew", "River", "Dive", "Flight", "Sunset"]
+ let cuts = [0, 192, 384, 576, 768, 960, 1152, 1320, 1440]
+ func length(_ shot: Int) -> Int { cuts[shot + 1] - cuts[shot] }
++// Candidate (CloudResearch realism, Evidence/realism-camera-001): C2 easing, so moves and focus
++// pulls start and stop without a jerk (or acceleration) step.
++func smootherstep(_ a: Float) -> Float { a * a * a * (a * (6 * a - 15) + 10) }
++// A camera rig does not follow 1 m ground relief: mean ground height over +-0.5 m along z.
++func groundMean(_ x: Float, _ z: Float) -> Float {
++  ([-0.5, -0.25, 0, 0.25, 0.5] as [Float]).map { groundY(x, z + $0) }.reduce(0, +) / 5
++}
+ func expedition(_ shot: Int, _ frame: Int) -> Camera {
+   let t = Float(frame) / Float(length(shot) - 1)
+   var c = Camera(route: 10 + shot, time: Float(cuts[shot] + frame) / 24)
+@@ -41,7 +48,7 @@
+     c.look = V(4.5 + 1.6 * t, 0.03, 5 + 3.5 * t)
+   case 5:
+     let a = min(1, max(0, (t - 0.46) * 3.7))
+-    let y = 1.45 - 2.02 * a * a * (3 - 2 * a)
++    let y = 1.45 - 2.02 * smootherstep(a)
+     c.origin = V(7.09 + 0.34 * t, y, 7.1 + 3.24 * t)
+     c.look = V(7.1, y + 0.2 - 0.34 * t, 14)
+     c.lens = 1.84
+@@ -59,13 +66,13 @@
+     switch shot {
+     case 2:
+       let z:Float=11.5+2*t
+-      c.origin=V(-10,groundY(-10,z)+0.42,z)
+-      c.look=V(-9.5,groundY(-9.5,z+2)+0.28,z+2)
++      c.origin=V(-10,groundMean(-10,z)+0.42,z)
++      c.look=V(-9.5,groundMean(-9.5,z+2)+0.28,z+2)
+       c.lens=1.65
+       c.focus=1.65
+     case 3:
+       c.lens=4.0
+-      c.focus=0.57+0.34*min(1,max(0,(t-0.44)*8.3))
++      c.focus=0.57+0.34*smootherstep(min(1,max(0,(t-0.44)*8.3)))
+     case 4:
+       c.origin=V(3.1+t,0.44,3.94)
+       c.look=V(3.98,0.16,5.25)

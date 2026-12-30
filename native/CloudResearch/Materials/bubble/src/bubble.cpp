@@ -326,8 +326,29 @@ static V3 bedReflection(V3 bgc, double bga, V3 at, V3 R) {  // = River.metal bub
   if (R.y < -.02) low = mix(low, mediumOver(bed, std::min(14.0, (at.y - YF) / -R.y), R), smoothstep(.02, .2, -R.y));
   return mix(low, waterEnv(at, R), smoothstep(-.05, .45, R.y));
 }
+// Round two (candidate2, wide = true): an air bubble is a diverging ball lens
+// (f = -1.5a), so its core is a minified wide-angle image. In a narrow view the
+// principal exit ray of most core pixels leaves the screen (close-up: 91% of
+// them) and round one fell back to the small patch straight behind, which is
+// not the mean of the wide view (close-up core 0.887x exact). candidate2 keeps
+// the exit direction, clamps its screen projection to the nearest on-screen
+// point and averages a wide 5-tap stencil there: the best estimate of the
+// minified view that the screen holds (the off-screen floor and surface stay
+// unknown), carried through the exit water path.
+static V3 wideSample(const WorldTex& world, double sx, double sy, double mw, double spread, V3 fallback, double& hw) {
+  double cx = std::clamp(sx, spread, 1 - spread), cy = std::clamp(sy, spread, 1 - spread);
+  V3 c, sum = 0;
+  double w, wsum = 0;
+  world.sample(cx, cy, c, hw);
+  const double ox[5] = {0, 1, -1, 0, 0}, oy[5] = {0, 0, 0, 1, -1};
+  for (int k = 0; k < 5; k++) {
+    world.sample(cx + ox[k] * spread, cy + oy[k] * spread, c, w);
+    if (w > mw) sum += c, wsum += 1;
+  }
+  return wsum > 0 ? sum / wsum : fallback;
+}
 static V3 bubbleRayCandidate(const Mask& mk, V3 bgc, double bga, V3 ray, const View& v, const WorldTex& world,
-                             double px, double py, double& outDepth) {
+                             double px, double py, double& outDepth, bool wide = false) {
   V3 m = mk.m;
   double mw = mk.w;
   V3 D = normalize(ray);
@@ -359,7 +380,16 @@ static V3 bubbleRayCandidate(const Mask& mk, V3 bgc, double bga, V3 ray, const V
       double z = dot(p, v.fwd);
       if (z < .04) break;
       double sx = .5 + .5 * (dot(p, v.right) * v.rightW / z + px), sy = .5 - .5 * (dot(p, v.up) * v.upW / z + py);
-      if (sx < 0 || sy < 0 || sx > 1 || sy > 1) break;
+      if (sx < 0 || sy < 0 || sx > 1 || sy > 1) {
+        if (wide && j == 0 && bga > 0) {  // off-screen exit: wide estimate at the nearest on-screen point
+          double hw;
+          static const double spread = std::getenv("EB_BUBBLE_SPREAD") ? std::atof(std::getenv("EB_BUBBLE_SPREAD")) : .18;
+          V3 c = wideSample(world, sx, sy, mw, spread, bgc, hw);
+          double s2 = std::max(0.0, ((hw > mw ? hw : bga) - dot(origin, v.fwd)) / std::max(.05, dot(outDir, v.fwd)));
+          if (outDir.y <= .45) through = mediumOver(c, s2, outDir);
+        }
+        break;
+      }
       V3 hc;
       double hw;
       world.sample(sx, sy, hc, hw);
@@ -425,6 +455,35 @@ int main(int argc, char** argv) {
   }
   std::string mode = argv[1], out = argv[2];
   int threads = argc > 3 ? std::atoi(argv[3]) : 2;
+  if (mode == "ref") {  // reference set: exact tracer only, random pixel jitter from one seed
+    // usage: bubble ref <scene|closeup> <out.pfm> <spp> <seed> [threads]
+    if (argc < 6) return 2;
+    std::string view_ = argv[2], path = argv[3];
+    int spp = std::atoi(argv[4]);
+    uint64_t seed = std::strtoull(argv[5], nullptr, 10);
+    threads = argc > 6 ? std::atoi(argv[6]) : 2;
+    View rv;
+    std::vector<Bubble> rb;
+    if (view_ == "closeup") {
+      rv = makeView(V3(0), V3(0, .08, 1), .08, 256, 256);
+      rb = {{V3(0, .008, .10), .006}};
+    } else {
+      rv = makeView(V3(0), V3(0, .08, 1), .25, 512, 288);
+      rb = {{V3(-.075, .030, .26), .003}, {V3(-.040, .005, .24), .005}, {V3(0, .025, .25), .008},
+            {V3(.045, .010, .23), .011}, {V3(.088, .040, .27), .014}};
+    }
+    Image im = parallelImage(rv.w, rv.h, threads, [&](int x, int y) {
+      V3 s = 0;
+      for (int k = 0; k < spp; k++) {
+        Rng rng = pixelRng(seed, x, y, k);
+        double jx = rng.uniform(), jy = rng.uniform();
+        s += traceExact(rv, rb, rv.eye, normalize(viewRay(rv, (x + jx) / rv.w, (y + jy) / rv.h, 0, 0)), -1, 0, 1);
+      }
+      return s / double(spp);
+    });
+    writePFM(path, im);
+    return 0;
+  }
   View view;
   std::vector<Bubble> bs;
   if (mode == "closeup") {
@@ -436,7 +495,7 @@ int main(int argc, char** argv) {
           {V3(.045, .010, .23), .011}, {V3(.088, .040, .27), .014}};
   }
   const int filmSide = 4;  // 16 film samples
-  std::vector<std::string> names = {"exact", "current", "candidate", "valley", "valleyfix", "nobubble"};
+  std::vector<std::string> names = {"exact", "current", "candidate", "valley", "valleyfix", "nobubble", "candidate2"};
   std::map<std::string, Image> img;
   for (auto& nme : names) img[nme] = Image(view.w, view.h);
   std::vector<double> sumW(size_t(view.w) * view.h, 0);
@@ -469,13 +528,15 @@ int main(int argc, char** argv) {
         };
         V3 visible = pool(bgc, bga);
         Mask mk = bubbleMask(view, bs, ray, bga);
-        V3 cur = visible, cand = visible, val = visible, valf = visible;
+        V3 cur = visible, cand = visible, val = visible, valf = visible, cand2 = visible;
         if (mk.hit) {
           double od = 0;
           V3 lc = bubbleRayCurrent(mk, bgc, bga, ray, view, world, px, py, od);
           cur = pool(lc, od);
           V3 lf = bubbleRayCandidate(mk, bgc, bga, ray, view, world, px, py, od);
           cand = pool(lf, od);
+          V3 l2 = bubbleRayCandidate(mk, bgc, bga, ray, view, world, px, py, od, true);
+          cand2 = pool(l2, od);
           double r2 = mk.m.x * mk.m.x + mk.m.y * mk.m.y;
           double ringDepth = mk.w - std::sqrt(std::max(0.0, 1 - r2)) * mk.m.z;
           val = r2 < .55 ? visible : pool(valleyBubble(mk, visible, view, ray, false), ringDepth);
@@ -491,6 +552,7 @@ int main(int argc, char** argv) {
         acc("valley", val);
         acc("valleyfix", valf);
         acc("nobubble", visible);
+        acc("candidate2", cand2);
       }
   }
   // Bubble index map (1-based, 0 = none) at pixel centres, for the analysis.

@@ -1,0 +1,790 @@
+{
+ "id": "realism-falls-volume-001",
+ "title": "Volumetric falls and spray: real-time-style volume pass vs reference",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "Volume pass prototype (normalised-diffusion multiple scattering + exact unscattered term, 26-direction optical depth, 4 cm source grid) vs the 768 spp ebref reference (a hypothesized model): falls RMSE 0.075 (raster candidate 0.141, current 0.173; Wrenninge octaves N=8 0.286), band means top/middle/bottom 0.387/0.348/0.344 vs reference 0.366/0.314/0.304, gradient anisotropy 2.36 (ref 2.61). Farther than the raster candidate on: share_lt4px, fine_contrast, top_std_luma, middle_std_luma, middle_b_over_r, bottom_std_luma, bottom_b_over_r. Cost on one cloud CPU core: 7.2 s per 256x144 frame (median of 5), not a GPU time.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "b4ec3b0",
+ "command": "python3 native/CloudResearch/Simulation/waterfall/volume_study.py",
+ "metrics": {
+  "reference_spp": 768,
+  "reference_noise_rms_falls": 0.021476008971193318,
+  "reference_half_psnr_db": 38.523976178221425,
+  "reference": {
+   "share_lt4px": 0.0498351337780973,
+   "share_4to16px": 0.40702160495874634,
+   "share_ge16px": 0.5431432612631564,
+   "gradient_anisotropy": 2.6074585933229866,
+   "fine_contrast": 0.1960568979498415,
+   "column_ridge_index": 0.022857404173419305,
+   "top_mean_luma": 0.36647841758324456,
+   "top_std_luma": 0.15939246719032515,
+   "top_b_over_r": 1.242151059142321,
+   "middle_mean_luma": 0.3141324545080709,
+   "middle_std_luma": 0.04647264312760689,
+   "middle_b_over_r": 1.4484478669081742,
+   "bottom_mean_luma": 0.3042387394712511,
+   "bottom_std_luma": 0.04810940057337674,
+   "bottom_b_over_r": 1.4557271090583503
+  },
+  "variants": {
+   "octave-1": {
+    "metrics": {
+     "share_lt4px": 0.07308347471900391,
+     "share_4to16px": 0.4363445867923522,
+     "share_ge16px": 0.49057193848864383,
+     "gradient_anisotropy": 0.7462542680267394,
+     "fine_contrast": 0.7575743260052555,
+     "column_ridge_index": 0.3271118003128337,
+     "top_mean_luma": 0.0032997498428678994,
+     "top_std_luma": 0.006349662465100219,
+     "top_b_over_r": 1.337593133042102,
+     "middle_mean_luma": 0.003308085243495345,
+     "middle_std_luma": 0.0018879163464310066,
+     "middle_b_over_r": 1.7565429138772184,
+     "bottom_mean_luma": 0.004445017912047934,
+     "bottom_std_luma": 0.0017624314702291348,
+     "bottom_b_over_r": 1.700541460326115,
+     "falls_rmse": 0.3515227127289444,
+     "falls_rmse_noise_corrected": 0.3508660693241585,
+     "falls_psnr_db": 16.70037962883876,
+     "falls_ssim_luma": 0.02366947334729694,
+     "falls_relative_error": 0.9858037558597442,
+     "frame_psnr_db": 19.822386200131806,
+     "frame_ssim_luma": 0.2760651588886764
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": false,
+     "model": "octave",
+     "octaves": 1,
+     "voxel_m": 0.04,
+     "cells": 863280,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 26,
+     "density_s": 0.368,
+     "tau_s": 0.944,
+     "dir_tau_and_source_s": 2.889,
+     "dir_steps_per_coarse_cell": 1073.3,
+     "march_s": 8.542,
+     "total_s": 12.743,
+     "sun_steps_per_cell": 38.77,
+     "march_steps_per_ray": 85.67,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 12.765529856000285,
+      "min": 12.765529856000285,
+      "max": 12.765529856000285,
+      "runs": 1
+     }
+    }
+   },
+   "octave-4": {
+    "metrics": {
+     "share_lt4px": 0.0329156594344304,
+     "share_4to16px": 0.44680810726929,
+     "share_ge16px": 0.5202762332962796,
+     "gradient_anisotropy": 2.151105279887719,
+     "fine_contrast": 0.3775561634149344,
+     "column_ridge_index": 0.1909515955040333,
+     "top_mean_luma": 0.046251468771560215,
+     "top_std_luma": 0.04432582160666867,
+     "top_b_over_r": 1.3261903731113938,
+     "middle_mean_luma": 0.03816403396765782,
+     "middle_std_luma": 0.01676214665737595,
+     "middle_b_over_r": 1.6447119252460352,
+     "bottom_mean_luma": 0.047853842985745076,
+     "bottom_std_luma": 0.016000240793593964,
+     "bottom_b_over_r": 1.6389008435413879,
+     "falls_rmse": 0.3054201094819953,
+     "falls_rmse_noise_corrected": 0.30466411720887515,
+     "falls_psnr_db": 17.921494880433656,
+     "falls_ssim_luma": 0.22532431253978058,
+     "falls_relative_error": 0.8650383621797081,
+     "frame_psnr_db": 21.681939104333217,
+     "frame_ssim_luma": 0.47233582640343114
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": false,
+     "model": "octave",
+     "octaves": 4,
+     "voxel_m": 0.04,
+     "cells": 863280,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 26,
+     "density_s": 0.452,
+     "tau_s": 1.144,
+     "dir_tau_and_source_s": 3.521,
+     "dir_steps_per_coarse_cell": 1073.3,
+     "march_s": 16.096,
+     "total_s": 21.213,
+     "sun_steps_per_cell": 38.77,
+     "march_steps_per_ray": 85.67,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 21.23988515899873,
+      "min": 21.23988515899873,
+      "max": 21.23988515899873,
+      "runs": 1
+     }
+    }
+   },
+   "octave-8": {
+    "metrics": {
+     "share_lt4px": 0.028679460942624236,
+     "share_4to16px": 0.4393076807046392,
+     "share_ge16px": 0.5320128583527366,
+     "gradient_anisotropy": 2.1957162213999695,
+     "fine_contrast": 0.31337557689424644,
+     "column_ridge_index": 0.16346529802068877,
+     "top_mean_luma": 0.06879076079229739,
+     "top_std_luma": 0.054518895252830546,
+     "top_b_over_r": 1.2881739174135836,
+     "middle_mean_luma": 0.053636080727696975,
+     "middle_std_luma": 0.019815201615724122,
+     "middle_b_over_r": 1.6289171483381033,
+     "bottom_mean_luma": 0.06453782682274965,
+     "bottom_std_luma": 0.0190987357307256,
+     "bottom_b_over_r": 1.6278176110738813,
+     "falls_rmse": 0.2855141743925558,
+     "falls_rmse_noise_corrected": 0.2847053298021166,
+     "falls_psnr_db": 18.506893975741438,
+     "falls_ssim_luma": 0.31359842262014875,
+     "falls_relative_error": 0.8100321257419574,
+     "frame_psnr_db": 22.329766626996307,
+     "frame_ssim_luma": 0.5411836880466632
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": false,
+     "model": "octave",
+     "octaves": 8,
+     "voxel_m": 0.04,
+     "cells": 863280,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 26,
+     "density_s": 0.292,
+     "tau_s": 0.936,
+     "dir_tau_and_source_s": 2.867,
+     "dir_steps_per_coarse_cell": 1073.3,
+     "march_s": 24.923,
+     "total_s": 29.018,
+     "sun_steps_per_cell": 38.77,
+     "march_steps_per_ray": 85.67,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 29.036326819999886,
+      "min": 29.036326819999886,
+      "max": 29.036326819999886,
+      "runs": 1
+     }
+    }
+   },
+   "octave-4-axis6": {
+    "metrics": {
+     "share_lt4px": 0.033323520939035914,
+     "share_4to16px": 0.37891732083050456,
+     "share_ge16px": 0.5877591582304595,
+     "gradient_anisotropy": 1.9783729706357989,
+     "fine_contrast": 0.3001917901223148,
+     "column_ridge_index": 0.06573152023766426,
+     "top_mean_luma": 0.060997483761097246,
+     "top_std_luma": 0.04230626307987919,
+     "top_b_over_r": 1.7058625780524792,
+     "middle_mean_luma": 0.04952236669620995,
+     "middle_std_luma": 0.012330898678019358,
+     "middle_b_over_r": 1.9407273519041923,
+     "bottom_mean_luma": 0.05739668470962067,
+     "bottom_std_luma": 0.015472078934730023,
+     "bottom_b_over_r": 1.8071926111020669,
+     "falls_rmse": 0.2923492842567302,
+     "falls_rmse_noise_corrected": 0.2915594022563698,
+     "falls_psnr_db": 18.301406752044016,
+     "falls_ssim_luma": 0.2864075452119506,
+     "falls_relative_error": 0.8220842822322021,
+     "frame_psnr_db": 21.98976051945323,
+     "frame_ssim_luma": 0.5109125474144406
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": false,
+     "model": "octave",
+     "octaves": 4,
+     "voxel_m": 0.04,
+     "cells": 863280,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 6,
+     "density_s": 0.297,
+     "tau_s": 0.941,
+     "dir_tau_and_source_s": 0.0,
+     "dir_steps_per_coarse_cell": 0.0,
+     "march_s": 4.399,
+     "total_s": 5.638,
+     "sun_steps_per_cell": 38.77,
+     "march_steps_per_ray": 85.67,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 5.651748562000648,
+      "min": 5.651748562000648,
+      "max": 5.651748562000648,
+      "runs": 1
+     }
+    }
+   },
+   "diffusion-sample-4cm": {
+    "metrics": {
+     "share_lt4px": 0.023529835316472663,
+     "share_4to16px": 0.5431015333258833,
+     "share_ge16px": 0.43336863135764403,
+     "gradient_anisotropy": 1.9529028978028504,
+     "fine_contrast": 0.13252655453113157,
+     "column_ridge_index": 0.05615397399357347,
+     "top_mean_luma": 0.38534259383587915,
+     "top_std_luma": 0.12437316816809559,
+     "top_b_over_r": 1.3307376496336065,
+     "middle_mean_luma": 0.35032799915934143,
+     "middle_std_luma": 0.029579986104628666,
+     "middle_b_over_r": 1.5533842137507112,
+     "bottom_mean_luma": 0.344491284735418,
+     "bottom_std_luma": 0.023456201041706207,
+     "bottom_b_over_r": 1.5655359156351916,
+     "falls_rmse": 0.07509554200908711,
+     "falls_rmse_noise_corrected": 0.07195916528356754,
+     "falls_psnr_db": 30.107164326312976,
+     "falls_ssim_luma": 0.9056289328084293,
+     "falls_relative_error": 0.16019635308841576,
+     "frame_psnr_db": 29.849188123181662,
+     "frame_ssim_luma": 0.9295919988137105
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": false,
+     "model": "diffusion",
+     "octaves": 1,
+     "voxel_m": 0.04,
+     "cells": 863280,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 26,
+     "density_s": 0.299,
+     "tau_s": 1.026,
+     "dir_tau_and_source_s": 2.923,
+     "dir_steps_per_coarse_cell": 1073.3,
+     "march_s": 9.077,
+     "total_s": 13.325,
+     "sun_steps_per_cell": 38.77,
+     "march_steps_per_ray": 85.67,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 13.3398899849999,
+      "min": 13.3398899849999,
+      "max": 13.3398899849999,
+      "runs": 1
+     }
+    }
+   },
+   "diffusion-grid-2cm": {
+    "metrics": {
+     "share_lt4px": 0.016466034654977972,
+     "share_4to16px": 0.6367314935241611,
+     "share_ge16px": 0.34680247182086094,
+     "gradient_anisotropy": 2.574456440090181,
+     "fine_contrast": 0.14032439791688847,
+     "column_ridge_index": 0.053397924776298344,
+     "top_mean_luma": 0.3844233729273994,
+     "top_std_luma": 0.12729729018431665,
+     "top_b_over_r": 1.351636379825942,
+     "middle_mean_luma": 0.35246208722534933,
+     "middle_std_luma": 0.02718910118448462,
+     "middle_b_over_r": 1.5731139355854578,
+     "bottom_mean_luma": 0.3452128295317925,
+     "bottom_std_luma": 0.02257570333336551,
+     "bottom_b_over_r": 1.5768312202988948,
+     "falls_rmse": 0.07446388127656418,
+     "falls_rmse_noise_corrected": 0.07129972407688175,
+     "falls_psnr_db": 30.18053406676397,
+     "falls_ssim_luma": 0.9104427367204471,
+     "falls_relative_error": 0.1648352158045931,
+     "frame_psnr_db": 30.292357179954923,
+     "frame_ssim_luma": 0.939535736813593
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": true,
+     "model": "diffusion",
+     "octaves": 1,
+     "voxel_m": 0.02,
+     "cells": 6754342,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 26,
+     "density_s": 2.29,
+     "tau_s": 15.341,
+     "dir_tau_and_source_s": 68.139,
+     "dir_steps_per_coarse_cell": 2197.2,
+     "march_s": 2.482,
+     "total_s": 88.251,
+     "sun_steps_per_cell": 78.92,
+     "march_steps_per_ray": 171.27,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 88.2743125629986,
+      "min": 88.2743125629986,
+      "max": 88.2743125629986,
+      "runs": 1
+     }
+    }
+   },
+   "diffusion-grid-4cm": {
+    "metrics": {
+     "share_lt4px": 0.0207576445807159,
+     "share_4to16px": 0.5411860347755821,
+     "share_ge16px": 0.4380563206437019,
+     "gradient_anisotropy": 2.3581427720064876,
+     "fine_contrast": 0.13687359499272145,
+     "column_ridge_index": 0.06659751698473748,
+     "top_mean_luma": 0.386682177952752,
+     "top_std_luma": 0.13230979011510324,
+     "top_b_over_r": 1.325022382015185,
+     "middle_mean_luma": 0.3482261366728053,
+     "middle_std_luma": 0.029102061805891165,
+     "middle_b_over_r": 1.5689254991603505,
+     "bottom_mean_luma": 0.3435118183982783,
+     "bottom_std_luma": 0.023141921228443756,
+     "bottom_b_over_r": 1.5731225662781665,
+     "falls_rmse": 0.07477040181111734,
+     "falls_rmse_noise_corrected": 0.0716197879476417,
+     "falls_psnr_db": 30.144853159885972,
+     "falls_ssim_luma": 0.9080033575029447,
+     "falls_relative_error": 0.1584136228899155,
+     "frame_psnr_db": 30.03951105412975,
+     "frame_ssim_luma": 0.930793085138755
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": true,
+     "model": "diffusion",
+     "octaves": 1,
+     "voxel_m": 0.04,
+     "cells": 863280,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 26,
+     "density_s": 0.296,
+     "tau_s": 0.956,
+     "dir_tau_and_source_s": 4.66,
+     "dir_steps_per_coarse_cell": 1073.3,
+     "march_s": 1.298,
+     "total_s": 7.21,
+     "sun_steps_per_cell": 38.77,
+     "march_steps_per_ray": 85.67,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 7.18796600800124,
+      "min": 7.145479938999415,
+      "max": 7.2278872419992695,
+      "runs": 5
+     }
+    }
+   },
+   "diffusion-grid-8cm": {
+    "metrics": {
+     "share_lt4px": 0.024244328867044154,
+     "share_4to16px": 0.299658178634897,
+     "share_ge16px": 0.6760974924980587,
+     "gradient_anisotropy": 1.664532555919655,
+     "fine_contrast": 0.12654821406251612,
+     "column_ridge_index": 0.08088086744612188,
+     "top_mean_luma": 0.38913390236487005,
+     "top_std_luma": 0.1256728290192277,
+     "top_b_over_r": 1.3059145343503809,
+     "middle_mean_luma": 0.34339322735357175,
+     "middle_std_luma": 0.027114695486717452,
+     "middle_b_over_r": 1.571009988223839,
+     "bottom_mean_luma": 0.3387837570089589,
+     "bottom_std_luma": 0.023662876229545205,
+     "bottom_b_over_r": 1.5724562304203493,
+     "falls_rmse": 0.0799504448880183,
+     "falls_rmse_noise_corrected": 0.07701204241195837,
+     "falls_psnr_db": 29.56302975551074,
+     "falls_ssim_luma": 0.8858776357291152,
+     "falls_relative_error": 0.1579090202439963,
+     "frame_psnr_db": 28.860090878275475,
+     "frame_ssim_luma": 0.9015345437247542
+    },
+    "cost_cloud_cpu_1_thread": {
+     "source_grid": true,
+     "model": "diffusion",
+     "octaves": 1,
+     "voxel_m": 0.08,
+     "cells": 112750,
+     "width": 256,
+     "height": 144,
+     "ss": 2,
+     "dirs": 26,
+     "density_s": 0.04,
+     "tau_s": 0.076,
+     "dir_tau_and_source_s": 0.41,
+     "dir_steps_per_coarse_cell": 502.6,
+     "march_s": 0.767,
+     "total_s": 1.294,
+     "sun_steps_per_cell": 19.16,
+     "march_steps_per_ray": 42.85,
+     "lface": [
+      [
+       0.2547,
+       0.2978,
+       0.3481
+      ],
+      [
+       0.2619,
+       0.3001,
+       0.3473
+      ],
+      [
+       0.099,
+       0.2332,
+       0.462
+      ],
+      [
+       0.0177,
+       0.0452,
+       0.0516
+      ],
+      [
+       0.0249,
+       0.0281,
+       0.0271
+      ],
+      [
+       0.4632,
+       0.5137,
+       0.5675
+      ]
+     ],
+     "wall_s": {
+      "median": 1.3085840750009083,
+      "min": 1.3085840750009083,
+      "max": 1.3085840750009083,
+      "runs": 1
+     }
+    }
+   },
+   "raster-current": {
+    "metrics": {
+     "share_lt4px": 0.16832911288041863,
+     "share_4to16px": 0.46777769213208903,
+     "share_ge16px": 0.36389319498749234,
+     "gradient_anisotropy": 3.262877995454715,
+     "fine_contrast": 0.2302229417597065,
+     "column_ridge_index": 0.12027771621514294,
+     "top_mean_luma": 0.19708751650317793,
+     "top_std_luma": 0.09491157165255741,
+     "top_b_over_r": 1.3059932433573613,
+     "middle_mean_luma": 0.1966301015826629,
+     "middle_std_luma": 0.05231480595243175,
+     "middle_b_over_r": 1.5486649716552303,
+     "bottom_mean_luma": 0.20509543456846596,
+     "bottom_std_luma": 0.058465370684536874,
+     "bottom_b_over_r": 1.5335411546532682,
+     "falls_rmse": 0.1730532513240699,
+     "falls_rmse_noise_corrected": 0.17171548803908437,
+     "falls_psnr_db": 22.855852185722902,
+     "falls_ssim_luma": 0.6038388544649215,
+     "falls_relative_error": 0.38566590738341083,
+     "frame_psnr_db": 23.73438730190366,
+     "frame_ssim_luma": 0.6859461134345081
+    }
+   },
+   "raster-candidate": {
+    "metrics": {
+     "share_lt4px": 0.04623969127800813,
+     "share_4to16px": 0.2511223231902068,
+     "share_ge16px": 0.7026379855317851,
+     "gradient_anisotropy": 0.8496725069794974,
+     "fine_contrast": 0.18463098944550418,
+     "column_ridge_index": 0.07654251938739587,
+     "top_mean_luma": 0.28637733096175466,
+     "top_std_luma": 0.1589217274219704,
+     "top_b_over_r": 1.1295107392078445,
+     "middle_mean_luma": 0.2099375559740739,
+     "middle_std_luma": 0.03394732797498785,
+     "middle_b_over_r": 1.4602353355147957,
+     "bottom_mean_luma": 0.237122115957131,
+     "bottom_std_luma": 0.051511030885481555,
+     "bottom_b_over_r": 1.462301287905137,
+     "falls_rmse": 0.1414672715721634,
+     "falls_rmse_noise_corrected": 0.13982764377883744,
+     "falls_psnr_db": 24.606327899721553,
+     "falls_ssim_luma": 0.7315402149137064,
+     "falls_relative_error": 0.30999597654479183,
+     "frame_psnr_db": 24.608886436582573,
+     "frame_ssim_luma": 0.7344218146227361
+    }
+   }
+  },
+  "main_vs_raster_candidate": {
+   "share_lt4px": "raster",
+   "share_4to16px": "volume",
+   "share_ge16px": "volume",
+   "gradient_anisotropy": "volume",
+   "fine_contrast": "raster",
+   "column_ridge_index": "volume",
+   "top_mean_luma": "volume",
+   "top_std_luma": "raster",
+   "top_b_over_r": "volume",
+   "middle_mean_luma": "volume",
+   "middle_std_luma": "raster",
+   "middle_b_over_r": "raster",
+   "bottom_mean_luma": "volume",
+   "bottom_std_luma": "raster",
+   "bottom_b_over_r": "raster"
+  },
+  "engine_form_op_counts_estimated": {
+   "fine_cells": 863280,
+   "coarse_cells": 112750,
+   "directional_tau_density_fetches": 121014575.0,
+   "sun_tau_density_fetches": 33469365.6,
+   "source_build_tau_fetches": 22445280,
+   "march_fetches_per_ray": 171.34,
+   "note": "density and RGB source can share one RGBA16F 3D texture (1 fetch per step). Counts for this fixture's 4.3 x 3.9 x 3.1 m box; per frame for a moving sheet."
+  }
+ },
+ "baseline": "realism-waterfall-sheet-002",
+ "images": [
+  "../../Simulation/waterfall/plots/volume-profiles.png",
+  "../../Simulation/waterfall/plots/volume-diffusion.png",
+  "../../Simulation/waterfall/plots/volume-octave8.png",
+  "../../Simulation/waterfall/plots/sheet-reference.png"
+ ],
+ "notes": "The prototype uses the same density field as the reference (sheet_model.h through falls_field.h), so this measures the lighting approximation only; an engine version must build the density from the Cascade/Life flow (hypothesized to match ridge-core.patch). Wrenninge-style octaves (a=b=c=1/2, as published) are kept as a failed variant: the sheet is optically thick (tau ~ 20-45) and almost conservative (albedo 0.9996) with g=.85, so single and octave scattering lose most of the light (falls ~5-25%% of the reference brightness). The diffusion weights D=1/(2/3+(1-g)tau) per direction, normalised, reproduce the two-stream linear interior profile of a conservative slab with the standard 2/3 extrapolation distance; nothing was fitted to the reference. Absorption inside the field is ignored (albedo 0.9996). The sun is behind the cliff for most of the sheet. Timing: single-thread cloud CPU, whole frame including per-frame grid builds; GPU cost requires-apple-silicon (MacValidation/stages/realism/60-falls-volume.sh)."
+}

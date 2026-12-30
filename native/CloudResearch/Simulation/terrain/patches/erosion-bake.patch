@@ -1,0 +1,61 @@
+diff -ru a/native/Phase6731/Core/Alpine.h b/native/Phase6731/Core/Alpine.h
+--- a/native/Phase6731/Core/Alpine.h	2026-12-30 05:24:44.166088301 +0000
++++ b/native/Phase6731/Core/Alpine.h	2026-12-30 05:24:44.247650717 +0000
+@@ -44,6 +44,7 @@
+     float mass = 11 + (.28f + field(x * .009f, z * .009f)) * sum * 26;
+     mass*=1.f-.18f*expf(-gully*5.f);
+     h += mass * min(1.f, far) * (.52f + .48f * ease(60, 210, hypotf(x, z)));
++    h += erosionDelta(x, z) * min(1.f, far);  // candidate: flow-routed valleys, no closed basins
+   }
+   return h;
+ }
+diff -ru a/native/Phase6731/Core/Field.h b/native/Phase6731/Core/Field.h
+--- a/native/Phase6731/Core/Field.h	2026-12-30 05:24:44.166355783 +0000
++++ b/native/Phase6731/Core/Field.h	2026-12-30 05:24:44.244871145 +0000
+@@ -15,6 +15,27 @@
+   in.read(reinterpret_cast<char *>(result.data()), result.size() * sizeof(T));
+   return result;
+ }
++// Candidate (CloudResearch realism, Evidence/realism-terrain-001): height change of the far
++// terrain after a fluvial erosion bake (Simulation/terrain/terrain_study.py), 256 x 256 float32
++// on x = -512 + 4 i, z = 4 j. Optional asset: an empty map leaves land() unchanged.
++static vector<float> erosionMap;
++static float erosionDelta(float x, float z) {
++  if (erosionMap.size() != 256 * 256) return 0;
++  float u = (x + 512.f) / 4.f, v = z / 4.f;
++  if (u < 0 || v < 0 || u >= 255 || v >= 255) return 0;
++  int i = int(u), j = int(v);
++  float a = u - i, b = v - j;
++  const float* m = erosionMap.data();
++  return (1 - b) * ((1 - a) * m[j * 256 + i] + a * m[j * 256 + i + 1]) +
++         b * ((1 - a) * m[(j + 1) * 256 + i] + a * m[(j + 1) * 256 + i + 1]);
++}
++template <class T> vector<T> loadOptional(string name) {
++  try {
++    return loadData<T>(name);
++  } catch (const exception&) {
++    return {};
++  }
++}
+ static float disp(const vector<unsigned char> &image, float u, float v) {
+   int i = int(floorf(u * 1024)) & 1023, j = int(floorf(v * 1024)) & 1023;
+   return image[j * 1024 + i] / 255.f - .5f;
+diff -ru a/native/Phase6731/Core/Scene.cpp b/native/Phase6731/Core/Scene.cpp
+--- a/native/Phase6731/Core/Scene.cpp	2026-12-30 05:24:44.166590551 +0000
++++ b/native/Phase6731/Core/Scene.cpp	2026-12-30 05:24:44.247822778 +0000
+@@ -141,6 +141,7 @@
+   if (level > 0) {
+     stoneMap = loadData<unsigned char>("rock_01.raw");
+     grassMap = loadData<unsigned char>("grass_path_2.raw");
++    erosionMap = loadOptional<float>("terrain-erosion.f32");
+   }
+   rng.seed(120491);
+   data3D.clear();
+@@ -258,6 +259,6 @@
+ 
+ extern "C" int opaqueCount() { return opaqueEnd; }
+ extern "C" void prepareBed(const char *dir){
+- root=dir;grassMap=loadData<unsigned char>("grass_path_2.raw");
++ root=dir;grassMap=loadData<unsigned char>("grass_path_2.raw");erosionMap=loadOptional<float>("terrain-erosion.f32");
+ }
+ #include "Life.h"

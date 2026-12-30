@@ -34,3 +34,9 @@ native/CloudResearch/Reference/run-tests.sh     # same, discovered by Tests/run-
 ```
 Binaries go to `Experiments/realism/out/bin` (ignored). Image metrics use the Lab agent's
 `Lab/metrics.py` (no private helper was needed).
+
+## Converged reference set (round two)
+
+[refs/README.md](refs/README.md): lupine petal, two bubble views and the falls, each the mean of two independent
+fixed-seed halves with a documented half-vs-half PSNR criterion, a manifest with hashes, and `refs/make_refs.py` to
+regenerate (`--check`, `--verify-render`). Evidence: realism-reference-set-001.

@@ -1,6 +1,6 @@
 # Air bubbles in water: why the centres look dark, and a corrected shader
 
-Evidence: [realism-bubble-001](../../Evidence/realism-bubble-001/result.json) (label `measured`, cloud CPU).
+Evidence: [realism-bubble-001](../../Evidence/realism-bubble-001/result.json), round two [realism-bubble-002](../../Evidence/realism-bubble-002/result.json) (label `measured`, cloud CPU).
 Patch: [Shaders/Look/bubble-lens.patch](../../Shaders/Look/bubble-lens.patch) (River.metal `bubbleRay`,
 new `poolMedium`/`poolSky`/`bubbleMirror` helpers, Valley.metal bubble ring).
 Mac check: [MacValidation/stages/realism/20-bubble-lens.sh](../../MacValidation/stages/realism/20-bubble-lens.sh).
@@ -64,6 +64,45 @@ to the light above.
   Valley.metal applies to every underwater surface.
 - No Mac compile or render yet (requires-apple-silicon). Metal syntax was written by hand to match the
   surrounding code.
+
+## Round two: the close-up regression and candidate2 (Evidence/realism-bubble-002)
+
+Correction: the round-one summary reported the scene only. In the **close-up** the round-one
+candidate is *darker* in the core than the current shader (core luminance 0.887 vs 0.919, exact 1.0),
+even though its chroma and RMSE are better. Every metric, both views (ratios are variant / exact):
+
+| close-up | core luma | core G/R (exact 1.89) | ring luma | in-bubble RMSE | frame PSNR |
+|---|---|---|---|---|---|
+| current | 0.919 | 1.22 | 1.183 | 0.135 | 19.1 dB |
+| candidate | 0.887 | 1.90 | 1.003 | 0.078 | 21.6 dB |
+| candidate2 | 0.984 | 1.89 | 1.003 | 0.076 | 21.9 dB |
+
+| scene | core luma | core G/R (exact 1.91) | ring luma | in-bubble RMSE | frame PSNR |
+|---|---|---|---|---|---|
+| current | 1.035 | 1.26 | 1.135 | 0.119 | 30.8 dB |
+| candidate | 0.982 | 1.90 | 0.976 | 0.069 | 33.2 dB |
+| candidate2 | 0.986 | 1.91 | 0.976 | 0.068 | 33.3 dB |
+
+**Cause (measured with `tools/core_diag.cpp`).** An air sphere in water is a diverging ball lens
+(f = n R / 2(n - 1) with n = 1/1.333: f = -1.5a = -9 mm for the 6 mm bubble). Its core is a
+*minified wide-angle* image of what lies behind. In the close-up's narrow view (tan half-angle .08)
+the principal exit ray of 91% of core pixels leaves the screen (scene view: 39%); 98% of them hit
+the wall, 2% the floor. Round one fell back to the small patch of wall straight behind the bubble,
+whose radiance (luma ~0.144) is below the mean of the wide stretch of wall the exact lens averages
+(0.164). The exact transmitted part is 0.162 of the 0.166 core luminance, so the fallback, not the
+reflection, is the error.
+
+**candidate2** keeps the exit direction, clamps its screen projection to the nearest on-screen point
+and averages a wide 5-tap stencil there (spread 0.18 of the screen, chosen before measuring), then
+carries the exit water path as before. That is the best estimate of the minified view the screen
+holds; the floor and surface outside the frame remain unknown. Result: close-up core 0.984, scene
+core 0.986, in-bubble RMSE better than round one in both views. Sensitivity to the spread
+(close-up core / scene core): 0.06: 1.066 / 0.985, 0.12: 1.022 / 0.985, 0.18: 0.984 / 0.987, 0.25: 0.995 / 0.988, 0.32: 0.992 / 0.995. At .06 the stencil sits on the brighter edge texels and overshoots.
+
+Physically, the image difference from round one is that a close bubble's core now shows the average
+brightness of the wide scene behind it (as a real diverging lens does) instead of the darker local patch.
+Patch: [Shaders/Look/bubble-lens-2.patch](../../Shaders/Look/bubble-lens-2.patch) (supersedes bubble-lens.patch;
+same changes plus the off-screen branch). Not compiled (requires-apple-silicon); stage 20 now uses it.
 
 ## Reproduce
 

@@ -70,3 +70,18 @@ y_c = (q^2/g)^(1/3)) are textbook relations, not re-read for this survey.
 - Hillaire 2020: a paper; the implementation here is original. Epic's/UE's sample code was not used.
 - PBRT-v4 code is Apache-2.0; the book text was read, no code copied.
 - ebref, the fixtures and all patches in this directory are original work for EB Engine.
+
+## Round two additions (2026-12-30)
+
+Read or applied from general knowledge (no new downloads); all ideas are standard, implementations are original.
+
+| Source | Used for | Verdict |
+|---|---|---|
+| Wrenninge, Kulla, Lundqvist, "Oz: The Great and Volumetric", SIGGRAPH 2013 talk (multiple-scattering octaves a, b, c) | falls volume variant `octave` | **Reject for thick, conservative sheets**: measured loss of 80-99% of the light (realism-falls-volume-001); fine for thin spray and clouds lit from outside |
+| Two-stream / diffusion theory for conservative slabs (extrapolation distance 2/3 transport mean free path; e.g. Ishimaru, *Wave Propagation and Scattering in Random Media*) | normalised diffusion weights of the falls volume pass | **Pursue**: passes the furnace test, halves the raster RMSE without fitting |
+| Henyey-Greenstein similarity (transport extinction (1 - g) sigma_t) | the diffusion weights' optical depth | used |
+| Braun & Willett, "A very efficient O(n), implicit and parallel method to solve the stream power equation", Geomorphology 2013 | terrain erosion reference | used (n = 1) |
+| Barnes, Lehman, Mulla, "Priority-flood", Computers & Geosciences 2014 | depression filling, closed-basin statistic | used |
+| Whipple & Tucker 1999 (stream-power concavity .35-.6) | context for m/n = .5 | literature range only |
+| Leaf optics (PROSPECT, Jacquemoud & Baret 1990; LOPEX'93, ANGERS datasets) | lamina reference targets | **Hypothesized** RGB targets integrated by hand from typical published spectra; a measured spectrum set would replace them |
+| Thin-lens optics (blur ~ A f |z - s| / (z (s - f))) | DOF audit | used |

@@ -1,0 +1,307 @@
+{
+ "id": "realism-waterfall-sheet-002",
+ "title": "Waterfall strand look restated: every metric, reference noise floor",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "Restatement of realism-waterfall-sheet-001 against the converged 768 spp reference (Reference/refs: two independent halves of 3 x 128 spp; half-vs-half PSNR 35.4 dB, rms noise 0.0215). The reference is a hypothesized volumetric model, not footage. The candidate is closer on 11 of 15 structure/tone metrics and farther on 4: share_4to16px, gradient_anisotropy, top_b_over_r, middle_std_luma. Falls RMSE current 0.173, candidate 0.141 (noise-corrected 0.172 / 0.140); most of the gain is the brighter top band (top-band luma RMSE 0.226 -> 0.182, with band means removed 0.149 -> 0.163: the candidate is worse there once brightness is removed). Sub-4 px lateral share: current 0.168, candidate 0.046, reference 0.050 raw (noise included), noise-corrected 0.010 (90% row bootstrap 0.004-0.014); current has at least 238% more than the reference (vs the raw, noisy share; round one's ~70% was 63% by its own numbers and its per-bin clipped noise correction is biased upward).",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "b4ec3b0",
+ "command": "python3 native/CloudResearch/Simulation/waterfall/sheet_study.py --r2",
+ "metrics": {
+  "reference_is": "hypothesized volumetric model (sheet_model.h), not footage",
+  "metrics": {
+   "share_lt4px": {
+    "current": 0.16832911288041863,
+    "candidate": 0.04623969127800813,
+    "reference_converged": 0.0498351337780973,
+    "reference_round_one_128spp": 0.19123297933303127,
+    "reference_noise_corrected": 0.009574658298863012,
+    "reference_halves_abs_diff": 0.10939129886401211,
+    "closer": "candidate",
+    "abs_err_current": 0.15875445458155563,
+    "abs_err_candidate": 0.03666503297914512,
+    "reference_noise_corrected_90pct": [
+     0.003782399998103993,
+     0.01428541082282976
+    ],
+    "closer_robust": "candidate"
+   },
+   "share_4to16px": {
+    "current": 0.46777769213208903,
+    "candidate": 0.2511223231902068,
+    "reference_converged": 0.40702160495874634,
+    "reference_round_one_128spp": 0.4025373178198367,
+    "reference_noise_corrected": 0.40916611180961177,
+    "reference_halves_abs_diff": 0.010682058352716739,
+    "closer": "current",
+    "abs_err_current": 0.058611580322477264,
+    "abs_err_candidate": 0.158043788619405,
+    "reference_noise_corrected_90pct": [
+     0.32790947332006154,
+     0.46133639160900913
+    ],
+    "closer_robust": "undetermined within the reference's noise interval"
+   },
+   "share_ge16px": {
+    "current": 0.36389319498749234,
+    "candidate": 0.7026379855317851,
+    "reference_converged": 0.5431432612631564,
+    "reference_round_one_128spp": 0.406229702847132,
+    "reference_noise_corrected": 0.5812592298915252,
+    "reference_halves_abs_diff": 0.12007335721672885,
+    "closer": "candidate",
+    "abs_err_current": 0.2173660349040329,
+    "abs_err_candidate": 0.1213787556402599,
+    "reference_noise_corrected_90pct": [
+     0.5273723057325016,
+     0.6648289018335721
+    ],
+    "closer_robust": "undetermined within the reference's noise interval"
+   },
+   "gradient_anisotropy": {
+    "current": 3.262877995454715,
+    "candidate": 0.8496725069794974,
+    "reference_converged": 2.6074585933229866,
+    "reference_round_one_128spp": 2.3776494189712873,
+    "reference_noise_corrected": 2.684553480712658,
+    "reference_halves_abs_diff": 0.14110013307932334,
+    "closer": "current",
+    "abs_err_current": 0.5783245147420573,
+    "abs_err_candidate": 1.8348809737331604,
+    "reference_noise_corrected_90pct": [
+     2.417109538564849,
+     3.2854248945657543
+    ],
+    "closer_robust": "current"
+   },
+   "fine_contrast": {
+    "current": 0.2302229417597065,
+    "candidate": 0.18463098944550418,
+    "reference_converged": 0.1960568979498415,
+    "reference_round_one_128spp": 0.2340982729681627,
+    "reference_noise_corrected": 0.1854241161532286,
+    "reference_halves_abs_diff": 0.02469657380173773,
+    "closer": "candidate",
+    "abs_err_current": 0.04479882560647791,
+    "abs_err_candidate": 0.000793126707724412
+   },
+   "column_ridge_index": {
+    "current": 0.12027771621514294,
+    "candidate": 0.07654251938739587,
+    "reference_converged": 0.022857404173419305,
+    "reference_round_one_128spp": 0.024369590379173856,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.00047177285769306465,
+    "closer": "candidate",
+    "abs_err_current": 0.09742031204172363,
+    "abs_err_candidate": 0.053685115213976564
+   },
+   "top_mean_luma": {
+    "current": 0.19708751650317793,
+    "candidate": 0.28637733096175466,
+    "reference_converged": 0.36647841758324456,
+    "reference_round_one_128spp": 0.3657066100780732,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.0011241922773746471,
+    "closer": "candidate",
+    "abs_err_current": 0.16939090108006663,
+    "abs_err_candidate": 0.0801010866214899
+   },
+   "top_std_luma": {
+    "current": 0.09491157165255741,
+    "candidate": 0.1589217274219704,
+    "reference_converged": 0.15939246719032515,
+    "reference_round_one_128spp": 0.1670659683387507,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.00286327976765835,
+    "closer": "candidate",
+    "abs_err_current": 0.06448089553776774,
+    "abs_err_candidate": 0.0004707397683547665
+   },
+   "top_b_over_r": {
+    "current": 1.3059932433573613,
+    "candidate": 1.1295107392078445,
+    "reference_converged": 1.242151059142321,
+    "reference_round_one_128spp": 1.2449137714109997,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.0037776790695323026,
+    "closer": "current",
+    "abs_err_current": 0.06384218421504029,
+    "abs_err_candidate": 0.11264031993447654
+   },
+   "middle_mean_luma": {
+    "current": 0.1966301015826629,
+    "candidate": 0.2099375559740739,
+    "reference_converged": 0.3141324545080709,
+    "reference_round_one_128spp": 0.3138164655471271,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.0004628710419142812,
+    "closer": "candidate",
+    "abs_err_current": 0.11750235292540803,
+    "abs_err_candidate": 0.10419489853399702
+   },
+   "middle_std_luma": {
+    "current": 0.05231480595243175,
+    "candidate": 0.03394732797498785,
+    "reference_converged": 0.04647264312760689,
+    "reference_round_one_128spp": 0.0572355307977775,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.008309854128876082,
+    "closer": "current",
+    "abs_err_current": 0.005842162824824859,
+    "abs_err_candidate": 0.012525315152619045
+   },
+   "middle_b_over_r": {
+    "current": 1.5486649716552303,
+    "candidate": 1.4602353355147957,
+    "reference_converged": 1.4484478669081742,
+    "reference_round_one_128spp": 1.4510019168547157,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.0032579023744601088,
+    "closer": "candidate",
+    "abs_err_current": 0.10021710474705614,
+    "abs_err_candidate": 0.011787468606621498
+   },
+   "bottom_mean_luma": {
+    "current": 0.20509543456846596,
+    "candidate": 0.237122115957131,
+    "reference_converged": 0.3042387394712511,
+    "reference_round_one_128spp": 0.304057936633538,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.00038144667102313345,
+    "closer": "candidate",
+    "abs_err_current": 0.09914330490278511,
+    "abs_err_candidate": 0.06711662351412007
+   },
+   "bottom_std_luma": {
+    "current": 0.058465370684536874,
+    "candidate": 0.051511030885481555,
+    "reference_converged": 0.04810940057337674,
+    "reference_round_one_128spp": 0.05767602516266243,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.007305879406956928,
+    "closer": "candidate",
+    "abs_err_current": 0.010355970111160136,
+    "abs_err_candidate": 0.003401630312104817
+   },
+   "bottom_b_over_r": {
+    "current": 1.5335411546532682,
+    "candidate": 1.462301287905137,
+    "reference_converged": 1.4557271090583503,
+    "reference_round_one_128spp": 1.4567168737048202,
+    "reference_noise_corrected": null,
+    "reference_halves_abs_diff": 0.0015482688108838794,
+    "closer": "candidate",
+    "abs_err_current": 0.07781404559491789,
+    "abs_err_candidate": 0.006574178846786571
+   }
+  },
+  "errors": {
+   "current": {
+    "vs_converged": {
+     "psnr_db": 22.855852185722902,
+     "rmse_linear": 0.1730532513240699,
+     "ssim_luma": 0.6038388544649215,
+     "relative_error": 0.38566590738341083,
+     "rmse_noise_corrected": 0.17171548803908437
+    },
+    "vs_round_one_128spp": {
+     "psnr_db": 22.956264979451003,
+     "rmse_linear": 0.17790760512201573,
+     "ssim_luma": 0.5338514488568742,
+     "relative_error": 0.38539625589500504,
+     "rmse_noise_corrected": 0.1699523527117716
+    },
+    "luma_rmse_by_band": {
+     "top": 0.2256616523163033,
+     "middle": 0.13587520591899266,
+     "bottom": 0.12416631013466081
+    },
+    "luma_rmse_by_band_mean_removed": {
+     "top": 0.14909696159683208,
+     "middle": 0.0682295290949712,
+     "bottom": 0.07475210810010754
+    }
+   },
+   "candidate": {
+    "vs_converged": {
+     "psnr_db": 24.606327899721553,
+     "rmse_linear": 0.1414672715721634,
+     "ssim_luma": 0.7315402149137064,
+     "relative_error": 0.30999597654479183,
+     "rmse_noise_corrected": 0.13982764377883744
+    },
+    "vs_round_one_128spp": {
+     "psnr_db": 24.61437713071815,
+     "rmse_linear": 0.1469903777389552,
+     "ssim_luma": 0.6336602113476945,
+     "relative_error": 0.3142470769877651,
+     "rmse_noise_corrected": 0.13725471714974347
+    },
+    "luma_rmse_by_band": {
+     "top": 0.18163291618617572,
+     "middle": 0.118856753046341,
+     "bottom": 0.09826649283301524
+    },
+    "luma_rmse_by_band_mean_removed": {
+     "top": 0.16301635551180407,
+     "middle": 0.05718698159729149,
+     "bottom": 0.07177508245738835
+    }
+   }
+  },
+  "reference_noise_floor": {
+   "psnr_halfA_vs_halfB_db": 35.37877371908831,
+   "rmse_halfA_vs_halfB": 0.04295201787977219,
+   "rms_noise_converged": 0.021476008971193318,
+   "rms_noise_128spp": 0.052605263690857544,
+   "fine_contrast_of_noise_converged": 0.06368833788464379,
+   "seeds": {
+    "A": [
+     2027,
+     2029,
+     2031
+    ],
+    "B": [
+     99,
+     101,
+     103
+    ]
+   },
+   "spp_total": 768
+  },
+  "current_over_reference_lt4px_share_noise_corrected": 17.58069140706647,
+  "current_over_reference_lt4px_share_halfA_denoised_round_one": 1.626995327610454,
+  "current_over_reference_lt4px_share_lower_bound_raw": 3.377719695304597,
+  "candidate_closer_on": [
+   "share_lt4px",
+   "share_ge16px",
+   "fine_contrast",
+   "column_ridge_index",
+   "top_mean_luma",
+   "top_std_luma",
+   "middle_mean_luma",
+   "middle_b_over_r",
+   "bottom_mean_luma",
+   "bottom_std_luma",
+   "bottom_b_over_r"
+  ],
+  "candidate_farther_on": [
+   "share_4to16px",
+   "gradient_anisotropy",
+   "top_b_over_r",
+   "middle_std_luma"
+  ]
+ },
+ "baseline": "realism-waterfall-sheet-001",
+ "images": [
+  "../../Simulation/waterfall/plots/sheet-structure.png"
+ ],
+ "notes": "Supersedes the summary of realism-waterfall-sheet-001, which reported the metrics that favour the candidate (sub-4 px share, fine contrast, RMSE) and not the 4-16 px band, the >=16 px band and gradient anisotropy, where the candidate is farther from the reference, nor the reference's own noise floor. Noise correction: band powers, gradient energies and high-pass variance of the 256 spp mean minus those of (halfA - halfB)/2 (same noise variance, independent seeds); RMSE corrected in quadrature. Metrics without a noise-corrected estimator are compared with the 256 spp reference and their half-vs-half difference is listed as a noise bound. Same ports and crop as -001; the round-one comparison (vs the 128 spp seed-2027 render) is reproduced bit-exactly under errors.*.vs_round_one_128spp."
+}

@@ -294,6 +294,24 @@ int main(int argc, char** argv) {
     std::fclose(out);
     return 0;
   }
+  if (mode == "ref" && argc >= 6) {  // reference set: truth only, one seed (Reference/refs/make_refs.py)
+    std::string path = argv[2];
+    double fw = std::atof(argv[3]);
+    int spp = std::atoi(argv[4]);
+    uint64_t seed = std::strtoull(argv[5], nullptr, 10);
+    int threads = argc > 6 ? std::atoi(argv[6]) : 2;
+    Fixture f(fw, 384, 216);
+    Image t = parallelImage(f.W, f.H, threads, [&](int x, int y) {
+      V3 s = 0;
+      for (int k = 0; k < spp; k++) {
+        Rng rng = pixelRng(seed, x, y, k);
+        s += f.shade(x + rng.uniform(), y + rng.uniform(), TRUTH);
+      }
+      return s / double(spp);
+    });
+    writePFM(path, t);
+    return 0;
+  }
   if (mode == "image" && argc >= 6) {
     std::string prefix = argv[2];
     double fw = std::atof(argv[3]);

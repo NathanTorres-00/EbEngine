@@ -1,0 +1,186 @@
+{
+ "id": "realism-leaf-001",
+ "title": "Leaf transmission and backlight: engine rules vs ebref lamina",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "Backlit leaf, ebref lamina (hypothesized: 0.25 mm, n 1.45, scattering thickness 7, g .7, absorption solved to typical leaf transmittance) vs engine rules: hemispherical green transmittance reference 0.078, Valley raster (through) 0.242 (3.1x), Transport path tracer (base*.38) 0.046 (0.59x): the two engine rules differ by 5.3x in green. Transmitted R/G reference 0.56, Valley 0.68, Transport 0.88. Grazing (80 deg) over normal exit radiance: reference 0.38, Valley 0.85, candidate 0.42. Candidate (reference T, separable reciprocal angular factor a=0.29 fitted at normal incidence) relative luma RMSE 0.13/0.23/0.29 at sun 0/45/70 deg (45 and 70 held out); Valley 1.86/2.19/3.25.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "b4ec3b0",
+ "command": "python3 native/CloudResearch/Materials/leaf/analyze.py",
+ "metrics": {
+  "reference_model": {
+   "thickness_m": 0.00025,
+   "ior": 1.45,
+   "tau_s": 7,
+   "g": 0.7,
+   "sigma_a_optical_thickness": [
+    1.086914,
+    0.723633,
+    1.887695
+   ],
+   "sun_disc_deg": 8
+  },
+  "hemispherical": {
+   "reference_T": [
+    0.04343,
+    0.07798,
+    0.01431
+   ],
+   "reference_R": [
+    0.06265,
+    0.09344,
+    0.03398
+   ],
+   "target_T": [
+    0.045,
+    0.08,
+    0.015
+   ],
+   "target_R": [
+    0.065,
+    0.1,
+    0.04
+   ],
+   "valley_T_through": [
+    0.1649,
+    0.2425,
+    0.0291
+   ],
+   "valley_R_base": [
+    0.07475,
+    0.1205,
+    0.0283
+   ],
+   "transport_T": [
+    0.040365,
+    0.04579,
+    0.0033959999999999997
+   ],
+   "transport_R": [
+    0.05083,
+    0.08194,
+    0.019244
+   ]
+  },
+  "candidate_angular_a": 0.29,
+  "candidate_fit_T_theta0": [
+   0.04693099345682551,
+   0.08217888286825288,
+   0.01600905588518561
+  ],
+  "T_ratio_to_reference": {
+   "valley_T_through": [
+    3.7969145751784477,
+    3.109771736342652,
+    2.0335429769392035
+   ],
+   "transport_T": [
+    0.9294266635965921,
+    0.5872018466273403,
+    0.23731656184486372
+   ]
+  },
+  "valley_over_transport_T": [
+   4.0852223460919115,
+   5.295916138894955,
+   8.568904593639576
+  ],
+  "transmitted_chroma_R_over_G_B_over_G": {
+   "reference": [
+    0.5569376763272635,
+    0.183508591946653
+   ],
+   "valley": [
+    0.6799999999999999,
+    0.12000000000000001
+   ],
+   "transport": [
+    0.8815243502948242,
+    0.07416466477396812
+   ]
+  },
+  "backlit": {
+   "0": {
+    "luma_rel_rmse": {
+     "valley": 1.8602246192899778,
+     "transport": 0.4966190930074741,
+     "candidate": 0.12712372410450187
+    },
+    "grazing_80_over_normal_G": {
+     "reference": 0.37681371714524386,
+     "valley": 0.8474716127191866,
+     "transport": 0.9999999999999999,
+     "candidate": 0.4177881036825106
+    },
+    "mean_G": {
+     "reference": 0.02591085714285714,
+     "valley": 0.07225082857142857,
+     "transport": 0.014574999999999998,
+     "candidate": 0.024538443231210714
+    },
+    "held_out": false
+   },
+   "45": {
+    "luma_rel_rmse": {
+     "valley": 2.1931289345510003,
+     "transport": 0.4243834182091189,
+     "candidate": 0.22778436112162603
+    },
+    "grazing_80_over_normal_G": {
+     "reference": 0.4994385508702462,
+     "valley": 0.8474713697620065,
+     "transport": 1.0000000000000002,
+     "candidate": 0.4177881036825106
+    },
+    "mean_G": {
+     "reference": 0.016428542857142858,
+     "valley": 0.05083848571428572,
+     "transport": 0.010305999999999997,
+     "candidate": 0.013743024233559371
+    },
+    "held_out": true
+   },
+   "70": {
+    "luma_rel_rmse": {
+     "valley": 3.247464537895439,
+     "transport": 0.3233573478086488,
+     "candidate": 0.2914226097828042
+    },
+    "grazing_80_over_normal_G": {
+     "reference": 0.42419754131313353,
+     "valley": 0.8474822456499611,
+     "transport": 1.0000000000000002,
+     "candidate": 0.4177881036825107
+    },
+    "mean_G": {
+     "reference": 0.005673657142857144,
+     "valley": 0.023236942857142857,
+     "transport": 0.004984999999999999,
+     "candidate": 0.00447188747122766
+    },
+    "held_out": true
+   }
+  },
+  "frontlit_diffuse_mean_luma": {
+   "reference": 0.0188404367125,
+   "valley": 0.0570917018925,
+   "note": "mirror +-12 deg excluded; the reference cuticle is smooth, the engine's is rough (GGX .47 + fuzz), so specular shapes differ by design"
+  },
+  "timing_cloud_cpu": {
+   "calibrate_s": 20.78515120099837,
+   "bsdf_s": 18.64420231800068,
+   "threads": 2
+  }
+ },
+ "baseline": null,
+ "images": [
+  "../../Materials/leaf/plots/leaf-backlight.png"
+ ],
+ "notes": "The lamina's optical properties are hypothesized: target RGB transmittance/reflectance integrated by hand from typical published fresh green leaf spectra (LOPEX/ANGERS-like ranges, not measured here), scattering thickness chosen by a coarse scan for the green R/T ratio. The engine's through values may be an art choice (Study C look); this measures their physical plausibility, and the internal mismatch between the raster and path-traced leaf rules, which needs no hypothesis. Smooth cuticle in the reference (rough in the engine): front-lit specular shapes are not compared. MC noise: 20000 samples per angle with an 8 deg sun disc (+-10-20% per bin). Patch: Shaders/Look/leaf-transmission.patch (not compiled, requires-apple-silicon). Stage: MacValidation/stages/realism/70-leaf.sh."
+}
