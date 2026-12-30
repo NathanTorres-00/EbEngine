@@ -286,7 +286,16 @@ def attribution(a4):
         "gpu_code_attributable_upper_s": lab(code_gpu_upper, "estimated",
                                              note="SwiftCA nine-still gain %.1f%% applied to the Study C GPU span; stills over-weight indirect" % (100 * still_gain)),
         "gpu_unexplained_s": lab(gpu_delta - code_gpu_upper, "estimated",
-                                 note="GPU span reduction not explained by any code change on record; most likely contention/power (Study C started on battery at 30%)"),
+                                 note="GPU span reduction not explained by the recorded still deltas (SwiftCA nine-still gain against the single stale 12.777 s 'before' run); "
+                                      "load/power is likely but unverified (Study C started on battery at 30%). This is a residual, not a measured cause."),
+        "cpu_gap_ms_studyC_vs_a4": lab([gap_c, gap_a4], "historical",
+                                       note="per-frame wall minus GPU span fell %.1f -> %.1f ms: a code change (resident worker, animation prepared during the previous submission)" % (gap_c, gap_a4)),
+        "film_gpu_span_ms_releaseE_vs_studyC": lab(
+            {"releaseE_filmE1_E3": [load(f"Phase6731/Evidence/master-{f}.json")["mean"]["gpu"] for f in ("filmE1", "filmE2", "filmE3")],
+             "studyC_filmC": gpu_c}, "historical",
+            note="Release E film GPU span ~533-539 ms/frame vs Study C film 772 ms/frame (-31%), while paired alternating stills (E C C E, AC power, "
+                 "Phase674/Evidence/paired.json) put Study C only ~1.7% slower than Release E. A 31% film-level gap with a 1.7% controlled-still gap "
+                 "points at run conditions of the single Study C film, not code; still unverified."),
         "other_s": lab(total - cpu_overlap - gpu_delta, "historical-derived", note="setup, finish, transitions"),
         "releaseE_filmE2_s": lab(release["seconds"], "historical",
                                  note="Release E (less content) took 835.03 s; A4 is within 0.2% of it"),
@@ -314,9 +323,20 @@ def candidates(bd, sample_model, fit, fixture=None):
         0.5 * gap, 0.8 * gap, gap, "projected", "medium", "none (bit-identical intended)",
         "A4 mean wall %.2f ms vs GPU span %.2f ms per frame" % (bd["frame_loop_s"] * 1000 / frames, bd["gpu_span_s"] * 1000 / frames))
     fixed = bd["setup_s"] + bd["finish_s"] + bd["shot_transition_s"]
-    add("fixed-overhead", "Overlap setup (water solve, AS build, probes) and shot transitions; Metal binary archives",
-        0.25 * fixed, 0.45 * fixed, 0.7 * fixed, "projected", "medium", "none",
-        "setup %.2f + finish %.2f + shot transitions %.2f s" % (bd["setup_s"], bd["finish_s"], bd["shot_transition_s"]))
+    dm = REPO / "native/CloudResearch/Evidence/perf-delivery-model-001/result.json"
+    if dm.is_file():   # discrete-event model (estimated): what overlap alone can buy beyond frame pipelining
+        sc = json.loads(dm.read_text())["details"]["scenarios"]
+        pipe = sc["pipeline frames"]["saving_s"]
+        mid = sc["pipeline + setup beside shot-0 cold start"]["saving_s"] - pipe
+        high = sc["all overlap, flow needed from shot 4 (upper bound)"]["saving_s"] - pipe
+        add("fixed-overhead", "Overlap setup (water solve, hashing) with shot 0's cold start; prepare next shots and join incrementally",
+            0.0, mid, high, "projected", "medium", "none",
+            "perf-delivery-model-001: setup %.2f s beside the %.1f s shot-0 cold start; low 0 if the cold start needs the flow first"
+            % (bd["setup_s"], sc and json.loads(dm.read_text())["details"]["transitions_s"]["Valley"]))
+    else:
+        add("fixed-overhead", "Overlap setup (water solve, AS build, probes) and shot transitions; Metal binary archives",
+            0.25 * fixed, 0.45 * fixed, 0.7 * fixed, "projected", "medium", "none",
+            "setup %.2f + finish %.2f + shot transitions %.2f s" % (bd["setup_s"], bd["finish_s"], bd["shot_transition_s"]))
     # Lupine sample pattern and adaptive allocation, from the CPU fixture
     # (Evidence/perf-sampling-lupine-001). model_input gives the uniform spp of a
     # decorrelated progressive pattern that matches the engine's 44-spp error,
@@ -324,10 +344,11 @@ def candidates(bd, sample_model, fit, fixture=None):
     fx = fixture or {}
     pat = fx.get("pattern_equal_error_spp", {"conservative": 44, "mid": 44, "optimistic": 44})
     add("lupine-sample-pattern", "Lupine: decorrelate pixel jitter from the lens sample (progressive Halton pattern) at fewer spp",
-        (44 - pat["conservative"]) * lup_ps * lup_frames / 1000, (44 - pat["mid"]) * lup_ps * lup_frames / 1000,
-        (44 - pat["optimistic"]) * lup_ps * lup_frames / 1000, "projected", "medium" if fixture else "low",
+        (44 - pat.get("low", pat["conservative"])) * lup_ps * lup_frames / 1000, (44 - pat["mid"]) * lup_ps * lup_frames / 1000,
+        (44 - pat["optimistic"]) * lup_ps * lup_frames / 1000, "projected", "low",
         "must match or beat engine-44 on linear RMSE, tonemapped PSNR, max and p99.9 error at 4K (MacValidation perf/55)",
-        "fixture: equal-error spp %s; per-sample %.2f ms x 192 frames; no extra passes" % (pat, lup_ps))
+        "fixture: equal-error spp %s for the multi-line 'prog' pattern (Halton jitter + progressive lens + helper; variants.py pattern, EB_PATTERN=halton), "
+        "NOT the one-expression R2 jitter; per-sample %.2f ms x 192 frames; no extra passes; one fixture, see perf-sampling-lupine-002" % (pat, lup_ps))
     ad = fx.get("adaptive", {"equal_error_effective_spp": 44, "passes": 44})
     def adaptive_saving(v):  # v = vertex/raster share of a pass, not skipped by the stencil
         cost = ad["passes"] * v + ad["equal_error_effective_spp"] * (1 - v)
@@ -371,7 +392,8 @@ def candidates(bd, sample_model, fit, fixture=None):
     add("indirect-fresh-budget", "Disocclusion-aware indirect budget (fresh cells get 3x rays only where history truly fails)",
         recover["low"] * extra, recover["mid"] * extra, recover["high"] * extra,
         "projected", "low", "must keep the 6.7.3.1 fresh-pixel accuracy (stricter rejection without extra rays was worse)",
-        "film-mode indirect ~%.0f s (corrected profile, f=0.3); fresh-cell extra rays ~%.0f s; README: fresh rays cost 17%% of the forest shot" % (indirect_s, extra))
+        "film-mode indirect ~%.0f s (corrected profile, f=0.3); fresh-cell extra rays ~%.0f s; README: fresh rays cost 17%% of the forest shot; "
+        "fixture: 51-88%% of fresh cells are not disoccluded (river-like 51%%, forest-like 58%%, lupine-like 88%%)" % (indirect_s, extra))
     add("msaa-coverage", "Pinhole shots: replace k of the jittered full passes with 4x MSAA coverage (shade per pixel per primitive)",
         0.10 * per_sample_total, 0.25 * per_sample_total, 0.40 * per_sample_total, "hypothesized", "low",
         "quality trade: shading and stochastic patterns no longer supersampled; needs converged-reference test",
@@ -435,11 +457,77 @@ def build(fixture_path=None):
     }
 
 
+REVISION = "b4ec3b0a0baf703a337f4abc828e38904f281e2d"
+
+
+def split_evidence(model):
+    """perf-model-001 mixed labels; ADVISOR-2 asks for one record per label.
+    Returns {evidence_id: record} for historical, estimated and projected parts."""
+    bd, at, fit, rep = model["a4"], model["attribution"], model["lupine_fit"], model["repeatability"]
+    hw = {"cpu": None, "cores": None, "os": "analysis of M1 Pro records", "gpu": "Apple M1 Pro (historical records only)"}
+    cmd = "python3 native/CloudResearch/Architecture/model.py && python3 native/CloudResearch/Architecture/test_model.py"
+    def rec(rid, title, label, summary, metrics, notes):
+        return {"id": rid, "title": title, "owner": "perf", "date": "2026-12-30", "label": label, "summary": summary,
+                "hardware": hw, "revision": REVISION, "command": cmd, "metrics": metrics, "baseline": None,
+                "images": [], "notes": notes + " Split from perf-model-001 (ADVISOR-2); model.json in perf-model-001 holds every table."}
+    gap_c, gap_a4 = at["cpu_gap_ms_studyC_vs_a4"]["value"]
+    span = at["film_gpu_span_ms_releaseE_vs_studyC"]["value"]
+    paired = rep["paired_stills_E_C_C_E"]["value"]["C_minus_E_pct"]
+    hist = rec("perf-model-historical-001", "A4, Release E and Study C film records: decomposition by arithmetic on M1 Pro records",
+        "historical",
+        "A4 833.854 s = setup %.2f + shots %.2f + finish %.2f s; GPU span %.1f s; CPU-GPU gap %.2f ms/frame (Study C %.1f ms). "
+        "Lupine 212.0 s (25.4%%), %.2f ms per sample from four film-mode clips. Release E film GPU span %.0f-%.0f ms/frame vs Study C %.0f ms (-31%%) "
+        "while paired stills differ by %.1f%%." % (bd["setup_s"], bd["shots_sum_s"], bd["finish_s"], bd["gpu_span_s"],
+                                                   bd["cpu_gpu_gap_ms_per_frame"], gap_c, fit["per_sample_ms"]["value"],
+                                                   min(span["releaseE_filmE1_E3"]), max(span["releaseE_filmE1_E3"]), span["studyC_filmC"], paired),
+        {"a4_total_s": bd["total_s"], "setup_s": bd["setup_s"], "finish_s": bd["finish_s"], "shots_s": bd["shots_sum_s"],
+         "gpu_span_s": bd["gpu_span_s"], "cpu_gpu_gap_s": bd["cpu_gpu_gap_s"], "shot_transitions_s": bd["shot_transition_s"],
+         "cpu_gap_ms_per_frame_studyC": gap_c, "cpu_gap_ms_per_frame_a4": gap_a4,
+         "lupine_s": bd["per_shot"][3]["seconds"], "lupine_share": bd["per_shot"][3]["share"],
+         "lupine_per_sample_ms": fit["per_sample_ms"]["value"], "lupine_base_ms": fit["base_ms"]["value"],
+         "studyC_s": at["studyC_s"]["value"], "studyC_to_a4_saved_s": at["saved_s"]["value"],
+         "cpu_overlap_s": at["cpu_gpu_overlap_s"]["value"], "gpu_span_reduction_s": at["gpu_span_reduction_s"]["value"],
+         "releaseE_film_gpu_ms": span["releaseE_filmE1_E3"], "studyC_film_gpu_ms": span["studyC_filmC"],
+         "paired_stills_C_minus_E_pct": paired,
+         "stayca_film_range_pct": rep["stayCA_full_films_s"]["value"]["range_pct_of_min"],
+         "releaseE_film_range_pct": rep["releaseE_full_films_s"]["value"]["range_pct_of_min"]},
+        "Values are M1 Pro records or plain arithmetic on them (sums, differences, a least-squares line through four clips): "
+        "README calls quoted values historical; 'historical-derived' in model.json marks the arithmetic.")
+    cat = model["film_seconds_by_category"]
+    est = rec("perf-model-estimated-001", "A4 GPU span split into per-sample and per-frame work; attribution residual (estimated)",
+        "estimated",
+        "Per-sample GPU work ~%.0f s and per-frame ~%.0f s of the %.0f s span (profile shares, indirect corrected for the stills' 8 cold rounds). "
+        "Of the Study C -> A4 GPU reduction, <= %.0f s is bounded by the SwiftCA still gain; the remaining %.0f s is not explained by recorded still "
+        "deltas; load/power likely but unverified." % (cat["per_sample_gpu_s"]["value"], cat["per_frame_gpu_s"]["value"], bd["gpu_span_s"],
+                                                     at["gpu_code_attributable_upper_s"]["value"], at["gpu_unexplained_s"]["value"]),
+        {"per_sample_gpu_s": cat["per_sample_gpu_s"]["value"], "per_frame_gpu_s": cat["per_frame_gpu_s"]["value"],
+         "code_gpu_upper_s": at["gpu_code_attributable_upper_s"]["value"], "unexplained_gpu_s": at["gpu_unexplained_s"]["value"],
+         "lupine_profile_corrected_share_f03": model["lupine_consistency"]["profile_corrected_share_f0.3"]},
+        "The code bound uses the SwiftCA nine-still gain against a single stale 12.777 s 'before' run, and stills over-weight indirect light, "
+        "so both the bound and the residual are soft. Profile shares for Canopy, Forest, Flight and Sunset are low confidence (no profile row).")
+    cands = {c["id"]: c for c in model["candidates"]}
+    proj = rec("perf-model-projected-001", "Candidate savings on A4 and targets (projected; overlapping, not additive)", "projected",
+        "Supported lupine pattern projection %.1f s (prog pattern at %d spp vs engine at 44; CPU fixture, perf-sampling-lupine-002); "
+        "targets need %.0f s (600 s) and %.0f s (300 s)."
+        % (cands["lupine-sample-pattern"]["saving_s"]["mid"],
+           44 - round(cands["lupine-sample-pattern"]["saving_s"]["mid"] * 1000 / (fit["per_sample_ms"]["value"] * 192)),
+           model["targets"]["600"]["required_saving_s"], model["targets"]["300"]["required_saving_s"]),
+        {"candidates_mid_s": {k: v["saving_s"]["mid"] for k, v in cands.items() if v["label"] == "projected"},
+         "candidates_low_s": {k: v["saving_s"]["low"] for k, v in cands.items() if v["label"] == "projected"},
+         "candidates_high_s": {k: v["saving_s"]["high"] for k, v in cands.items() if v["label"] == "projected"},
+         "required_for_600s_s": model["targets"]["600"]["required_saving_s"], "required_for_300s_s": model["targets"]["300"]["required_saving_s"]},
+        "Only candidates labelled projected are listed; estimated/hypothesized ones stay in model.json. Savings overlap and need the Mac A-B-B-A stages.")
+    return {r["id"]: r for r in (hist, est, proj)}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(REPO / "native/CloudResearch/Evidence/perf-model-001/model.json"))
-    ap.add_argument("--fixture", default=str(REPO / "native/CloudResearch/Evidence/perf-sampling-lupine-001/result.json"))
+    ap.add_argument("--fixture", default=str(REPO / "native/CloudResearch/Evidence/perf-sampling-lupine-002/result.json"))
+    ap.add_argument("--evidence-dir", default=str(REPO / "native/CloudResearch/Evidence"))
     a = ap.parse_args()
+    if not Path(a.fixture).is_file():
+        a.fixture = str(REPO / "native/CloudResearch/Evidence/perf-sampling-lupine-001/result.json")
     model = build(a.fixture)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(model, indent=1, sort_keys=False))
@@ -455,6 +543,11 @@ def main():
     for c in model["candidates"]:
         print("%-28s %6.1f %6.1f %6.1f s  %s" % (c["id"], c["saving_s"]["low"], c["saving_s"]["mid"], c["saving_s"]["high"], c["label"]))
     print("wrote", a.out)
+    for rid, r in split_evidence(model).items():
+        d = Path(a.evidence_dir) / rid
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "result.json").write_text(json.dumps(r, indent=1))
+        print("wrote", d / "result.json")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,10 @@
 
 Script: [`model.py`](model.py) (test: [`test_model.py`](test_model.py)).
 Output: [`Evidence/perf-model-001/model.json`](../Evidence/perf-model-001/model.json).
+Evidence records, one per label (round two, ADVISOR-2): `perf-model-historical-001`
+(records and arithmetic on them), `perf-model-estimated-001` (model splits and the
+attribution residual), `perf-model-projected-001` (candidate savings, targets).
+`perf-model-001/result.json` mixed labels and is kept only as the round-one record.
 
 ```sh
 python3 native/CloudResearch/Architecture/model.py        # writes model.json, prints tables
@@ -142,8 +146,19 @@ speed claim from this work therefore needs the A-B-B-A harness
 | CPU–GPU overlap (43.4 → 5.5 ms gap per frame; resident worker, prepared animation) | 54.7 | historical-derived |
 | GPU span reduction (771.9 → 557.6 ms per frame) | 308.6 | historical-derived |
 | · of which code changes on record can explain at most (SwiftCA −5.8% on stills) | ≤ 64.1 | estimated |
-| · unexplained by code: contention / power (Study C started on battery at 30%) | ≥ 244.5 | estimated |
+| · not explained by recorded still deltas; load/power likely but unverified | ≈ 244.5 | estimated (residual) |
 | Setup, finish, transitions | 9.7 | historical-derived |
+
+The ≈ 244.5 s line is a residual, not a cause: its "code" bound uses SwiftCA's
+nine-still gain against the single stale 12.777 s "before" run, and stills
+over-weight indirect light. The better evidence that the Study C film ran
+under worse conditions is a pair of historical records: **Release E's film
+GPU span is 533.2–538.7 ms/frame (filmE1–E3) against Study C's 771.9 ms/frame
+(−31%), while paired alternating stills (E C C E, AC power,
+`Phase674/Evidence/paired.json`) put Study C only ≈ 1.7–1.8% slower than Release E (1.8% on run seconds).**
+A 31% film gap beside a < 2% controlled-still gap points at the Study C run's
+conditions (it started on battery at 30%), but nothing on record verifies it.
+The CPU-gap reduction (43.4 → 5.5 ms per frame) is a code change.
 
 Release E, with less content, measured 835.0–843.7 s and a 27.6 ms per-frame
 CPU gap; its GPU span (533.2 ms) is 4.4% below A4's. A defensible statement
@@ -153,23 +168,49 @@ roughly 55–120 s (5–10% of Study C), not 373 s.*
 
 ## 5. Candidate savings (vs A4; see ROADMAP.md for ranking)
 
-Current `model.json` values (with the CPU fixtures' inputs):
+Current `model.json` values (with the CPU fixtures' inputs; round two: lupine
+from perf-sampling-lupine-002, fixed overhead from perf-delivery-model-001):
 
 | Id | Low | Mid | High | Label | Basis |
 |---|---:|---:|---:|---|---|
-| pipeline-frames | 3.9 | 6.3 | 7.9 | projected | remove the 5.47 ms/frame gap |
-| fixed-overhead | 5.8 | 10.4 | 16.1 | projected | overlap setup/AS build, binary archives |
-| lupine-sample-pattern | 47.6 | 59.5 | 67.5 | projected | perf-sampling-lupine-001: Halton 32 ≥ engine 44 on all metrics |
+| pipeline-frames | 3.9 | 6.3 | 7.9 | projected | remove the 5.47 ms/frame gap (DES: 7.5 s at most) |
+| fixed-overhead | 0.0 | 7.6 | 11.3 | projected | DES: setup beside shot 0's 10.6 s cold start; next-shot prep and join (0 if the cold start needs the flow) |
+| lupine-sample-pattern | 0.0 | 15.9 | 15.9 | projected | perf-sampling-lupine-002: multi-line `prog` pattern at **40** spp ≥ engine-44 on all five metrics in 3 seeds and in motion; at 32 it loses SSIM (round one claimed 47.6–67.5 s from 32 spp on four metrics and called it a one-expression change: both wrong) |
 | lupine-adaptive | 0.0 | 31.1 | 67.9 | projected | 17.6 effective spp but 64 passes; depends on unknown vertex share |
 | lupine-defocus-layer | 0.0 | 0.0 | 18.5 | hypothesized | fixture: no gain (limited by in-focus layer) |
 | visibility-buffer-shading | 34.1 | 61.4 | 102.3 | projected | PilotSelect −8.8%; blocked by the tile outlier |
 | resolve-bandwidth | 13.6 | 27.3 | 47.7 | estimated | ~265 MB render-target traffic per sample |
-| indirect-fresh-budget | 11.1 | 12.9 | 23.8 | projected | perf-disocclusion-001: 47–88% of fresh cells are false |
+| indirect-fresh-budget | 11.1 | 12.9 | 23.8 | projected | perf-disocclusion-001: 51–88% of fresh cells are false (river-like 51%) |
 | msaa-coverage | 68.2 | 170.5 | 272.8 | hypothesized | 682 s per-sample work, six pinhole shots |
 
 Pattern and adaptive both act on the same lupine samples and do not add;
 visibility-buffer shading and resolve work act on all shots. Sums are not
 forecasts.
+
+## 5.1 Delivery pipeline model (estimated, round two)
+
+[`delivery_model.py`](delivery_model.py) (test: `test_delivery_model.py`;
+Evidence/perf-delivery-model-001) list-schedules setup, per-frame CPU encode and
+GPU render, shot transitions and the join over CPU, GPU, WATER and IO lanes,
+with A4's recorded durations held fixed. The serial schedule reproduces A4
+(−0.03 s). Shot 0's transition is 10.6 s of the 11.55 s total (cold start:
+scene, acceleration structure, probes); the other seven are 0.01–0.22 s.
+
+| Scenario | Total s | Saving s |
+|---|---:|---:|
+| serial (A4 as run) | 833.8 | 0.0 |
+| pipeline frames | 826.3 | 7.5 |
+| pipeline + prepare next shot (50% of transitions) | 825.8 | 8.0 |
+| pipeline + prepare next shot (100%) | 825.3 | 8.5 |
+| pipeline + setup beside shot-0 cold start | 818.7 | 15.2 |
+| all overlap, flow needed from shot 0 | 815.0 | 18.8 |
+| all overlap, flow needed from shot 4 (upper bound) | 815.0 | 18.8 |
+
+Overlap alone is worth ≤ 18.8 s (2.3%). Setup (7.63 s) fits inside shot 0's
+cold start, so whether shot 0 needs the water flow does not change the bound
+unless the cold start itself needs the flow first (then fixed-overhead low = 0).
+The water solver's bit-exact OPT1 (Evidence/perf-water-solver-001) would only
+matter on a cache miss with no overlap.
 
 ## 6. What the model cannot tell
 

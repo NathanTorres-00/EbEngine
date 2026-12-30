@@ -1,0 +1,47 @@
+{
+ "id": "perf-model-projected-001",
+ "title": "Candidate savings on A4 and targets (projected; overlapping, not additive)",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "projected",
+ "summary": "Supported lupine pattern projection 15.9 s (prog pattern at 40 spp vs engine at 44; CPU fixture, perf-sampling-lupine-002); targets need 234 s (600 s) and 534 s (300 s).",
+ "hardware": {
+  "cpu": null,
+  "cores": null,
+  "os": "analysis of M1 Pro records",
+  "gpu": "Apple M1 Pro (historical records only)"
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "python3 native/CloudResearch/Architecture/model.py && python3 native/CloudResearch/Architecture/test_model.py",
+ "metrics": {
+  "candidates_mid_s": {
+   "pipeline-frames": 6.294352232292295,
+   "fixed-overhead": 7.632992459000093,
+   "lupine-sample-pattern": 15.872232388007149,
+   "lupine-adaptive": 31.109575480493998,
+   "visibility-buffer-shading": 61.38598943841831,
+   "indirect-fresh-budget": 12.924530454104959
+  },
+  "candidates_low_s": {
+   "pipeline-frames": 3.933970145182684,
+   "fixed-overhead": 0.0,
+   "lupine-sample-pattern": 0.0,
+   "lupine-adaptive": 0.0,
+   "visibility-buffer-shading": 34.10332746578795,
+   "indirect-fresh-budget": 11.123571292467382
+  },
+  "candidates_high_s": {
+   "pipeline-frames": 7.867940290365368,
+   "fixed-overhead": 11.278082984809203,
+   "lupine-sample-pattern": 15.872232388007149,
+   "lupine-adaptive": 67.93315462067058,
+   "visibility-buffer-shading": 102.30998239736384,
+   "indirect-fresh-budget": 23.83622419814439
+  },
+  "required_for_600s_s": 233.85437374999992,
+  "required_for_300s_s": 533.8543737499999
+ },
+ "baseline": null,
+ "images": [],
+ "notes": "Only candidates labelled projected are listed; estimated/hypothesized ones stay in model.json. Savings overlap and need the Mac A-B-B-A stages. Split from perf-model-001 (ADVISOR-2); model.json in perf-model-001 holds every table."
+}

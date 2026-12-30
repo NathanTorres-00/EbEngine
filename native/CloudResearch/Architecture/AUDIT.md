@@ -32,7 +32,15 @@ the ranked plan in [ROADMAP.md](ROADMAP.md).
    with more content. Of the 372.9 s saved against the single Study C run,
    ≈ 54.7 s is CPU–GPU overlap from the resident worker (historical-derived),
    at most ≈ 64 s is GPU work removed by SwiftCA (estimated upper bound) and
-   ≈ 245 s has no code explanation and is most likely load/power (estimated).
+   the remaining ≈ 245 s is **not explained by recorded still deltas; load/power
+   is likely but unverified** (estimated residual; the bound itself rests on
+   SwiftCA's nine-still gain against a single stale 12.777 s run). The per-frame
+   CPU gap did fall 43.4 → 5.5 ms, which *is* a code change (resident worker).
+   Stronger evidence that the single Study C film ran under worse conditions:
+   Release E's three masters have a GPU span of 533–539 ms/frame against Study
+   C's 772 ms/frame (−31%), while paired alternating stills on AC power put
+   Study C only 1.7–1.8% slower than Release E (historical;
+   Evidence/perf-model-historical-001).
 5. **Repeatability is the dominant uncertainty.** The same StayCA build
    measured 833.9 / 925.9 / 978.6 s (17.4% range, historical). Release E's
    three controlled masters spread 1.0%. Any optimization under ~5% is
@@ -41,12 +49,27 @@ the ranked plan in [ROADMAP.md](ROADMAP.md).
    position come from the same index (`Renderer.swift:586-601`): jitter x and
    lens radius are both monotone in j, and jitter y equals one minus the lens
    angle over 2π. On the CPU lupine fixture this pattern stops converging
-   (44 → 88 spp gains 0.8 dB) while a decorrelated Halton pattern at 32 spp
-   beats it at 44 on every error metric (Evidence/perf-sampling-lupine-001).
-   Projected lupine saving 48–68 s (ROADMAP #1).
+   (44 → 88 spp gains 0.8 dB). **Corrected in round two (ADVISOR-2):** the
+   one-expression fix (R2 jitter, `engine-r2`, `EB_PATTERN=r2`) does *not*
+   beat engine-44 at 32 spp (v1: tone-mapped PSNR 36.97 vs 37.94 dB, max
+   0.711 vs 0.660). The variant that did is the multi-line `prog` pattern
+   (Halton jitter + progressive lens radius and angle + a radical-inverse
+   helper; `variants.py pattern`, `EB_PATTERN=halton`), and in v1 only on four
+   metrics: SSIM was not computed. v2 (Evidence/perf-sampling-lupine-002,
+   three scene seeds, SSIM for every variant) finds prog-32 better on linear
+   RMSE and max error in all seeds but **worse on SSIM in all three** (0.9400
+   vs 0.9445 mean); prog first beats engine-44 on all five metrics in all
+   seeds at **40 spp**. The supported projection is therefore ≈ 15.9 s
+   (4 samples × 20.67 ms × 192 frames, projected), not 47.6–67.5 s; v1's
+   47.6 s rested on one fixture, one seed, one frame and four metrics.
+   Isolated variants show the gain needs both changes: Halton jitter with the
+   engine lens, or R2 jitter with the progressive lens, need 64 spp to beat
+   engine-44 everywhere (ROADMAP #1, re-ranked).
 7. **Most "fresh" indirect cells are not disoccluded.** On a foliage fixture
-   with the film's camera motions, 47–88% of the cells that receive 3× rays
-   were visible in the previous frame (Evidence/perf-disocclusion-001).
+   with the film's camera motions, 51–88% of the cells that receive 3× rays
+   were visible in the previous frame (river-like 51%, forest-like 58%,
+   lupine-like 88%; Evidence/perf-disocclusion-001; round one wrote 47–88% in
+   error).
 8. **Geometry is large, non-indexed and fully re-processed per sample.**
    9,669,620 static triangles in a 928 MB 32-byte-per-vertex triangle soup,
    no back-face culling, frustum culling only (`EB_CULL=1`), one draw per
@@ -319,7 +342,8 @@ per-sample work, which is why it is the one still gain that partly survived.
 2. **"Lupine needs 44 uniform samples everywhere."** Its foreground is in
    focus; the 44 samples are needed for the bokeh background and thin stems.
    Uniform allocation spends the same on both (CPU fixture:
-   Evidence/perf-sampling-lupine-001).
+   Evidence/perf-sampling-lupine-001; the pattern share of the gain is
+   smaller than round one claimed, see perf-sampling-lupine-002).
 3. **"Stills predict films."** They do not for anything touching indirect
    light; use 24-frame film-mode clips (the Film3-Lupine harness) as the
    cheapest valid proxy.

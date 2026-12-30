@@ -55,6 +55,22 @@ def main():
         assert 0 <= s["low"] <= s["mid"] <= s["high"], c["id"]
         assert c["label"] != "historical"
     close(m["targets"]["600"]["required_pct"], 28.045, 0.01)
+    # ADVISOR-2: one evidence record per label, residual restated, Release E vs Study C span recorded.
+    split = model.split_evidence(m)
+    assert {r["label"] for r in split.values()} == {"historical", "estimated", "projected"}
+    assert "not explained by the recorded still deltas" in at["gpu_unexplained_s"]["note"]
+    span = at["film_gpu_span_ms_releaseE_vs_studyC"]["value"]
+    assert all(533 < x < 539 for x in span["releaseE_filmE1_E3"]) and 771 < span["studyC_filmC"] < 773
+    close(at["cpu_gap_ms_studyC_vs_a4"]["value"][0], 43.4, 0.05)
+    assert "51-88%" in next(c for c in m["candidates"] if c["id"] == "indirect-fresh-budget")["basis"]
+    # Without fixture input the lupine pattern projects no saving; with v1's corrected input, 47.6 s at most.
+    lp = next(c for c in m["candidates"] if c["id"] == "lupine-sample-pattern")
+    assert lp["saving_s"]["high"] == 0
+    v1 = Path(__file__).resolve().parents[1] / "Evidence/perf-sampling-lupine-001/result.json"
+    if v1.is_file():
+        m1 = model.build(str(v1))
+        lp1 = next(c for c in m1["candidates"] if c["id"] == "lupine-sample-pattern")
+        assert lp1["saving_s"]["low"] == 0 and abs(lp1["saving_s"]["high"] - 47.6) < 0.1, lp1["saving_s"]
     # Deterministic output.
     assert model.build(None) == m
     print("model OK: per-sample %.1f s of %.1f s GPU span" % (cat["per_sample_gpu_s"]["value"], bd["gpu_span_s"]))

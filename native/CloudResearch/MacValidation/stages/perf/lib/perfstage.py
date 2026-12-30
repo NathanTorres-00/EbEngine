@@ -195,9 +195,18 @@ def abba(name, a, b, kind, pairs, gpu_idle, settle_s, run_args):
         else:
             sp.run(["caffeinate", "-i", sys.executable, "-Bu", str(SPEED / "deliver.py"), "filmStay" + tag, app],
                    cwd=P6731, check=True)
-            rec = json.loads((P6731 / "Results" / ("filmStay" + tag) / "checked.json").read_text())
+            dest = P6731 / "Results" / ("filmStay" + tag)
+            rec = json.loads((dest / "checked.json").read_text())
             value = rec["seconds"]
-        rows.append({"run": k, "which": which, "tag": tag, "value": value, "gate": {x: g[x] for x in ("gpu", "ac", "free_gib")}})
+        row = {"run": k, "which": which, "tag": tag, "value": value, "gate": {x: g[x] for x in ("gpu", "ac", "free_gib")}}
+        if kind == "film":   # strict reference gate (strict.py): is this run the frozen A4 configuration?
+            import strict
+            runs = sorted(dest.glob("**/run.json"))
+            settings = dest / "settings.json"
+            row["strict"] = strict.check(json.loads(runs[-1].read_text()), json.loads(strict.DEFAULT_SPEC.read_text()),
+                                         json.loads(settings.read_text()) if settings.is_file() else None) if runs else \
+                {"comparable": False, "label": "not-comparable", "reasons": ["no run.json"]}
+        rows.append(row)
     A = [r["value"] for r in rows if r.get("which") == "A" and "value" in r]
     B = [r["value"] for r in rows if r.get("which") == "B" and "value" in r]
     res = {"name": name, "kind": kind, "order": abba_order(pairs), "rows": rows, "A": A, "B": B}
@@ -208,6 +217,9 @@ def abba(name, a, b, kind, pairs, gpu_idle, settle_s, run_args):
         res["B_spread_pct"] = 100 * (max(B) - min(B)) / min(B)
         # A claim needs the effect to exceed both within-arm spreads.
         res["resolved"] = abs(res["B_vs_A_pct"]) > max(res["A_spread_pct"], res["B_spread_pct"])
+    if kind == "film":
+        res["A_strict_a4"] = all(r.get("strict", {}).get("comparable") for r in rows if r.get("which") == "A" and "value" in r)
+        res["note_strict"] = "A rows labelled comparable-strict-a4 only if every source hash and setting equals stages/perf/strict/a4-reference.json"
     return res
 
 

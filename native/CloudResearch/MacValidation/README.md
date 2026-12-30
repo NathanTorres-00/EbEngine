@@ -27,8 +27,8 @@ bash native/CloudResearch/MacValidation/run-validation.sh --only 'perf/5*'
 
 | Level | Kind | Perf stages | Gate |
 |---|---|---|---|
-| 1 | compile checks | `perf/10` adaptive.metal and transformed libraries, fast-math on/off | — |
-| 2 | unit tests | `perf/20` model, variants, BVH, disocclusion, fixture, geometry shim | — |
+| 1 | compile checks | `perf/10` adaptive.metal and transformed libraries, fast-math on/off; `perf/15` strict A4 reference gate (any platform) | — |
+| 2 | unit tests | `perf/20` model, delivery model, variants, BVH, disocclusion, temporal reprojection, sampling fixtures v1/v2, water solver, strict gate, geometry shim | — |
 | 3 | synthetic fixtures | `perf/30` CPU fixtures on the Mac CPU | — |
 | 4 | small renders | `perf/40` build StayCPattern, one lupine still per pattern | — |
 | 5 | 4K stills | `perf/50` tile outlier; `perf/55` pattern quality vs 1024-spp reference | — |
@@ -51,7 +51,8 @@ stage's own `result.json`.
 | perf/20 | all tests pass | any assertion |
 | perf/40 | `EB_PATTERN` unset reproduces StayCA's PNG exactly (peak 0) | any difference with the default pattern |
 | perf/50 | a variant reaches Sunset peak ≤ 3 levels vs SpeedBase | exit 3 if none does (a result, not a crash) |
-| perf/55 | report the smallest spp at which r2 or Halton has lupine linear RMSE ≤ engine-44, max error ≤ engine-44 and SSIM ≥ engine-44; forest and valley must not get worse at their own budgets | a pattern that only wins on mean error |
+| perf/15 | selftest passes; with `EB_STRICT_RUN` the run is labelled `comparable-strict-a4` | exit 3 `not-comparable` when any source hash, setting, per-shot spp or flow hash differs from `stages/perf/strict/a4-reference.json` |
+| perf/55 | report the smallest spp at which `halton` (the multi-line prog pattern) or `r2` has lupine linear RMSE ≤ engine-44, max and p99.9 error ≤ engine-44, tonemapped PSNR ≥ engine-44 **and SSIM ≥ engine-44**, on every view tested; forest and valley must not get worse at their own budgets | a pattern that only wins on mean error (the CPU fixture's prog-32 wins four metrics and loses SSIM: perf-sampling-lupine-002) |
 | perf/60 | per-sample split recorded; no invalid linear samples | invalid samples, or clips that drift > 5% between the A B A B repeats |
 | perf/70, perf/80 | `resolved = true`: the B–A difference exceeds both within-arm spreads | unresolved runs are reported, never rounded into a claim |
 
@@ -80,7 +81,29 @@ runs anywhere). Design:
   Clips must be film-mode (steady-state indirect), never the nine-still
   harness, for any timing claim (stills run eight cold indirect rounds).
 
-## 5. Rollback
+## 5. Strict reference mode
+
+`stages/perf/strict/a4-reference.json` freezes what made A4: the 33 source
+hashes of the A4 record (`eblab`, `water`, `job.py`, every `.metal`, assets),
+the flow cache key and SHA-256, per-shot spp `8,8,10,44,10,10,12,9`, frames
+per shot, the film's SHA-256 and stream, and the EB_ environment. A4's own
+record carries no environment; `deliver.py` asserts it equals
+`Results/FieldC/spec.json`, which is Mac-only, so the committed spec holds
+Study C's recorded settings marked `unverified`. On the Mac, first run
+
+```sh
+python3 native/CloudResearch/MacValidation/stages/perf/lib/strict.py spec \
+  --settings-from native/Phase6731/Results/FieldC/spec.json
+```
+
+which marks the settings `verified`. `strict.py check run.json [--settings settings.json]`
+labels a run `comparable-strict-a4` or `not-comparable` with every reason, and exits 3 when
+not comparable; stage perf/15 wraps it (`EB_STRICT_RUN=...`), and the film A-B-B-A
+(perf/80) records the label for every row. A timing that is `not-comparable` may be
+reported but is never ranked against A4. The flow hash is platform-specific
+(Evidence/perf-water-solver-001), so only a Mac-made `flow.bin` can pass.
+
+## 6. Rollback
 
 Stages never edit `native/`. Variant apps are new bundles under
 `native/Phase6731/build/` (`StayCPattern`, `StayCTileSafe`, `StayCSplit`) and

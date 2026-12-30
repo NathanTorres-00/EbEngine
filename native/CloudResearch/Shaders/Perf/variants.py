@@ -11,6 +11,10 @@ bundle or of Lab/*.swift.
 Swift transforms (need a rebuild of the worker, see make_app):
   pattern      EB_PATTERN=r2|halton decorrelates pixel jitter from the lens
                sample (Renderer.swift:586-601). Default (unset) is unchanged.
+               Only `halton` (several lines: Halton jitter, progressive lens
+               radius and angle, radicalInverse helper) beats engine-44; on the
+               CPU fixture it needs 40 spp with SSIM included (perf-sampling-
+               lupine-002). `r2` is the one-expression variant and does not.
   safe_math    EB_SAFE_MATH=1 compiles the Metal library with fast math off;
                EB_INVARIANT=1 additionally sets preserveInvariance.
   probe        EB_PROBE_PIXEL=x,y writes every spatial sample's color (rgba16F)

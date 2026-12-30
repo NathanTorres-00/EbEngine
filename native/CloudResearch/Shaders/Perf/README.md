@@ -6,7 +6,7 @@ an app bundle or of `Lab/*.swift` by a MacValidation stage.
 
 | File | What | Validation stage |
 |---|---|---|
-| `variants.py` | Exact-anchor source transforms (repo practice of `Phase674/Speed/build.py`). Swift: `pattern` (EB_PATTERN=r2/halton), `safe_math` (EB_SAFE_MATH, EB_INVARIANT), `probe` (EB_PROBE_PIXEL=x,y). Metal: `invariant` (River.metal `[[position, invariant]]`), `split_frag` (timing-only constant fragment). `make` builds an isolated worker through `Speed/resident.py`. | perf/10 (compile), perf/40, 50, 55, 60 |
+| `variants.py` | Exact-anchor source transforms (repo practice of `Phase674/Speed/build.py`). Swift: `pattern` (EB_PATTERN=r2/halton; only `halton`, the multi-line Halton jitter + progressive lens, beats engine-44, and needs 40 spp once SSIM is required: Evidence/perf-sampling-lupine-002; `r2` alone does not), `safe_math` (EB_SAFE_MATH, EB_INVARIANT), `probe` (EB_PROBE_PIXEL=x,y). Metal: `invariant` (River.metal `[[position, invariant]]`), `split_frag` (timing-only constant fragment). `make` builds an isolated worker through `Speed/resident.py`. | perf/10 (compile), perf/40, 50, 55, 60 |
 | `test_variants.py` | Linux check that every transform applies exactly once to the current sources and leaves them untouched. | perf/20 |
 | `adaptive.metal` | Tile-adaptive sample allocation kernels: tile error from even/odd half sums, log2 histogram, levels, instanced stencil quads, per-pixel normalization. Self-contained; not wired. | perf/10 (standalone compile) |
 

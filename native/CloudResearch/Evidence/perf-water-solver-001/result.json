@@ -1,0 +1,82 @@
+{
+ "id": "perf-water-solver-001",
+ "title": "Water solver (Phase6731/Tools/water.cpp) on Linux: cross-platform hash check and bit-exact optimizations",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "The unmodified solver built with clang 18 -O3 -mfma -ffp-contract=on does NOT reproduce the M1 Pro flow.bin hash recorded for A4 (Linux e191b5b2... vs Mac 49b1d198...; inputs match: grass_path_2.raw sha equals the Mac cache key). On the older Phase6 solver, whose Mac solver.json is committed, the Linux FMA build matches every printed diagnostic of the FLIP sections, initial volume, inflow and CFL, and first differs in the 8th-9th digit of outflow/final/peak, so the grid diverges by rounding, most likely in libm (sinf/cosf/expf/hypotf); a correctly-rounded libm probe moved further from the Mac. OPT1 (bed-slope term hoisted out of the per-cell loop; bit-exact) cuts the Linux run from 8.35 s to 5.58 s median (-33%). OPT2 (two threads, spin barrier) was bit-exact but not faster on this shared 4-vCPU host (median 8.32 s, range 4.85-10.79 s).",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz (cloud, shared by three agents)",
+  "cores": 4,
+  "os": "Linux x86_64",
+  "gpu": null
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "python3 native/CloudResearch/Benchmarks/water/bench.py --runs 5",
+ "metrics": {
+  "cross_platform_hash_match": 0,
+  "nofma_hash_match": 0,
+  "input_grass_sha_matches_mac_key": 1,
+  "mac_a4_flow_sha": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d",
+  "linux_fma_flow_sha": "e191b5b2120baf0a482a1b7d5dd710ca475cba6474ad0375a9bfaf5eebca59e6",
+  "linux_nofma_flow_sha": "fb2fb20302dd32b9be3cf49ec131a7f2fefe560e00c6acb3c386f7e7598df49f",
+  "wall_s_unmodified": {
+   "median": 8.347686279999834,
+   "min": 7.831069200999991,
+   "max": 8.485858744000325,
+   "n": 5
+  },
+  "wall_s_opt1_serial": {
+   "median": 5.575412093000523,
+   "min": 5.379071483999724,
+   "max": 5.692875460999858,
+   "n": 5
+  },
+  "wall_s_opt2_2threads": {
+   "median": 8.315242796000348,
+   "min": 4.853651469000397,
+   "max": 10.788724378000552,
+   "n": 5
+  },
+  "grid_s_unmodified_median": 8.13782919,
+  "grid_s_opt1_median": 5.406202877,
+  "opt1_wall_saving_pct": 33.2,
+  "bit_exact": {
+   "unmodified-fma": 1,
+   "opt1-serial": 1,
+   "opt2-2threads": 1
+  },
+  "phase6_check": {
+   "mac_sha_historical": "c2e7804ed4225ac21e68bd5917640713075b0cdc757c362204850d2faf02f9a6",
+   "linux_fma_sha": "a29c899f9778192754630aea4fe4a5a65369a5ea9309aa0c7c383324979064f1",
+   "identical_diagnostics": [
+    "sections (impacts, refinedCells)",
+    "initial 189.4660104",
+    "inflow 202.3788362",
+    "cfl 0.4547967911"
+   ],
+   "differing_diagnostics": {
+    "outflow": [
+     202.7388228,
+     202.7388238
+    ],
+    "final": [
+     189.105425,
+     189.1054225
+    ],
+    "peak": [
+     0.5506546497,
+     0.5506545901
+    ]
+   }
+  },
+  "mac_saving_bound_s": {
+   "historical_setup_s_A4": 7.633,
+   "label": "historical",
+   "note": "upper bound of any Mac saving; zero on a cache hit"
+  }
+ },
+ "baseline": null,
+ "images": [],
+ "notes": "Timings are Linux CPU wall times (taskset -c 1 for serial, -c 0,1 for two threads), 5 interleaved runs each, including writing the 1.13 GB output to local disk; they are not Mac times. On the Mac the water solve runs only on a cache miss (Phase6731/Tools/job.py: key = sha(water binary), sha(grass_path_2.raw)); A4's 7.63 s setup (historical) also includes hashing and an APFS clone of the 1.13 GB file (Phase674/Speed/deliver.py), so any saving on the Mac is at most 7.63 s of 833.9 s (0.9%) and zero when the cache hits. Because the hash differs across platforms, a flow.bin made on Linux can never be reused as the Mac cache, and a Mac rebuild of water_opt.cpp must be hash-checked on the Mac against its own unmodified build (bench.py does this on any host). Phase6 files: solver-mac-phase6-historical.json (committed Mac run, Phase6/Results/cold/solver.json) vs solver-linux-fma-phase6.json. The libm probe (Benchmarks/water/libm_cr.c, LD_PRELOAD, float functions via double) changed the initial volume, which the plain glibc build matched, so 'Apple libm = correctly rounded' is rejected; the exact source of divergence is not identified (time-boxed). OPT2 uses a spin barrier: on a contended host it is erratic (4.85-10.8 s); it was not tuned further. Outputs were deleted after the run. Booleans in metrics are stored as 0/1."
+}

@@ -62,7 +62,9 @@ struct Prim {
 };
 struct Hit { double t; int prim; V3 n; bool ground; };
 
-static const double FOCUS = 0.62, APERTURE = 0.008, SCALE = 2.45;
+// Mutable so Sampling/lupine_v2.cpp can set the Forest lens and a focus pull;
+// the defaults (and every v1 result) are unchanged.
+static double FOCUS = 0.62, APERTURE = 0.008, SCALE = 2.45;
 static const int FW = 3840, FH = 2160;           // full frame
 static const int CW = 512, CH = 288;             // crop size
 static const int CX0 = 1536, CY0 = 1000;         // crop origin in the full frame

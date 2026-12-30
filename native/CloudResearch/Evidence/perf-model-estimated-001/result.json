@@ -1,0 +1,26 @@
+{
+ "id": "perf-model-estimated-001",
+ "title": "A4 GPU span split into per-sample and per-frame work; attribution residual (estimated)",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "estimated",
+ "summary": "Per-sample GPU work ~682 s and per-frame ~121 s of the 803 s span (profile shares, indirect corrected for the stills' 8 cold rounds). Of the Study C -> A4 GPU reduction, <= 64 s is bounded by the SwiftCA still gain; the remaining 244 s is not explained by recorded still deltas; load/power likely but unverified.",
+ "hardware": {
+  "cpu": null,
+  "cores": null,
+  "os": "analysis of M1 Pro records",
+  "gpu": "Apple M1 Pro (historical records only)"
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "python3 native/CloudResearch/Architecture/model.py && python3 native/CloudResearch/Architecture/test_model.py",
+ "metrics": {
+  "per_sample_gpu_s": 682.066549315759,
+  "per_frame_gpu_s": 120.86707514355521,
+  "code_gpu_upper_s": 64.07689055512712,
+  "unexplained_gpu_s": 244.47477786111597,
+  "lupine_profile_corrected_share_f03": 0.8367494203053552
+ },
+ "baseline": null,
+ "images": [],
+ "notes": "The code bound uses the SwiftCA nine-still gain against a single stale 12.777 s 'before' run, and stills over-weight indirect light, so both the bound and the residual are soft. Profile shares for Canopy, Forest, Flight and Sunset are low confidence (no profile row). Split from perf-model-001 (ADVISOR-2); model.json in perf-model-001 holds every table."
+}

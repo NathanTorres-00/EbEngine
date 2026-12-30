@@ -1153,7 +1153,27 @@
   "gpu_unexplained_s": {
    "value": 244.47477786111597,
    "label": "estimated",
-   "note": "GPU span reduction not explained by any code change on record; most likely contention/power (Study C started on battery at 30%)"
+   "note": "GPU span reduction not explained by the recorded still deltas (SwiftCA nine-still gain against the single stale 12.777 s 'before' run); load/power is likely but unverified (Study C started on battery at 30%). This is a residual, not a measured cause."
+  },
+  "cpu_gap_ms_studyC_vs_a4": {
+   "value": [
+    43.418192243148496,
+    5.463847423864877
+   ],
+   "label": "historical",
+   "note": "per-frame wall minus GPU span fell 43.4 -> 5.5 ms: a code change (resident worker, animation prepared during the previous submission)"
+  },
+  "film_gpu_span_ms_releaseE_vs_studyC": {
+   "value": {
+    "releaseE_filmE1_E3": [
+     533.6838006649891,
+     533.173458736807,
+     538.716079804807
+    ],
+    "studyC_filmC": 771.864786719137
+   },
+   "label": "historical",
+   "note": "Release E film GPU span ~533-539 ms/frame vs Study C film 772 ms/frame (-31%), while paired alternating stills (E C C E, AC power, Phase674/Evidence/paired.json) put Study C only ~1.7% slower than Release E. A 31% film-level gap with a 1.7% controlled-still gap points at run conditions of the single Study C film, not code; still unverified."
   },
   "other_s": {
    "value": 9.671919793988593,
@@ -1235,29 +1255,29 @@
   },
   {
    "id": "fixed-overhead",
-   "title": "Overlap setup (water solve, AS build, probes) and shot transitions; Metal binary archives",
+   "title": "Overlap setup (water solve, hashing) with shot 0's cold start; prepare next shots and join incrementally",
    "saving_s": {
-    "low": 5.755605208330115,
-    "mid": 10.360089374994207,
-    "high": 16.11569458332432
+    "low": 0.0,
+    "mid": 7.632992459000093,
+    "high": 11.278082984809203
    },
    "label": "projected",
    "confidence": "medium",
    "quality_impact": "none",
-   "basis": "setup 7.63 + finish 3.84 + shot transitions 11.55 s"
+   "basis": "perf-delivery-model-001: setup 7.63 s beside the 10.6 s shot-0 cold start; low 0 if the cold start needs the flow first"
   },
   {
    "id": "lupine-sample-pattern",
    "title": "Lupine: decorrelate pixel jitter from the lens sample (progressive Halton pattern) at fewer spp",
    "saving_s": {
-    "low": 47.616697164021446,
-    "mid": 59.52087145502681,
-    "high": 67.45698764903037
+    "low": 0.0,
+    "mid": 15.872232388007149,
+    "high": 15.872232388007149
    },
    "label": "projected",
-   "confidence": "medium",
+   "confidence": "low",
    "quality_impact": "must match or beat engine-44 on linear RMSE, tonemapped PSNR, max and p99.9 error at 4K (MacValidation perf/55)",
-   "basis": "fixture: equal-error spp {'conservative': 32, 'mid': 29, 'optimistic': 27}; per-sample 20.67 ms x 192 frames; no extra passes"
+   "basis": "fixture: equal-error spp {'low': 44, 'conservative': 40, 'mid': 40, 'optimistic': 40} for the multi-line 'prog' pattern (Halton jitter + progressive lens + helper; variants.py pattern, EB_PATTERN=halton), NOT the one-expression R2 jitter; per-sample 20.67 ms x 192 frames; no extra passes; one fixture, see perf-sampling-lupine-002"
   },
   {
    "id": "lupine-adaptive",
@@ -1322,7 +1342,7 @@
    "label": "projected",
    "confidence": "low",
    "quality_impact": "must keep the 6.7.3.1 fresh-pixel accuracy (stricter rejection without extra rays was worse)",
-   "basis": "film-mode indirect ~85 s (corrected profile, f=0.3); fresh-cell extra rays ~32 s; README: fresh rays cost 17% of the forest shot"
+   "basis": "film-mode indirect ~85 s (corrected profile, f=0.3); fresh-cell extra rays ~32 s; README: fresh rays cost 17% of the forest shot; fixture: 51-88% of fresh cells are not disoccluded (river-like 51%, forest-like 58%, lupine-like 88%)"
   },
   {
    "id": "msaa-coverage",
@@ -1351,8 +1371,8 @@
    "required_saving_s": 533.8543737499999,
    "required_pct": 64.02249488110932
   },
-  "sum_projected_mid_s": 208.87807040796093,
-  "sum_all_mid_s": 379.39470773690067,
+  "sum_projected_mid_s": 162.50233442494715,
+  "sum_all_mid_s": 333.0189717538869,
   "note": "Savings overlap (e.g. adaptive sampling and visibility-buffer shading both act on lupine per-sample work); sums are optimistic upper bounds, not forecasts."
  }
 }
