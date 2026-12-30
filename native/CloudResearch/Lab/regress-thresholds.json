@@ -1,0 +1,15 @@
+{
+  "description": "Thresholds for Lab/regress.py check. rel_tol compares with the previous entry on the same hardware only; min/max are absolute bounds on any hardware; equal marks values that should not change unless intended (reported as changed, not as a regression).",
+  "metrics": [
+    {"name": "probe.metrics_compare_256x144_ms", "direction": "lower", "rel_tol": 0.30},
+    {"name": "probe.metrics_psnr_fixture_db", "equal": true},
+    {"name": "probe.cpu_render_96x54_ms", "direction": "lower", "rel_tol": 0.30},
+    {"name": "probe.cpu_render_hash", "equal": true},
+    {"name": "probe.estimate_loo_mape_pct", "direction": "lower", "rel_tol": 0.0, "max": 20},
+    {"name": "estimate.loo_weighted_mape_pct", "source": "evidence:lab-estimate-loso-001:loo_weighted_mape_pct", "direction": "lower", "max": 20, "rel_tol": 0.0},
+    {"name": "selfcheck.film_psnr_abs_diff_db", "source": "evidence:lab-metrics-selfcheck-001:film_psnr_abs_diff_db", "max": 0.01},
+    {"name": "workspace.cpu_frame_ms_median", "source": "evidence:lab-workspace-cpu-render-001:frame_ms_median", "direction": "lower", "rel_tol": 0.30},
+    {"name": "evidence.records", "direction": "higher", "rel_tol": 0.0},
+    {"name": "evidence.invalid", "max": 0}
+  ]
+}

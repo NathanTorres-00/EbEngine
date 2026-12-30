@@ -1,0 +1,591 @@
+{
+ "id": "perf-temporal-reprojection-001",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "measured",
+ "title": "Temporal reconstruction prototype: history reprojection with neighbourhood clamping on the moving lupine sequence (CPU fixture)",
+ "summary": "Scored against converged per-frame references; ghosting measured as display-luma RMSE in pixels disoccluded within the last 4 frames (G-buffer masks, 8.9% of pixels per frame). engine-44|none SSIM 0.9402 PSNR 33.39 ghost-RMSE 0.0259; engine-44|reject+varclip SSIM 0.9615 PSNR 34.22 ghost-RMSE 0.0236; engine-40|reject+varclip SSIM 0.9586 PSNR 33.31 ghost-RMSE 0.0266; engine-32|reject+varclip SSIM 0.9505 PSNR 32.80 ghost-RMSE 0.0275; prog-16rot|none SSIM 0.8982 PSNR 29.41 ghost-RMSE 0.0393; prog-16rot|reproject SSIM 0.9329 PSNR 25.38 ghost-RMSE 0.0683; prog-16rot|reject SSIM 0.9183 PSNR 26.01 ghost-RMSE 0.0587; prog-16rot|reject+varclip SSIM 0.9517 PSNR 31.46 ghost-RMSE 0.0339. Reprojection without a neighbourhood clamp loses 6-8 dB PSNR while SSIM rises (smearing).",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz (cloud)",
+  "cores": 4,
+  "os": "Linux x86_64",
+  "gpu": null
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "bash native/CloudResearch/Sampling/run_v2.sh && python3 native/CloudResearch/Reconstruction/temporal.py",
+ "metrics": {
+  "alpha": 0.1,
+  "frames": [
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "reference_spp": 512,
+  "results": {
+   "engine-16|none": {
+    "ssim_mean": 0.8783829914824487,
+    "worst_ssim": {
+     "frame": 18,
+     "value": 0.8643204879410072
+    },
+    "psnr_disp_mean": 28.902388312515317,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 27.372572359918056
+    },
+    "ssim_after_warmup_mean": 0.8727747543362514,
+    "disoccluded_rmse_mean": 0.04559423153066245,
+    "disoccluded_rmse_worst": 0.05483365928064145,
+    "recent_disoccluded_rmse_mean": 0.042112136625369175,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.0470641682146511
+   },
+   "engine-16|reproject": {
+    "ssim_mean": 0.9150019040003846,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.894905610051417
+    },
+    "psnr_disp_mean": 25.164350679801156,
+    "worst_psnr": {
+     "frame": 17,
+     "value": 23.97504690623197
+    },
+    "ssim_after_warmup_mean": 0.9150812859991247,
+    "disoccluded_rmse_mean": 0.06479987981329292,
+    "disoccluded_rmse_worst": 0.0764757881860551,
+    "recent_disoccluded_rmse_mean": 0.06854751091430662,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.03414344637265493
+   },
+   "engine-16|reject": {
+    "ssim_mean": 0.8969360495957432,
+    "worst_ssim": {
+     "frame": 21,
+     "value": 0.8849478585105564
+    },
+    "psnr_disp_mean": 25.858358545789518,
+    "worst_psnr": {
+     "frame": 11,
+     "value": 24.81022986130212
+    },
+    "ssim_after_warmup_mean": 0.8924414732597893,
+    "disoccluded_rmse_mean": 0.04559423153066245,
+    "disoccluded_rmse_worst": 0.05483365928064145,
+    "recent_disoccluded_rmse_mean": 0.059619884170441416,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.04174419071943771
+   },
+   "engine-16|reject+clamp": {
+    "ssim_mean": 0.9278377411715474,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.894905610051417
+    },
+    "psnr_disp_mean": 30.28003023575177,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 28.966313129409073
+    },
+    "ssim_after_warmup_mean": 0.9278174256808475,
+    "disoccluded_rmse_mean": 0.04559423153066245,
+    "disoccluded_rmse_worst": 0.05483365928064145,
+    "recent_disoccluded_rmse_mean": 0.038270968029631904,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.03565210036586125
+   },
+   "engine-16|reject+varclip": {
+    "ssim_mean": 0.9288697622915688,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.894905610051417
+    },
+    "psnr_disp_mean": 30.550209061386628,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 29.173781061002405
+    },
+    "ssim_after_warmup_mean": 0.9288916220612764,
+    "disoccluded_rmse_mean": 0.04559423153066245,
+    "disoccluded_rmse_worst": 0.05483365928064145,
+    "recent_disoccluded_rmse_mean": 0.03733169433379375,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.03464511235160753
+   },
+   "engine-32|none": {
+    "ssim_mean": 0.9206483263663304,
+    "worst_ssim": {
+     "frame": 22,
+     "value": 0.9112970065658459
+    },
+    "psnr_disp_mean": 31.485038395609724,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 30.24770025589209
+    },
+    "ssim_after_warmup_mean": 0.9166726091296408,
+    "disoccluded_rmse_mean": 0.030404804142386072,
+    "disoccluded_rmse_worst": 0.03847194786168941,
+    "recent_disoccluded_rmse_mean": 0.03168465113849301,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.034389024383370694
+   },
+   "engine-32|reproject": {
+    "ssim_mean": 0.9259196520985183,
+    "worst_ssim": {
+     "frame": 17,
+     "value": 0.9195222955689123
+    },
+    "psnr_disp_mean": 25.34368208831893,
+    "worst_psnr": {
+     "frame": 17,
+     "value": 23.99614167236811
+    },
+    "ssim_after_warmup_mean": 0.9229488508050223,
+    "disoccluded_rmse_mean": 0.062456851997489515,
+    "disoccluded_rmse_worst": 0.07510344289517511,
+    "recent_disoccluded_rmse_mean": 0.0684835140589712,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.03155899743043313
+   },
+   "engine-32|reject": {
+    "ssim_mean": 0.9138725857861929,
+    "worst_ssim": {
+     "frame": 20,
+     "value": 0.9017679923819553
+    },
+    "psnr_disp_mean": 26.179491442544073,
+    "worst_psnr": {
+     "frame": 11,
+     "value": 24.957477298439876
+    },
+    "ssim_after_warmup_mean": 0.9068099114660806,
+    "disoccluded_rmse_mean": 0.030404804142386072,
+    "disoccluded_rmse_worst": 0.03847194786168941,
+    "recent_disoccluded_rmse_mean": 0.05624253098679584,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.037803853052899475
+   },
+   "engine-32|reject+clamp": {
+    "ssim_mean": 0.9497006511556093,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9310898117901056
+    },
+    "psnr_disp_mean": 32.48489584012008,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 31.48238586056681
+    },
+    "ssim_after_warmup_mean": 0.9492069515391967,
+    "disoccluded_rmse_mean": 0.030404804142386072,
+    "disoccluded_rmse_worst": 0.03847194786168941,
+    "recent_disoccluded_rmse_mean": 0.02851563495457837,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.02749868044557362
+   },
+   "engine-32|reject+varclip": {
+    "ssim_mean": 0.9505239044130814,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9310898117901056
+    },
+    "psnr_disp_mean": 32.79965568803035,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 31.71677467917941
+    },
+    "ssim_after_warmup_mean": 0.9500049091558405,
+    "disoccluded_rmse_mean": 0.030404804142386072,
+    "disoccluded_rmse_worst": 0.03847194786168941,
+    "recent_disoccluded_rmse_mean": 0.027508387931170396,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.02644890098915127
+   },
+   "engine-40|none": {
+    "ssim_mean": 0.9348485838945461,
+    "worst_ssim": {
+     "frame": 19,
+     "value": 0.9277222235336501
+    },
+    "psnr_disp_mean": 32.32044365126381,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 31.075535081014078
+    },
+    "ssim_after_warmup_mean": 0.9314747890938939,
+    "disoccluded_rmse_mean": 0.029413799085397038,
+    "disoccluded_rmse_worst": 0.03734069831872824,
+    "recent_disoccluded_rmse_mean": 0.0296049723217551,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.031297588706605886
+   },
+   "engine-40|reproject": {
+    "ssim_mean": 0.9305315130133575,
+    "worst_ssim": {
+     "frame": 17,
+     "value": 0.9228749583212883
+    },
+    "psnr_disp_mean": 25.398643438683575,
+    "worst_psnr": {
+     "frame": 17,
+     "value": 23.970278414718894
+    },
+    "ssim_after_warmup_mean": 0.9262683765822364,
+    "disoccluded_rmse_mean": 0.06341861226531745,
+    "disoccluded_rmse_worst": 0.07503953513423565,
+    "recent_disoccluded_rmse_mean": 0.06887379375461271,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.030629535716023275
+   },
+   "engine-40|reject": {
+    "ssim_mean": 0.9213414679708655,
+    "worst_ssim": {
+     "frame": 17,
+     "value": 0.9091261645509134
+    },
+    "psnr_disp_mean": 26.24223025023855,
+    "worst_psnr": {
+     "frame": 12,
+     "value": 24.948957860337913
+    },
+    "ssim_after_warmup_mean": 0.913845993589921,
+    "disoccluded_rmse_mean": 0.029413799085397038,
+    "disoccluded_rmse_worst": 0.03734069831872824,
+    "recent_disoccluded_rmse_mean": 0.056333509037154145,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.036776396714214794
+   },
+   "engine-40|reject+clamp": {
+    "ssim_mean": 0.9574974803863912,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9436594186068085
+    },
+    "psnr_disp_mean": 32.90317585398776,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 31.85198370078212
+    },
+    "ssim_after_warmup_mean": 0.9567529901854662,
+    "disoccluded_rmse_mean": 0.029413799085397038,
+    "disoccluded_rmse_worst": 0.03734069831872824,
+    "recent_disoccluded_rmse_mean": 0.02776586151180084,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.026249291552068378
+   },
+   "engine-40|reject+varclip": {
+    "ssim_mean": 0.9586177145165822,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9436594186068085
+    },
+    "psnr_disp_mean": 33.31009411489129,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 32.14599908289862
+    },
+    "ssim_after_warmup_mean": 0.9578905601699901,
+    "disoccluded_rmse_mean": 0.029413799085397038,
+    "disoccluded_rmse_worst": 0.03734069831872824,
+    "recent_disoccluded_rmse_mean": 0.02661530585304595,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.025021400507922054
+   },
+   "engine-44|none": {
+    "ssim_mean": 0.9401583473324738,
+    "worst_ssim": {
+     "frame": 19,
+     "value": 0.9339312120642462
+    },
+    "psnr_disp_mean": 33.39246128842868,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 32.07399833943476
+    },
+    "ssim_after_warmup_mean": 0.9369943280146191,
+    "disoccluded_rmse_mean": 0.024864564323594532,
+    "disoccluded_rmse_worst": 0.03187812524434162,
+    "recent_disoccluded_rmse_mean": 0.025882789540609814,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.027411724905178573
+   },
+   "engine-44|reproject": {
+    "ssim_mean": 0.9317085365219185,
+    "worst_ssim": {
+     "frame": 17,
+     "value": 0.923753103836583
+    },
+    "psnr_disp_mean": 25.359186716286093,
+    "worst_psnr": {
+     "frame": 17,
+     "value": 23.87258014725191
+    },
+    "ssim_after_warmup_mean": 0.9271636146015362,
+    "disoccluded_rmse_mean": 0.06318938980798516,
+    "disoccluded_rmse_worst": 0.07570937590588805,
+    "recent_disoccluded_rmse_mean": 0.06970595175460433,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.029616022439941755
+   },
+   "engine-44|reject": {
+    "ssim_mean": 0.9233611134951495,
+    "worst_ssim": {
+     "frame": 17,
+     "value": 0.9114884921789799
+    },
+    "psnr_disp_mean": 26.313546503517944,
+    "worst_psnr": {
+     "frame": 12,
+     "value": 24.959949038240698
+    },
+    "ssim_after_warmup_mean": 0.9156931337734517,
+    "disoccluded_rmse_mean": 0.024864564323594532,
+    "disoccluded_rmse_worst": 0.031878125244341624,
+    "recent_disoccluded_rmse_mean": 0.05502062756459362,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.03540442817875065
+   },
+   "engine-44|reject+clamp": {
+    "ssim_mean": 0.9605458092875546,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9473497675800354
+    },
+    "psnr_disp_mean": 33.73830979295176,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 32.76931283955699
+    },
+    "ssim_after_warmup_mean": 0.9598866899801551,
+    "disoccluded_rmse_mean": 0.024864564323594532,
+    "disoccluded_rmse_worst": 0.031878125244341624,
+    "recent_disoccluded_rmse_mean": 0.024868797615337845,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.024110254369616408
+   },
+   "engine-44|reject+varclip": {
+    "ssim_mean": 0.961546429332376,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9473497675800354
+    },
+    "psnr_disp_mean": 34.21857831819965,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 33.13915852926612
+    },
+    "ssim_after_warmup_mean": 0.9608654494653815,
+    "disoccluded_rmse_mean": 0.024864564323594532,
+    "disoccluded_rmse_worst": 0.031878125244341624,
+    "recent_disoccluded_rmse_mean": 0.023598865111133304,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.022632184396569898
+   },
+   "prog-8rot|none": {
+    "ssim_mean": 0.8392231263453559,
+    "worst_ssim": {
+     "frame": 15,
+     "value": 0.8233244334216563
+    },
+    "psnr_disp_mean": 25.12895532640874,
+    "worst_psnr": {
+     "frame": 23,
+     "value": 24.167541924193564
+    },
+    "ssim_after_warmup_mean": 0.8340222876563012,
+    "disoccluded_rmse_mean": 0.07331175406034555,
+    "disoccluded_rmse_worst": 0.0836175069612067,
+    "recent_disoccluded_rmse_mean": 0.06482689740171295,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.07146709410402448
+   },
+   "prog-8rot|reproject": {
+    "ssim_mean": 0.9197658095897507,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.8416683321322955
+    },
+    "psnr_disp_mean": 25.26623532908569,
+    "worst_psnr": {
+     "frame": 17,
+     "value": 24.694714991617424
+    },
+    "ssim_after_warmup_mean": 0.9279315419247159,
+    "disoccluded_rmse_mean": 0.06564963673162971,
+    "disoccluded_rmse_worst": 0.07563642672311824,
+    "recent_disoccluded_rmse_mean": 0.06567370840853477,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.03484553925049275
+   },
+   "prog-8rot|reject": {
+    "ssim_mean": 0.8908055459270425,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.8416683321322955
+    },
+    "psnr_disp_mean": 25.31230268998482,
+    "worst_psnr": {
+     "frame": 12,
+     "value": 24.72636222999516
+    },
+    "ssim_after_warmup_mean": 0.8929489391116344,
+    "disoccluded_rmse_mean": 0.07331175406034555,
+    "disoccluded_rmse_worst": 0.0836175069612067,
+    "recent_disoccluded_rmse_mean": 0.06812226724857362,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.04732093900624935
+   },
+   "prog-8rot|reject+clamp": {
+    "ssim_mean": 0.9119214726006017,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.8416683321322955
+    },
+    "psnr_disp_mean": 26.039341631039406,
+    "worst_psnr": {
+     "frame": 22,
+     "value": 25.162141802671748
+    },
+    "ssim_after_warmup_mean": 0.9127882885533675,
+    "disoccluded_rmse_mean": 0.07331175406034555,
+    "disoccluded_rmse_worst": 0.0836175069612067,
+    "recent_disoccluded_rmse_mean": 0.061373516900986066,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.05537125562390592
+   },
+   "prog-8rot|reject+varclip": {
+    "ssim_mean": 0.9119356203914993,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.8416683321322955
+    },
+    "psnr_disp_mean": 26.1578073044092,
+    "worst_psnr": {
+     "frame": 22,
+     "value": 25.241648066547597
+    },
+    "ssim_after_warmup_mean": 0.9125019443416038,
+    "disoccluded_rmse_mean": 0.07331175406034555,
+    "disoccluded_rmse_worst": 0.0836175069612067,
+    "recent_disoccluded_rmse_mean": 0.06096616891127949,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.05572134743264551
+   },
+   "prog-16rot|none": {
+    "ssim_mean": 0.8982409506106706,
+    "worst_ssim": {
+     "frame": 13,
+     "value": 0.8768554626074617
+    },
+    "psnr_disp_mean": 29.414002403909354,
+    "worst_psnr": {
+     "frame": 21,
+     "value": 27.28161449115719
+    },
+    "ssim_after_warmup_mean": 0.8930437270988236,
+    "disoccluded_rmse_mean": 0.039684946333929154,
+    "disoccluded_rmse_worst": 0.05411081615133422,
+    "recent_disoccluded_rmse_mean": 0.039344338314722116,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.04532181869552034
+   },
+   "prog-16rot|reproject": {
+    "ssim_mean": 0.9329170834812586,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9154130764784926
+    },
+    "psnr_disp_mean": 25.383992747586962,
+    "worst_psnr": {
+     "frame": 17,
+     "value": 24.139251419602495
+    },
+    "ssim_after_warmup_mean": 0.9310999193082828,
+    "disoccluded_rmse_mean": 0.06360783688433615,
+    "disoccluded_rmse_worst": 0.07414345513664093,
+    "recent_disoccluded_rmse_mean": 0.06831500481157529,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.031015617409171223
+   },
+   "prog-16rot|reject": {
+    "ssim_mean": 0.9182884367315527,
+    "worst_ssim": {
+     "frame": 13,
+     "value": 0.9087826080946715
+    },
+    "psnr_disp_mean": 26.0080639664501,
+    "worst_psnr": {
+     "frame": 12,
+     "value": 24.843649693497998
+    },
+    "ssim_after_warmup_mean": 0.9129717477567763,
+    "disoccluded_rmse_mean": 0.039684946333929154,
+    "disoccluded_rmse_worst": 0.05411081615133422,
+    "recent_disoccluded_rmse_mean": 0.058723401843409094,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.03911553639756295
+   },
+   "prog-16rot|reject+clamp": {
+    "ssim_mean": 0.9506559944485927,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9154130764784926
+    },
+    "psnr_disp_mean": 31.110046355781538,
+    "worst_psnr": {
+     "frame": 21,
+     "value": 29.43338714062234
+    },
+    "ssim_after_warmup_mean": 0.9506105377556048,
+    "disoccluded_rmse_mean": 0.039684946333929154,
+    "disoccluded_rmse_worst": 0.05411081615133422,
+    "recent_disoccluded_rmse_mean": 0.034876371266765016,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.034241503960099624
+   },
+   "prog-16rot|reject+varclip": {
+    "ssim_mean": 0.9517107430276869,
+    "worst_ssim": {
+     "frame": 0,
+     "value": 0.9154130764784926
+    },
+    "psnr_disp_mean": 31.464953187091183,
+    "worst_psnr": {
+     "frame": 21,
+     "value": 29.55369907372642
+    },
+    "ssim_after_warmup_mean": 0.9515276806393032,
+    "disoccluded_rmse_mean": 0.039684946333929154,
+    "disoccluded_rmse_worst": 0.05411081615133422,
+    "recent_disoccluded_rmse_mean": 0.03386510314015909,
+    "disoccluded_fraction_mean": 0.08902994791666667,
+    "flicker_excess_mean": 0.032954510996697814
+   }
+  }
+ },
+ "baseline": "perf-sampling-lupine-seq-001",
+ "images": [],
+ "notes": "Judge: per-frame SSIM/PSNR against converged references and RMSE inside (recently) disoccluded pixels; flicker is reported but not used to rank. Reprojection uses the centre-ray G-buffer (pinhole through the lens centre), which is only approximate for defocused pixels; disocclusion rejection uses the same G-buffer, so it is an ideal test that a real depth/normal test can only approach. Blending is in x/(1+x) space with alpha 0.10; the first frame has no history. 'rot' inputs advance the progressive pattern index each frame, which the engine does not do today (its pattern is constant per frame); engine-16 is the fixed-pattern control. Any time saving on the Mac is projected only."
+}

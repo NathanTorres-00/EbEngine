@@ -1,0 +1,136 @@
+--- a/native/Phase6731/Metal/River.metal
++++ b/native/Phase6731/Metal/River.metal
+@@ -422,6 +422,40 @@
+ }
+ float dielectric(float ci,float eta);
+ #include "Water.metal"
++// Pool radiance helpers for bubbles (CloudResearch realism candidate, see
++// native/CloudResearch/Materials/bubble). They mirror poolShade's default
++// branch: the same medium, glow with the mean shaft term, the flat surface
++// seen from below and 14 m of haze when nothing is hit.
++constant float poolBed=-.9f;                      // pool floor under the falls (hypothesized)
++constant float3 poolBedColour=float3(.15,.17,.14); // pre-medium bed colour off screen (hypothesized)
++inline float3 poolMedium(float3 c,float s,float3 d,float3 L,float eyeY){
++ Medium pool=riverWater;pool.scatter*=1.9;pool.absorb*=1.35;
++ float3 glow=(float3(.40,.49,.52)+float3(1.5,1.2,.80)*(.12+1.5*pow(saturate(dot(d,L)),5.)))*.995*transmittance(pool,max(0.,-eyeY));
++ return c*transmittance(pool,s)+inscatter(pool,s,glow);
++}
++// Radiance arriving at world point x along -d when no geometry is known.
++inline float3 poolSky(float3 x,float3 d,float3 L,float eyeY){
++ Medium pool=riverWater;pool.scatter*=1.9;pool.absorb*=1.35;
++ float top=d.y>.001?max(0.,-x.y)/d.y:1e4;
++ float3 c=float3(.10,.24,.25);float s=14.;
++ if(top<14.){
++  float3 N=float3(0,-1,0),T=refract(d,N,1.333);
++  float F=dielectric(saturate(-dot(N,d)),1.333);
++  float3 inside=pool.scatter/(pool.scatter+pool.absorb)*float3(.55,.62,.66);
++  float3 sky0=dot(T,T)>0.?min(sky(normalize(float3(T.x,abs(T.y),T.z)),L),5.):0.;
++  c=mix(sky0,inside*1.2,F);s=top;
++ }
++ return poolMedium(c,s,d,L,eyeY);
++}
++// Total internal reflection ring: the surface above, the bed below.
++inline float3 bubbleMirror(float3 x,float3 R,float3 L,float eyeY,float3 bed){
++ float3 low=poolSky(x,R,L,eyeY);
++ if(R.y<-.02f){
++  float s=min(14.f,(x.y-poolBed)/-R.y);
++  low=mix(low,poolMedium(bed,s,R,L,eyeY),smoothstep(.02f,.2f,-R.y));
++ }
++ return mix(low,poolSky(x,R,L,eyeY),smoothstep(-.05f,.45f,R.y));
++}
+ #if EB_FEATURES & 1048576
+ fragment half4 bubbleMask(Raster a [[stage_in]],constant View& v [[buffer(1)]]){
+  float2 q=a.normal.xy;
+@@ -429,27 +463,36 @@
+  return half4(half2(q),half(a.normal.z),half(dot(a.world-v.eye.xyz,v.fwd.xyz)));
+ }
+ // Water-air-water ray through a unit sphere in the viewer's tangent frame.
+-// Trace to the first available screen-space depth. Missing rays use the pool environment.
++// Candidate: the returned colour is the radiance arriving at the bubble, with
++// the exit-to-background water path included (the resolve applies only the
++// camera-to-bubble path). The old version returned the background's surface
++// colour at the bubble's depth, losing the haze behind it: a dark, brownish
++// bead. Reflection reads the surface and bed instead of a fixed teal ramp.
+ inline float4 bubbleRay(float4 m,float4 bg,float3 ray,float2 uv,constant View& v,texture2d<float> world){
+  float3 D=normalize(ray);
+  float3 X=normalize(cross(v.up.xyz,D)),Y=cross(D,X);
+  float3 n=normalize(m.x*X+m.y*Y-sqrt(max(0.f,1-dot(m.xy,m.xy)))*D);
+  float3 entry=ray*m.w-D*m.z*saturate(-dot(D,n));
+  if(bg.w>0&&bg.w<dot(entry,v.fwd.xyz))return bg;
++ float3 L=v.light.xyz,at=v.eye.xyz+entry;
++ float eyeY=v.eye.y;
++ // Scene straight behind with its own water path: fallback and small-bubble blend.
++ float3 original=bg.w>0?poolMedium(bg.rgb,max(0.f,(bg.w-dot(entry,v.fwd.xyz))/max(.05f,dot(D,v.fwd.xyz))),D,L,eyeY)
++                       :poolSky(at,D,L,eyeY);
+  float F=dielectric(saturate(-dot(n,D)),1.333f);
+  float3 R=reflect(D,n);
+- float3 refl=mix(float3(.021,.066,.075),float3(.31,.51,.55),smoothstep(-.45,.94,R.y))
+-    +float3(3.2,3.,2.6)*pow(saturate(dot(R,v.light.xyz)),180.f);
+- float3 T=refract(D,n,1.333f);
+- float3 through=bg.a>0?bg.rgb:float3(.1,.24,.25);
++ float3 refl=bubbleMirror(at,R,L,eyeY,bg.w>0?bg.rgb:poolBedColour);
++ float3 through=original;
+  if(F<1.f){
++   float3 T=refract(D,n,1.333f);
+    float chord=-2*dot(T,n);
+    float3 exitN=normalize(n+T*chord);
+-   float3 outDir=refract(T,-exitN,1.f/1.333f);
++   float3 outDir=normalize(refract(T,-exitN,1.f/1.333f));
+    float3 origin=entry+m.z*chord*T;
++   if(outDir.y>.45f)through=mix(original,poolSky(v.eye.xyz+origin,outDir,L,eyeY),smoothstep(.45f,.65f,outDir.y));
+    float footprint=clamp(.0025f/max(m.z,.002f),.08f,.65f);
+    float dist=bg.a>m.w?min(3.f,bg.a-m.w):.85f;
+-   for(int j=0;j<2;j++){
++   for(int j=0;j<3;j++){
+      float3 p=origin+outDir*dist;
+      float z=dot(p,v.fwd.xyz);
+      if(z<.04f)break;
+@@ -457,8 +500,7 @@
+      if(any(st<0)||any(st>1))break;
+      float4 h=world.sample(linearClamp,st);
+      if(h.w<=m.w)break;
+-     // Bound the angular footprint near the critical ring. A bubble projects
+-     // only a few image pixels, so a single remote texel shimmers in motion.
++     // Bound the angular footprint near the critical ring (temporal stability).
+      float2 span=float2(.56f,.83f)*footprint*.035f;
+      float3 filtered=h.rgb*.4;
+      for(int k=0;k<4;k++){
+@@ -466,19 +508,15 @@
+        filtered+=.15f*(tap.a>m.w?tap.rgb:h.rgb);
+        span=float2(-span.y,span.x);
+      }
+-     float confidence=1.f-smoothstep(.30f,.55f,dot(m.xy,m.xy));
+-     float edge=min(min(st.x,st.y),min(1.f-st.x,1.f-st.y));
+-     through=mix(bg.a>0?bg.rgb:float3(.10,.24,.25),filtered,
+-                 (.42f+.35f*confidence)*smoothstep(.0f,.08f,edge));
++     float s2=max(0.f,(h.w-dot(origin,v.fwd.xyz))/max(.05f,dot(outDir,v.fwd.xyz)));
++     through=poolMedium(filtered,s2,outDir,L,eyeY);
+      dist=clamp((h.w-dot(origin,v.fwd.xyz))/max(.1f,dot(outDir,v.fwd.xyz)),.005f,4.f);
+    }
+    F=2*F/(1+F);
+  }
+  float3 lens=mix(through,refl,F);
+  float projected=m.z*v.up.w*float(world.get_height())/(2.f*m.w);
+- float3 original=bg.w>0?bg.rgb:float3(.10,.24,.25);
+- float contrast=.32f+.50f*smoothstep(2.f,15.f,projected);
+- return float4(mix(original,lens,contrast),dot(entry,v.fwd.xyz));
++ return float4(mix(original,lens,smoothstep(.5f,2.f,projected)),dot(entry,v.fwd.xyz));
+ }
+ #endif
+ fragment half4 resolve(float4 xy [[position]],constant View& v [[buffer(1)]],
+--- a/native/Phase6731/Metal/Valley.metal
++++ b/native/Phase6731/Metal/Valley.metal
+@@ -463,9 +463,10 @@
+ #if EB_FEATURES & 524288
+    // Suppress the opaque material lobe. Reflected light dominates outside the critical angle.
+    s.f0=0.;s.rough=.9;
+-   float arc=pow(saturate(dot(R,normalize(float3(-.42,.87,.26)))),14.);
+-   glow=mix(float3(.012,.048,.05),float3(.29,.47,.48),upper*upper)*(.50+.4*t)
+-       +float3(.62,.78,.71)*arc+float3(2.2,2.05,1.6)*pow(saturate(dot(R,L)),90.);
++   // Candidate (CloudResearch realism): the ring outside r^2=.55 is total
++   // internal reflection. Mirror the surface above and the bed below with
++   // their water paths instead of a fixed teal ramp (River.metal bubbleMirror).
++   glow=bubbleMirror(p,R,L,v.eye.y,poolBedColour);
+ #endif
+ #endif
+    if(v.eye.y>0.)glow*=.22; // the interface hides most of a bubble seen from above

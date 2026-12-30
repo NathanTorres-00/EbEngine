@@ -1,0 +1,82 @@
+--- a/native/Phase6731/Metal/Valley.metal
++++ b/native/Phase6731/Metal/Valley.metal
+@@ -23,6 +23,25 @@
+  constexpr float g[9]={.282095,.488603*.666667,.488603*.666667,.488603*.666667,1.092548*.25,1.092548*.25,.315392*.25,1.092548*.25,.546274*.25};
+  for(int k=0;k<9;k++)out.c[k]=float4(sum[k]*g[k],0);
+ }
++// Box-filtered sin^8 and sin^12 over a pixel whose phase changes by dx, dy
++// (exact finite Fourier series; CloudResearch realism, Materials/lupine).
++inline float sincBox(float u){return abs(u)<1e-4?1.:sin(u)/u;}
++inline float sin8Box(float phi,float dx,float dy){
++ const float a[5]={.2734375,-.4375,.21875,-.0625,.0078125};
++ float r=a[0];
++ for(int k=1;k<=4;k++)r+=a[k]*cos(2.*k*phi)*sincBox(k*dx)*sincBox(k*dy);
++ return max(r,0.);
++}
++inline float sin12Box(float phi,float dx,float dy){
++ const float a[7]={.2255859375,-.38671875,.24169921875,-.107421875,.0322265625,-.005859375,.00048828125};
++ float r=a[0];
++ for(int k=1;k<=6;k++)r+=a[k]*cos(2.*k*phi)*sincBox(k*dx)*sincBox(k*dy);
++ return max(r,0.);
++}
++// Std of River.metal noise() averaged over w cells relative to the noise itself
++// (fitted to measurements, max error .024). Statistical prefiltering matches the
++// variance, not the value, so it starts gradually above half a cell.
++inline float noiseBox(float w){return mix(1.,rsqrt(1.+w*w/(2.47+1.14*w)),smoothstep(.5,1.5,w));}
+ // Nearest scan projection chosen in world space. Several film samples blend the seam.
+ struct Scan {float3 albedo,n;float ao,rough;};
+ inline Scan scanAt(array<texture2d<float>,9> tex,int set,float3 p,float3 N,float scale,float strength){
+@@ -157,6 +176,9 @@
+  float3 G=N;
+  float z=dot(p-v.eye.xyz,v.fwd.xyz);
+  float fw=dist*target.w; // metres per pixel
++ // Half the pixel footprint for prefiltered materials: film samples already average
++ // within the pixel, so filtering over all of it would filter twice. Uniform control flow.
++ float3 dpx=.5*dfdx(p),dpy=.5*dfdy(p);
+  Surface s;s.n=N;
+  float3 glow=0.;
+  float waterHeight=0.;
+@@ -328,23 +350,34 @@
+   s.through=float3(.150,.200,.026)*(.5+.55*t)*(.75+.5*net*detail);
+   s.n=normalize(N+(hash3(floor(p*28.))-.5)*.5);s.rough=.42+.1*age;
+  }else if(id<9.){
+-  float detail=1.-smoothstep(.0003,.0016,fw);
+-  float cell=noise(p.xy*1500.+p.z*900.),broad=noise(p.xy*130.);
+-  float vein=pow(abs(sin(260.*p.x+190.*p.z+1.2*broad)),8.)*detail;
++  // Candidate (CloudResearch realism, Materials/lupine): prefiltered petal.
++  // The old detail = 1 - smoothstep(.3 mm, 1.6 mm, fw) faded every term towards
++  // zero, which shifts the mean colour of distant petals by ~10%. Here the
++  // sin^8 vein and sin^12 ridge use their exact finite Fourier series box-filtered
++  // over the pixel footprint, and the value noises are pulled towards their mean
++  // by their measured box-filter response. At the macro footprint nothing changes.
++  float2 cellUV=p.xy*1500.+p.z*900.,n3UV=p.zy*900.;
++  float cell=noise(cellUV),broad=noise(p.xy*130.),n3=noise(n3UV);
++  float3 kV=float3(260.,0.,190.),kR=float3(470.,165.,360.);
++  float vein=sin8Box(dot(kV,p)+1.2*broad,dot(kV,dpx),dot(kV,dpy));
++  float ridge=sin12Box(dot(kR,p)+3.*broad,dot(kR,dpx),dot(kR,dpy));
++  float2 cx=float2(1500.*dpx.x+900.*dpx.z,1500.*dpx.y+900.*dpx.z),cy=float2(1500.*dpy.x+900.*dpy.z,1500.*dpy.y+900.*dpy.z);
++  float ac=noiseBox(length(cx))*noiseBox(length(cy));
++  float cellF=.5+(cell-.5)*ac;
++  float n3F=.5+(n3-.5)*noiseBox(900.*length(dpx.zy))*noiseBox(900.*length(dpy.zy));
+   float value=smoothstep(.40,1.42,t+.15*(broad-.5));
+   s.base=mix(float3(.055,.030,.215),float3(.270,.175,.520),value);
+-  s.base*=(1.-.07*vein)*(.90+.18*cell*detail);
++  s.base*=(1.-.07*vein)*(.90+.18*cellF);
+   float eye=1.-smoothstep(.05,.36,abs(id-8.4));
+   s.base=mix(s.base,float3(.80,.74,.60),eye*.85);
+   s.through=mix(float3(.105,.050,.300),float3(.30,.20,.50),value)*(1.-.35*vein);
+-  s.n=normalize(N+detail*.20*(float3(cell,broad,noise(p.zy*900.))-.5));
++  s.n=normalize(N+.20*(float3(cellF,broad,n3F)-.5));
+   s.rough=.58;s.fuzz=.45;
+ #if EB_FEATURES & 262144
+-  // Small-scale pigment, pale banner and pollen concentrated in the throat.
+-  float ridge=pow(abs(sin(p.x*470.+p.y*165.+p.z*360.+3.*broad)),12.)*detail;
+-  float pigment=smoothstep(.2,.8,broad)*(.5+.5*cell);
++  float pigment=smoothstep(.2,.8,broad)*(.5+.5*cellF);
+   s.base*=mix(float3(.68,.62,.84),float3(1.23,.97,1.10),pigment);
+-  s.base=mix(s.base,float3(.85,.61,.21),eye*detail*smoothstep(.59,.82,cell));
++  float widen=.5*(1.-ac); // pollen threshold widens as the cell variance is filtered out
++  s.base=mix(s.base,float3(.85,.61,.21),eye*smoothstep(.59-widen,.82+widen,cellF));
+   s.through*=1.-.38*ridge;
+   s.fuzz=.56;s.rough=.50+.12*ridge;
+ #endif

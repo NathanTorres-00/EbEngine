@@ -1,0 +1,48 @@
+{
+  "owner": "lab",
+  "date": "2026-12-27",
+  "label": "historical",
+  "hardware": {
+    "cpu": "Apple M1 Pro",
+    "cores": null,
+    "os": "macOS",
+    "gpu": "Apple M1 Pro (integrated)"
+  },
+  "revision": "e487f36f862d71e07482e4355c876821536fc37a",
+  "command": "python3 native/CloudResearch/Lab/seed_historical.py",
+  "images": [],
+  "id": "lab-hist-stills-swiftca",
+  "title": "SwiftCA: nine instrumented 4K stills (historical)",
+  "summary": "SwiftCA (skip zero contributions, share direct lighting): nine instrumented stills totalled 12.040 s against a single 12.777 s 'before' run; peak difference 3 of 255 levels.",
+  "metrics": {
+    "stills_total_s": 12.04006,
+    "before_total_s": 12.77663,
+    "peak_levels": 3,
+    "psnr_db_min": 74.106,
+    "changed_pixels_max": 31316,
+    "per_view_ms": {
+      "Valley": 1000.24,
+      "Canopy": 1295.98,
+      "Forest": 1553.37,
+      "Lupine": 2761.95,
+      "River": 1336.02,
+      "Falls": 1434.44,
+      "Flight": 789.96,
+      "Sunset": 1049.47,
+      "Trout": 818.63
+    },
+    "per_view_peak": {
+      "Valley": 1,
+      "Canopy": 1,
+      "Forest": 2,
+      "Lupine": 3,
+      "River": 1,
+      "Falls": 1,
+      "Flight": 1,
+      "Sunset": 1,
+      "Trout": 1
+    }
+  },
+  "baseline": null,
+  "notes": "Quoted from measurements.json. The 'before' total is one stale 12.777 s run shared by all four variants and individual pass timing forces extra synchronization: the ratio is not a speedup. Peak and PSNR are on 8-bit PNG pairs at 3840x2160 (display space)."
+}

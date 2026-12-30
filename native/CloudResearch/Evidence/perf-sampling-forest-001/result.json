@@ -1,0 +1,952 @@
+{
+ "id": "perf-sampling-forest-001",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "measured",
+ "title": "Forest lens (9 mm, focus 11 m, 10 spp) sample patterns on the fixture field, three seeds (CPU fixture)",
+ "summary": "Forest lens (aperture 9 mm, focus 11 m, lens 2.18) on the fixture field without its near layer, three seeds, 2048-spp references. Engine-10 (mean): PSNR_tm 34.75 dB, SSIM 0.8692. prog-10 PSNR_tm 34.99 dB, SSIM 0.9007, max 0.571, RMSE 0.0437; beats engine-10 on every metric in every seed: False; engine-r2-10 PSNR_tm 35.29 dB, SSIM 0.8847, max 0.553, RMSE 0.0430; beats engine-10 on every metric in every seed: False; engine-halton-10 PSNR_tm 34.96 dB, SSIM 0.8722, max 0.514, RMSE 0.0441; beats engine-10 on every metric in every seed: False; prog-r2-10 PSNR_tm 34.87 dB, SSIM 0.8925, max 0.522, RMSE 0.0447; beats engine-10 on every metric in every seed: False. Smallest spp that beats engine-10 on all five metrics in all seeds: engine 10, engine-halton 13, engine-perm 13, engine-r2 16, prog None, prog-r2 None.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz (cloud, shared)",
+  "cores": 4,
+  "os": "Linux x86_64",
+  "gpu": null
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "bash native/CloudResearch/Sampling/run_v2.sh && python3 native/CloudResearch/Sampling/analyze_v2.py",
+ "metrics": {
+  "seeds": [
+   7,
+   99,
+   20261230
+  ],
+  "reference_spp": 2048,
+  "reference_halves": {
+   "7": {
+    "psnr_tm": 60.577,
+    "ssim": 0.9986968826418844
+   },
+   "99": {
+    "psnr_tm": 52.088,
+    "ssim": 0.9977714620395719
+   },
+   "20261230": {
+    "psnr_tm": 56.38,
+    "ssim": 0.9984504463584554
+   }
+  },
+  "table_mean_and_worst_over_seeds": {
+   "engine:6": {
+    "rmse": {
+     "mean": 0.06105236666666667,
+     "worst": 0.115181
+    },
+    "psnr_tm": {
+     "mean": 33.07366666666667,
+     "worst": 29.021
+    },
+    "max_tm": {
+     "mean": 0.5925733333333334,
+     "worst": 0.75626
+    },
+    "p999_tm": {
+     "mean": 0.2682133333333333,
+     "worst": 0.46223
+    },
+    "ssim": {
+     "mean": 0.7956824651579114,
+     "worst": 0.7893774836323986
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 1,
+     "p999_tm": 0,
+     "ssim": 0
+    }
+   },
+   "engine:8": {
+    "rmse": {
+     "mean": 0.05001563333333333,
+     "worst": 0.0943154
+    },
+    "psnr_tm": {
+     "mean": 34.258,
+     "worst": 29.906
+    },
+    "max_tm": {
+     "mean": 0.6000666666666666,
+     "worst": 0.6353
+    },
+    "p999_tm": {
+     "mean": 0.24300999999999998,
+     "worst": 0.45252
+    },
+    "ssim": {
+     "mean": 0.8389769470301861,
+     "worst": 0.832568969944494
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 0,
+     "p999_tm": 1,
+     "ssim": 0
+    }
+   },
+   "engine:10": {
+    "rmse": {
+     "mean": 0.04492493333333333,
+     "worst": 0.085758
+    },
+    "psnr_tm": {
+     "mean": 34.74533333333333,
+     "worst": 30.226
+    },
+    "max_tm": {
+     "mean": 0.56856,
+     "worst": 0.5988
+    },
+    "p999_tm": {
+     "mean": 0.23799666666666666,
+     "worst": 0.44485
+    },
+    "ssim": {
+     "mean": 0.8691919047472574,
+     "worst": 0.863631061258984
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine:13": {
+    "rmse": {
+     "mean": 0.0378991,
+     "worst": 0.0723297
+    },
+    "psnr_tm": {
+     "mean": 35.811,
+     "worst": 30.915
+    },
+    "max_tm": {
+     "mean": 0.48723,
+     "worst": 0.58746
+    },
+    "p999_tm": {
+     "mean": 0.2221533333333333,
+     "worst": 0.43605
+    },
+    "ssim": {
+     "mean": 0.9050442524658524,
+     "worst": 0.8949958049816354
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine:16": {
+    "rmse": {
+     "mean": 0.032779366666666664,
+     "worst": 0.0628241
+    },
+    "psnr_tm": {
+     "mean": 36.92033333333333,
+     "worst": 31.818
+    },
+    "max_tm": {
+     "mean": 0.44730333333333333,
+     "worst": 0.5837
+    },
+    "p999_tm": {
+     "mean": 0.21362666666666666,
+     "worst": 0.42104
+    },
+    "ssim": {
+     "mean": 0.9194261072036801,
+     "worst": 0.909055897911974
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine-halton:6": {
+    "rmse": {
+     "mean": 0.0590689,
+     "worst": 0.11361
+    },
+    "psnr_tm": {
+     "mean": 33.361,
+     "worst": 29.276
+    },
+    "max_tm": {
+     "mean": 0.59024,
+     "worst": 0.67232
+    },
+    "p999_tm": {
+     "mean": 0.26334,
+     "worst": 0.45973
+    },
+    "ssim": {
+     "mean": 0.8110694389920584,
+     "worst": 0.8030270141620428
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 1,
+     "p999_tm": 0,
+     "ssim": 0
+    }
+   },
+   "engine-halton:8": {
+    "rmse": {
+     "mean": 0.048008533333333325,
+     "worst": 0.0939646
+    },
+    "psnr_tm": {
+     "mean": 34.54833333333334,
+     "worst": 29.985
+    },
+    "max_tm": {
+     "mean": 0.5182366666666667,
+     "worst": 0.62764
+    },
+    "p999_tm": {
+     "mean": 0.24155666666666664,
+     "worst": 0.45059
+    },
+    "ssim": {
+     "mean": 0.8522286913702058,
+     "worst": 0.8473847649436821
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 1,
+     "psnr_tm": 0,
+     "max_tm": 1,
+     "p999_tm": 1,
+     "ssim": 0
+    }
+   },
+   "engine-halton:10": {
+    "rmse": {
+     "mean": 0.04406396666666667,
+     "worst": 0.0840457
+    },
+    "psnr_tm": {
+     "mean": 34.955999999999996,
+     "worst": 30.279
+    },
+    "max_tm": {
+     "mean": 0.51402,
+     "worst": 0.597
+    },
+    "p999_tm": {
+     "mean": 0.23513333333333333,
+     "worst": 0.44445
+    },
+    "ssim": {
+     "mean": 0.8722486144603813,
+     "worst": 0.8663215241485303
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 2,
+     "ssim": 3
+    }
+   },
+   "engine-halton:13": {
+    "rmse": {
+     "mean": 0.0361091,
+     "worst": 0.0702618
+    },
+    "psnr_tm": {
+     "mean": 36.10466666666667,
+     "worst": 31.023
+    },
+    "max_tm": {
+     "mean": 0.48263999999999996,
+     "worst": 0.59707
+    },
+    "p999_tm": {
+     "mean": 0.21896000000000004,
+     "worst": 0.43523
+    },
+    "ssim": {
+     "mean": 0.9070511447881273,
+     "worst": 0.8950441022051638
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine-halton:16": {
+    "rmse": {
+     "mean": 0.031941533333333334,
+     "worst": 0.0607425
+    },
+    "psnr_tm": {
+     "mean": 37.181333333333335,
+     "worst": 32.128
+    },
+    "max_tm": {
+     "mean": 0.47535,
+     "worst": 0.543
+    },
+    "p999_tm": {
+     "mean": 0.20698000000000003,
+     "worst": 0.41496
+    },
+    "ssim": {
+     "mean": 0.9216584037391825,
+     "worst": 0.9119905292868633
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine-perm:6": {
+    "rmse": {
+     "mean": 0.059199833333333333,
+     "worst": 0.11152
+    },
+    "psnr_tm": {
+     "mean": 33.373,
+     "worst": 29.326
+    },
+    "max_tm": {
+     "mean": 0.5968333333333334,
+     "worst": 0.67233
+    },
+    "p999_tm": {
+     "mean": 0.25993666666666665,
+     "worst": 0.4581
+    },
+    "ssim": {
+     "mean": 0.8232807241689363,
+     "worst": 0.8124161414361648
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 1,
+     "p999_tm": 0,
+     "ssim": 0
+    }
+   },
+   "engine-perm:8": {
+    "rmse": {
+     "mean": 0.04841583333333333,
+     "worst": 0.0919277
+    },
+    "psnr_tm": {
+     "mean": 34.486666666666665,
+     "worst": 30.046
+    },
+    "max_tm": {
+     "mean": 0.5514133333333333,
+     "worst": 0.6353
+    },
+    "p999_tm": {
+     "mean": 0.24089333333333332,
+     "worst": 0.45051
+    },
+    "ssim": {
+     "mean": 0.8465758900489216,
+     "worst": 0.8383383225891888
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 1,
+     "p999_tm": 1,
+     "ssim": 0
+    }
+   },
+   "engine-perm:10": {
+    "rmse": {
+     "mean": 0.0435711,
+     "worst": 0.0827137
+    },
+    "psnr_tm": {
+     "mean": 34.970666666666666,
+     "worst": 30.298
+    },
+    "max_tm": {
+     "mean": 0.57757,
+     "worst": 0.62374
+    },
+    "p999_tm": {
+     "mean": 0.23529333333333333,
+     "worst": 0.44526
+    },
+    "ssim": {
+     "mean": 0.8720780240964988,
+     "worst": 0.8641013302711917
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 2,
+     "max_tm": 0,
+     "p999_tm": 1,
+     "ssim": 2
+    }
+   },
+   "engine-perm:13": {
+    "rmse": {
+     "mean": 0.037388566666666664,
+     "worst": 0.0692373
+    },
+    "psnr_tm": {
+     "mean": 35.842999999999996,
+     "worst": 31.146
+    },
+    "max_tm": {
+     "mean": 0.5436966666666667,
+     "worst": 0.56511
+    },
+    "p999_tm": {
+     "mean": 0.21795333333333333,
+     "worst": 0.42534
+    },
+    "ssim": {
+     "mean": 0.9037551472037236,
+     "worst": 0.8941829607918949
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine-perm:16": {
+    "rmse": {
+     "mean": 0.032841866666666664,
+     "worst": 0.0611829
+    },
+    "psnr_tm": {
+     "mean": 36.86166666666667,
+     "worst": 32.005
+    },
+    "max_tm": {
+     "mean": 0.5147766666666667,
+     "worst": 0.54681
+    },
+    "p999_tm": {
+     "mean": 0.21055000000000001,
+     "worst": 0.41623
+    },
+    "ssim": {
+     "mean": 0.9179315052211751,
+     "worst": 0.9082199295523034
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine-r2:6": {
+    "rmse": {
+     "mean": 0.05767063333333333,
+     "worst": 0.111362
+    },
+    "psnr_tm": {
+     "mean": 33.743,
+     "worst": 29.357
+    },
+    "max_tm": {
+     "mean": 0.6206900000000001,
+     "worst": 0.72282
+    },
+    "p999_tm": {
+     "mean": 0.25434,
+     "worst": 0.45875
+    },
+    "ssim": {
+     "mean": 0.823535500152345,
+     "worst": 0.8142135238225227
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 1,
+     "p999_tm": 1,
+     "ssim": 0
+    }
+   },
+   "engine-r2:8": {
+    "rmse": {
+     "mean": 0.04876623333333333,
+     "worst": 0.0930081
+    },
+    "psnr_tm": {
+     "mean": 34.708,
+     "worst": 30.063
+    },
+    "max_tm": {
+     "mean": 0.6156366666666666,
+     "worst": 0.62762
+    },
+    "p999_tm": {
+     "mean": 0.24039,
+     "worst": 0.45151
+    },
+    "ssim": {
+     "mean": 0.8639167991927167,
+     "worst": 0.8613863611336611
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 1,
+     "max_tm": 0,
+     "p999_tm": 1,
+     "ssim": 0
+    }
+   },
+   "engine-r2:10": {
+    "rmse": {
+     "mean": 0.04304266666666667,
+     "worst": 0.0825175
+    },
+    "psnr_tm": {
+     "mean": 35.29233333333333,
+     "worst": 30.421
+    },
+    "max_tm": {
+     "mean": 0.5528666666666666,
+     "worst": 0.63554
+    },
+    "p999_tm": {
+     "mean": 0.23399333333333336,
+     "worst": 0.44535
+    },
+    "ssim": {
+     "mean": 0.8847490580512468,
+     "worst": 0.8788451249749358
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 1,
+     "p999_tm": 1,
+     "ssim": 3
+    }
+   },
+   "engine-r2:13": {
+    "rmse": {
+     "mean": 0.03555693333333333,
+     "worst": 0.0689695
+    },
+    "psnr_tm": {
+     "mean": 36.639,
+     "worst": 31.248
+    },
+    "max_tm": {
+     "mean": 0.49546333333333337,
+     "worst": 0.62423
+    },
+    "p999_tm": {
+     "mean": 0.2141033333333333,
+     "worst": 0.43257
+    },
+    "ssim": {
+     "mean": 0.9227676238794703,
+     "worst": 0.9137197385542148
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 2,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "engine-r2:16": {
+    "rmse": {
+     "mean": 0.031275899999999995,
+     "worst": 0.060403
+    },
+    "psnr_tm": {
+     "mean": 37.66833333333333,
+     "worst": 32.185
+    },
+    "max_tm": {
+     "mean": 0.46918666666666664,
+     "worst": 0.59451
+    },
+    "p999_tm": {
+     "mean": 0.20419666666666667,
+     "worst": 0.41925
+    },
+    "ssim": {
+     "mean": 0.9329810988851529,
+     "worst": 0.9239864338305863
+    },
+    "beats_base_every_seed": true,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 3,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "prog:6": {
+    "rmse": {
+     "mean": 0.061294366666666676,
+     "worst": 0.121406
+    },
+    "psnr_tm": {
+     "mean": 33.217999999999996,
+     "worst": 29.029
+    },
+    "max_tm": {
+     "mean": 0.5887166666666667,
+     "worst": 0.62644
+    },
+    "p999_tm": {
+     "mean": 0.2564166666666667,
+     "worst": 0.45784
+    },
+    "ssim": {
+     "mean": 0.8496243930800139,
+     "worst": 0.8345850638534754
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 0,
+     "p999_tm": 0,
+     "ssim": 0
+    }
+   },
+   "prog:8": {
+    "rmse": {
+     "mean": 0.051073966666666665,
+     "worst": 0.0986161
+    },
+    "psnr_tm": {
+     "mean": 33.92433333333333,
+     "worst": 29.639
+    },
+    "max_tm": {
+     "mean": 0.5713933333333333,
+     "worst": 0.62723
+    },
+    "p999_tm": {
+     "mean": 0.24504,
+     "worst": 0.45218
+    },
+    "ssim": {
+     "mean": 0.8700562028426561,
+     "worst": 0.8595148197932287
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 1,
+     "p999_tm": 1,
+     "ssim": 1
+    }
+   },
+   "prog:10": {
+    "rmse": {
+     "mean": 0.043721866666666664,
+     "worst": 0.0850508
+    },
+    "psnr_tm": {
+     "mean": 34.99266666666667,
+     "worst": 30.316
+    },
+    "max_tm": {
+     "mean": 0.57062,
+     "worst": 0.62577
+    },
+    "p999_tm": {
+     "mean": 0.23264000000000004,
+     "worst": 0.44613
+    },
+    "ssim": {
+     "mean": 0.9007407133071744,
+     "worst": 0.8920104666658975
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 2,
+     "max_tm": 1,
+     "p999_tm": 1,
+     "ssim": 3
+    }
+   },
+   "prog:13": {
+    "rmse": {
+     "mean": 0.0330145,
+     "worst": 0.0649849
+    },
+    "psnr_tm": {
+     "mean": 37.28366666666667,
+     "worst": 31.799
+    },
+    "max_tm": {
+     "mean": 0.49373666666666666,
+     "worst": 0.61409
+    },
+    "p999_tm": {
+     "mean": 0.20739,
+     "worst": 0.41903
+    },
+    "ssim": {
+     "mean": 0.936148494711237,
+     "worst": 0.9259325786355458
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 2,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "prog:16": {
+    "rmse": {
+     "mean": 0.028029013333333335,
+     "worst": 0.0539586
+    },
+    "psnr_tm": {
+     "mean": 38.48500000000001,
+     "worst": 32.964
+    },
+    "max_tm": {
+     "mean": 0.4787133333333333,
+     "worst": 0.6139
+    },
+    "p999_tm": {
+     "mean": 0.18533333333333332,
+     "worst": 0.37577
+    },
+    "ssim": {
+     "mean": 0.9455130559684743,
+     "worst": 0.9376113840507241
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 2,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "prog-r2:6": {
+    "rmse": {
+     "mean": 0.06245716666666667,
+     "worst": 0.124647
+    },
+    "psnr_tm": {
+     "mean": 33.18033333333333,
+     "worst": 28.973
+    },
+    "max_tm": {
+     "mean": 0.5467733333333333,
+     "worst": 0.62675
+    },
+    "p999_tm": {
+     "mean": 0.25748333333333334,
+     "worst": 0.45719
+    },
+    "ssim": {
+     "mean": 0.8505754837559554,
+     "worst": 0.8318284747449756
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 2,
+     "p999_tm": 0,
+     "ssim": 0
+    }
+   },
+   "prog-r2:8": {
+    "rmse": {
+     "mean": 0.051612033333333335,
+     "worst": 0.101318
+    },
+    "psnr_tm": {
+     "mean": 33.929,
+     "worst": 29.589
+    },
+    "max_tm": {
+     "mean": 0.5078933333333334,
+     "worst": 0.62756
+    },
+    "p999_tm": {
+     "mean": 0.24734333333333333,
+     "worst": 0.45338
+    },
+    "ssim": {
+     "mean": 0.867968756462086,
+     "worst": 0.8533590396509377
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 0,
+     "psnr_tm": 0,
+     "max_tm": 2,
+     "p999_tm": 0,
+     "ssim": 2
+    }
+   },
+   "prog-r2:10": {
+    "rmse": {
+     "mean": 0.044651166666666665,
+     "worst": 0.0885259
+    },
+    "psnr_tm": {
+     "mean": 34.87266666666667,
+     "worst": 30.203
+    },
+    "max_tm": {
+     "mean": 0.52212,
+     "worst": 0.62587
+    },
+    "p999_tm": {
+     "mean": 0.23239666666666667,
+     "worst": 0.44722
+    },
+    "ssim": {
+     "mean": 0.8925049098823354,
+     "worst": 0.8819576067432975
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 2,
+     "psnr_tm": 1,
+     "max_tm": 2,
+     "p999_tm": 2,
+     "ssim": 3
+    }
+   },
+   "prog-r2:13": {
+    "rmse": {
+     "mean": 0.0338097,
+     "worst": 0.0679278
+    },
+    "psnr_tm": {
+     "mean": 37.159333333333336,
+     "worst": 31.659
+    },
+    "max_tm": {
+     "mean": 0.49321666666666664,
+     "worst": 0.6144
+    },
+    "p999_tm": {
+     "mean": 0.20650666666666664,
+     "worst": 0.42103
+    },
+    "ssim": {
+     "mean": 0.9310832358511719,
+     "worst": 0.9207987806157899
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 2,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   },
+   "prog-r2:16": {
+    "rmse": {
+     "mean": 0.029370999999999998,
+     "worst": 0.0571767
+    },
+    "psnr_tm": {
+     "mean": 38.26166666666666,
+     "worst": 32.744
+    },
+    "max_tm": {
+     "mean": 0.5111233333333333,
+     "worst": 0.61554
+    },
+    "p999_tm": {
+     "mean": 0.18866000000000002,
+     "worst": 0.38584
+    },
+    "ssim": {
+     "mean": 0.9413048868040782,
+     "worst": 0.9327116246223341
+    },
+    "beats_base_every_seed": false,
+    "metric_wins_vs_base": {
+     "rmse": 3,
+     "psnr_tm": 3,
+     "max_tm": 2,
+     "p999_tm": 3,
+     "ssim": 3
+    }
+   }
+  },
+  "smallest_spp_beating_engine_base_all_metrics_all_seeds": {
+   "engine": 10,
+   "engine-halton": 13,
+   "engine-perm": 13,
+   "engine-r2": 16,
+   "prog": null,
+   "prog-r2": null
+  },
+  "base": "engine:10"
+ },
+ "baseline": "perf-sampling-lupine-001",
+ "images": [],
+ "notes": "Patterns: engine = engine jitter + engine lens (current Renderer.swift:586-601); prog = Halton(2,3) jitter + progressive lens radius (vdC base 5) and angle (base 7) + radical-inverse helper; variants.py EB_PATTERN=halton (multi-line); engine-r2 = R2 jitter + engine lens; variants.py EB_PATTERN=r2 (one expression); engine-perm = permuted stratified jitter + engine lens; engine-halton = Halton(2,3) jitter + engine lens (jitter change only); prog-r2 = R2 jitter + progressive lens (lens change only). Metrics: rmse linear; psnr_tm, max_tm, p999_tm on x/(1+x) (fixture C++); ssim on Rec.709 luma of (x/(1+x))^(1/2.2) via Lab/metrics.py. 'worst' is the worst seed. Scene seeds change the procedural field (stems, petals, dew, grass), not the camera. One frame per seed, one crop; the fixture shades deterministically (no AO rotation, textures or 1/12-res indirect). The forest configuration reuses the lupine field (not the forest scene) and removes the near lupine layer; it tests the pattern under the Forest lens, nothing about forest content."
+}

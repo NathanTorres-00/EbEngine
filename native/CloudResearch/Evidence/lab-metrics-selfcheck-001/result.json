@@ -1,0 +1,31 @@
+{
+  "id": "lab-metrics-selfcheck-001",
+  "title": "Lab metrics self-check: ffmpeg film convention vs numpy, compare_images cost",
+  "owner": "lab",
+  "date": "2026-12-30",
+  "label": "measured",
+  "summary": "film_metrics() PSNR 31.0514 dB vs numpy recompute 31.0514 dB on a 24-frame CRF 35 clip; compare_images() on 512x288 RGB takes 130.2 ms median (Linux CPU).",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+    "cores": 4,
+    "os": "Linux 6.18.44-fc-v5796",
+    "gpu": null
+  },
+  "revision": "e3515ace95772193f605b6806382495084b0275f+dirty",
+  "command": "taskset -c 3 python3 native/CloudResearch/Lab/selfcheck.py",
+  "metrics": {
+    "film_psnr_db": 31.0514,
+    "numpy_psnr_db": 31.0514,
+    "film_psnr_abs_diff_db": 2e-05,
+    "film_ssim_mean": 0.966358,
+    "film_ssim_min": 0.951571,
+    "film_ssim_min_frame": 22,
+    "compare_512x288_ms_median": 130.234,
+    "compare_512x288_ms_min": 129.047,
+    "compare_512x288_ms_max": 130.923,
+    "runs": 7
+  },
+  "baseline": null,
+  "images": [],
+  "notes": "Cloud CPU timing of a Python/numpy metric, not a renderer measurement and not an M1 Pro number. The PSNR difference comes from ffmpeg writing mse_avg with two decimals, which report.py also inherits. Synthetic testsrc2 content, libx264 at CRF 35; the A4 films used h264_videotoolbox."
+}

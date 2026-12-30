@@ -1,0 +1,85 @@
+{
+ "id": "realism-waterfall-ridge-001",
+ "title": "Waterfall central ridge: lateral profiles, current vs decoupled",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "CPU port of Cascade.h/Life.h/Valley.metal lateral profiles. One Gaussian exp(-.44(x-7)^2) drives crest offset, strand width, tint and inner-sheet coverage; central excess (ridge index) of the envelope is 0.60 and of inner-sheet coverage at 0.8 s 0.51. The proposed bank-contracted, mass-conserving profile with q^(2/3) brink depth and optical-depth opacity brings both to within +-0.01 (natural lateral modulation kept).",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "e3515ac",
+ "command": "python3 native/CloudResearch/Simulation/waterfall/ridge.py",
+ "metrics": {
+  "crest_offset_m": {
+   "ridge_index_current": 0.4692160427597476,
+   "ridge_index_proposed": -0.06906041456441481,
+   "centre_current": 0.012487671828162987,
+   "centre_proposed": 0.009309980956277202,
+   "bump_current_m": 0.0037257323625387237,
+   "bump_proposed_m": -0.0006563864475015637
+  },
+  "veil_cover_age0.40": {
+   "ridge_index_current": 0.10450675378142749,
+   "ridge_index_proposed": -0.003648608710626222,
+   "centre_current": 1.0,
+   "centre_proposed": 0.9992459651980999
+  },
+  "veil_cover_age0.80": {
+   "ridge_index_current": 0.5116399602165986,
+   "ridge_index_proposed": -0.008804903738752201,
+   "centre_current": 0.9240329200248399,
+   "centre_proposed": 0.9947183819710085
+  },
+  "veil_reflectance_age0.80": {
+   "ridge_index_current": 0.5116399602165986,
+   "ridge_index_proposed": -0.07193501375867073,
+   "centre_current": 0.9240329200248399,
+   "centre_proposed": 0.3764401609656052
+  },
+  "strand_halfwidth_m": {
+   "ridge_index_current": 0.08857013503189393,
+   "ridge_index_proposed": -2.220446049250313e-16,
+   "centre_current": 0.03409383996574206,
+   "centre_proposed": 0.03205284739764173
+  },
+  "strand_tint": {
+   "ridge_index_current": 0.03377347652751439,
+   "ridge_index_proposed": 0.0,
+   "centre_current": 0.6563581247323598,
+   "centre_proposed": 0.6404128702940777
+  },
+  "strand_opacity_age0.3": {
+   "ridge_index_current": 0.010247598091203569,
+   "ridge_index_proposed": -0.0006141582499359366,
+   "centre_current": 0.9693050045489118,
+   "centre_proposed": 0.9623988245616215
+  },
+  "discharge_envelope": {
+   "ridge_index_current": 0.6039061816412727,
+   "ridge_index_proposed": 0.00016759893154860706
+  },
+  "total_discharge": {
+   "current": 1.5294402084727583,
+   "proposed": 1.5296733831921512
+  },
+  "constants": {
+   "K_NORM": 0.7321747696706562,
+   "Q_PLATEAU": 0.46177391911730387,
+   "Q_PHYS_m2s": 0.159,
+   "brink_depth_m": 0.09802746883795434,
+   "bank_m": 0.46
+  }
+ },
+ "baseline": null,
+ "images": [
+  "../../Simulation/waterfall/plots/ridge-profiles.png",
+  "../../Simulation/waterfall/plots/veil-opacity-before.png",
+  "../../Simulation/waterfall/plots/veil-opacity-after.png",
+  "../../Simulation/waterfall/plots/veil-reflectance-after.png"
+ ],
+ "notes": "Profiles are exact evaluations of the ported formulas (port checked against the unmodified Cascade.h to 2e-5). Strand-stack opacity uses an assumed mean fragment coverage of 0.5 (estimated). Aeration law, bubble radius 1.5 mm, g=0.85 and the two-stream reflectance are physically motivated assumptions (hypothesized), not fitted to footage. The visual effect on the film requires-apple-silicon: see MacValidation/stages/realism/10-waterfall-ridge.sh. Total discharge is conserved (ratio 1.0002) so the plunge-pool inflow keeps its mass."
+}

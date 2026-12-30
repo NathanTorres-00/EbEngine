@@ -1,0 +1,107 @@
+--- a/native/Phase6731/Metal/Valley.metal
++++ b/native/Phase6731/Metal/Valley.metal
+@@ -23,6 +23,37 @@
+  constexpr float g[9]={.282095,.488603*.666667,.488603*.666667,.488603*.666667,1.092548*.25,1.092548*.25,.315392*.25,1.092548*.25,.546274*.25};
+  for(int k=0;k<9;k++)out.c[k]=float4(sum[k]*g[k],0);
+ }
++// Aerated waterfall sheet model (CloudResearch realism candidate, mirrors
++// native/CloudResearch/Simulation/waterfall/src/sheet_model.h).
++inline float sheetBanks(float x){return smoothstep(5.08,5.54,x)*(1.-smoothstep(8.48,8.94,x));}
++inline float sheetDischarge(float x,float t){
++ float q=.62+.27*sin(8.*x+.25*sin(t*3.))+.12*cos(18.*x)+.08*sin(x*43.+t*4.);
++ return .73217*q*sheetBanks(x);
++}
++inline float sheetLip(float x){return 3.58+.14*sin(3.8*x)+.068*cos(13.*x)+.041*sin(31.*x);}
++inline float sheetSpeed(float x,float t){return 1.62+.27*sin(6.*x+4.*t)+.14*sin(24.*x+10.*t);}
++inline float sheetAge(float x,float y){return (sqrt(.1936+19.62*max(0.,sheetLip(x)-y))-.44)/9.81;}
++inline float sheetVoids(float x,float age){return .01+.33*(1.-exp(-max(age,0.)/(.15+.20*sheetBanks(x))));}
++inline float sheetWater(float x,float birth,float age){
++ float vz=sheetSpeed(x,birth),vy=.44+9.81*age;
++ return max(0.,sheetDischarge(x,birth))/.46177*.159/max(sqrt(vz*vz+vy*vy),.1);
++}
++inline float sheetEnvelope(float x,float birth,float age){
++ return sheetWater(x,birth,age)/(1.-sheetVoids(x,age))+.07*age*(.44+4.905*age);
++}
++// Lagrangian breakup: noise in (x, birth time) stretches with the fall speed.
++inline float sheetCoverage(float x,float birth,float age){
++ float n=.55*noise(float2(x/.12,birth/.060))+.30*noise(float2(x/.05+17.3,birth/.025+3.1))
++        +.15*noise(float2(x/.02+41.9,birth/.012+9.7));
++ float thr=-.10+.72*smoothstep(.18,.85,age)+.25*(1.-sheetBanks(x));
++ return smoothstep(thr-.12,thr+.12,n);
++}
++// Two-stream conservative slab (g = .85): x opacity with coverage, y reflected
++// and z diffusely transmitted fraction, both per covered fragment.
++inline float3 sheetSlab(float tau,float cover){
++ float s=.75*(1.-.85)*tau,scatter=1.-exp(-tau),inv=1./max(scatter,1e-4);
++ return float3(cover*scatter,s/(1.+s)*inv,max(0.,1./(1.+s)-exp(-tau))*inv);
++}
+ // Nearest scan projection chosen in world space. Several film samples blend the seam.
+ struct Scan {float3 albedo,n;float ao,rough;};
+ inline Scan scanAt(array<texture2d<float>,9> tex,int set,float3 p,float3 N,float scale,float strength){
+@@ -363,43 +394,31 @@
+   s.rough=.5;
+   if(id<12.5){
+    if(p.y<0.)discard_fragment();
+-   float a0=noise(float2(p.x*5.,p.y*1.4+v.fwd.w*5.));
+-   float age=(sqrt(.1936+19.62*max(0.,3.72-p.y))-.44)/9.81;
+-   float2 sheet=float2(p.x*18.+p.z*2.,(age-v.fwd.w)*21.);
+-   sheet.x+=1.4*noise(sheet*.49)+.41*noise(sheet*1.5);
+-   float strands=noise(sheet*float2(4.,.63)+a0);
+-   float air0=billows(sheet*.74+float2(0.,strands*.31));
+-   float aerated=saturate(.19*strands+.84*air0+.30*smoothstep(.12,.72,age));
+-   float froth=noise(sheet*4.2+strands*2.);
+-   // Fibres stretch with fall time. Feather each ribbon and let the stratified film
+-   // samples resolve partial coverage, instead of cutting hard strips.
+-   float fibre=noise(float2(p.x*150.+p.z*31.+2.4*strands,(age-v.fwd.w)*17.+froth*1.5));
+-   float fine=noise(float2(p.x*390.+p.z*90.,(age-v.fwd.w)*29.));
+-   float edge=saturate(abs(a.normal.x)/.43);
+-   float cover=smoothstep(.26,.80,.52*fibre+.22*fine+.34*froth+.22*aerated-(id>12.1?.10:.0));
+-   cover=saturate(cover+.9*(1.-smoothstep(.16,.52,age))); // water is still a closed sheet at the lip
+-   cover*=1.-smoothstep(.35,1.,edge)*.85;
+-#if EB_FEATURES & 2097152
+-   if(id>12.35){
+-     float thickness=a.normal.y;
+-     float mass=smoothstep(.008,.08,thickness);
+-     float ripple=noise(float2(p.x*7.f+age*1.5f,(age-v.fwd.w)*4.f));
+-     float cloud=noise(float2(p.x*16.f+2*ripple,(age-v.fwd.w)*7.f));
+-     cover=mass;
+-     aerated=saturate(.36+.19*cloud+.14*ripple+.09*age+.07*froth);
+-     fibre=mix(.5,.66*ripple+.34*fibre,.5);
+-     froth=mix(.5,froth,.35);
+-   }
+-#endif
++   // Aerated sheet (CloudResearch realism candidate). One physical model for the
++   // crest mesh, the inner sheet and the filament ribbons replaces the 150/m and
++   // 390/m fibre noise, the normal kick and the flux-driven coverage that read as
++   // separate strands. Opacity follows optical depth times Lagrangian breakup.
++   float age=sheetAge(p.x,p.y),birth=v.fwd.w-age;
++   float voids=sheetVoids(p.x,age),sigma=1000.*voids; // 1.5 alpha / r, r = 1.5 mm
++   float conn=sheetCoverage(p.x,birth,age);
++   bool ribbon=(id>12.1&&id<12.35)||(id<12.1&&abs(a.normal.y-.22)<1e-4&&abs(a.normal.z+1.)<1e-4);
++   float3 sh;
++   if(ribbon){
++     // Detached packets, shared over the ~3.5 overlapping ribbons.
++     float tauP=.25*sigma*(1.-conn)*2.5*sheetEnvelope(p.x,birth,age)*(2./3.)*smoothstep(.2,.45,age);
++     sh=sheetSlab(tauP,1.);
++     sh.x=1.-exp(-tauP/3.5);
++     float edge=saturate(abs(a.normal.x)/.43);
++     sh.x*=1.-smoothstep(.35,1.,edge)*.85;
++   }else sh=sheetSlab(sigma*sheetWater(p.x,birth,age)/(1.-voids),conn);
+    float order=fract(52.9829189*fract(dot(floor(a.clip.xy),float2(.06711056,.00583715))));
+    float turn=(v.params.x*target.x+1.)*.5;
+-   if(cover<fract(order+turn))discard_fragment();
+-   // Bubbly water scatters like a pale volume. Clear tongues keep the pool colour.
+-   float white=smoothstep(.36,.92,aerated);
+-   s.base=mix(float3(.10,.165,.165),float3(.80,.835,.85),white)*(.60+.40*t);
+-   s.through=s.base*.55;s.rough=.30;
+-   s.n=normalize(N+float3((fibre-.5)*1.9,(froth-.5)*.9,0));
+-   s.ao=.40+.60*smoothstep(.15,.75,fibre*.55+froth*.45);
++   if(sh.x<fract(order+turn))discard_fragment();
++   float3 white=float3(.93,.97,.97);
++   s.base=white*sh.y;s.through=white*sh.z;s.f0=.02;
++   s.rough=mix(.08,.35,smoothstep(.03,.2,voids));
++   float ripple=noise(float2(p.x*7.+age*1.5,(age-v.fwd.w)*4.))-.5;
++   s.n=normalize(N+float3(.25*ripple,.10*ripple,0.));
+    shelter=.85;
+   }else if(id<14.5){s.base=float3(.72,.78,.82);s.through=.35;shelter=.9;}
+   else if(id<16.5){

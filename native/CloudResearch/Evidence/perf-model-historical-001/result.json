@@ -1,0 +1,47 @@
+{
+ "id": "perf-model-historical-001",
+ "title": "A4, Release E and Study C film records: decomposition by arithmetic on M1 Pro records",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "historical",
+ "summary": "A4 833.854 s = setup 7.63 + shots 822.35 + finish 3.84 s; GPU span 802.9 s; CPU-GPU gap 5.46 ms/frame (Study C 43.4 ms). Lupine 212.0 s (25.4%), 20.67 ms per sample from four film-mode clips. Release E film GPU span 533-539 ms/frame vs Study C 772 ms (-31%) while paired stills differ by 1.8%.",
+ "hardware": {
+  "cpu": null,
+  "cores": null,
+  "os": "analysis of M1 Pro records",
+  "gpu": "Apple M1 Pro (historical records only)"
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "python3 native/CloudResearch/Architecture/model.py && python3 native/CloudResearch/Architecture/test_model.py",
+ "metrics": {
+  "a4_total_s": 833.8543737499999,
+  "setup_s": 7.632992459,
+  "finish_s": 3.8404608749999625,
+  "shots_s": 822.350532249,
+  "gpu_span_s": 802.9336244593142,
+  "cpu_gpu_gap_s": 7.867940290365368,
+  "shot_transitions_s": 11.548967499320497,
+  "cpu_gap_ms_per_frame_studyC": 43.418192243148496,
+  "cpu_gap_ms_per_frame_a4": 5.463847423864877,
+  "lupine_s": 212.03663204100002,
+  "lupine_share": 0.2542849671549139,
+  "lupine_per_sample_ms": 20.66696925521764,
+  "lupine_base_ms": 129.4392836274959,
+  "studyC_s": 1206.7322185,
+  "studyC_to_a4_saved_s": 372.8778447500001,
+  "cpu_overlap_s": 54.65425653976841,
+  "gpu_span_reduction_s": 308.5516684162431,
+  "releaseE_film_gpu_ms": [
+   533.6838006649891,
+   533.173458736807,
+   538.716079804807
+  ],
+  "studyC_film_gpu_ms": 771.864786719137,
+  "paired_stills_C_minus_E_pct": 1.772424775567604,
+  "stayca_film_range_pct": 17.361240865230876,
+  "releaseE_film_range_pct": 1.0409452302389166
+ },
+ "baseline": null,
+ "images": [],
+ "notes": "Values are M1 Pro records or plain arithmetic on them (sums, differences, a least-squares line through four clips): README calls quoted values historical; 'historical-derived' in model.json marks the arithmetic. Split from perf-model-001 (ADVISOR-2); model.json in perf-model-001 holds every table."
+}

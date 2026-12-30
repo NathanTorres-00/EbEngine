@@ -1,0 +1,200 @@
+{
+ "id": "realism-reference-set-001",
+ "title": "Converged reference set: lupine petal, bubbles, falls",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "Converged reference set with a documented criterion (half-vs-half PSNR of two independent fixed-seed halves above a per-fixture threshold): lupine-petal 58.4 dB (threshold 50, 1024 spp); bubble-closeup 48.2 dB (threshold 45, 128 spp); bubble-scene 55.6 dB (threshold 45, 128 spp); falls 38.5 dB (threshold 38, 768 spp). All converged; cheap references re-render bit-identically.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "b4ec3b0",
+ "command": "python3 native/CloudResearch/Reference/refs/make_refs.py && python3 native/CloudResearch/Reference/refs/make_refs.py --check",
+ "metrics": {
+  "lupine-petal": {
+   "measured": {
+    "psnr_half_vs_half_db": 58.38530169192589,
+    "rmse_half_vs_half": 0.0010822056334748027,
+    "ssim_half_vs_half_luma": 0.9998294438594483,
+    "estimated_reference_psnr_db": 64.40590160520551,
+    "reference_rms_noise": 0.0005411028167374014,
+    "reference_mean_luma": 0.4530452145777148,
+    "relative_rms_noise": 0.0011943682425644103,
+    "samples_per_pixel_total": 1024,
+    "converged": true,
+    "ref_sha256": "caf0bf681e05df36c5e441d0fea58777040382ebc835e70e4898ad37b648c40d",
+    "preview": "lupine-petal.png"
+   },
+   "criterion": {
+    "threshold_db": 50.0,
+    "why": "fixture comparisons resolve 0.27% texture noise at 44 spp (~51 dB); the reference must be at least as clean"
+   },
+   "seeds": {
+    "A": [
+     101
+    ],
+    "B": [
+     202
+    ]
+   },
+   "spp_per_chunk": 512,
+   "chunks": {
+    "A-seed101": {
+     "wall_s_cloud_cpu": 10.137,
+     "sha256": "49491faf32fff2fe93b292ff4456e49643ca44e93bd108c88ad810225e4ef349"
+    },
+    "B-seed202": {
+     "wall_s_cloud_cpu": 10.144,
+     "sha256": "aa1f55b217d80c70394df037e2776ba05753f44bda7ea598ae6aefc70ab61963"
+    }
+   }
+  },
+  "bubble-closeup": {
+   "measured": {
+    "psnr_half_vs_half_db": 48.24607409160072,
+    "rmse_half_vs_half": 0.002147836531099937,
+    "ssim_half_vs_half_luma": 0.9935944106764026,
+    "estimated_reference_psnr_db": 54.26667400488034,
+    "reference_rms_noise": 0.0010739182655499684,
+    "reference_mean_luma": 0.17775944575221758,
+    "relative_rms_noise": 0.006041413220014898,
+    "samples_per_pixel_total": 128,
+    "converged": true,
+    "ref_sha256": "7ebc7543fb15ea2809d1c5000d7a27ef9eb204c8639699aa1a90546b595b2f3d",
+    "preview": "bubble-closeup.png"
+   },
+   "criterion": {
+    "threshold_db": 45.0,
+    "why": "only pixel-footprint (anti-aliasing) variance; candidate in-bubble RMSE ~0.07 must exceed reference noise by >10x"
+   },
+   "seeds": {
+    "A": [
+     11
+    ],
+    "B": [
+     12
+    ]
+   },
+   "spp_per_chunk": 64,
+   "chunks": {
+    "A-seed11": {
+     "wall_s_cloud_cpu": 1.344,
+     "sha256": "2829c71f62d7a57255b872eb61612c2bb3200867e9d94c34c23f4b6f2518b974"
+    },
+    "B-seed12": {
+     "wall_s_cloud_cpu": 1.348,
+     "sha256": "19f9f8ffcf0b3864b6306b9941797525737ad8fe584840d830d71ebf61893775"
+    }
+   }
+  },
+  "bubble-scene": {
+   "measured": {
+    "psnr_half_vs_half_db": 55.62980349965143,
+    "rmse_half_vs_half": 0.001077595731409743,
+    "ssim_half_vs_half_luma": 0.9986740700666416,
+    "estimated_reference_psnr_db": 61.650403412931055,
+    "reference_rms_noise": 0.0005387978657048715,
+    "reference_mean_luma": 0.1636459370619757,
+    "relative_rms_noise": 0.003292461000732447,
+    "samples_per_pixel_total": 128,
+    "converged": true,
+    "ref_sha256": "9bc6548ff04a2452e8739a46bc737d19b3f7207f7ff118a0881950d16c72698e",
+    "preview": "bubble-scene.png"
+   },
+   "criterion": {
+    "threshold_db": 45.0,
+    "why": "as bubble-closeup"
+   },
+   "seeds": {
+    "A": [
+     21
+    ],
+    "B": [
+     22
+    ]
+   },
+   "spp_per_chunk": 64,
+   "chunks": {
+    "A-seed21": {
+     "wall_s_cloud_cpu": 1.672,
+     "sha256": "5d3fbf46ad1b63a70ec3ce1dc7f527304013d113b0ea7a2741dbdeba7c1c33ae"
+    },
+    "B-seed22": {
+     "wall_s_cloud_cpu": 1.645,
+     "sha256": "1521bde8c6820db2513b43e7d7eaa45e2a80e590b302e742ce9be853001046ff"
+    }
+   }
+  },
+  "falls": {
+   "measured": {
+    "psnr_half_vs_half_db": 38.523976178221425,
+    "rmse_half_vs_half": 0.04052356452193968,
+    "ssim_half_vs_half_luma": 0.9360145365594831,
+    "estimated_reference_psnr_db": 44.54457609150105,
+    "reference_rms_noise": 0.02026178226964518,
+    "reference_mean_luma": 0.3187053671255409,
+    "relative_rms_noise": 0.06357527785738194,
+    "samples_per_pixel_total": 768,
+    "converged": true,
+    "ref_sha256": "ce6db353d116b0a90b54d01bf7d027683abb971aaedad30db3b04e9db38f1483",
+    "preview": "falls.png"
+   },
+   "criterion": {
+    "threshold_db": 38.0,
+    "why": "the reference's rms noise in the falls crop must be <= 20% of the smallest port-vs-reference RMSE it judges (0.14), i.e. <= 1% of that RMSE in quadrature; 38 dB half-vs-half meets it. 40 dB display-space would need ~13x the samples (~75 min on 2 cores)"
+   },
+   "seeds": {
+    "A": [
+     2027,
+     2029,
+     2031
+    ],
+    "B": [
+     99,
+     101,
+     103
+    ]
+   },
+   "spp_per_chunk": 128,
+   "chunks": {
+    "A-seed2027": {
+     "sha256": "b8466c890916be0f59a579ff42302ada55423b45693634e6db92a0a4f2b3739e",
+     "wall_s_cloud_cpu": 158.457,
+     "note": "rendered as halfA/halfB before make_refs.py existed (same command and seed); time from the render log"
+    },
+    "A-seed2029": {
+     "wall_s_cloud_cpu": 166.326,
+     "sha256": "d7d8c29551c301eb6e9d6b8c858080812867f46efacfbf2ad9457485eb4daa02"
+    },
+    "A-seed2031": {
+     "wall_s_cloud_cpu": 415.877,
+     "sha256": "d702a6b9619f13821c078d8d8f2d33cf428816fdadea58b87d618260b8b5a04b"
+    },
+    "B-seed99": {
+     "sha256": "a7785cbe4150124065f81c2905ee43f42c4f4434c8ff2f2c7cbeaf0f33ca0686",
+     "wall_s_cloud_cpu": 192.586,
+     "note": "rendered as halfA/halfB before make_refs.py existed (same command and seed); time from the render log"
+    },
+    "B-seed101": {
+     "wall_s_cloud_cpu": 410.304,
+     "sha256": "a45fce16609eb470bef65ddbebd231539e83d2cc191e9ad35f6d957cd2eb9fac"
+    },
+    "B-seed103": {
+     "wall_s_cloud_cpu": 336.064,
+     "sha256": "0ccb6a6d2722a4261b65b27e46cc798d871868ca6f270b4e5d98ab3ec14d6fe0"
+    }
+   }
+  }
+ },
+ "baseline": "realism-reference-001",
+ "images": [
+  "../../Reference/refs/lupine-petal.png",
+  "../../Reference/refs/bubble-closeup.png",
+  "../../Reference/refs/bubble-scene.png",
+  "../../Reference/refs/falls.png"
+ ],
+ "notes": "Fixtures are hypothesized physical models (converged to the model, not to reality). Thresholds are set from what each reference judges (manifest criterion.why). Falls chunk times vary 157-416 s with load from the other workers. Previews are tone-mapped 1 - exp(-k x) with the fixture exposure; full PFMs stay in Experiments/realism/out/refs (ignored)."
+}

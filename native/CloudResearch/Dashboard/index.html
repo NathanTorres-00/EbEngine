@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EB Engine · Research Lab</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#111315;--surface-1:#17191c;--surface-2:#1d2024;--line:#2a2e33;--line-2:#353a40;
+  --text-primary:#e8eaed;--text-secondary:#9aa0a6;--text-tertiary:#6b7177;
+  --accent:#c9a45c;
+  --series-1:#338ced;--series-2:#e76624;--series-3:#00a888;--series-other:#7d8288;
+  --bad:#eb6263;--warn:#d28e05;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:12px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+header{display:flex;align-items:baseline;gap:18px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface-1);position:sticky;top:0;z-index:5}
+header h1{font-size:13px;font-weight:600;margin:0;letter-spacing:.02em}
+header h1 span{color:var(--accent)}
+header .meta{color:var(--text-secondary);font-family:var(--mono);font-size:11px}
+main{display:grid;grid-template-columns:minmax(560px,1.35fr) minmax(380px,1fr);gap:1px;background:var(--line)}
+section{background:var(--bg);padding:12px 16px;min-width:0}
+section.full{grid-column:1/-1}
+h2{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+h2 .count{font-family:var(--mono);color:var(--text-tertiary);text-transform:none;letter-spacing:0}
+.filters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.filters .group{display:flex;gap:4px;align-items:center}
+.filters .group>span{color:var(--text-tertiary);margin-right:2px}
+.chip{border:1px solid var(--line-2);background:var(--surface-1);color:var(--text-secondary);border-radius:3px;padding:2px 7px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{color:var(--text-primary);border-color:var(--accent);background:#2a2418}
+input[type=search],select{background:var(--surface-1);border:1px solid var(--line-2);color:var(--text-primary);font:inherit;border-radius:3px;padding:3px 6px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--text-tertiary);position:sticky;top:0;background:var(--bg)}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-1)}
+tbody tr[aria-selected=true]{background:var(--surface-2);box-shadow:inset 2px 0 var(--accent)}
+.wrap{white-space:normal}
+.badge{display:inline-block;font:600 9.5px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:3px 5px;border-radius:2px;border:1px solid currentColor}
+.b-historical{color:#9dc8f7}.b-measured{color:#5fd3a8}.b-estimated{color:#f2b84b}.b-projected{color:#e98a55}
+.b-hypothesized{color:#b8a6f5}.b-requires-apple-silicon{color:#ee7fac}.b-invalid{color:var(--bad)}.b-fixture{color:#c9c9c9}
+.scroll{max-height:360px;overflow:auto;border:1px solid var(--line)}
+.detail dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0}
+.detail dt{color:var(--text-tertiary)}
+.detail dd{margin:0;font-family:var(--mono);word-break:break-word}
+.detail p{color:var(--text-secondary);margin:6px 0}
+.detail code{font-family:var(--mono);color:var(--text-primary);background:var(--surface-1);padding:1px 4px;border-radius:2px}
+.note{color:var(--text-secondary);margin:6px 0 0}
+.warnline{color:var(--warn)}
+.errline{color:var(--bad)}
+#scatter{width:100%;height:320px;display:block;background:var(--surface-1);border:1px solid var(--line)}
+#scatter text{fill:var(--text-tertiary);font:10px var(--mono)}
+#scatter .grid{stroke:#24272b}
+#scatter .axis{stroke:var(--line-2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;background:#0b0c0d;border:1px solid var(--line-2);padding:6px 8px;border-radius:3px;font:11px/1.4 var(--mono);display:none;z-index:20;max-width:360px}
+.viewer{position:relative;background:#000;border:1px solid var(--line);overflow:hidden;user-select:none;max-width:100%}
+.viewer img,.viewer canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.viewer .top{position:absolute;inset:0}
+.viewer .handle{position:absolute;top:0;bottom:0;width:1px;background:var(--accent);box-shadow:0 0 0 1px #0008}
+.viewer .tag{position:absolute;top:6px;font:600 10px var(--mono);background:#000a;padding:2px 5px;border-radius:2px}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.empty{color:var(--text-tertiary);padding:16px;border:1px dashed var(--line-2);text-align:center}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+.seqgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.strip{width:100%;height:120px;display:block;cursor:pointer}
+.strip text{font:10px var(--mono);fill:var(--text-tertiary)}
+.scrub{display:flex;gap:6px;align-items:center;margin:6px 0}
+.scrub input[type=range]{flex:1}
+tr.reg td{color:var(--bad)}
+.spark{width:100%;height:90px;display:block}
+.spark text{font:10px var(--mono);fill:var(--text-tertiary)}
+</style>
+</head>
+<body>
+<header>
+  <h1>EB Engine <span>·</span> Research Lab</h1>
+  <div class="meta" id="meta">no data</div>
+</header>
+<main>
+  <section>
+    <h2>Evidence <span class="count" id="count"></span></h2>
+    <div class="filters" id="filters"></div>
+    <div class="scroll"><table id="evtable"><thead><tr>
+      <th>ID</th><th>Label</th><th>Owner</th><th>Date</th><th>Title</th><th class="num">Metrics</th>
+    </tr></thead><tbody></tbody></table></div>
+    <p class="note">Labels apply to the whole result. A cloud CPU timing is never an M1 Pro GPU timing; the scatter and comparisons below never rank results across labels or hardware.</p>
+  </section>
+  <section class="detail" id="detail"><h2>Detail</h2><div class="empty">Select an evidence row.</div></section>
+
+  <section>
+    <h2>Quality vs performance</h2>
+    <div class="toolbar">
+      <label>x <select id="xsel"></select></label>
+      <label>y <select id="ysel"></select></label>
+      <label><input type="checkbox" id="xlog"> log x</label>
+    </div>
+    <svg id="scatter" role="img" aria-label="Scatter of the selected metrics; the evidence table is the table view"></svg>
+    <div class="legend" id="legend"></div>
+    <p class="note" id="scatternote"></p>
+  </section>
+  <section>
+    <h2>Image comparison</h2>
+    <div class="toolbar">
+      <select id="pairsel"></select>
+      <button class="chip" data-mode="wipe" aria-pressed="true">Wipe</button>
+      <button class="chip" data-mode="side">Side by side</button>
+      <button class="chip" data-mode="heat">Difference</button>
+      <label id="gainwrap">gain <input type="range" id="gain" min="1" max="64" value="8"> <span id="gainv">8×</span></label>
+    </div>
+    <div id="viewer"></div>
+    <p class="note" id="pairnote"></p>
+  </section>
+
+  <section>
+    <h2>Sequence comparison</h2>
+    <div class="toolbar">
+      <select id="seqsel"></select>
+      <select id="seqvar"></select>
+      <button class="chip" data-smode="wipe" aria-pressed="true">Wipe</button>
+      <button class="chip" data-smode="side">Side by side</button>
+      <button class="chip" data-smode="flicker">Flicker map</button>
+      <button class="chip" data-smode="ghost">Ghosting map</button>
+    </div>
+    <div id="seqviewer"></div>
+    <div class="scrub"><button class="chip" id="seqprev" aria-label="previous frame">◀</button><button class="chip" id="seqplay">Play</button><button class="chip" id="seqnext" aria-label="next frame">▶</button>
+      <input type="range" id="seqframe" min="0" max="0" value="0" aria-label="frame"><span id="seqlabel" class="count"></span></div>
+    <svg id="seqstrip" class="strip" role="img" aria-label="Per-frame PSNR of each variant; click to jump to a frame"></svg>
+    <p class="note" id="seqnote"></p>
+  </section>
+  <section>
+    <h2>Regression history <span class="count" id="histcount"></span></h2>
+    <div class="toolbar"><label>metric <select id="histmetric"></select></label></div>
+    <svg id="histspark" class="spark" role="img" aria-label="Selected metric over history entries on the newest entry's hardware"></svg>
+    <div class="scroll"><table id="histtable"><thead><tr><th>Time (UTC)</th><th>Revision</th><th>Hardware</th><th class="num">Suites</th><th>Check</th><th>Detail</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Appended by <code>Tests/run-all.sh --regress</code> (Lab/regress.py). Timings are compared only with earlier entries on the same hardware key; probe times are measured on that machine's CPU.</p>
+  </section>
+
+  <section class="full">
+    <h2>Historical benchmarks <span class="badge b-historical">historical</span> <span class="count">Apple M1 Pro · quoted from native/Phase674/Speed/measurements.json, not re-measured</span></h2>
+    <div class="cols" id="hist"></div>
+  </section>
+</main>
+<div id="tip"></div>
+<script src="data.js"></script>
+<script src="fixtures/fixtures.js"></script>
+<script>
+"use strict";
+const D = window.EB_DASHBOARD;
+const FIX = window.EB_FIXTURES || [];
+const $ = s => document.querySelector(s);
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const k of kids) e.append(k instanceof Node ? k : document.createTextNode(k ?? "")); return e; };
+const fmt = v => typeof v === "number" ? (Math.abs(v) >= 1e6 ? v.toExponential(3) : Number.isInteger(v) ? String(v) : (Math.abs(v) < 0.01 ? v.toPrecision(3) : v.toFixed(Math.abs(v) < 10 ? 4 : 2))) : (v === null ? "—" : String(v));
+const badge = l => el("span", { class: "badge b-" + l }, l);
+const SERIES = ["var(--series-1)", "var(--series-2)", "var(--series-3)"];
+
+if (!D) {
+  $("#meta").textContent = "data.js missing: run python3 native/CloudResearch/Dashboard/build.py";
+}
+const records = D ? D.records : [];
+const state = { owners: new Set(D ? D.owners : []), labels: new Set(D ? D.labels : []), q: "", sel: null, mode: "wipe", gain: 8 };
+
+function numericMetrics(r) {
+  const out = {};
+  for (const [k, v] of Object.entries(r.metrics || {})) if (typeof v === "number") out[k] = v;
+  return out;
+}
+function visible() {
+  return records.filter(r => (!r.owner || state.owners.has(r.owner)) && (!r.label || state.labels.has(r.label)) &&
+    (!state.q || JSON.stringify([r.id, r.title, r.summary]).toLowerCase().includes(state.q)));
+}
+
+function renderMeta() {
+  if (!D) return;
+  const g = D.host_git || {};
+  $("#meta").textContent = `built ${D.generated} · ${g.sha ? g.sha.slice(0, 10) + (g.dirty ? "+dirty" : "") : "no git"} · ${records.length} records`;
+}
+function renderFilters() {
+  const f = $("#filters"); f.textContent = "";
+  const grp = (name, all, set) => {
+    const g = el("div", { class: "group" }, el("span", {}, name));
+    for (const v of all) g.append(el("button", { class: "chip", "aria-pressed": set.has(v), onclick: () => { set.has(v) ? set.delete(v) : set.add(v); renderAll(); } }, v));
+    return g;
+  };
+  if (!D) return;
+  f.append(grp("owner", D.owners, state.owners), grp("label", D.labels, state.labels));
+  const s = el("input", { type: "search", placeholder: "search id, title, summary", value: state.q });
+  s.addEventListener("input", e => { state.q = e.target.value.toLowerCase(); renderTable(); renderScatter(); });
+  f.append(s);
+}
+function renderTable() {
+  const tb = $("#evtable tbody"); tb.textContent = "";
+  const v = visible();
+  $("#count").textContent = `${v.length} of ${records.length}`;
+  for (const r of v) {
+    const n = Object.keys(numericMetrics(r)).length;
+    const tr = el("tr", { "aria-selected": state.sel === r.id, onclick: () => { state.sel = r.id; renderTable(); renderDetail(); } },
+      el("td", {}, r.id),
+      el("td", {}, r.invalid && r.invalid.length ? badge("invalid") : badge(r.label || "?")),
+      el("td", {}, r.owner || "—"), el("td", {}, r.date || "—"),
+      el("td", { class: "wrap" }, r.title || ""), el("td", { class: "num" }, String(n)));
+    tb.append(tr);
+  }
+  if (!v.length) tb.append(el("tr", {}, el("td", { colspan: 6, class: "empty" }, "No evidence matches the filters.")));
+}
+function renderDetail() {
+  const box = $("#detail"); box.textContent = ""; box.append(el("h2", {}, "Detail"));
+  const r = records.find(x => x.id === state.sel);
+  if (!r) { box.append(el("div", { class: "empty" }, "Select an evidence row.")); return; }
+  box.append(el("div", {}, badge(r.label || "?"), " ", el("strong", {}, r.title || r.id)));
+  box.append(el("p", {}, r.summary || ""));
+  for (const e of r.invalid || []) box.append(el("div", { class: "errline" }, "✕ " + e));
+  for (const w of r.warnings || []) box.append(el("div", { class: "warnline" }, "! " + w));
+  const dl = el("dl");
+  const add = (k, v) => dl.append(el("dt", {}, k), el("dd", {}, v));
+  add("id", r.id); add("owner", r.owner); add("date", r.date); add("baseline", r.baseline ?? "—");
+  add("hardware", Object.entries(r.hardware || {}).map(([k, v]) => `${k}: ${v ?? "—"}`).join(" · "));
+  add("revision", r.revision || "—");
+  add("command", el("code", {}, r.command || "—"));
+  for (const [k, v] of Object.entries(r.metrics || {})) add(k, typeof v === "object" && v !== null ? JSON.stringify(v) : fmt(v));
+  box.append(dl);
+  if (r.notes) box.append(el("p", {}, r.notes));
+  if (r.pairs && r.pairs.length) box.append(el("p", {}, `${r.pairs.length} image pair(s): see Image comparison.`));
+}
+
+// ------------------------------------------------------------- scatter
+function metricKeys() {
+  const keys = new Map();
+  for (const r of visible()) for (const k of Object.keys(numericMetrics(r))) keys.set(k, (keys.get(k) || 0) + 1);
+  return [...keys.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(e => e[0]);
+}
+function pickDefault(keys, prefs, re, fallback) { return prefs.find(k => keys.includes(k)) || keys.find(k => re.test(k)) || keys[fallback] || keys[0]; }
+function renderSelectors() {
+  const keys = metricKeys();
+  for (const [id, prefs, re, fb] of [["#xsel", ["wall_s", "time_ms", "ms"], /(_s$|_ms$)/, 0], ["#ysel", ["psnr_db", "film_psnr_db", "ssim"], /psnr|ssim/, 1]]) {
+    const s = $(id), cur = s.value; s.textContent = "";
+    for (const k of keys) s.append(el("option", { value: k }, k));
+    s.value = keys.includes(cur) ? cur : pickDefault(keys, prefs, re, fb);
+  }
+}
+function renderScatter() {
+  const svg = $("#scatter"); svg.textContent = "";
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 320, m = { l: 56, r: 14, t: 12, b: 32 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const xk = $("#xsel").value, yk = $("#ysel").value, logx = $("#xlog").checked;
+  const pts = visible().map(r => ({ r, x: numericMetrics(r)[xk], y: numericMetrics(r)[yk] })).filter(p => typeof p.x === "number" && typeof p.y === "number" && (!logx || p.x > 0));
+  const labelsPresent = [...new Set(pts.map(p => p.r.label))];
+  const colorOf = l => { const i = labelsPresent.indexOf(l); return i < 3 ? SERIES[i] : "var(--series-other)"; };
+  const NS = "http://www.w3.org/2000/svg";
+  const s = (t, a) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); svg.append(e); return e; };
+  if (!pts.length) { const t = s("text", { x: W / 2, y: H / 2, "text-anchor": "middle" }); t.textContent = "No evidence has both metrics."; $("#legend").textContent = ""; $("#scatternote").textContent = ""; return; }
+  const tx = v => logx ? Math.log10(v) : v;
+  let [x0, x1] = [Math.min(...pts.map(p => tx(p.x))), Math.max(...pts.map(p => tx(p.x)))];
+  let [y0, y1] = [Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.y))];
+  const pad = (a, b) => { const d = (b - a) || Math.abs(a) * 0.1 || 1; return [a - d * 0.08, b + d * 0.08]; };
+  [x0, x1] = pad(x0, x1); [y0, y1] = pad(y0, y1);
+  const X = v => m.l + (tx(v) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  for (let i = 0; i <= 4; i++) {
+    const yv = y0 + (y1 - y0) * i / 4, yy = Y(yv);
+    s("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, class: "grid" });
+    const t = s("text", { x: m.l - 6, y: yy + 3, "text-anchor": "end" }); t.textContent = fmt(+yv.toPrecision(4));
+    const xv = x0 + (x1 - x0) * i / 4, xx = m.l + i / 4 * (W - m.l - m.r);
+    const t2 = s("text", { x: xx, y: H - m.b + 14, "text-anchor": "middle" }); t2.textContent = fmt(+(logx ? 10 ** xv : xv).toPrecision(4));
+  }
+  s("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axis" });
+  const xl = s("text", { x: W - m.r, y: H - 4, "text-anchor": "end" }); xl.textContent = xk + (logx ? " (log)" : "");
+  const yl = s("text", { x: m.l, y: m.t + 2 }); yl.textContent = yk;
+  const tip = $("#tip");
+  for (const p of pts) {
+    const cx = X(p.x), cy = Y(p.y), c = colorOf(p.r.label);
+    const shape = p.r.owner === "realism" ? s("rect", { x: cx - 4.5, y: cy - 4.5, width: 9, height: 9, rx: 1.5 })
+      : p.r.owner === "lab" ? s("path", { d: `M${cx},${cy - 5.5}L${cx + 5.5},${cy + 4.5}L${cx - 5.5},${cy + 4.5}Z` })
+      : s("circle", { cx, cy, r: 4.5 });
+    shape.setAttribute("fill", c); shape.setAttribute("stroke", "var(--surface-1)"); shape.setAttribute("stroke-width", 2);
+    const hit = s("circle", { cx, cy, r: 11, fill: "transparent", style: "cursor:pointer" });
+    hit.addEventListener("mousemove", e => { tip.style.display = "block"; tip.style.left = e.clientX + 14 + "px"; tip.style.top = e.clientY + 10 + "px";
+      tip.innerHTML = ""; tip.append(el("div", {}, p.r.id), el("div", {}, `${p.r.label} · ${p.r.owner} · ${(p.r.hardware || {}).cpu || ""}`), el("div", {}, `${xk}: ${fmt(p.x)}`), el("div", {}, `${yk}: ${fmt(p.y)}`)); });
+    hit.addEventListener("mouseleave", () => tip.style.display = "none");
+    hit.addEventListener("click", () => { state.sel = p.r.id; renderTable(); renderDetail(); });
+  }
+  const lg = $("#legend"); lg.textContent = "";
+  labelsPresent.forEach((l, i) => lg.append(el("span", {}, Object.assign(el("i"), { style: `background:${i < 3 ? SERIES[i] : "var(--series-other)"}` }), l + (i >= 3 ? " (other)" : ""))));
+  lg.append(el("span", {}, "● perf  ■ realism  ▲ lab"));
+  const hw = new Set(pts.map(p => (p.r.hardware || {}).cpu));
+  $("#scatternote").textContent = (labelsPresent.length > 1 || hw.size > 1)
+    ? `Mixed labels or hardware (${labelsPresent.join(", ")} on ${hw.size} CPU type(s)): read points within a group, never across.`
+    : `${pts.length} point(s), all ${labelsPresent[0]} on ${[...hw][0]}.`;
+}
+
+// ------------------------------------------------------------- image comparison
+function allPairs() {
+  const out = [];
+  for (const r of records) for (const p of r.pairs || []) out.push({ key: r.id + "/" + p.stem, label: r.label, title: `${r.id} · ${p.stem}`, base: r.folder + "/", ...p });
+  for (const f of FIX) out.push({ key: "fixture/" + f.stem, label: "fixture", title: `fixture · ${f.title}`, base: "fixtures/", ...f });
+  return out;
+}
+let pairs = [];
+function renderPairs() {
+  pairs = allPairs();
+  const s = $("#pairsel"); s.textContent = "";
+  for (const p of pairs) s.append(el("option", { value: p.key }, `[${p.label}] ${p.title}`));
+  renderViewer();
+}
+const imgCache = new Map();
+function loadImg(src) {
+  if (!imgCache.has(src)) imgCache.set(src, new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }));
+  return imgCache.get(src);
+}
+async function renderViewer() {
+  const v = $("#viewer"); v.textContent = "";
+  const p = pairs.find(x => x.key === $("#pairsel").value);
+  $("#gainwrap").style.display = state.mode === "heat" ? "" : "none";
+  if (!p) { v.append(el("div", { class: "empty" }, "No evidence with image pairs yet. Name images <stem>-reference.png and <stem>-candidate.png.")); $("#pairnote").textContent = ""; return; }
+  const ref = p.base + p.reference, cand = p.base + p.candidate;
+  const mt = p.metrics || {};
+  $("#pairnote").textContent = mt.error ? "metrics: " + mt.error :
+    `${p.label} · ${mt.space || ""} · PSNR ${fmt(mt.psnr_db)} dB · SSIM(luma) ${fmt(mt.ssim_luma)} · max error ${fmt(mt.max_error && mt.max_error.value)} at (x ${mt.max_error && mt.max_error.x}, y ${mt.max_error && mt.max_error.y})`;
+  if (state.mode === "side") {
+    const g = el("div", { style: "display:grid;grid-template-columns:1fr 1fr;gap:4px" });
+    for (const [src, t] of [[ref, "REFERENCE"], [cand, "CANDIDATE"]]) { const w = el("div", { class: "viewer" }, el("img", { src, alt: t }), el("span", { class: "tag", style: "left:6px" }, t)); g.append(w); }
+    v.append(g); return;
+  }
+  if (state.mode === "heat") {
+    const box = el("div", { class: "viewer" }); v.append(box);
+    try {
+      const [a, b] = await Promise.all([loadImg(ref), loadImg(cand)]);
+      const c = el("canvas"); c.width = a.naturalWidth; c.height = a.naturalHeight;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(a, 0, 0); const da = ctx.getImageData(0, 0, c.width, c.height);
+      ctx.drawImage(b, 0, 0); const db = ctx.getImageData(0, 0, c.width, c.height);
+      const out = ctx.createImageData(c.width, c.height);
+      for (let i = 0; i < da.data.length; i += 4) {
+        const d = Math.max(Math.abs(da.data[i] - db.data[i]), Math.abs(da.data[i + 1] - db.data[i + 1]), Math.abs(da.data[i + 2] - db.data[i + 2])) / 255 * state.gain;
+        const t = Math.min(1, d);
+        out.data[i] = 255 * Math.min(1, t * 1.6); out.data[i + 1] = 255 * Math.max(0, Math.min(1, (t - 0.35) * 1.8)); out.data[i + 2] = 255 * Math.max(0, (t - 0.75) * 4); out.data[i + 3] = 255;
+      }
+      ctx.putImageData(out, 0, 0);
+      box.append(c, el("span", { class: "tag", style: "left:6px" }, `|ref − cand| × ${state.gain} (8-bit, live)`));
+    } catch (e) {
+      if (mt.heatmap) box.append(el("img", { src: mt.heatmap, alt: "precomputed heatmap" }), el("span", { class: "tag", style: "left:6px" }, `precomputed heatmap, white at ${fmt(mt.heat_white_at)} (serve over http for live gain)`));
+      else box.append(el("div", { class: "empty" }, "Live heatmap needs http (python3 -m http.server in native/CloudResearch) and no precomputed heatmap exists."));
+    }
+    return;
+  }
+  const box = el("div", { class: "viewer" });
+  const base = el("img", { src: cand, alt: "candidate" });
+  const top = el("div", { class: "top" }, el("img", { src: ref, alt: "reference" }));
+  const handle = el("div", { class: "handle" });
+  box.append(base, top, handle, el("span", { class: "tag", style: "left:6px" }, "REFERENCE"), el("span", { class: "tag", style: "right:6px" }, "CANDIDATE"));
+  const set = f => { top.style.clipPath = `inset(0 ${100 - f * 100}% 0 0)`; handle.style.left = f * 100 + "%"; };
+  set(0.5);
+  let drag = false;
+  const move = e => { const r = box.getBoundingClientRect(); set(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); };
+  box.addEventListener("pointerdown", e => { drag = true; box.setPointerCapture(e.pointerId); move(e); });
+  box.addEventListener("pointermove", e => drag && move(e));
+  box.addEventListener("pointerup", () => drag = false);
+  box.tabIndex = 0; let f = 0.5;
+  box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") f = Math.max(0, f - 0.05); else if (e.key === "ArrowRight") f = Math.min(1, f + 0.05); else return; set(f); });
+  v.append(box);
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+  state.mode = b.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderViewer();
+}));
+$("#gain").addEventListener("input", e => { state.gain = +e.target.value; $("#gainv").textContent = state.gain + "×"; renderViewer(); });
+$("#pairsel").addEventListener("change", renderViewer);
+
+// ------------------------------------------------------------- historical tables
+function histTable(title, cols, rows) {
+  const t = el("table", {}, el("thead", {}, el("tr", {}, ...cols.map(c => el("th", { class: c[2] ? "num" : "" }, c[0])))));
+  const tb = el("tbody");
+  for (const r of rows) tb.append(el("tr", {}, ...cols.map(c => el("td", { class: c[2] ? "num" : "" }, typeof c[1] === "function" ? c[1](r) : fmt(r[c[1]])))));
+  t.append(tb);
+  return el("div", {}, el("h2", {}, title), t);
+}
+function renderHist() {
+  const h = $("#hist"); h.textContent = "";
+  const H = D && D.historical;
+  if (!H) { h.append(el("div", { class: "empty" }, "measurements.json not found.")); return; }
+  h.append(histTable("4K film exports (1,440 frames)", [["Run", "run"], ["Seconds", r => r.seconds.toFixed(2), 1], ["vs 900 s", r => (r.margin_s >= 0 ? "+" : "") + r.margin_s.toFixed(2), 1], ["Render ms", r => r.render_ms.toFixed(1), 1], ["PSNR dB*", r => r.psnr_db.toFixed(2), 1], ["SSIM*", r => r.ssim.toFixed(6), 1], ["Min SSIM*", r => r.ssim_min.toFixed(6), 1], ["Frame", "worst_frame", 1]], H.films));
+  const shots = (H.films[0] || { shots: [] }).shots.map((s, i) => ({ i, ...s }));
+  h.append(histTable(`Per-shot times, ${H.films[0] ? H.films[0].run : ""}`, [["Shot", r => r.i === 3 ? "3 (lupine)" : String(r.i)], ["SPP", "spp", 1], ["Seconds", r => r.seconds.toFixed(2), 1], ["Share", r => (100 * r.seconds / H.films[0].seconds).toFixed(1) + "%", 1], ["GPU ms", r => r.gpu_ms.toFixed(1), 1], ["p95 ms", r => r.p95_ms.toFixed(1), 1]], shots));
+  h.append(histTable("Nine instrumented stills", [["Variant", "variant"], ["Before s†", r => r.before_s.toFixed(3), 1], ["After s", r => r.after_s.toFixed(3), 1], ["Peak Δ /255", "peak", 1]], H.stills));
+  h.append(histTable("48-frame pilots", [["Pilot", "pilot"], ["Elapsed s", r => r.elapsed_s.toFixed(2), 1], ["Extrapolated film s‡", r => r.extrapolated_film_s.toFixed(1), 1]], H.pilots));
+  h.append(histTable("Sunset tile discrepancy", [["Run", "run"], ["ms", r => r.ms.toFixed(1), 1], ["vs SpeedBase", "SpeedBase_peak", 1], ["vs SwiftCA", "SwiftCA_peak", 1], ["vs TileTest1", "TileTest1_peak", 1]], H.sunset));
+  h.append(el("div", { class: "note" },
+    el("p", {}, "* Film convention: ffmpeg SSIM “All” on 8-bit YUV420 H.264 against the original Study C film, PSNR from mean MSE; includes encoder differences. Not comparable with linear-light metrics."),
+    el("p", {}, "The three film runs used the same StayCA build: 833.85 / 925.92 / 978.62 s (17% spread) under different GPU load and battery state. Treat A4 as demonstrated, not repeatable."),
+    el("p", {}, "† One stale 12.777 s run shared by every variant; individual pass timing adds synchronization. Ratios are not speedups."),
+    el("p", {}, "‡ Projections made at the time from the pilot frames, not measurements.")));
+}
+
+
+// ------------------------------------------------------------- sequence comparison
+const seqState = { mode: "wipe", frame: 0, timer: null, wipe: 0.5 };
+function allSeqs() {
+  const out = [];
+  for (const r of records) for (const q of r.sequences || []) out.push({ key: r.id + "/" + q.stem, label: r.label, title: `${r.id} · ${q.stem}`, base: r.folder + "/", ...q });
+  return out;
+}
+let seqs = [];
+function curSeq() { return seqs.find(x => x.key === $("#seqsel").value); }
+function renderSeqs() {
+  seqs = allSeqs();
+  const s = $("#seqsel"); s.textContent = "";
+  for (const q of seqs) s.append(el("option", { value: q.key }, `[${q.label}] ${q.title}`));
+  seqChanged();
+}
+function seqChanged() {
+  const q = curSeq(), v = $("#seqvar"); v.textContent = "";
+  if (q) for (const name of q.variants) v.append(el("option", { value: name }, name));
+  const n = q ? q.files[q.reference].length : 0;
+  $("#seqframe").max = Math.max(0, n - 1); seqState.frame = Math.min(seqState.frame, Math.max(0, n - 1)); $("#seqframe").value = seqState.frame;
+  renderSeqViewer(); renderStrip();
+}
+function frameName(q, i) { return q.frames ? `frame ${q.frames[i]}` : `#${i}`; }
+function renderSeqViewer() {
+  const box = $("#seqviewer"); box.textContent = "";
+  const q = curSeq();
+  if (!q) { box.append(el("div", { class: "empty" }, "No evidence with frame sequences yet. Name frames <stem>-reference-000.png and <stem>-<variant>-000.png.")); $("#seqnote").textContent = ""; $("#seqlabel").textContent = ""; return; }
+  const variant = $("#seqvar").value || q.variants[0];
+  const i = seqState.frame, n = q.files[q.reference].length;
+  const ref = q.base + q.files[q.reference][i], cand = q.base + q.files[variant][i];
+  $("#seqlabel").textContent = `${i + 1}/${n} · ${frameName(q, i)}`;
+  const pf = q.per_frame && q.per_frame[variant];
+  const val = (k, d = 3) => pf && pf[k] && pf[k][i] != null ? (+pf[k][i]).toFixed(d) : "—";
+  $("#seqnote").textContent = `${q.label} · ${variant} vs ${q.reference} · ${frameName(q, i)}: PSNR ${val("psnr_db", 2)} dB · SSIM(luma) ${val("ssim_luma", 4)} · excess flicker step ${val("flicker_step", 4)} · ghost α ${val("ghost_step", 3)}`
+    + (pf ? ` · worst PSNR at ${frameName(q, argWorst(pf.psnr_db, true))}` : "");
+  if (seqState.mode === "flicker" || seqState.mode === "ghost") {
+    const hm = q.heatmaps && q.heatmaps[variant];
+    const src = hm && hm[seqState.mode];
+    if (!src) { box.append(el("div", { class: "empty" }, "No precomputed heatmap for this sequence (metrics.py sequence --heatmaps).")); return; }
+    const white = hm[seqState.mode + "_white_at"];
+    box.append(el("div", { class: "viewer" }, el("img", { src: q.base + src, alt: seqState.mode + " heatmap" }),
+      el("span", { class: "tag", style: "left:6px" }, seqState.mode === "flicker" ? `excess flicker (RMS luma step), white at ${fmt(white)}` : `history retention α, white at ${fmt(white)}`)));
+    return;
+  }
+  if (seqState.mode === "side") {
+    const g = el("div", { class: "seqgrid" });
+    for (const [src, t] of [[ref, q.reference.toUpperCase()], [cand, variant.toUpperCase()]]) g.append(el("div", { class: "viewer" }, el("img", { src, alt: t }), el("span", { class: "tag", style: "left:6px" }, t)));
+    box.append(g); return;
+  }
+  const w = el("div", { class: "viewer" });
+  const top = el("div", { class: "top" }, el("img", { src: ref, alt: "reference frame" }));
+  const handle = el("div", { class: "handle" });
+  w.append(el("img", { src: cand, alt: "candidate frame" }), top, handle, el("span", { class: "tag", style: "left:6px" }, q.reference.toUpperCase()), el("span", { class: "tag", style: "right:6px" }, variant.toUpperCase()));
+  const set = f => { seqState.wipe = f; top.style.clipPath = `inset(0 ${100 - f * 100}% 0 0)`; handle.style.left = f * 100 + "%"; };
+  set(seqState.wipe);
+  let drag = false;
+  const move = e => { const r = w.getBoundingClientRect(); set(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); };
+  w.addEventListener("pointerdown", e => { drag = true; w.setPointerCapture(e.pointerId); move(e); });
+  w.addEventListener("pointermove", e => drag && move(e));
+  w.addEventListener("pointerup", () => drag = false);
+  w.tabIndex = 0;
+  w.addEventListener("keydown", e => { if (e.key === "ArrowLeft") set(Math.max(0, seqState.wipe - 0.05)); else if (e.key === "ArrowRight") set(Math.min(1, seqState.wipe + 0.05)); });
+  box.append(w);
+}
+function argWorst(a, higherBetter) { let k = -1; for (let i = 0; i < a.length; i++) if (a[i] != null && (k < 0 || (higherBetter ? a[i] < a[k] : a[i] > a[k]))) k = i; return k; }
+function renderStrip() {
+  const svg = $("#seqstrip"); svg.textContent = "";
+  const q = curSeq();
+  if (!q || !q.per_frame) return;
+  const W = svg.clientWidth || 600, H = 120, L = 40, R = 8, T = 8, B = 18;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const n = q.files[q.reference].length;
+  const vals = q.variants.flatMap(v => (q.per_frame[v] || {}).psnr_db || []).filter(x => x != null);
+  if (!vals.length) return;
+  const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * 0.1 || 1;
+  const x = i => L + (W - L - R) * (n > 1 ? i / (n - 1) : 0.5), y = v => T + (H - T - B) * (1 - (v - lo + pad) / (hi - lo + 2 * pad));
+  const ns = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(ns, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+  for (const v of [lo, hi]) { svg.append(mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--line)" })); const t = mk("text", { x: 2, y: y(v) + 3 }); t.textContent = v.toFixed(1) + " dB"; svg.append(t); }
+  svg.append(mk("line", { x1: x(seqState.frame), x2: x(seqState.frame), y1: T, y2: H - B, stroke: "var(--accent)" }));
+  q.variants.forEach((v, k) => {
+    const a = (q.per_frame[v] || {}).psnr_db; if (!a) return;
+    svg.append(mk("polyline", { points: a.map((p, i) => `${x(i)},${y(p)}`).join(" "), fill: "none", stroke: SERIES[k % 3], "stroke-width": 1.5 }));
+    const w = argWorst(a, true);
+    const c = mk("circle", { cx: x(w), cy: y(a[w]), r: 4, fill: "none", stroke: "var(--bad)", "stroke-width": 1.5 }); svg.append(c);
+    const t = mk("text", { x: L + 4 + k * 140, y: H - 4, fill: SERIES[k % 3] }); t.textContent = `${v} (worst ${frameName(q, w)})`; svg.append(t);
+  });
+  svg.onclick = e => { const r = svg.getBoundingClientRect(); const f = Math.round(((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (n - 1)); setSeqFrame(Math.max(0, Math.min(n - 1, f))); };
+}
+function setSeqFrame(i) { seqState.frame = i; $("#seqframe").value = i; renderSeqViewer(); renderStrip(); }
+$("#seqsel").addEventListener("change", seqChanged);
+$("#seqvar").addEventListener("change", () => { renderSeqViewer(); });
+$("#seqframe").addEventListener("input", e => setSeqFrame(+e.target.value));
+$("#seqprev").addEventListener("click", () => { const q = curSeq(); if (q) setSeqFrame((seqState.frame + q.files[q.reference].length - 1) % q.files[q.reference].length); });
+$("#seqnext").addEventListener("click", () => { const q = curSeq(); if (q) setSeqFrame((seqState.frame + 1) % q.files[q.reference].length); });
+$("#seqplay").addEventListener("click", () => {
+  if (seqState.timer) { clearInterval(seqState.timer); seqState.timer = null; $("#seqplay").textContent = "Play"; return; }
+  $("#seqplay").textContent = "Pause";
+  seqState.timer = setInterval(() => { const q = curSeq(); if (q) setSeqFrame((seqState.frame + 1) % q.files[q.reference].length); }, 250);
+});
+document.querySelectorAll("[data-smode]").forEach(b => b.addEventListener("click", () => {
+  seqState.mode = b.dataset.smode; document.querySelectorAll("[data-smode]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderSeqViewer();
+}));
+
+// ------------------------------------------------------------- regression history
+function renderHistory() {
+  const Hh = (D && D.history) || { entries: [] }, E = Hh.entries || [];
+  $("#histcount").textContent = E.length ? `${E.length} entr${E.length === 1 ? "y" : "ies"} · newest ${E[E.length - 1].time}` : "no entries yet";
+  const tb = $("#histtable tbody"); tb.textContent = "";
+  for (const e of [...E].reverse()) {
+    const detail = [...e.regressions.map(r => "REGRESSION " + r), ...e.warnings.map(w => "warning " + w)].join("; ") || (e.compared_with ? `vs ${e.compared_with.time}` : "first entry on this hardware");
+    tb.append(el("tr", { class: e.status === "regression" ? "reg" : "" },
+      el("td", {}, e.time), el("td", {}, (e.sha || "?").slice(0, 10) + (e.dirty ? "+dirty" : "")), el("td", { title: e.cpu || "" }, e.hardware_key),
+      el("td", { class: "num" }, `${e.suites_pass}/${e.suites_total}`), el("td", {}, e.status), el("td", {}, detail)));
+  }
+  if (!E.length) tb.append(el("tr", {}, el("td", { colspan: 6 }, "Run Tests/run-all.sh --regress to start the history.")));
+  const ms = $("#histmetric"), keep = ms.value; ms.textContent = "";
+  const keys = [...new Set(E.flatMap(e => [...Object.keys(e.probes || {}).filter(k => typeof e.probes[k] === "number").map(k => "probe." + k), ...Object.keys(e.tracked || {})]))].sort();
+  for (const k of keys) ms.append(el("option", { value: k }, k));
+  if (keys.includes(keep)) ms.value = keep;
+  renderSpark();
+}
+function renderSpark() {
+  const svg = $("#histspark"); svg.textContent = "";
+  const E = ((D && D.history) || { entries: [] }).entries || [], k = $("#histmetric").value;
+  if (!E.length || !k) return;
+  const hw = E[E.length - 1].hardware_key;
+  const pts = E.map((e, i) => ({ i, e, v: k.startsWith("probe.") ? (e.probes || {})[k.slice(6)] : (e.tracked || {})[k] })).filter(p => p.e.hardware_key === hw && typeof p.v === "number");
+  const W = svg.clientWidth || 600, H = 90, L = 54, R = 8, T = 8, B = 16;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const ns = "http://www.w3.org/2000/svg", mk = (t, a) => { const e = document.createElementNS(ns, t); for (const [kk, v] of Object.entries(a)) e.setAttribute(kk, v); return e; };
+  if (!pts.length) return;
+  const lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v)), pad = (hi - lo) * 0.15 || Math.abs(hi) * 0.05 || 1;
+  const x = j => L + (W - L - R) * (pts.length > 1 ? j / (pts.length - 1) : 0.5), y = v => T + (H - T - B) * (1 - (v - lo + pad) / (hi - lo + 2 * pad));
+  for (const v of [lo, hi]) { const t = mk("text", { x: 2, y: y(v) + 3 }); t.textContent = fmt(v); svg.append(t); }
+  svg.append(mk("polyline", { points: pts.map((p, j) => `${x(j)},${y(p.v)}`).join(" "), fill: "none", stroke: SERIES[0], "stroke-width": 1.5 }));
+  pts.forEach((p, j) => svg.append(mk("circle", { cx: x(j), cy: y(p.v), r: 3, fill: p.e.status === "regression" ? "var(--bad)" : SERIES[0] })));
+  const t = mk("text", { x: L, y: H - 3 }); t.textContent = `${k} · hardware ${hw} · ${pts.length} point(s)`; svg.append(t);
+}
+$("#histmetric").addEventListener("change", renderSpark);
+
+function renderAll() { renderFilters(); renderTable(); renderDetail(); renderSelectors(); renderScatter(); }
+["#xsel", "#ysel", "#xlog"].forEach(s => $(s).addEventListener("change", renderScatter));
+window.addEventListener("resize", () => { renderScatter(); renderStrip(); renderSpark(); });
+renderMeta(); renderAll(); renderPairs(); renderSeqs(); renderHistory(); renderHist();
+</script>
+</body>
+</html>

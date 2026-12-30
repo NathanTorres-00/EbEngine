@@ -1,0 +1,304 @@
+{
+ "id": "realism-atmosphere-001",
+ "title": "LUT atmosphere (Hillaire 2020) vs brute force, and the engine's sky and haze",
+ "owner": "realism",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "CPU LUT sky (transmittance 256x64, multi-scattering 32x32, sky-view 192x108) vs analog Monte Carlo: sun 22 deg mean/max relative luminance error 4.5%/12.0%; transmittance LUT max abs error 8.3e-03; aerial perspective in-scatter max error 8.4% up to 30 km. The engine's valley haze is 122x denser than clear air (scale proxy for a ~200 m set), and its sky is 1.65x more blue/red at the zenith.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "cores": 4,
+  "os": "Linux",
+  "gpu": null
+ },
+ "revision": "e3515ac",
+ "command": "python3 native/CloudResearch/Lighting/atmosphere/analyze.py",
+ "metrics": {
+  "transmittance_lut": {
+   "max_abs_error": 0.00832,
+   "mean_abs_error": 0.000547,
+   "samples": 4206
+  },
+  "sky": [
+   {
+    "sun_elevation_deg": 5.0,
+    "lut_vs_mc_rel_luma": {
+     "mean": 0.06235363337411673,
+     "max": 0.30029957653646483,
+     "worst_direction": -2.0
+    },
+    "lut_vs_direct_rel_luma": {
+     "mean": 0.0005017053571435494,
+     "max": 0.0013019466994491867
+    },
+    "direct_vs_mc_rel_luma": {
+     "mean": 0.06224540485819493,
+     "max": 0.3006098519226946
+    },
+    "single_vs_single_mc_rel_luma": {
+     "mean": 0.01102177023261522,
+     "max": 0.04465771916421323
+    },
+    "lut_vs_mc_blue_over_red_rel": {
+     "mean": 0.07084804528057694,
+     "max": 0.1797422996558854
+    }
+   },
+   {
+    "sun_elevation_deg": 22.0,
+    "lut_vs_mc_rel_luma": {
+     "mean": 0.04496426540568502,
+     "max": 0.11988333621920802,
+     "worst_direction": -2.0
+    },
+    "lut_vs_direct_rel_luma": {
+     "mean": 0.0006290985820393907,
+     "max": 0.0033609481762025156
+    },
+    "direct_vs_mc_rel_luma": {
+     "mean": 0.04473600102113004,
+     "max": 0.12000007554367469
+    },
+    "single_vs_single_mc_rel_luma": {
+     "mean": 0.010140779869919379,
+     "max": 0.038032797021223835
+    },
+    "lut_vs_mc_blue_over_red_rel": {
+     "mean": 0.058838383213777046,
+     "max": 0.11621954514754596
+    }
+   },
+   {
+    "sun_elevation_deg": 60.0,
+    "lut_vs_mc_rel_luma": {
+     "mean": 0.02768280857776521,
+     "max": 0.07428616299348308,
+     "worst_direction": -2.0
+    },
+    "lut_vs_direct_rel_luma": {
+     "mean": 0.0007539135803823835,
+     "max": 0.005333687166064287
+    },
+    "direct_vs_mc_rel_luma": {
+     "mean": 0.027677289506071165,
+     "max": 0.07430885392485347
+    },
+    "single_vs_single_mc_rel_luma": {
+     "mean": 0.009798720495791216,
+     "max": 0.046395106419087076
+    },
+    "lut_vs_mc_blue_over_red_rel": {
+     "mean": 0.054640771645856435,
+     "max": 0.11894701341439373
+    }
+   }
+  ],
+  "aerial": [
+   {
+    "distance_m": 500,
+    "azim": 0,
+    "L_rel_err": 0.023308397019124488,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 500,
+    "azim": 90,
+    "L_rel_err": 0.019775113371637933,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 500,
+    "azim": 180,
+    "L_rel_err": 0.07054977937672707,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 2000,
+    "azim": 0,
+    "L_rel_err": 0.04115444603558316,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 2000,
+    "azim": 90,
+    "L_rel_err": 0.03321004624402973,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 2000,
+    "azim": 180,
+    "L_rel_err": 0.059366608725920145,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 8000,
+    "azim": 0,
+    "L_rel_err": 0.03321079975212359,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 8000,
+    "azim": 90,
+    "L_rel_err": 0.08397802947991119,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 8000,
+    "azim": 180,
+    "L_rel_err": 0.08377640726128059,
+    "T_abs_err": 0.0
+   },
+   {
+    "distance_m": 30000,
+    "azim": 0,
+    "L_rel_err": 0.06967200291206108,
+    "T_abs_err": 1.0000000000287557e-06
+   },
+   {
+    "distance_m": 30000,
+    "azim": 90,
+    "L_rel_err": 0.07044727918742637,
+    "T_abs_err": 1.0000000000287557e-06
+   },
+   {
+    "distance_m": 30000,
+    "azim": 180,
+    "L_rel_err": 0.07175221488095307,
+    "T_abs_err": 1.0000000000287557e-06
+   }
+  ],
+  "engine_vs_physical_sun22": {
+   "scale_engine_per_physical": 27.507105314695895,
+   "horizon_side": {
+    "engine": [
+     0.881993,
+     1.00246,
+     1.15376
+    ],
+    "physical_scaled": [
+     1.0934404447855395,
+     1.6021128391070218,
+     1.888461805433006
+    ],
+    "engine_b_over_r": 1.308128295802801,
+    "physical_b_over_r": 1.727082452856769,
+    "luma_ratio_engine_over_physical": 0.652148566047137
+   },
+   "horizon_sun": {
+    "engine": [
+     1.25535,
+     1.21528,
+     1.25083
+    ],
+    "physical_scaled": [
+     2.7305615768265747,
+     3.1712666646259753,
+     3.0472371267620115
+    ],
+    "engine_b_over_r": 0.9963994105229619,
+    "physical_b_over_r": 1.1159745133099959,
+    "luma_ratio_engine_over_physical": 0.3996475481176804
+   },
+   "horizon_antisun": {
+    "engine": [
+     0.881993,
+     1.00246,
+     1.15376
+    ],
+    "physical_scaled": [
+     1.6879735176363138,
+     2.375037742055193,
+     2.635978395201993
+    ],
+    "engine_b_over_r": 1.308128295802801,
+    "physical_b_over_r": 1.5616230750427766,
+    "luma_ratio_engine_over_physical": 0.43943818258719863
+   },
+   "mid_side": {
+    "engine": [
+     0.056,
+     0.225,
+     0.51
+    ],
+    "physical_scaled": [
+     0.1637910585963567,
+     0.35571913521911586,
+     0.8087364033573741
+    ],
+    "engine_b_over_r": 9.107142857142858,
+    "physical_b_over_r": 4.9376102107649675,
+    "luma_ratio_engine_over_physical": 0.6030888521232425
+   },
+   "zenith": {
+    "engine": [
+     0.0560127,
+     0.225007,
+     0.510003
+    ],
+    "physical_scaled": [
+     0.09553107647372626,
+     0.21152056252525758,
+     0.5272314382773077
+    ],
+    "engine_b_over_r": 9.105131514817176,
+    "physical_b_over_r": 5.518952133050769,
+    "luma_ratio_engine_over_physical": 1.0
+   }
+  },
+  "fog": {
+   "physical_extinction_per_m_rgb": [
+    1.4198e-05,
+    2.1954e-05,
+    4.1496e-05
+   ],
+   "valley_veil_per_m": 0.00267,
+   "river_fog_per_m": 0.011,
+   "distances_m": [
+    100,
+    200,
+    1000,
+    10000
+   ],
+   "physical_T_green": [
+    0.9978070081279896,
+    0.9956188254693299,
+    0.9782852351370165,
+    0.8028880415290506
+   ],
+   "valley_T": [
+    0.7738942829940761,
+    0.5925500126495675,
+    0.06999580271113687,
+    2.564339949629225e-12
+   ],
+   "river_T": [
+    0.336552878364737,
+    0.11202872134297796,
+    1.6886433667041338e-05,
+    1.7075924657653023e-48
+   ],
+   "distance_scale_valley_vs_physical_green": 121.61792839573654
+  },
+  "timing_cloud_cpu": {
+   "validate": {
+    "median_s": 24.881903367000632,
+    "min_s": 24.553487366999434,
+    "max_s": 25.64689555699988,
+    "runs": 5,
+    "threads": 2
+   },
+   "images_s": 4.136321926999699,
+   "images": {
+    "engine_units_scale": 27.251
+   }
+  }
+ },
+ "baseline": null,
+ "images": [
+  "../../Lighting/atmosphere/plots/atmosphere-validation.png",
+  "../../Lighting/atmosphere/plots/sky-before.png",
+  "../../Lighting/atmosphere/plots/sky-after.png",
+  "../../Lighting/atmosphere/plots/sky-reference.png"
+ ],
+ "notes": "Earth parameters from Hillaire 2020 / Bruneton 2017, camera at 500 m, sun illuminance 1. The MC reference uses a hard planet shadow; the LUT a soft one over the sun's diameter (only matters below ~1 deg sun elevation). Engine comparison uses the cloud-free part of River.metal sky() and scales the physical sky to the engine's zenith luminance; it compares shape and colour, not absolute exposure. Metal candidate Lighting/atmosphere/atmosphere.metal is not compiled here (requires-apple-silicon: MacValidation/stages/realism/50-atmosphere.sh) and not wired in."
+}

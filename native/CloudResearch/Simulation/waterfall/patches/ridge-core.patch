@@ -1,0 +1,82 @@
+--- a/native/Phase6731/Core/Cascade.h
++++ b/native/Phase6731/Core/Cascade.h
+@@ -15,8 +15,31 @@
+   float age=fallTime(x);
+   return launchZ(x)-age*speed(x,t-age);
+ }
++// Lateral discharge. A flat-topped profile with contraction over the last
++// 0.46 m at each bank replaces the Gaussian exp(-.44(x-7)^2), which raised a
++// central band in every term derived from flux. kNorm keeps the total flow
++// (time and space mean over 5.10-8.90 m) equal to the Gaussian version, so the
++// plunge-pool inflow (Tools/water.cpp) receives the same mass.
++// See native/CloudResearch/Simulation/waterfall/ridge.py.
++constexpr float kNorm=.73217f;   // total-flow match
++constexpr float kPlateau=.46177f;// mean discharge where banks(x)==1
++constexpr float kUnitFlow=.159f; // m^2/s: critical flow for a 1.62 m/s brink velocity
++inline float bankEase(float a,float b,float x){
++  float t=(x-a)/(b-a);t=t<0.f?0.f:t>1.f?1.f:t;
++  return t*t*(3-2*t);
++}
++inline float banks(float x){return bankEase(5.08f,5.54f,x)*bankEase(8.94f,8.48f,x);}
+ inline float discharge(float x,float t){
+   float q=.62f+.27f*sinf(8*x+.25f*sinf(t*3))+.12f*cosf(18*x)+.08f*sinf(x*43+t*4);
+-  return q*expf(-.44f*(x-7)*(x-7));
++  return kNorm*q*banks(x);
++}
++// Brink depth follows critical flow, y_b = 0.715 (q^2/g)^(1/3), so it scales as
++// q^(2/3). Same mean offset as the former .021*flow at plateau discharge.
++inline float brinkOffset(float flow){
++  return .021f*kPlateau*powf(fmaxf(flow,0.f)/kPlateau,.6666667f);
++}
++// Physical sheet thickness in metres, b = q/|v|.
++inline float sheetThickness(float flow,float speedMagnitude){
++  return fmaxf(flow,0.f)/kPlateau*kUnitFlow/fmaxf(speedMagnitude,.1f);
+ }
+ }
+--- a/native/Phase6731/Core/Life.h
++++ b/native/Phase6731/Core/Life.h
+@@ -224,10 +224,10 @@
+       float flow=Cascade::discharge(x,birth);
+       float crest=3.54f+.056f*s(3.8f*x)+.016f*c(13*x);
+       float y=crest+(Cascade::lip(x)-crest)*ease(.0f,.20f,fall)-fall*(.44f+4.905f*fall)
+-              +.012f*s(19*x+11*birth)+.021f*flow-.022f*std::min(0.f,u);
++              +.012f*s(19*x+11*birth)+Cascade::brinkOffset(flow)-.022f*std::min(0.f,u);
+       float z=Cascade::launchZ(x)-u*Cascade::speed(x,birth);
+       float tilt=std::min(1.f,fall*4.6f);
+-      data3D.push_back({F{x,y,z,12.f},F{0,1.f-tilt,-.17f-tilt,.56f+.18f*flow}});
++      data3D.push_back({F{x,y,z,12.f},F{0,1.f-tilt,-.17f-tilt,.56f+.18f*Cascade::kPlateau}});
+     };
+     for(int i=0;i<256;i++)for(int j=-46;j<12;j++){
+       node(i,j);node(i+1,j);node(i+1,j+1);
+@@ -244,8 +244,9 @@
+       float vz=Cascade::speed(x,birth);
+       float y=Cascade::lip(x)-age*(.44f+4.905f*age);
+       float z=Cascade::launchZ(x)-age*vz+.045f;
+-      float thickness=flux/sqrtf(vz*vz+powf(.44f+9.81f*age,2));
+-      float tint=.45f+.23f*flux+.08f*s(x*17.f+birth*8.f);
++      // Metres. Valley.metal (Shaders/Look patch) turns it into optical depth.
++      float thickness=Cascade::sheetThickness(flux,sqrtf(vz*vz+powf(.44f+9.81f*age,2)));
++      float tint=.45f+.23f*Cascade::kPlateau+.08f*s(x*17.f+birth*8.f);
+       data3D.push_back({F{x,y,z,12.44f},F{.05f*s(x*9.f),thickness,-1.f,tint}});
+     };
+     for(int i=0;i<144;i++)for(int j=0;j<38;j++){
+@@ -268,7 +269,9 @@
+         float flux=Cascade::discharge(x,birth);
+         float pulse=s(13*x+9*birth)+.41f*c(67*x+22*birth);
+         float breakup=age*age*(.45f+.8f*layer);
+-        float width=(layer?.011f:.032f)*(.78f+.48f*flux)*(.96f+.19f*pulse);
++        // Strand width no longer follows flux: wider central strands stacked more
++        // stochastic layers and read as a raised central band.
++        float width=(layer?.011f:.032f)*(.78f+.48f*Cascade::kPlateau)*(.96f+.19f*pulse);
+         width*=1.f+.13f*s(83.24f*i+birth*8.f);
+         float side=age*.095f*s(x*9+birth*8)+age*.019f*s(i*58.7f+birth*14.f)+breakup*.092f*pulse;
+         float y=Cascade::lip(x)-age*(.44f+.12f*layer)-4.905f*age*age;
+@@ -280,7 +283,7 @@
+ #endif
+         float z=Cascade::launchZ(x)-age*Cascade::speed(x,birth)-layer*(.08f+.19f*age)
+             +breakup*.16f*c(24*x+18*birth);
+-        float tint=.54f+.15f*age+.12f*flux+.12f*layer+.05f*pulse;
++        float tint=.54f+.15f*age+.12f*Cascade::kPlateau+.12f*layer+.05f*pulse;
+         data3D.push_back({F{x+side+width*edge,y,z,12.f+.2f*layer},
+                           F{edge*.43f,.22f,-1.f,tint}});
+       };

@@ -1,0 +1,134 @@
+{
+ "mac_a4_flow_sha": "49b1d19868019613499978fca4e9b177e643cc41ad6cc38e096b5e1ec754104d",
+ "linux_fma_sha": "e191b5b2120baf0a482a1b7d5dd710ca475cba6474ad0375a9bfaf5eebca59e6",
+ "linux_nofma_sha": "fb2fb20302dd32b9be3cf49ec131a7f2fefe560e00c6acb3c386f7e7598df49f",
+ "input_grass_sha_matches_mac_key": true,
+ "cross_platform_match": false,
+ "nofma_matches_mac": false,
+ "solver_fma": {
+  "sections": [
+   {
+    "resolution": 24,
+    "seconds": 0.016411076,
+    "impacts": 6647,
+    "refinedCells": 0,
+    "bytes": 61056
+   },
+   {
+    "resolution": 48,
+    "seconds": 0.056636717,
+    "impacts": 5019,
+    "refinedCells": 174861,
+    "bytes": 157824
+   },
+   {
+    "resolution": 48,
+    "seconds": 0.04532823,
+    "impacts": 4938,
+    "refinedCells": 0,
+    "bytes": 157824
+   }
+  ],
+  "sheetSeconds": 0.000879965,
+  "sheetHits": 7200,
+  "gridSeconds": 8.165599153,
+  "initial": 189.4660104,
+  "inflow": 200.4490646,
+  "outflow": 201.6898845,
+  "final": 188.2246977,
+  "residual": -0.0004927534928,
+  "still": 0,
+  "dryLeaks": 0,
+  "cfl": 0.4673677385,
+  "peak": 0.5556980371
+ },
+ "solver_nofma": {
+  "sections": [
+   {
+    "resolution": 24,
+    "seconds": 0.018805552,
+    "impacts": 4782,
+    "refinedCells": 0,
+    "bytes": 61056
+   },
+   {
+    "resolution": 48,
+    "seconds": 0.059035928,
+    "impacts": 4714,
+    "refinedCells": 185419,
+    "bytes": 157824
+   },
+   {
+    "resolution": 48,
+    "seconds": 0.047826933,
+    "impacts": 5355,
+    "refinedCells": 0,
+    "bytes": 157824
+   }
+  ],
+  "sheetSeconds": 0.000966504,
+  "sheetHits": 7200,
+  "gridSeconds": 8.201857469,
+  "initial": 189.4660096,
+  "inflow": 200.4490651,
+  "outflow": 201.689929,
+  "final": 188.2251015,
+  "residual": -4.423112705e-05,
+  "still": 0,
+  "dryLeaks": 0,
+  "cfl": 0.4673677683,
+  "peak": 0.5556978583
+ },
+ "timing": {
+  "unmodified-fma": {
+   "wall_s": {
+    "median": 8.347686279999834,
+    "min": 7.831069200999991,
+    "max": 8.485858744000325,
+    "n": 5
+   },
+   "grid_s": {
+    "median": 8.13782919,
+    "min": 7.618269129,
+    "max": 8.228858223,
+    "n": 5
+   },
+   "bit_exact_vs_unmodified": true,
+   "wall_saving_pct": 0.0
+  },
+  "opt1-serial": {
+   "wall_s": {
+    "median": 5.575412093000523,
+    "min": 5.379071483999724,
+    "max": 5.692875460999858,
+    "n": 5
+   },
+   "grid_s": {
+    "median": 5.406202877,
+    "min": 5.210574702,
+    "max": 5.520183373,
+    "n": 5
+   },
+   "bit_exact_vs_unmodified": true,
+   "wall_saving_pct": 33.21009072467642
+  },
+  "opt2-2threads": {
+   "wall_s": {
+    "median": 8.315242796000348,
+    "min": 4.853651469000397,
+    "max": 10.788724378000552,
+    "n": 5
+   },
+   "grid_s": {
+    "median": 8.144418696,
+    "min": 4.684227201,
+    "max": 10.61893602,
+    "n": 5
+   },
+   "bit_exact_vs_unmodified": true,
+   "wall_saving_pct": 0.3886524111144096
+  }
+ },
+ "hardware": "x86_64",
+ "free_gib_before": 56.9
+}

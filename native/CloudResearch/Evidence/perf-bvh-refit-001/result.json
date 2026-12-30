@@ -1,0 +1,26 @@
+{
+  "id": "perf-bvh-refit-001",
+  "title": "BVH refit vs rebuild for the real Study C foliage under the engine's wind sway",
+  "owner": "perf",
+  "date": "2026-12-30",
+  "label": "measured",
+  "summary": "6,888,106 Study C foliage triangles (ids 3-10.5, the ones River.metal sways). Single-thread CPU: binned-SAH build median 4.361 s, refit median 0.128 s (34x cheaper), wind update 0.385 s. After 0.5/4/30 s of wind the refit tree's SAH is within 0.09% of a fresh rebuild, node visits per ray within 0.2%, and 200,000 indirect-like rays return identical closest hits on both trees.",
+  "hardware": {"cpu": "Intel Xeon @ 2.60GHz (cloud), taskset -c 1", "cores": 4, "os": "Linux x86_64", "gpu": null},
+  "revision": "e3515ace95772193f605b6806382495084b0275f",
+  "command": "bash native/CloudResearch/Geometry/build.sh && cd native/CloudResearch/Geometry && EB_BOTANY=1 EB_SCAN=1 EB_SETTLE=1 EB_VEIL=1 EB_LENS=1 taskset -c 1 out/bvh_refit --assets out/assets --rays 200000 --times 0.5,4,30",
+  "metrics": {
+    "triangles": 6888106,
+    "bvh_nodes": 4554867,
+    "build_s_median_of_5": 4.3613, "build_s_min": 4.3203, "build_s_max": 4.398,
+    "refit_s_median_of_5": 0.1278, "refit_s_min": 0.125, "refit_s_max": 0.1343,
+    "rebuild_s_median_of_5": 4.3629,
+    "wind_update_s_median_of_5": 0.3848,
+    "refit_over_rebuild_cpu_ratio": 0.0293,
+    "sah_refit_t30": 166.461, "sah_rebuild_t30": 166.39,
+    "nodes_per_ray_refit_t30": 126.64, "nodes_per_ray_rebuild_t30": 126.48,
+    "hit_mismatches": 0
+  },
+  "baseline": null,
+  "images": [],
+  "notes": "CPU timings say nothing absolute about Metal; the ratio and the quality result (refit does not degrade under wind of at most 3.4 cm) are the transferable findings (estimated for the GPU). The engine currently keeps foliage OUT of motion in the acceleration structure (static BLAS, wind only in the vertex shader), so traced light and shadows see unswayed foliage. If that is ever changed, a per-frame refit after a compute pass that writes swayed positions is sufficient; a rebuild is not needed for wind. On Metal the swayed vertex write is ~20.7 M vertices x 12-16 B per frame (estimated 250-330 MB of writes) plus the refit (requires-apple-silicon). The ns-per-ray numbers in run-200k-rays.json are noisy under shared-core load and are not used."
+}

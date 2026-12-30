@@ -1,0 +1,1378 @@
+{
+ "schema": "perf-model/1",
+ "labels": "historical = M1 Pro record; historical-derived = arithmetic on it; estimated/projected/hypothesized as README",
+ "a4": {
+  "total_s": 833.8543737499999,
+  "setup_s": 7.632992459,
+  "finish_s": 3.8404608749999625,
+  "shots_sum_s": 822.350532249,
+  "unaccounted_s": 0.0303881669999555,
+  "frame_loop_s": 810.8015647496795,
+  "gpu_span_s": 802.9336244593142,
+  "cpu_gpu_gap_s": 7.867940290365368,
+  "cpu_gpu_gap_ms_per_frame": 5.463847423864877,
+  "shot_transition_s": 11.548967499320497,
+  "per_shot": [
+   {
+    "shot": 0,
+    "name": "Valley",
+    "frames": 192,
+    "spp": 8,
+    "seconds": 96.66427812500001,
+    "share": 0.115924652035202,
+    "wall_ms_per_frame": 503.4597819010417,
+    "gpu_ms_per_frame": 442.8282283000347,
+    "p95_ms": 470.3505834331736,
+    "wall_minus_gpu_ms": 60.631553601007,
+    "gpu_ms_per_sample_upper_bound": 55.35352853750434
+   },
+   {
+    "shot": 1,
+    "name": "Canopy",
+    "frames": 192,
+    "spp": 8,
+    "seconds": 100.876667167,
+    "share": 0.1209763603125791,
+    "wall_ms_per_frame": 525.3993081614583,
+    "gpu_ms_per_frame": 519.4080256066323,
+    "p95_ms": 545.1620416715741,
+    "wall_minus_gpu_ms": 5.991282554825943,
+    "gpu_ms_per_sample_upper_bound": 64.92600320082904
+   },
+   {
+    "shot": 2,
+    "name": "Forest",
+    "frames": 192,
+    "spp": 10,
+    "seconds": 109.92765204100002,
+    "share": 0.13183075546709036,
+    "wall_ms_per_frame": 572.5398543802085,
+    "gpu_ms_per_frame": 565.9346983490346,
+    "p95_ms": 629.2012499179691,
+    "wall_minus_gpu_ms": 6.605156031173806,
+    "gpu_ms_per_sample_upper_bound": 56.593469834903466
+   },
+   {
+    "shot": 3,
+    "name": "Lupine",
+    "frames": 192,
+    "spp": 44,
+    "seconds": 212.03663204100002,
+    "share": 0.2542849671549139,
+    "wall_ms_per_frame": 1104.357458546875,
+    "gpu_ms_per_frame": 1098.853111327723,
+    "p95_ms": 1184.3270832905546,
+    "wall_minus_gpu_ms": 5.504347219152123,
+    "gpu_ms_per_sample_upper_bound": 24.97393434835734
+   },
+   {
+    "shot": 4,
+    "name": "River",
+    "frames": 192,
+    "spp": 10,
+    "seconds": 98.82499870800007,
+    "share": 0.1185158965630479,
+    "wall_ms_per_frame": 514.7135349375004,
+    "gpu_ms_per_frame": 508.578301437107,
+    "p95_ms": 547.3046250408515,
+    "wall_minus_gpu_ms": 6.13523350039344,
+    "gpu_ms_per_sample_upper_bound": 50.8578301437107
+   },
+   {
+    "shot": 5,
+    "name": "Dive",
+    "frames": 192,
+    "spp": 10,
+    "seconds": 92.67120775000001,
+    "share": 0.11113596170664689,
+    "wall_ms_per_frame": 482.6625403645833,
+    "gpu_ms_per_frame": 476.27605186547345,
+    "p95_ms": 585.7921249698848,
+    "wall_minus_gpu_ms": 6.386488499109873,
+    "gpu_ms_per_sample_upper_bound": 47.62760518654734
+   },
+   {
+    "shot": 6,
+    "name": "Flight",
+    "frames": 168,
+    "spp": 12,
+    "seconds": 57.560273999999936,
+    "share": 0.06902916841599158,
+    "wall_ms_per_frame": 342.6206785714282,
+    "gpu_ms_per_frame": 335.9882686033546,
+    "p95_ms": 410.7330417027697,
+    "wall_minus_gpu_ms": 6.632409968073603,
+    "gpu_ms_per_sample_upper_bound": 27.999022383612882
+   },
+   {
+    "shot": 7,
+    "name": "Sunset",
+    "frames": 120,
+    "spp": 9,
+    "seconds": 53.788822417000006,
+    "share": 0.0645062544615573,
+    "wall_ms_per_frame": 448.24018680833336,
+    "gpu_ms_per_frame": 441.72449409864686,
+    "p95_ms": 464.07708327751607,
+    "wall_minus_gpu_ms": 6.515692709686505,
+    "gpu_ms_per_sample_upper_bound": 49.0804993442941
+   }
+  ]
+ },
+ "film_seconds_by_category": {
+  "per_sample_gpu_s": {
+   "value": 682.066549315759,
+   "label": "estimated"
+  },
+  "per_frame_gpu_s": {
+   "value": 120.86707514355521,
+   "label": "estimated"
+  },
+  "cpu_gpu_gap_s": {
+   "value": 7.867940290365368,
+   "label": "historical-derived"
+  },
+  "shot_transitions_s": {
+   "value": 11.548967499320497,
+   "label": "historical-derived"
+  },
+  "setup_s": {
+   "value": 7.632992459,
+   "label": "historical"
+  },
+  "finish_s": {
+   "value": 3.8404608749999625,
+   "label": "historical"
+  }
+ },
+ "lupine_fit": {
+  "points": {
+   "Film3": {
+    "spp": 22,
+    "gpu_ms_mean": 571.658201085444,
+    "clip_wall_s": 16.193363166297786
+   },
+   "Lupine32": {
+    "spp": 32,
+    "gpu_ms_mean": 793.2233985503326,
+    "clip_wall_s": 21.662158749299124
+   },
+   "Lupine32B": {
+    "spp": 32,
+    "gpu_ms_mean": 811.174278992795,
+    "clip_wall_s": 21.810056583606638
+   },
+   "Lupine44": {
+    "spp": 44,
+    "gpu_ms_mean": 1028.4072590597054,
+    "clip_wall_s": 26.968246208154596
+   }
+  },
+  "per_sample_ms": {
+   "value": 20.66696925521764,
+   "label": "historical-derived",
+   "note": "least squares over 4 clips"
+  },
+  "per_sample_ms_two_point_22_44": {
+   "value": 20.76132081701188,
+   "label": "historical-derived"
+  },
+  "base_ms": {
+   "value": 129.4392836274959,
+   "label": "historical-derived",
+   "note": "per-frame work independent of spp"
+  },
+  "residual_ms": {
+   "Film3": -12.454406156839923,
+   "Lupine32": 2.44109875587219,
+   "Lupine32B": 20.39197919833464,
+   "Lupine44": -10.378671797366678
+  },
+  "repeat_32_vs_32B_pct": 2.2630296175413953,
+  "per_sample_share_at_44": {
+   "value": 0.8753936881675907,
+   "label": "estimated"
+  }
+ },
+ "profile": [
+  {
+   "point": 0,
+   "rep": 0,
+   "shot": 0,
+   "spp": 8,
+   "instrumented_gpu_ms": 682.5894999783486,
+   "pass_sum_ms": 632.8407916007563,
+   "raw_shares": {
+    "filter": 0.00012648000070540784,
+    "geometry": 0.5608152892460723,
+    "grade": 0.0009007005244597322,
+    "indirect": 0.20756780645894615,
+    "readback": 0.0004751721874853492,
+    "reflection": 0.0521458169131986,
+    "visibility": 0.003171611388797646,
+    "water": 0.1747971232803348
+   },
+   "raw_per_sample_share": 0.7356124125264071,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.8932024801203353,
+     "indirect_share": 0.037805251046306866,
+     "geometry_share": 0.6809586117825505,
+     "water_share": 0.21224386833778489,
+     "reflection_share": 0.06331700254323522
+    },
+    "f=0.3": {
+     "per_sample_share": 0.8820866444411052,
+     "indirect_share": 0.04977969016715032,
+     "geometry_share": 0.6724841346047533,
+     "water_share": 0.20960250983635179,
+     "reflection_share": 0.06252902735100649
+    },
+    "f=0.5": {
+     "per_sample_share": 0.8712440793584977,
+     "indirect_share": 0.06145975086992414,
+     "geometry_share": 0.6642179931293964,
+     "water_share": 0.20702608622910118,
+     "reflection_share": 0.06176042366238019
+    }
+   }
+  },
+  {
+   "point": 3,
+   "rep": 0,
+   "shot": 3,
+   "spp": 22,
+   "instrumented_gpu_ms": 1416.6323749814183,
+   "pass_sum_ms": 1392.131499829702,
+   "raw_shares": {
+    "filter": 2.83737215423648e-05,
+    "geometry": 0.3859709314130398,
+    "grade": 0.0006189250590113504,
+    "indirect": 0.48045536051140514,
+    "readback": 0.0001984965523907557,
+    "reflection": 0.015641841248639623,
+    "visibility": 0.000534821345121375,
+    "water": 0.11655125014884962
+   },
+   "raw_per_sample_share": 0.5025221815618894,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.8494103907420987,
+     "indirect_share": 0.12181664525863345,
+     "geometry_share": 0.6524044742615306,
+     "water_share": 0.19700591648056806,
+     "reflection_share": 0.026439315465911516
+    },
+    "f=0.3": {
+     "per_sample_share": 0.8162654831431275,
+     "indirect_share": 0.15608430487888733,
+     "geometry_share": 0.6269469495452838,
+     "water_share": 0.18931853359784365,
+     "reflection_share": 0.02540762492191891
+    },
+    "f=0.5": {
+     "per_sample_share": 0.7856101303670877,
+     "indirect_share": 0.1877780783893841,
+     "geometry_share": 0.6034015708577439,
+     "water_share": 0.18220855950934384,
+     "reflection_share": 0.02445342592506368
+    }
+   }
+  },
+  {
+   "point": 4,
+   "rep": 0,
+   "shot": 4,
+   "spp": 10,
+   "instrumented_gpu_ms": 1081.147583317943,
+   "pass_sum_ms": 1049.3691669544205,
+   "raw_shares": {
+    "filter": 3.692695120419584e-05,
+    "geometry": 0.31419086691977227,
+    "grade": 0.0006704027751578091,
+    "indirect": 0.46889325555270167,
+    "readback": 0.0002922787158276127,
+    "reflection": 0.053954717238556854,
+    "visibility": 0.0005810634271843484,
+    "water": 0.16138048841959524
+   },
+   "raw_per_sample_share": 0.4755713553393675,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.7907202313035971,
+     "indirect_share": 0.11694250904454254,
+     "geometry_share": 0.5223970539331484,
+     "water_share": 0.26832317737044875,
+     "reflection_share": 0.08970911728766232
+    },
+    "f=0.3": {
+     "per_sample_share": 0.7610537207623844,
+     "indirect_share": 0.15007336029484833,
+     "geometry_share": 0.5027975836101792,
+     "water_share": 0.25825613715220525,
+     "reflection_share": 0.08634338011755129
+    },
+    "f=0.5": {
+     "per_sample_share": 0.7335327881609439,
+     "indirect_share": 0.18080808128676806,
+     "geometry_share": 0.4846156103365432,
+     "water_share": 0.24891717782440073,
+     "reflection_share": 0.08322106393937757
+    }
+   }
+  },
+  {
+   "point": 5,
+   "rep": 0,
+   "shot": 5,
+   "spp": 10,
+   "instrumented_gpu_ms": 1057.1841666242108,
+   "pass_sum_ms": 1044.9632082600147,
+   "raw_shares": {
+    "filter": 3.736183294416735e-05,
+    "geometry": 0.35395955144370383,
+    "grade": 0.0008813706591137638,
+    "indirect": 0.4331959933613569,
+    "readback": 0.00026256901915605363,
+    "reflection": 0.057336149460816374,
+    "visibility": 0.0007150171107415653,
+    "water": 0.15361198711216736
+   },
+   "raw_per_sample_share": 0.5075715385558712,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.8033948565638749,
+     "indirect_share": 0.10285075300147567,
+     "geometry_share": 0.5602545876993177,
+     "water_share": 0.24314026886455725,
+     "reflection_share": 0.09075285762290038
+    },
+    "f=0.3": {
+     "per_sample_share": 0.7767645824924659,
+     "indirect_share": 0.132588720745895,
+     "geometry_share": 0.5416837279305499,
+     "water_share": 0.2350808545619161,
+     "reflection_share": 0.0877446562988367
+    },
+    "f=0.5": {
+     "per_sample_share": 0.7518431036633783,
+     "indirect_share": 0.1604184806490542,
+     "geometry_share": 0.5243045118051629,
+     "water_share": 0.22753859185821534,
+     "reflection_share": 0.08492948340913013
+    }
+   }
+  },
+  {
+   "point": 8,
+   "rep": 0,
+   "shot": 5,
+   "spp": 10,
+   "instrumented_gpu_ms": 617.1013333369046,
+   "pass_sum_ms": 602.4298334959894,
+   "raw_shares": {
+    "filter": 6.536037177591814e-05,
+    "geometry": 0.6098522123748141,
+    "grade": 0.001766319074777245,
+    "indirect": 0.2644929740615897,
+    "readback": 0.0008186985183300797,
+    "visibility": 0.0022824234725728823,
+    "water": 0.12072201212614003
+   },
+   "raw_per_sample_share": 0.7305742245009541,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.942456343544056,
+     "indirect_share": 0.05118023731211992,
+     "geometry_share": 0.7867223711179121,
+     "water_share": 0.155733972426144,
+     "reflection_share": 0.0
+    },
+    "f=0.3": {
+     "per_sample_share": 0.9266476611433764,
+     "indirect_share": 0.06709565916329635,
+     "geometry_share": 0.7735259571007451,
+     "water_share": 0.1531217040426313,
+     "reflection_share": 0.0
+    },
+    "f=0.5": {
+     "per_sample_share": 0.9113605764896232,
+     "indirect_share": 0.08248596146506622,
+     "geometry_share": 0.760764950642817,
+     "water_share": 0.15059562584680616,
+     "reflection_share": 0.0
+    }
+   }
+  },
+  {
+   "point": 0,
+   "rep": 1,
+   "shot": 0,
+   "spp": 8,
+   "instrumented_gpu_ms": 589.7998750442639,
+   "pass_sum_ms": 579.247499932535,
+   "raw_shares": {
+    "filter": 0.0008915303697813532,
+    "geometry": 0.5816094011974826,
+    "grade": 0.000928143925303401,
+    "indirect": 0.2127521772529104,
+    "readback": 0.00042785392951582104,
+    "reflection": 0.03920632655533621,
+    "visibility": 0.002036981890969565,
+    "water": 0.16214758487870062
+   },
+   "raw_per_sample_share": 0.7437569860761832,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.9079500909619453,
+     "indirect_share": 0.038957958507702464,
+     "geometry_share": 0.7100065190748828,
+     "water_share": 0.19794357188706257,
+     "reflection_share": 0.04786158440003546
+    },
+    "f=0.3": {
+     "per_sample_share": 0.8963106137287263,
+     "indirect_share": 0.05127804864642878,
+     "geometry_share": 0.700904581868782,
+     "water_share": 0.1954060318599444,
+     "reflection_share": 0.047248022236745416
+    },
+    "f=0.5": {
+     "per_sample_share": 0.8849657840968901,
+     "indirect_share": 0.06328626180516204,
+     "geometry_share": 0.6920330556950649,
+     "water_share": 0.19293272840182515,
+     "reflection_share": 0.04664999209573526
+    }
+   }
+  },
+  {
+   "point": 3,
+   "rep": 1,
+   "shot": 3,
+   "spp": 22,
+   "instrumented_gpu_ms": 1100.586208398454,
+   "pass_sum_ms": 1078.7045839242637,
+   "raw_shares": {
+    "filter": 3.6424879528029274e-05,
+    "geometry": 0.42520986802482624,
+    "grade": 0.0005042312845131732,
+    "indirect": 0.44293027378231187,
+    "readback": 0.00022430451022726003,
+    "reflection": 0.01564163959985063,
+    "visibility": 0.0004110254966472692,
+    "water": 0.1150422324220955
+   },
+   "raw_per_sample_share": 0.5402521004469217,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.8664700410939483,
+     "indirect_share": 0.10655742352739433,
+     "geometry_share": 0.6819623866640031,
+     "water_share": 0.18450765442994513,
+     "reflection_share": 0.02508645888770746
+    },
+    "f=0.3": {
+     "per_sample_share": 0.8367494203053552,
+     "indirect_share": 0.13720322401947022,
+     "geometry_share": 0.6585705271364247,
+     "water_share": 0.17817889316893043,
+     "reflection_share": 0.02422597312805112
+    },
+    "f=0.5": {
+     "per_sample_share": 0.8090000659841091,
+     "indirect_share": 0.1658163940592836,
+     "geometry_share": 0.636730169127728,
+     "water_share": 0.17226989685638117,
+     "reflection_share": 0.02342256042671701
+    }
+   }
+  },
+  {
+   "point": 4,
+   "rep": 1,
+   "shot": 4,
+   "spp": 10,
+   "instrumented_gpu_ms": 885.7931250240654,
+   "pass_sum_ms": 873.2242084806785,
+   "raw_shares": {
+    "filter": 0.00030175516022588655,
+    "geometry": 0.3313058533958836,
+    "grade": 0.0006176345524086653,
+    "indirect": 0.45348891636442734,
+    "readback": 0.0003033298964368905,
+    "reflection": 0.05988925798246427,
+    "visibility": 0.0004975813137663053,
+    "water": 0.15359567133438704
+   },
+   "raw_per_sample_share": 0.4849015247302706,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.789055109183329,
+     "indirect_share": 0.11069085004870007,
+     "geometry_share": 0.5391168371140523,
+     "water_share": 0.24993827206927668,
+     "reflection_share": 0.09745468427336518
+    },
+    "f=0.3": {
+     "per_sample_share": 0.7609773653697948,
+     "indirect_share": 0.14233603451396287,
+     "geometry_share": 0.5199328989304213,
+     "water_share": 0.24104446643937347,
+     "reflection_share": 0.09398685594729492
+    },
+    "f=0.5": {
+     "per_sample_share": 0.7348291968872905,
+     "indirect_share": 0.17180647987997397,
+     "geometry_share": 0.5020673307026161,
+     "water_share": 0.23276186618467443,
+     "reflection_share": 0.09075734577223672
+    }
+   }
+  },
+  {
+   "point": 5,
+   "rep": 1,
+   "shot": 5,
+   "spp": 10,
+   "instrumented_gpu_ms": 886.5275833522901,
+   "pass_sum_ms": 875.7066666148603,
+   "raw_shares": {
+    "filter": 4.520155710354965e-05,
+    "geometry": 0.38130590722175906,
+    "grade": 0.0006012762392401482,
+    "indirect": 0.3994583898214541,
+    "readback": 0.00031674417709151223,
+    "reflection": 0.05733088908058262,
+    "visibility": 0.000517582010388494,
+    "water": 0.16042400989238054
+   },
+   "raw_per_sample_share": 0.5417299171141396,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.8202307705759911,
+     "indirect_share": 0.09072271602841779,
+     "geometry_share": 0.5773335166198403,
+     "water_share": 0.24289725395615086,
+     "reflection_share": 0.0868044349089643
+    },
+    "f=0.3": {
+     "per_sample_share": 0.7961543424671773,
+     "indirect_share": 0.11741294753868646,
+     "geometry_share": 0.5603869091450376,
+     "water_share": 0.23576743332213973,
+     "reflection_share": 0.08425644376844142
+    },
+    "f=0.5": {
+     "per_sample_share": 0.7734510505613519,
+     "indirect_share": 0.14258097139476106,
+     "geometry_share": 0.5444068071724761,
+     "water_share": 0.22904424338887566,
+     "reflection_share": 0.08185377064868693
+    }
+   }
+  },
+  {
+   "point": 8,
+   "rep": 1,
+   "shot": 5,
+   "spp": 10,
+   "instrumented_gpu_ms": 598.5569165786728,
+   "pass_sum_ms": 588.3111248258501,
+   "raw_shares": {
+    "filter": 6.707061891496742e-05,
+    "geometry": 0.5926079219507995,
+    "grade": 0.0009025835928513172,
+    "indirect": 0.2882703009331325,
+    "readback": 0.0004065309219342396,
+    "visibility": 0.00041609211376398604,
+    "water": 0.11732949986860357
+   },
+   "raw_per_sample_share": 0.709937421819403,
+   "corrected": {
+    "f=0.1": {
+     "per_sample_share": 0.9403515267879924,
+     "indirect_share": 0.05727450250095335,
+     "geometry_share": 0.7849420907619825,
+     "water_share": 0.1554094360260099,
+     "reflection_share": 0.0
+    },
+    "f=0.3": {
+     "per_sample_share": 0.9227351283164988,
+     "indirect_share": 0.07493537456855887,
+     "geometry_share": 0.7702371083655133,
+     "water_share": 0.1524980199509855,
+     "reflection_share": 0.0
+    },
+    "f=0.5": {
+     "per_sample_share": 0.905766637748649,
+     "indirect_share": 0.09194670305230643,
+     "geometry_share": 0.7560729558289631,
+     "water_share": 0.1496936819196859,
+     "reflection_share": 0.0
+    }
+   }
+  }
+ ],
+ "per_shot_sample_model": [
+  {
+   "shot": 0,
+   "name": "Valley",
+   "spp": 8,
+   "gpu_ms_per_frame": 442.8282283000347,
+   "per_sample_share": {
+    "value": 0.8963106137287263,
+    "label": "estimated",
+    "low": 0.8849657840968901,
+    "high": 0.9079500909619453,
+    "source": "profile.json rep 1, indirect corrected"
+   },
+   "per_sample_ms": {
+    "value": 49.61395513550108,
+    "label": "estimated"
+   },
+   "base_ms": {
+    "value": 45.91658721602607,
+    "label": "estimated"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 76.20703508812966,
+    "label": "estimated"
+   }
+  },
+  {
+   "shot": 1,
+   "name": "Canopy",
+   "spp": 8,
+   "gpu_ms_per_frame": 519.4080256066323,
+   "per_sample_share": {
+    "value": 0.8440443624705494,
+    "label": "estimated (low confidence)",
+    "low": 0.8247531673235453,
+    "high": 0.8643968743773145,
+    "source": "mean of profiled non-lupine shots"
+   },
+   "per_sample_ms": {
+    "value": 54.8004269794046,
+    "label": "estimated (low confidence)"
+   },
+   "base_ms": {
+    "value": 81.00460977139556,
+    "label": "estimated (low confidence)"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 84.17345584036546,
+    "label": "estimated (low confidence)"
+   }
+  },
+  {
+   "shot": 2,
+   "name": "Forest",
+   "spp": 10,
+   "gpu_ms_per_frame": 565.9346983490346,
+   "per_sample_share": {
+    "value": 0.8440443624705494,
+    "label": "estimated (low confidence)",
+    "low": 0.8247531673235453,
+    "high": 0.8643968743773145,
+    "source": "mean of profiled non-lupine shots"
+   },
+   "per_sample_ms": {
+    "value": 47.76739916679736,
+    "label": "estimated (low confidence)"
+   },
+   "base_ms": {
+    "value": 88.26070668106104,
+    "label": "estimated (low confidence)"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 91.71340640025095,
+    "label": "estimated (low confidence)"
+   }
+  },
+  {
+   "shot": 3,
+   "name": "Lupine",
+   "spp": 44,
+   "gpu_ms_per_frame": 1098.853111327723,
+   "per_sample_share": {
+    "value": 0.8753936881675907,
+    "label": "historical-derived",
+    "low": 0.8753936881675907,
+    "high": 0.8753936881675907,
+    "source": "Film3-Lupine fit (film mode)"
+   },
+   "per_sample_ms": {
+    "value": 21.862024497263807,
+    "label": "historical-derived"
+   },
+   "base_ms": {
+    "value": 136.92403344811544,
+    "label": "historical-derived"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 184.69038295288462,
+    "label": "historical-derived"
+   }
+  },
+  {
+   "shot": 4,
+   "name": "River",
+   "spp": 10,
+   "gpu_ms_per_frame": 508.578301437107,
+   "per_sample_share": {
+    "value": 0.7609773653697948,
+    "label": "estimated",
+    "low": 0.7348291968872905,
+    "high": 0.789055109183329,
+    "source": "profile.json rep 1, indirect corrected"
+   },
+   "per_sample_ms": {
+    "value": 38.7016575911855,
+    "label": "estimated"
+   },
+   "base_ms": {
+    "value": 121.56172552525197,
+    "label": "estimated"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 74.30718257507617,
+    "label": "estimated"
+   }
+  },
+  {
+   "shot": 5,
+   "name": "Dive",
+   "spp": 10,
+   "gpu_ms_per_frame": 476.27605186547345,
+   "per_sample_share": {
+    "value": 0.8594447353918381,
+    "label": "estimated",
+    "low": 0.8396088441550005,
+    "high": 0.8802911486819918,
+    "source": "profile.json rep 1, indirect corrected"
+   },
+   "per_sample_ms": {
+    "value": 40.93329453689911,
+    "label": "estimated"
+   },
+   "base_ms": {
+    "value": 66.94310649648236,
+    "label": "estimated"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 78.59192551084628,
+    "label": "estimated"
+   }
+  },
+  {
+   "shot": 6,
+   "name": "Flight",
+   "spp": 12,
+   "gpu_ms_per_frame": 335.9882686033546,
+   "per_sample_share": {
+    "value": 0.8440443624705494,
+    "label": "estimated (low confidence)",
+    "low": 0.8247531673235453,
+    "high": 0.8643968743773145,
+    "source": "mean of profiled non-lupine shots"
+   },
+   "per_sample_ms": {
+    "value": 23.632416997575177,
+    "label": "estimated (low confidence)"
+   },
+   "base_ms": {
+    "value": 52.39926463245246,
+    "label": "estimated (low confidence)"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 47.64295266711156,
+    "label": "estimated (low confidence)"
+   }
+  },
+  {
+   "shot": 7,
+   "name": "Sunset",
+   "spp": 9,
+   "gpu_ms_per_frame": 441.72449409864686,
+   "per_sample_share": {
+    "value": 0.8440443624705494,
+    "label": "estimated (low confidence)",
+    "low": 0.8247531673235453,
+    "high": 0.8643968743773145,
+    "source": "mean of profiled non-lupine shots"
+   },
+   "per_sample_ms": {
+    "value": 41.42611877879093,
+    "label": "estimated (low confidence)"
+   },
+   "base_ms": {
+    "value": 68.88942508952852,
+    "label": "estimated (low confidence)"
+   },
+   "per_sample_seconds_in_film": {
+    "value": 44.7402082810942,
+    "label": "estimated (low confidence)"
+   }
+  }
+ ],
+ "lupine_consistency": {
+  "fit_per_sample_ms": 20.66696925521764,
+  "a4_scaled_per_sample_ms": 21.862024497263807,
+  "note": "A4 lupine GPU span (1098.9 ms) vs fit at 44 spp (1038.8 ms)",
+  "profile_corrected_share_f0.3": 0.8367494203053552,
+  "fit_share_at_22": 0.7784001200751249
+ },
+ "repeatability": {
+  "stayCA_full_films_s": {
+   "value": {
+    "n": 3,
+    "min": 833.8543737499999,
+    "max": 978.6218400419999,
+    "median": 925.9234599590001,
+    "range_pct_of_min": 17.361240865230876,
+    "cv_pct": 6.554028690014542
+   },
+   "label": "historical",
+   "note": "same StayCA renderer; GPU load and battery differed"
+  },
+  "stayCA_per_shot_s": [
+   {
+    "value": {
+     "n": 3,
+     "min": 96.66427812500001,
+     "max": 124.12402362499999,
+     "median": 99.008736583,
+     "range_pct_of_min": 28.407335194176703,
+     "cv_pct": 11.659546517068128
+    },
+    "label": "historical",
+    "shot": "Valley"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 100.876667167,
+     "max": 137.82560479199998,
+     "median": 134.511468375,
+     "range_pct_of_min": 36.62783343528936,
+     "cv_pct": 13.417249086413186
+    },
+    "label": "historical",
+    "shot": "Canopy"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 108.38163504099998,
+     "max": 135.167719375,
+     "median": 109.92765204100002,
+     "range_pct_of_min": 24.714597010708527,
+     "cv_pct": 10.421255200805362
+    },
+    "label": "historical",
+    "shot": "Forest"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 212.03663204100002,
+     "max": 251.74232391700002,
+     "median": 217.95140837499997,
+     "range_pct_of_min": 18.72586424987282,
+     "cv_pct": 7.696943019963134
+    },
+    "label": "historical",
+    "shot": "Lupine"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 98.82499870800007,
+     "max": 125.612669417,
+     "median": 110.78823758299995,
+     "range_pct_of_min": 27.106168539551348,
+     "cv_pct": 9.805442766837606
+    },
+    "label": "historical",
+    "shot": "River"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 92.67120775000001,
+     "max": 116.41283304199999,
+     "median": 104.37256412500005,
+     "range_pct_of_min": 25.619203492036046,
+     "cv_pct": 9.276697600959402
+    },
+    "label": "historical",
+    "shot": "Dive"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 54.26873950000004,
+     "max": 57.88379050000003,
+     "median": 57.560273999999936,
+     "range_pct_of_min": 6.661387445713552,
+     "cv_pct": 2.887077632421923
+    },
+    "label": "historical",
+    "shot": "Flight"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 51.52424029200006,
+     "max": 54.677258375000065,
+     "median": 53.788822417000006,
+     "range_pct_of_min": 6.119484858255274,
+     "cv_pct": 2.489124203041416
+    },
+    "label": "historical",
+    "shot": "Sunset"
+   }
+  ],
+  "releaseE_full_films_s": {
+   "value": {
+    "n": 3,
+    "min": 835.0337990409998,
+    "max": 843.726043543,
+    "median": 837.3677725,
+    "range_pct_of_min": 1.0409452302389166,
+    "cv_pct": 0.4379561350302485
+   },
+   "label": "historical",
+   "note": "filmE1-E3, Phase6731/Evidence/master-filmE*.json"
+  },
+  "releaseE_per_shot_s": [
+   {
+    "value": {
+     "n": 3,
+     "min": 97.05529212500001,
+     "max": 99.56830825,
+     "median": 97.169444916,
+     "range_pct_of_min": 2.589262336940282,
+     "cv_pct": 1.183158024019759
+    },
+    "label": "historical",
+    "shot": "Valley"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 101.27953629099999,
+     "max": 101.666228875,
+     "median": 101.4924165,
+     "range_pct_of_min": 0.38180722203245226,
+     "cv_pct": 0.15582958776022857
+    },
+    "label": "historical",
+    "shot": "Canopy"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 107.11023824999998,
+     "max": 107.612511875,
+     "median": 107.205041542,
+     "range_pct_of_min": 0.4689314795731165,
+     "cv_pct": 0.20305198027708699
+    },
+    "label": "historical",
+    "shot": "Forest"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 206.97598158300008,
+     "max": 209.24417425000007,
+     "median": 207.67955179200004,
+     "range_pct_of_min": 1.095872404929467,
+     "cv_pct": 0.4558260518737037
+    },
+    "label": "historical",
+    "shot": "Lupine"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 103.87081137500002,
+     "max": 104.77583449999997,
+     "median": 104.562331416,
+     "range_pct_of_min": 0.8712968667709676,
+     "cv_pct": 0.36998116323490726
+    },
+    "label": "historical",
+    "shot": "River"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 96.01501491599993,
+     "max": 97.689393333,
+     "median": 96.04359925000006,
+     "range_pct_of_min": 1.7438714335095653,
+     "cv_pct": 0.810351558240418
+    },
+    "label": "historical",
+    "shot": "Dive"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 58.93152920800003,
+     "max": 59.56955975000005,
+     "median": 59.071316583,
+     "range_pct_of_min": 1.0826641537640782,
+     "cv_pct": 0.4626307527363637
+    },
+    "label": "historical",
+    "shot": "Flight"
+   },
+   {
+    "value": {
+     "n": 3,
+     "min": 54.755395582999995,
+     "max": 55.08776904199999,
+     "median": 54.780928124999946,
+     "range_pct_of_min": 0.6070149899587035,
+     "cv_pct": 0.2752168582509726
+    },
+    "label": "historical",
+    "shot": "Sunset"
+   }
+  ],
+  "pilot_controls_projected_s": {
+   "value": {
+    "n": 2,
+    "min": 851.7813685260757,
+    "max": 855.3549434431314,
+    "median": 853.5681559846035,
+    "range_pct_of_min": 0.41954133409134264,
+    "cv_pct": 0.20933155085510552
+   },
+   "label": "historical",
+   "note": "same StayCA app, 6 frames per shot"
+  },
+  "pilot_stayA_vs_stayC_s": {
+   "value": {
+    "n": 2,
+    "min": 51.185854625,
+    "max": 54.685767250000005,
+    "median": 52.9358109375,
+    "range_pct_of_min": 6.83765593178275,
+    "cv_pct": 3.305808074927073
+   },
+   "label": "historical",
+   "note": "StayPilotA vs StayPilotC 48-frame pilots, different GPU load"
+  },
+  "lupine_32_vs_32B_gpu_ms": {
+   "value": {
+    "n": 2,
+    "min": 793.2233985503326,
+    "max": 811.174278992795,
+    "median": 802.1988387715638,
+    "range_pct_of_min": 2.2630296175413953,
+    "cv_pct": 1.1188548010086428
+   },
+   "label": "historical"
+  },
+  "initial_gpu_load_pct": {
+   "filmStayA1": [
+    93,
+    71,
+    74,
+    73,
+    71
+   ],
+   "filmStayA3": [
+    22,
+    24,
+    20,
+    20,
+    22
+   ],
+   "filmStayA4": [
+    99,
+    0,
+    0,
+    0,
+    7
+   ]
+  },
+  "stayCA_worst_shot": {
+   "shot": "Canopy",
+   "range_pct": 36.62783343528936
+  },
+  "paired_stills_E_C_C_E": {
+   "value": {
+    "E": [
+     15.935768625,
+     15.560499916000005
+    ],
+    "C": [
+     16.084866749999996,
+     15.969649458
+    ],
+    "C_minus_E_pct": 1.772424775567604
+   },
+   "label": "historical",
+   "note": "nine instrumented stills per run, AC power"
+  }
+ },
+ "attribution": {
+  "studyC_s": {
+   "value": 1206.7322185,
+   "label": "historical"
+  },
+  "a4_s": {
+   "value": 833.8543737499999,
+   "label": "historical"
+  },
+  "saved_s": {
+   "value": 372.8778447500001,
+   "label": "historical"
+  },
+  "cpu_gpu_overlap_s": {
+   "value": 54.65425653976841,
+   "label": "historical-derived",
+   "note": "per-frame wall minus GPU span: 43.4 ms (Study C) vs 5.5 ms (A4); resident worker + animation prepared during the previous submission"
+  },
+  "gpu_span_reduction_s": {
+   "value": 308.5516684162431,
+   "label": "historical-derived",
+   "note": "mean GPU span 771.9 -> 557.6 ms"
+  },
+  "gpu_code_attributable_upper_s": {
+   "value": 64.07689055512712,
+   "label": "estimated",
+   "note": "SwiftCA nine-still gain 5.8% applied to the Study C GPU span; stills over-weight indirect"
+  },
+  "gpu_unexplained_s": {
+   "value": 244.47477786111597,
+   "label": "estimated",
+   "note": "GPU span reduction not explained by the recorded still deltas (SwiftCA nine-still gain against the single stale 12.777 s 'before' run); load/power is likely but unverified (Study C started on battery at 30%). This is a residual, not a measured cause."
+  },
+  "cpu_gap_ms_studyC_vs_a4": {
+   "value": [
+    43.418192243148496,
+    5.463847423864877
+   ],
+   "label": "historical",
+   "note": "per-frame wall minus GPU span fell 43.4 -> 5.5 ms: a code change (resident worker, animation prepared during the previous submission)"
+  },
+  "film_gpu_span_ms_releaseE_vs_studyC": {
+   "value": {
+    "releaseE_filmE1_E3": [
+     533.6838006649891,
+     533.173458736807,
+     538.716079804807
+    ],
+    "studyC_filmC": 771.864786719137
+   },
+   "label": "historical",
+   "note": "Release E film GPU span ~533-539 ms/frame vs Study C film 772 ms/frame (-31%), while paired alternating stills (E C C E, AC power, Phase674/Evidence/paired.json) put Study C only ~1.7% slower than Release E. A 31% film-level gap with a 1.7% controlled-still gap points at run conditions of the single Study C film, not code; still unverified."
+  },
+  "other_s": {
+   "value": 9.671919793988593,
+   "label": "historical-derived",
+   "note": "setup, finish, transitions"
+  },
+  "releaseE_filmE2_s": {
+   "value": 835.0337990409998,
+   "label": "historical",
+   "note": "Release E (less content) took 835.03 s; A4 is within 0.2% of it"
+  },
+  "releaseE_gpu_ms": {
+   "value": 533.173458736807,
+   "label": "historical"
+  },
+  "releaseE_gap_ms": {
+   "value": 27.64179407103154,
+   "label": "historical"
+  }
+ },
+ "geometry": {
+  "static_triangles": 9669620,
+  "triangles_rasterized_per_frame_upper": [
+   {
+    "shot": 0,
+    "per_sample": 6991528,
+    "per_frame": 55932224
+   },
+   {
+    "shot": 1,
+    "per_sample": 5636897,
+    "per_frame": 45095176
+   },
+   {
+    "shot": 2,
+    "per_sample": 4055795,
+    "per_frame": 40557950
+   },
+   {
+    "shot": 3,
+    "per_sample": 4633141,
+    "per_frame": 203858204
+   },
+   {
+    "shot": 4,
+    "per_sample": 3179368,
+    "per_frame": 31793680
+   },
+   {
+    "shot": 5,
+    "per_sample": 4128810,
+    "per_frame": 41288100
+   },
+   {
+    "shot": 6,
+    "per_sample": 2106940,
+    "per_frame": 25283280
+   },
+   {
+    "shot": 7,
+    "per_sample": 5663816,
+    "per_frame": 50974344
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "id": "pipeline-frames",
+   "title": "Encode frame N+1 while frame N runs (remove the per-frame CPU-GPU gap)",
+   "saving_s": {
+    "low": 3.933970145182684,
+    "mid": 6.294352232292295,
+    "high": 7.867940290365368
+   },
+   "label": "projected",
+   "confidence": "medium",
+   "quality_impact": "none (bit-identical intended)",
+   "basis": "A4 mean wall 563.06 ms vs GPU span 557.59 ms per frame"
+  },
+  {
+   "id": "fixed-overhead",
+   "title": "Overlap setup (water solve, hashing) with shot 0's cold start; prepare next shots and join incrementally",
+   "saving_s": {
+    "low": 0.0,
+    "mid": 7.632992459000093,
+    "high": 11.278082984809203
+   },
+   "label": "projected",
+   "confidence": "medium",
+   "quality_impact": "none",
+   "basis": "perf-delivery-model-001: setup 7.63 s beside the 10.6 s shot-0 cold start; low 0 if the cold start needs the flow first"
+  },
+  {
+   "id": "lupine-sample-pattern",
+   "title": "Lupine: decorrelate pixel jitter from the lens sample (progressive Halton pattern) at fewer spp",
+   "saving_s": {
+    "low": 0.0,
+    "mid": 15.872232388007149,
+    "high": 15.872232388007149
+   },
+   "label": "projected",
+   "confidence": "low",
+   "quality_impact": "must match or beat engine-44 on linear RMSE, tonemapped PSNR, max and p99.9 error at 4K (MacValidation perf/55)",
+   "basis": "fixture: equal-error spp {'low': 44, 'conservative': 40, 'mid': 40, 'optimistic': 40} for the multi-line 'prog' pattern (Halton jitter + progressive lens + helper; variants.py pattern, EB_PATTERN=halton), NOT the one-expression R2 jitter; per-sample 20.67 ms x 192 frames; no extra passes; one fixture, see perf-sampling-lupine-002"
+  },
+  {
+   "id": "lupine-adaptive",
+   "title": "Lupine: tile-adaptive allocation (stencil-masked extra passes, Shaders/Perf/adaptive.metal)",
+   "saving_s": {
+    "low": 0.0,
+    "mid": 31.109575480493998,
+    "high": 67.93315462067058
+   },
+   "label": "projected",
+   "confidence": "low",
+   "quality_impact": "adaptive class; worst-pixel error rises (fixture max error 0.80 vs 0.66 tonemapped)",
+   "basis": "fixture: engine-44 error at 17.6 effective spp but 64 passes; savings for vertex share 0.6/0.4/0.2 (unknown; MacValidation perf/60)"
+  },
+  {
+   "id": "lupine-defocus-layer",
+   "title": "Lupine: render the far defocused layer at half resolution and composite",
+   "saving_s": {
+    "low": 0.0,
+    "mid": 0.0,
+    "high": 18.469038295288463
+   },
+   "label": "hypothesized",
+   "confidence": "low",
+   "quality_impact": "approximation; layer boundary and partial occlusion must be validated",
+   "basis": "per-sample work in lupine 184.7 s; half-res background removes 3/4 of its fragment+resolve cost"
+  },
+  {
+   "id": "visibility-buffer-shading",
+   "title": "Shade once per visible pixel per sample (tile or compute resolve; removes 2x2 quad over-shading on sub-pixel foliage)",
+   "saving_s": {
+    "low": 34.10332746578795,
+    "mid": 61.38598943841831,
+    "high": 102.30998239736384
+   },
+   "label": "projected",
+   "confidence": "low",
+   "quality_impact": "must be bit-close; blocked by the 22-level tile outlier",
+   "basis": "round2 PilotSelect 776.6 s vs CurrentA 851.8 s projected (8.8%); 17-42% sub-pixel triangles (perf-geometry-stats-001); per-sample work 682 s"
+  },
+  {
+   "id": "resolve-bandwidth",
+   "title": "Fold per-sample resolve inputs into fewer passes (memoryless color, 2 samples per resolve read)",
+   "saving_s": {
+    "low": 13.641330986315179,
+    "mid": 27.282661972630358,
+    "high": 47.74465845210313
+   },
+   "label": "estimated",
+   "confidence": "low",
+   "quality_impact": "none if exact",
+   "basis": "per sample: color rgba16F store+load and sum load+store = ~265 MB at 4K; water/resolve is 22% of lupine per-sample GPU time (raw profile)"
+  },
+  {
+   "id": "indirect-fresh-budget",
+   "title": "Disocclusion-aware indirect budget (fresh cells get 3x rays only where history truly fails)",
+   "saving_s": {
+    "low": 11.123571292467382,
+    "mid": 12.924530454104959,
+    "high": 23.83622419814439
+   },
+   "label": "projected",
+   "confidence": "low",
+   "quality_impact": "must keep the 6.7.3.1 fresh-pixel accuracy (stricter rejection without extra rays was worse)",
+   "basis": "film-mode indirect ~85 s (corrected profile, f=0.3); fresh-cell extra rays ~32 s; README: fresh rays cost 17% of the forest shot; fixture: 51-88% of fresh cells are not disoccluded (river-like 51%, forest-like 58%, lupine-like 88%)"
+  },
+  {
+   "id": "msaa-coverage",
+   "title": "Pinhole shots: replace k of the jittered full passes with 4x MSAA coverage (shade per pixel per primitive)",
+   "saving_s": {
+    "low": 68.2066549315759,
+    "mid": 170.51663732893974,
+    "high": 272.8266197263036
+   },
+   "label": "hypothesized",
+   "confidence": "low",
+   "quality_impact": "quality trade: shading and stochastic patterns no longer supersampled; needs converged-reference test",
+   "basis": "six of eight shots have aperture 0; per-sample work 682 s"
+  }
+ ],
+ "targets": {
+  "600": {
+   "required_saving_s": 233.85437374999992,
+   "required_pct": 28.044989762218652
+  },
+  "540": {
+   "required_saving_s": 293.8543737499999,
+   "required_pct": 35.24049078599679
+  },
+  "300": {
+   "required_saving_s": 533.8543737499999,
+   "required_pct": 64.02249488110932
+  },
+  "sum_projected_mid_s": 162.50233442494715,
+  "sum_all_mid_s": 333.0189717538869,
+  "note": "Savings overlap (e.g. adaptive sampling and visibility-buffer shading both act on lupine per-sample work); sums are optimistic upper bounds, not forecasts."
+ }
+}

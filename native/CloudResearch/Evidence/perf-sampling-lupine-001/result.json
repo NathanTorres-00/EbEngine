@@ -1,0 +1,101 @@
+{
+ "id": "perf-sampling-lupine-001",
+ "title": "Lupine macro shot: thin-lens sample pattern, adaptive allocation and a half-resolution defocus layer vs a converged reference (CPU fixture)",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "measured",
+ "summary": "On a 512x288 native-4K-pitch crop of a procedural lupine scene (8 mm aperture, focus 0.62 m), the engine's per-pass pattern plateaus (44 to 88 spp gains 0.8 dB) because its pixel jitter is a function of the lens sample. The multi-line progressive pattern (uniform-prog: Halton jitter + progressive lens) at 32 spp beats engine-44 on linear RMSE, tonemapped PSNR, max and p99.9 error; SSIM was not computed for it (corrected 2026-12-30, see corrections). The one-expression R2 jitter does not beat engine-44 at 32 spp. Tile-adaptive allocation reaches engine-44 PSNR at ~17.6 effective spp but needs 64 passes; the half-resolution defocus layer did not help.",
+ "hardware": {
+  "cpu": "Intel Xeon @ 2.60GHz (cloud), taskset -c 2,3, 2 threads",
+  "cores": 4,
+  "os": "Linux x86_64",
+  "gpu": null
+ },
+ "revision": "e3515ace95772193f605b6806382495084b0275f",
+ "command": "bash native/CloudResearch/Sampling/build.sh && taskset -c 2,3 native/CloudResearch/Sampling/out/lupine_fixture --out native/CloudResearch/Sampling/out/full --ref-spp 4096 --threads 2",
+ "metrics": {
+  "reference_spp": 4096,
+  "reference_halves_psnr_tm_db": 54.06,
+  "engine_44": {
+   "rmse": 0.1469,
+   "psnr_tm": 37.94,
+   "max_tm": 0.66,
+   "p999_tm": 0.167,
+   "ssim_tm_luma": 0.96111
+  },
+  "engine_88": {
+   "rmse": 0.1435,
+   "psnr_tm": 38.71
+  },
+  "halton_32": {
+   "rmse": 0.1003,
+   "psnr_tm": 39.2,
+   "max_tm": 0.622,
+   "p999_tm": 0.123
+  },
+  "halton_44": {
+   "rmse": 0.0831,
+   "psnr_tm": 40.72,
+   "max_tm": 0.532,
+   "p999_tm": 0.11
+  },
+  "halton_88": {
+   "rmse": 0.0559,
+   "psnr_tm": 43.47
+  },
+  "engine_lens_r2_jitter_44": {
+   "rmse": 0.0921,
+   "psnr_tm": 39.36,
+   "max_tm": 0.544,
+   "ssim_tm_luma": 0.9641
+  },
+  "adaptive_n0_8_budget_16_nmax_64": {
+   "rmse": 0.0845,
+   "psnr_tm": 37.52,
+   "max_tm": 0.827,
+   "passes": 64
+  },
+  "adaptive_n0_8_budget_22_nmax_64": {
+   "rmse": 0.0792,
+   "psnr_tm": 39.14,
+   "max_tm": 0.795,
+   "passes": 64,
+   "ssim_tm_luma": 0.95552
+  },
+  "layer_near22_far88": {
+   "rmse": 0.1545,
+   "psnr_tm": 37.21,
+   "fragment_cost_spp": 44,
+   "passes": 110
+  }
+ },
+ "model_input": {
+  "pattern_equal_error_spp": {
+   "low": 44,
+   "conservative": 32,
+   "mid": 32,
+   "optimistic": 32
+  },
+  "adaptive": {
+   "equal_error_effective_spp": 17.6,
+   "passes": 64
+  },
+  "note": "corrected: only 32 spp was measured (4 of 5 metrics); mid/optimistic interpolations removed; low 44 = no saving"
+ },
+ "baseline": "engine pattern at 44 spp (current lupine budget)",
+ "images": [
+  "reference.png",
+  "uniform-engine-44.png",
+  "uniform-engine-r2-44.png",
+  "adaptive-8-22.png",
+  "adaptive-8-22-samples.png"
+ ],
+ "notes": "Error metrics: rmse and relmse in linear radiance; psnr_tm, max_tm and p999_tm on x/(1+x); SSIM (ssim.json, via Lab/metrics.py) on (x/(1+x))^(1/2.2) luma. Shading is a deterministic function of the hit, as in the engine, so all variance comes from the camera sample pattern; the fixture does not model the engine's per-sample AO rotation, texture filtering or the 1/12-resolution indirect light. The scene is procedural, not the lupine mesh: absolute errors depend on its glint population; the transferable findings are the plateau of the engine pattern and the ranking of patterns. 'mid' and 'optimistic' equal-error spp are interpolations on tonemapped PSNR; only 32 was measured to beat engine-44 on all metrics. Time savings on the Mac are projected only (Architecture/model.py) and need MacValidation stages perf/55 (4K quality) and perf/70 (A-B-B-A timing). A per-frame-constant pattern is kept, as in the engine, so temporal behaviour is unchanged in kind; flicker under camera motion is not measured here.",
+ "corrections": {
+  "date": "2026-12-30",
+  "source": "ADVISOR-2.md",
+  "original_summary": "On a 512x288 native-4K-pitch crop of a procedural lupine scene (8 mm aperture, focus 0.62 m), the engine's own per-pass pattern stops converging: 44 to 88 spp gains 0.8 dB and linear RMSE stays 0.143-0.155 from 22 spp up, because its pixel jitter is a function of the lens sample (x jitter and lens radius are both monotone in j; y jitter = 1 - lens angle/2pi). A decorrelated progressive Halton pattern at 32 spp beats engine-44 on every metric (linear RMSE 0.100 vs 0.147, tonemapped PSNR 39.20 vs 37.94 dB, max 0.62 vs 0.66, p99.9 0.12 vs 0.17). Tile-adaptive allocation reaches engine-44 PSNR at ~17.6 effective spp but needs 64 passes and raises the worst pixel (0.83). The half-resolution defocus layer did not help (limited by the in-focus layer).",
+  "text": "The pattern that beats engine-44 at 32 spp is 'uniform-prog' (Halton jitter + progressive lens radius and angle + a radical-inverse helper; Shaders/Perf/variants.py pattern, EB_PATTERN=halton, several lines), NOT a one-expression change. The one-expression R2 jitter ('uniform-engine-r2') at 32 spp loses to engine-44 on tonemapped PSNR (36.97 vs 37.94 dB) and max error (0.711 vs 0.660). 'Every metric' was overstated: SSIM was not computed for Halton-32 here; perf-sampling-lupine-002 computes it and on this same scene seed prog-32 has lower SSIM than engine-44 (0.9585 vs 0.9609). The supported projection was 47.6 s (12 samples x 20.67 ms x 192 frames) from one fixture, one frame, one crop, no flicker test; see -002 and perf-sampling-lupine-seq-001 for the round-two status."
+ },
+ "superseded_by": "perf-sampling-lupine-002"
+}

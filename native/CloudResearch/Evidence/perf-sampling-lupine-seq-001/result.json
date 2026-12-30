@@ -1,0 +1,262 @@
+{
+ "id": "perf-sampling-lupine-seq-001",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "measured",
+ "title": "Lupine moving-camera sequence (24 frames): per-frame quality, worst frame and temporal flicker against converged per-frame references (CPU fixture)",
+ "summary": "Camera motion and focus pull of lupine shot frames 84-107 (Expedition.swift shot 3) on the fixture field, 512-spp per-frame references. engine-44 SSIM 0.9402 (worst 0.9339 @ 19), flicker 0.02741 (max 0.03080); engine-40 SSIM 0.9348 (worst 0.9277 @ 19), flicker 0.03130 (max 0.03433); engine-32 SSIM 0.9206 (worst 0.9113 @ 22), flicker 0.03439 (max 0.03839); prog-32 SSIM 0.9369 (worst 0.9268 @ 21), flicker 0.03053 (max 0.03439); prog-40 SSIM 0.9499 (worst 0.9422 @ 21), flicker 0.02626 (max 0.02957); engine-r2-32 SSIM 0.9233 (worst 0.9154 @ 20), flicker 0.03299 (max 0.03664); prog-44 SSIM 0.9557 (worst 0.9478 @ 21), flicker 0.02485 (max 0.02788). Reference-halves flicker floor 0.01379.",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz (cloud, shared)",
+  "cores": 4,
+  "os": "Linux x86_64",
+  "gpu": null
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "bash native/CloudResearch/Sampling/run_v2.sh && python3 native/CloudResearch/Sampling/analyze_v2.py",
+ "metrics": {
+  "engine-16": {
+   "pattern": "engine",
+   "spp": 16,
+   "rotating": false,
+   "ssim_mean": 0.8783829914824487,
+   "worst_ssim": {
+    "frame": 18,
+    "value": 0.8643204879410072
+   },
+   "psnr_disp_mean": 28.902388312515317,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 27.372572359918056
+   },
+   "flicker_excess_mean": 0.0470641682146511,
+   "flicker_excess_max": 0.053197027939379395,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 27.82133333333333,
+   "max_tm_worst": 0.80349,
+   "rmse_mean": 0.2464269166666667
+  },
+  "engine-32": {
+   "pattern": "engine",
+   "spp": 32,
+   "rotating": false,
+   "ssim_mean": 0.9206483263663304,
+   "worst_ssim": {
+    "frame": 22,
+    "value": 0.9112970065658459
+   },
+   "psnr_disp_mean": 31.485038395609724,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 30.24770025589209
+   },
+   "flicker_excess_mean": 0.034389024383370694,
+   "flicker_excess_max": 0.03839174859078518,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 30.683666666666664,
+   "max_tm_worst": 0.7088,
+   "rmse_mean": 0.21866399999999997
+  },
+  "engine-40": {
+   "pattern": "engine",
+   "spp": 40,
+   "rotating": false,
+   "ssim_mean": 0.9348485838945461,
+   "worst_ssim": {
+    "frame": 19,
+    "value": 0.9277222235336501
+   },
+   "psnr_disp_mean": 32.32044365126381,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 31.075535081014078
+   },
+   "flicker_excess_mean": 0.031297588706605886,
+   "flicker_excess_max": 0.0343348514900523,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 31.789125000000002,
+   "max_tm_worst": 0.72098,
+   "rmse_mean": 0.2175865
+  },
+  "engine-44": {
+   "pattern": "engine",
+   "spp": 44,
+   "rotating": false,
+   "ssim_mean": 0.9401583473324738,
+   "worst_ssim": {
+    "frame": 19,
+    "value": 0.9339312120642462
+   },
+   "psnr_disp_mean": 33.39246128842868,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 32.07399833943476
+   },
+   "flicker_excess_mean": 0.027411724905178573,
+   "flicker_excess_max": 0.030801973249284173,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 32.51566666666667,
+   "max_tm_worst": 0.65035,
+   "rmse_mean": 0.20350366666666667
+  },
+  "engine-r2-32": {
+   "pattern": "engine-r2",
+   "spp": 32,
+   "rotating": false,
+   "ssim_mean": 0.9232603087819061,
+   "worst_ssim": {
+    "frame": 20,
+    "value": 0.9153890334699156
+   },
+   "psnr_disp_mean": 31.476940767824413,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 30.192936959933107
+   },
+   "flicker_excess_mean": 0.03298621439341584,
+   "flicker_excess_max": 0.03663616469706154,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 31.005749999999995,
+   "max_tm_worst": 0.68539,
+   "rmse_mean": 0.19545591666666665
+  },
+  "prog-8rot": {
+   "pattern": "prog",
+   "spp": 8,
+   "rotating": true,
+   "ssim_mean": 0.8392231263453559,
+   "worst_ssim": {
+    "frame": 15,
+    "value": 0.8233244334216563
+   },
+   "psnr_disp_mean": 25.12895532640874,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 24.167541924193564
+   },
+   "flicker_excess_mean": 0.07146709410402448,
+   "flicker_excess_max": 0.08182342310948273,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 23.86225,
+   "max_tm_worst": 0.8423,
+   "rmse_mean": 0.46436758333333333
+  },
+  "prog-16rot": {
+   "pattern": "prog",
+   "spp": 16,
+   "rotating": true,
+   "ssim_mean": 0.8982409506106706,
+   "worst_ssim": {
+    "frame": 13,
+    "value": 0.8768554626074617
+   },
+   "psnr_disp_mean": 29.414002403909354,
+   "worst_psnr_disp": {
+    "frame": 21,
+    "value": 27.28161449115719
+   },
+   "flicker_excess_mean": 0.04532181869552034,
+   "flicker_excess_max": 0.05592649071571081,
+   "flicker_worst_step": 21,
+   "psnr_tm_mean": 28.497250000000005,
+   "max_tm_worst": 0.8203,
+   "rmse_mean": 0.22544425
+  },
+  "prog-32": {
+   "pattern": "prog",
+   "spp": 32,
+   "rotating": false,
+   "ssim_mean": 0.9368686560980418,
+   "worst_ssim": {
+    "frame": 21,
+    "value": 0.9268228053860147
+   },
+   "psnr_disp_mean": 32.99980633512981,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 31.496335881163592
+   },
+   "flicker_excess_mean": 0.030528140120522764,
+   "flicker_excess_max": 0.03439328235728969,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 32.533750000000005,
+   "max_tm_worst": 0.70458,
+   "rmse_mean": 0.15048633333333333
+  },
+  "prog-40": {
+   "pattern": "prog",
+   "spp": 40,
+   "rotating": false,
+   "ssim_mean": 0.9499408805914712,
+   "worst_ssim": {
+    "frame": 21,
+    "value": 0.9421575439877161
+   },
+   "psnr_disp_mean": 34.36015190128523,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 32.89892512037922
+   },
+   "flicker_excess_mean": 0.026263863184367006,
+   "flicker_excess_max": 0.029567456451279797,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 34.46220833333333,
+   "max_tm_worst": 0.64921,
+   "rmse_mean": 0.128188125
+  },
+  "prog-44": {
+   "pattern": "prog",
+   "spp": 44,
+   "rotating": false,
+   "ssim_mean": 0.9557478221835393,
+   "worst_ssim": {
+    "frame": 21,
+    "value": 0.9477956126304414
+   },
+   "psnr_disp_mean": 34.8581147265255,
+   "worst_psnr_disp": {
+    "frame": 23,
+    "value": 33.48037293412466
+   },
+   "flicker_excess_mean": 0.02484889531513035,
+   "flicker_excess_max": 0.027883144236812377,
+   "flicker_worst_step": 22,
+   "psnr_tm_mean": 34.466249999999995,
+   "max_tm_worst": 0.64837,
+   "rmse_mean": 0.12458416666666666
+  },
+  "reference_spp": 512,
+  "frames": [
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "reference_halves_flicker_floor": {
+   "mean": 0.013789323141732614,
+   "max": 0.015441633812405452
+  }
+ },
+ "baseline": "perf-sampling-lupine-001",
+ "images": [],
+ "notes": "Flicker = Lab/metrics.temporal_flicker with the reference: per step RMS of (f[t]-f[t-1]) - (r[t]-r[t-1]) on display luma (x/(1+x))^(1/2.2); zero when the candidate changes exactly like the converged reference. The floor is the same measure between two independent half-spp references. Engine-family patterns are constant per frame (as in the engine); 'rot' variants advance the progressive index by n each frame (input for Reconstruction/temporal.py, not an engine mode). Per-frame series are in sequence.json. The camera path is the engine's per-frame delta, applied to the fixture field."
+}

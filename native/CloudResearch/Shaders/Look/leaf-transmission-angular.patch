@@ -1,0 +1,19 @@
+diff -ru a/native/Phase6731/Metal/Material.metal b/native/Phase6731/Metal/Material.metal
+--- a/native/Phase6731/Metal/Material.metal	2026-12-30 05:19:00.193025972 +0000
++++ b/native/Phase6731/Metal/Material.metal	2026-12-30 05:19:00.223971623 +0000
+@@ -62,7 +62,14 @@
+  float grey=dot(s.f0,float3(.333));
+  float seen=couple(s.rough,ndv,grey)/coupleMean(s.rough,grey)*(s.film>0.?.92:1.);
+  float3 out=0.;
+- if(ndl<=0.)return raw<0.&&s.through.y>0.?s.through*(-raw*seen*couple(s.rough,-raw,grey)/M_PI_F):out;
++ // Candidate (CloudResearch realism, optional): a thin dielectric lamina transmits less at grazing
++ // entry and exit (refraction and internal reflection at the cuticle). Reciprocal separable factor
++ // g(mu_i) g(mu_o) / G with g = .29 + .71 mu (fitted at normal incidence to the ebref lamina, held-out
++ // angles 45 and 70 deg within MC noise); replaces the view coupling for transmission.
++ if(ndl<=0.){
++  float mi=saturate(-raw),mo=saturate(abs(dot(s.n,v)));
++  return raw<0.&&s.through.y>0.?s.through*(mi*(.29+.71*mi)*(.29+.71*mo)/(.763*M_PI_F)):out;
++ }
+  float3 h=normalize(l+v);
+  float ndh=saturate(dot(s.n,h)),vdh=saturate(dot(v,h));
+  float3 f0=specColor(s,vdh);

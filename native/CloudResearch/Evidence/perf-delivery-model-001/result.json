@@ -1,0 +1,114 @@
+{
+ "id": "perf-delivery-model-001",
+ "title": "Delivery pipeline discrete-event model: what overlap of setup, frames, transitions and join can save at most",
+ "owner": "perf",
+ "date": "2026-12-30",
+ "label": "estimated",
+ "summary": "A list-scheduling model over CPU, GPU and IO built from the A4 records reproduces 833.85 s serially. Hiding the per-frame CPU gap saves 7.5 s; also preparing each next shot during the previous one saves 8.0 s (50% of transitions) to 8.5 s (100%); running the water setup (7.63 s) beside shot 0's 10.6 s cold start saves 15.2 s with frame pipelining; everything overlapped (also most of the join) gives at most 18.8 s (2.3% of A4), the same whether or not shot 0 needs the flow, because setup is shorter than the cold start. Shot 0's cold start itself and all GPU frame time stay serial. Overlap alone cannot reach 600 s.",
+ "hardware": {
+  "cpu": null,
+  "cores": null,
+  "os": "model on M1 Pro records",
+  "gpu": "Apple M1 Pro (historical records only)"
+ },
+ "revision": "b4ec3b0a0baf703a337f4abc828e38904f281e2d",
+ "command": "python3 native/CloudResearch/Architecture/delivery_model.py",
+ "metrics": {
+  "serial_total_s": 833.8239855830026,
+  "a4_record_s": 833.8543737499999,
+  "saving_s:serial (A4 as run)": 0.0,
+  "saving_s:pipeline frames": 7.518254055239709,
+  "saving_s:pipeline + prepare next shot (50% of transitions)": 7.996638011894333,
+  "saving_s:pipeline + prepare next shot (100%)": 8.475021968548845,
+  "saving_s:pipeline + setup beside shot-0 cold start": 15.151246514239801,
+  "saving_s:all overlap, flow needed from shot 0": 18.79633704004891,
+  "saving_s:all overlap, flow needed from shot 4 (upper bound)": 18.79633704004891,
+  "overlap_ceiling_s": 30.890361123685903,
+  "transition_total_s": 11.548967499320518
+ },
+ "baseline": "perf-model-historical-001",
+ "images": [],
+ "notes": "Inputs are historical (Phase674/Speed/measurements.json filmStayA4); scenarios are estimated: durations are held fixed and only dependencies change, so each saving is what overlap alone could buy, never more. Unknowns: which shots need the water flow (EB_FLOW is passed to every shot), how much of each 1.4 s transition is CPU/IO work versus GPU warm-up, and whether faststart can be avoided. Encode is already overlapped (VideoToolbox; wall - GPU = 5.46 ms/frame). Water OPT1 (perf-water-solver-001) shortens setup but saves nothing once setup is overlapped or the cache hits. Requires Apple Silicon to confirm.",
+ "details": {
+  "inputs": {
+   "total_s": 833.8543737499999,
+   "setup_s": 7.632992459,
+   "finish_s": 3.8404608749999625,
+   "gap_ms": 5.463847423864877
+  },
+  "transitions_s": {
+   "Valley": 10.59219958601129,
+   "Canopy": 0.1012675451445233,
+   "Forest": 0.21913125260330446,
+   "Lupine": 0.0077759606951985916,
+   "River": 0.12890612669347945,
+   "Dive": 0.17714708644705013,
+   "Flight": 0.19631850742707257,
+   "Sunset": 0.1262214342985999
+  },
+  "transition_total_s": 11.548967499320518,
+  "scenarios": {
+   "serial (A4 as run)": {
+    "total_s": 833.8239855830026,
+    "saving_s": 0.0,
+    "settings": {}
+   },
+   "pipeline frames": {
+    "total_s": 826.3057315277629,
+    "saving_s": 7.518254055239709,
+    "settings": {
+     "pipeline_frames": true
+    }
+   },
+   "pipeline + prepare next shot (50% of transitions)": {
+    "total_s": 825.8273475711082,
+    "saving_s": 7.996638011894333,
+    "settings": {
+     "pipeline_frames": true,
+     "prepare_next_shot": 0.5
+    }
+   },
+   "pipeline + prepare next shot (100%)": {
+    "total_s": 825.3489636144537,
+    "saving_s": 8.475021968548845,
+    "settings": {
+     "pipeline_frames": true,
+     "prepare_next_shot": 1.0
+    }
+   },
+   "pipeline + setup beside shot-0 cold start": {
+    "total_s": 818.6727390687628,
+    "saving_s": 15.151246514239801,
+    "settings": {
+     "pipeline_frames": true,
+     "overlap_setup": true,
+     "flow_needed_from_shot": 0
+    }
+   },
+   "all overlap, flow needed from shot 0": {
+    "total_s": 815.0276485429537,
+    "saving_s": 18.79633704004891,
+    "settings": {
+     "pipeline_frames": true,
+     "prepare_next_shot": 1.0,
+     "overlap_setup": true,
+     "flow_needed_from_shot": 0,
+     "incremental_join": 0.8
+    }
+   },
+   "all overlap, flow needed from shot 4 (upper bound)": {
+    "total_s": 815.0276485429537,
+    "saving_s": 18.79633704004891,
+    "settings": {
+     "pipeline_frames": true,
+     "prepare_next_shot": 1.0,
+     "overlap_setup": true,
+     "flow_needed_from_shot": 4,
+     "incremental_join": 0.8
+    }
+   }
+  },
+  "serial_error_vs_a4_s": -0.030388166997340704,
+  "overlap_ceiling_s": 30.890361123685903
+ }
+}

@@ -1,0 +1,66 @@
+// Original 16 px icon set, 1.5 px strokes, drawn for the EB Engine 3.0 prototype.
+const S = (body: string, fill = false) =>
+  `<svg viewBox="0 0 16 16" width="16" height="16" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">${body}</svg>`;
+
+export const icons: Record<string, string> = {
+  // workspaces
+  world: S('<path d="M1.5 12.5c2-3 4-4 6.5-4s4.5 1 6.5 4"/><path d="M3.5 8.5c1.5-2 3-3 4.5-3s3 1 4.5 3"/><path d="M6 4.5c.7-1 1.3-1.5 2-1.5s1.3.5 2 1.5"/>'),
+  model: S('<path d="M8 1.75 13.75 5v6L8 14.25 2.25 11V5z"/><path d="M8 8v6.25M8 8l5.75-3M8 8 2.25 5"/>'),
+  material: S('<circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12z" fill="currentColor" stroke="none"/>'),
+  simulate: S('<path d="M1.5 9c1.6-2 3.2-2 4.8 0s3.2 2 4.8 0 2.4-1.6 3.4-.8"/><path d="M1.5 13c1.6-2 3.2-2 4.8 0s3.2 2 4.8 0"/><circle cx="11" cy="4" r="1.5"/>'),
+  animate: S('<path d="M1.5 13.5C4 13.5 5 2.5 8 2.5s4 11 6.5 11"/><path d="m8 6 1.6 1.6L8 9.2 6.4 7.6z" fill="currentColor"/>'),
+  cinema: S('<rect x="1.75" y="4.75" width="8.5" height="7.5" rx="1"/><path d="m10.25 7 4-2.25v7.5l-4-2.25"/>'),
+  light: S('<circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/>'),
+  composite: S('<path d="M2 5.5 8 2.5l6 3-6 3z"/><path d="m2 8.5 6 3 6-3"/><path d="m2 11.5 6 3 6-3"/>'),
+  develop: S('<path d="M5.5 3.5 2 8l3.5 4.5M10.5 3.5 14 8l-3.5 4.5M9 2.5 7 13.5"/>'),
+  render: S('<circle cx="8" cy="8" r="6.25"/><path d="M8 1.75 10.5 8M14.25 8 8 10.5M8 14.25 5.5 8M1.75 8 8 5.5"/>'),
+  // tools
+  select: S('<path d="M3 2.5v10l3-2.5 2 4 1.8-.9-2-3.9 3.7-.2z"/>'),
+  move: S('<path d="M8 1.5v13M1.5 8h13M8 1.5 6 3.5M8 1.5l2 2M8 14.5l-2-2M8 14.5l2-2M1.5 8l2-2M1.5 8l2 2M14.5 8l-2-2M14.5 8l-2 2"/>'),
+  rotate: S('<path d="M13.5 8A5.5 5.5 0 1 1 11 3.4"/><path d="M11.5 1v3h-3"/>'),
+  scale: S('<rect x="2" y="7" width="7" height="7"/><path d="M8 2h6v6M14 2 9.5 6.5"/>'),
+  // kinds
+  group: S('<path d="M1.75 4.25h4.5l1.5 1.5h6.5v7.5H1.75z"/>'),
+  mesh: S('<path d="M8 1.75 13.75 5v6L8 14.25 2.25 11V5z"/>'),
+  terrain: S('<path d="M1 13 5.5 6l3 4 2-2.5L15 13z"/>'),
+  water: S('<path d="M1.5 6c1.6-1.5 3.2-1.5 4.8 0s3.2 1.5 4.8 0 2.6-1.2 3.4-.6M1.5 10c1.6-1.5 3.2-1.5 4.8 0s3.2 1.5 4.8 0 2.6-1.2 3.4-.6"/>'),
+  scatter: S('<path d="M4 13V9M4 9 2 9l2-5 2 5zM11 13V8M11 8H9l2-6 2 6z"/>'),
+  camera: S('<rect x="1.75" y="4.75" width="8.5" height="7.5" rx="1"/><path d="m10.25 7 4-2.25v7.5l-4-2.25"/>'),
+  empty: S('<path d="M8 3v10M3 8h10"/>'),
+  // ui
+  eye: S('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/>'),
+  eyeOff: S('<path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" opacity=".35"/><path d="M2.5 13.5 13.5 2.5"/>'),
+  lock: S('<rect x="3.5" y="7.25" width="9" height="6.5" rx="1"/><path d="M5.5 7.25V5a2.5 2.5 0 0 1 5 0v2.25"/>'),
+  unlock: S('<rect x="3.5" y="7.25" width="9" height="6.5" rx="1" opacity=".5"/><path d="M5.5 7.25V5a2.5 2.5 0 0 1 5 0" opacity=".5"/>'),
+  chevron: S('<path d="m6 4 4 4-4 4"/>'),
+  chevronDown: S('<path d="m4 6 4 4 4-4"/>'),
+  plus: S('<path d="M8 3v10M3 8h10"/>'),
+  minus: S('<path d="M3 8h10"/>'),
+  close: S('<path d="m4 4 8 8M12 4l-8 8"/>'),
+  search: S('<circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/>'),
+  undo: S('<path d="M5.5 3.5 2.5 6.5l3 3"/><path d="M2.5 6.5h7a4 4 0 0 1 0 8H7"/>'),
+  redo: S('<path d="m10.5 3.5 3 3-3 3"/><path d="M13.5 6.5h-7a4 4 0 0 0 0 8H9"/>'),
+  play: S('<path d="M4.5 2.75v10.5l8.5-5.25z" fill="currentColor"/>'),
+  pause: S('<path d="M4.5 3v10M11.5 3v10" stroke-width="2.5"/>'),
+  toStart: S('<path d="M3 3v10"/><path d="M13 3v10L5.5 8z" fill="currentColor"/>'),
+  toEnd: S('<path d="M13 3v10"/><path d="M3 3v10L10.5 8z" fill="currentColor"/>'),
+  prevKey: S('<path d="M2.5 8h4M6 5.5 8.5 8 6 10.5 3.5 8z"/><path d="M13 3.5v9L9.5 8z" fill="currentColor"/>'),
+  nextKey: S('<path d="M3 3.5v9L6.5 8z" fill="currentColor"/><path d="m10 5.5 2.5 2.5-2.5 2.5L7.5 8z"/>'),
+  loop: S('<path d="M3 9V7a3 3 0 0 1 3-3h7M11 2l2 2-2 2M13 7v2a3 3 0 0 1-3 3H3M5 14l-2-2 2-2"/>'),
+  key: S('<path d="M8 2.5 13.5 8 8 13.5 2.5 8z"/>'),
+  keyFilled: S('<path d="M8 2.5 13.5 8 8 13.5 2.5 8z" fill="currentColor"/>'),
+  focus: S('<path d="M2 5.5V2h3.5M10.5 2H14v3.5M14 10.5V14h-3.5M5.5 14H2v-3.5"/><circle cx="8" cy="8" r="1.75"/>'),
+  grid: S('<path d="M5.5 1.5v13M10.5 1.5v13M1.5 5.5h13M1.5 10.5h13"/>'),
+  maximize: S('<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>'),
+  layout: S('<rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1"/><path d="M5.5 2.75v10.5M10.5 2.75v10.5"/>'),
+  save: S('<path d="M2.5 2.5h9l2 2v9h-11z"/><path d="M5 2.5v3.5h5V2.5M5 13.5V9.5h6v4"/>'),
+  open: S('<path d="M1.75 4.25h4.5l1.5 1.5h6.5v7.5H1.75z"/><path d="M8 11.5v-4M6 9.5l2-2 2 2"/>'),
+  doc: S('<path d="M3.5 1.75h6l3 3v9.5h-9z"/><path d="M9.5 1.75v3h3"/>'),
+  warn: S('<path d="M8 2 14.5 13.5h-13z"/><path d="M8 6.5v3.5M8 11.5v.5"/>'),
+  check: S('<path d="m3 8.5 3.25 3.25L13 5"/>'),
+  dot: S('<circle cx="8" cy="8" r="3" fill="currentColor"/>'),
+  sun: S('<circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3"/>'),
+  stack: S('<path d="M2 5.5 8 2.5l6 3-6 3z"/><path d="m2 8.5 6 3 6-3"/>'),
+};
+
+export const icon = (name: string): string => icons[name] ?? icons.dot;

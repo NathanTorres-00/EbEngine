@@ -1,0 +1,36 @@
+diff -ru a/native/Phase6731/Metal/Transport.metal b/native/Phase6731/Metal/Transport.metal
+--- a/native/Phase6731/Metal/Transport.metal	2026-12-30 05:19:00.193008040 +0000
++++ b/native/Phase6731/Metal/Transport.metal	2026-12-30 05:19:00.223907334 +0000
+@@ -150,13 +150,15 @@
+   bool leaf=hit.id>2.5&&hit.id<4.9;
+   float3 diffuse=base*(leaf?.68:1.);
+   if((nl>0||leaf)&&sunlit(o+.003*sun,sun,accel)){
+-   float3 kd=nl>0?diffuse:base*float3(.54,.38,.12);
++   // Candidate: the same lamina transmittance as the raster leaf (Valley.metal through), not
++   // base*(.54,.38,.12), which was 4-9x lower per channel than the raster rule.
++   float3 kd=nl>0?diffuse:float3(.0448,.0804,.0148)*.97;
+    float3 damp=wet?exp(-abs(o.y)*float3(2.85,1.06,.76)/sun.y):float3(1);
+    sum+=energy*kd*abs(nl)*float3(7.4,5.57,3.44)*damp/M_PI_F;
+   }
+   if(directOnly)break;
+   if(leaf && rnd(seed)<.32){
+-   n=-n; energy*=base*float3(.54,.38,.12)/.32;
++   n=-n; energy*=float3(.0448,.0804,.0148)*.97/.32;
+   }else energy*=base;
+   d=hemisphere(n,seed);o+=.002*n;
+   if(depth>=2){
+diff -ru a/native/Phase6731/Metal/Valley.metal b/native/Phase6731/Metal/Valley.metal
+--- a/native/Phase6731/Metal/Valley.metal	2026-12-30 05:19:00.192972363 +0000
++++ b/native/Phase6731/Metal/Valley.metal	2026-12-30 05:19:00.223737354 +0000
+@@ -295,7 +295,10 @@
+   float age=noise(p.xz*11.+p.y*7.);
+   s.base=mix(float3(.050,.098,.022),float3(.105,.148,.036),.55*age+.25*u+.10*net*detail);
+   s.base=mix(s.base,float3(.135,.165,.062),vein*.7);
+-  s.through=float3(.170,.250,.030)*(1.-.62*vein)*(.9+.14*net*detail);
++  // Candidate (CloudResearch realism, Evidence/realism-leaf-001): lamina transmittance of a
++  // typical fresh leaf (ebref lamina reference, hemispherical T .043/.078/.014), 2.9x below the
++  // old green value and with a deeper red; the mean of the modulation below is .97.
++  s.through=float3(.0448,.0804,.0148)*(1.-.62*vein)*(.9+.14*net*detail);
+   // Blistered blade between depressed veins and a waxy cuticle.
+   s.n=normalize(N+detail*float3(.12*(net-.5),0,.12*(noise(p.zx*390.)-.5))+N.zxy*.16*(side-.25)*detail);
+   s.rough=.40+.14*age;s.fuzz=.12;
