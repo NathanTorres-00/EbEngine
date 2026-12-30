@@ -1,0 +1,29 @@
+{
+  "owner": "lab",
+  "date": "2026-12-27",
+  "label": "historical",
+  "hardware": {
+    "cpu": "Apple M1 Pro",
+    "cores": null,
+    "os": "macOS",
+    "gpu": "Apple M1 Pro (integrated)"
+  },
+  "revision": "e487f36f862d71e07482e4355c876821536fc37a",
+  "command": "python3 native/CloudResearch/Lab/seed_historical.py",
+  "images": [],
+  "id": "lab-hist-pilots",
+  "title": "Persistent-render pilots, 48 central frames (historical)",
+  "summary": "Four 48-frame pilots (six central frames per shot) and the full-film times they were extrapolated to.",
+  "metrics": {
+    "StayPilotA_elapsed_s": 51.186,
+    "StayPilotC_elapsed_s": 54.686,
+    "ControlPilot1_elapsed_s": 32.284,
+    "TilePilot1_elapsed_s": 28.524,
+    "StayPilotA_extrapolated_film_s": 1111.76,
+    "StayPilotC_extrapolated_film_s": 1136.52,
+    "ControlPilot1_extrapolated_film_s": 809.28,
+    "TilePilot1_extrapolated_film_s": 713.99
+  },
+  "baseline": null,
+  "notes": "Quoted from measurements.json. The *_extrapolated_film_s values were projections made at the time (last five frames extended to each shot length plus ~9 s setup), not film measurements; they are recorded here as historical numbers. GPU load differed between pilots."
+}

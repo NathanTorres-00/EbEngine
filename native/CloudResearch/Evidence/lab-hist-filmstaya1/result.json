@@ -1,0 +1,54 @@
+{
+  "owner": "lab",
+  "date": "2026-12-27",
+  "label": "historical",
+  "hardware": {
+    "cpu": "Apple M1 Pro",
+    "cores": null,
+    "os": "macOS",
+    "gpu": "Apple M1 Pro (integrated)"
+  },
+  "revision": "e487f36f862d71e07482e4355c876821536fc37a",
+  "command": "python3 native/CloudResearch/Lab/seed_historical.py",
+  "images": [],
+  "id": "lab-hist-filmstaya1",
+  "title": "filmStayA1: 60 s 4K film export on M1 Pro (historical)",
+  "summary": "Cold 3840x2160 24 fps export of 1,440 frames took 978.62 s; film-convention PSNR 52.60 dB and mean SSIM 0.997628 against the original Study C film.",
+  "metrics": {
+    "wall_s": 978.6218,
+    "budget_margin_s": -78.6218,
+    "frames": 1440,
+    "render_ms_mean": 662.516,
+    "gpu_ms_mean": 656.375,
+    "setup_s": 6.711,
+    "finish_s": 3.634,
+    "rss_bytes": 2685108224,
+    "metal_bytes": 3252273152,
+    "film_psnr_db": 52.604,
+    "film_ssim_mean": 0.997628,
+    "film_ssim_min": 0.976151,
+    "film_ssim_min_frame": 479,
+    "shot_seconds": {
+      "shot0": 99.009,
+      "shot1": 134.511,
+      "shot2": 135.168,
+      "shot3-lupine": 251.742,
+      "shot4": 125.613,
+      "shot5": 116.413,
+      "shot6": 54.269,
+      "shot7": 51.524
+    },
+    "shot_spp": {
+      "shot0": 8,
+      "shot1": 8,
+      "shot2": 10,
+      "shot3-lupine": 44,
+      "shot4": 10,
+      "shot5": 10,
+      "shot6": 12,
+      "shot7": 9
+    }
+  },
+  "baseline": "lab-hist-filmstaya4",
+  "notes": "Quoted from native/Phase674/Speed/measurements.json (M1 Pro). One run each: the same StayCA build measured 833.85, 925.92 and 978.62 s (17% spread) under different GPU load and battery state, so differences between these runs are not attributable to code. film_* metrics use the ffmpeg convention (SSIM 'All' on 8-bit YUV420 H.264, PSNR from mean MSE) and include encoder differences; do not compare them with linear-light metrics. Worst frame is zero based."
+}

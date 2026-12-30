@@ -1,0 +1,48 @@
+{
+  "owner": "lab",
+  "date": "2026-12-27",
+  "label": "historical",
+  "hardware": {
+    "cpu": "Apple M1 Pro",
+    "cores": null,
+    "os": "macOS",
+    "gpu": "Apple M1 Pro (integrated)"
+  },
+  "revision": "e487f36f862d71e07482e4355c876821536fc37a",
+  "command": "python3 native/CloudResearch/Lab/seed_historical.py",
+  "images": [],
+  "id": "lab-hist-stills-tiletest1",
+  "title": "TileTest1: nine instrumented 4K stills (historical)",
+  "summary": "TileTest1 (tile-shaded foliage (22-level peak, excluded)): nine instrumented stills totalled 7.679 s against a single 12.777 s 'before' run; peak difference 22 of 255 levels.",
+  "metrics": {
+    "stills_total_s": 7.67873,
+    "before_total_s": 12.77663,
+    "peak_levels": 22,
+    "psnr_db_min": 80.012,
+    "changed_pixels_max": 14730,
+    "per_view_ms": {
+      "Valley": 602.61,
+      "Canopy": 762.4,
+      "Forest": 933.7,
+      "Lupine": 1780.01,
+      "River": 956.55,
+      "Falls": 986.98,
+      "Flight": 431.65,
+      "Sunset": 576.44,
+      "Trout": 648.39
+    },
+    "per_view_peak": {
+      "Valley": 6,
+      "Canopy": 11,
+      "Forest": 6,
+      "Lupine": 1,
+      "River": 5,
+      "Falls": 2,
+      "Flight": 10,
+      "Sunset": 22,
+      "Trout": 1
+    }
+  },
+  "baseline": null,
+  "notes": "Quoted from measurements.json. The 'before' total is one stale 12.777 s run shared by all four variants and individual pass timing forces extra synchronization: the ratio is not a speedup. Peak and PSNR are on 8-bit PNG pairs at 3840x2160 (display space)."
+}

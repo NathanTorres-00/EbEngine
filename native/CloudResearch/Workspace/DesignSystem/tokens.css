@@ -1,0 +1,80 @@
+/* EB Engine 3.0 design tokens — direction "Graphite / Sodium".
+   Source of truth for the prototype; see DesignSystem/DESIGN-SYSTEM.md for rationale.
+   Values map 1:1 to the native token table in Documentation/NATIVE-ROADMAP.md. */
+:root {
+  color-scheme: dark;
+
+  /* ---- neutrals: graphite, very slightly cool, 8 steps ---- */
+  --g-0: #0c0d0f;   /* viewport surround, deepest well */
+  --g-1: #121316;   /* app background */
+  --g-2: #17191c;   /* panel */
+  --g-3: #1c1e22;   /* panel header, raised row */
+  --g-4: #23262b;   /* control field */
+  --g-5: #2c3036;   /* hover field, separator strong */
+  --g-6: #3a3f46;   /* border on focusable controls */
+  --g-7: #4a5058;   /* disabled glyph */
+
+  --line: #24272c;        /* hairline separators */
+  --line-strong: #30343a;
+
+  /* ---- text ---- */
+  --t-1: #e9ebee;   /* primary */
+  --t-2: #a9aeb6;   /* secondary, labels */
+  --t-3: #737a83;   /* tertiary, units, hints */
+  --t-inverse: #121316;
+
+  /* ---- accent: sodium amber (selection, active tool, focus) ---- */
+  --accent: #e9a23b;
+  --accent-hi: #f4b95c;
+  --accent-dim: #8a6226;
+  --accent-wash: rgba(233, 162, 59, 0.14);
+
+  /* ---- role colours (identity of data types; never used for status) ---- */
+  --role-camera: #59b0e3;
+  --role-light: #f0d27a;
+  --role-material: #c08ff0;
+  --role-sim: #55cfa0;
+  --role-geo: #b8c0c8;
+  --role-key: #e8c547;      /* keyframes */
+  --playhead: #f2564b;      /* time cursor, record */
+
+  /* ---- status (always paired with an icon or word) ---- */
+  --ok: #4cc38a;
+  --warn: #e0b341;
+  --err: #f06464;
+  --simulated: #9b8ad8;     /* "simulated / not engine" badge */
+
+  /* ---- type ---- */
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  --fs-micro: 10px;   /* units, badges, ruler numbers */
+  --fs-small: 11px;   /* labels, panel headers */
+  --fs-body: 12px;    /* values, list rows */
+  --fs-title: 13px;   /* window title, section titles */
+  --lh: 16px;
+
+  /* ---- spacing: 4 px grid ---- */
+  --s-1: 2px; --s-2: 4px; --s-3: 6px; --s-4: 8px; --s-5: 12px; --s-6: 16px; --s-7: 24px;
+  --row: 24px;        /* control row height */
+  --row-dense: 20px;  /* list row height */
+  --header: 26px;     /* panel header */
+  --titlebar: 38px;
+  --statusbar: 22px;
+  --radius: 4px;
+  --radius-small: 3px;
+  --icon: 16px;
+  --splitter: 5px;
+
+  /* ---- motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 90ms;
+  --normal: 160ms;
+
+  /* ---- elevation (only for floating surfaces) ---- */
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --fast: 0ms; --normal: 0ms; }
+}

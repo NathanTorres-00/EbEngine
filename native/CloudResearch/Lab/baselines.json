@@ -1,0 +1,49 @@
+{
+  "a4-film-historical": {
+    "evidence": "lab-hist-filmstaya4",
+    "hardware": {
+      "cores": null,
+      "cpu": "Apple M1 Pro",
+      "gpu": "Apple M1 Pro (integrated)",
+      "os": "macOS"
+    },
+    "label": "historical",
+    "metrics": {
+      "budget_margin_s": 66.1456,
+      "film_psnr_db": 52.2634,
+      "film_ssim_mean": 0.997424,
+      "film_ssim_min": 0.976104,
+      "film_ssim_min_frame": 479,
+      "finish_s": 3.84,
+      "frames": 1440,
+      "gpu_ms_mean": 557.593,
+      "metal_bytes": 3252633600,
+      "render_ms_mean": 563.027,
+      "rss_bytes": 3085500416,
+      "setup_s": 7.633,
+      "shot_seconds": {
+        "shot0": 96.664,
+        "shot1": 100.877,
+        "shot2": 109.928,
+        "shot3-lupine": 212.037,
+        "shot4": 98.825,
+        "shot5": 92.671,
+        "shot6": 57.56,
+        "shot7": 53.789
+      },
+      "shot_spp": {
+        "shot0": 8,
+        "shot1": 8,
+        "shot2": 10,
+        "shot3-lupine": 44,
+        "shot4": 10,
+        "shot5": 10,
+        "shot6": 12,
+        "shot7": 9
+      },
+      "wall_s": 833.8544
+    },
+    "registered": "2026-12-30",
+    "revision": "e487f36f862d71e07482e4355c876821536fc37a"
+  }
+}
