@@ -1,9 +1,10 @@
 # Rules every worker follows
 
-- Repo: EB Engine. You work in your own git worktree created from branch
-  claude/project-thread-22wwpo. Commit your milestones in your worktree with clear
-  messages ending in the line `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
-  Do NOT push, do NOT merge, do NOT touch main, do NOT open PRs. The lead merges.
+- Repo: EB Engine at /home/user/ebengine, branch claude/project-thread-22wwpo. All three
+  workers share this one working tree at the same time, each in its own directories.
+  Do NOT run any git command that changes state (no commit, add, stash, checkout, reset,
+  merge, push, branch, clean, worktree). Read-only git (status, log, diff, show) is fine.
+  The lead commits and pushes everyone's work.
 - Do not call any tool whose name starts with mcp__hearthbot__.
 - Write only inside the directories you own (listed in your brief) plus
   `native/CloudResearch/Evidence/<your-prefix>-*/` and
@@ -26,5 +27,5 @@
   move to the next item instead of repeating it.
 - Before you finish, write `native/CloudResearch/Experiments/<your-role>/HANDOFF.md`:
   what you did, what is measured vs projected, what failed and why, exact commands,
-  and what the next agent should do. Then commit. Your final message to the lead is a
-  short summary (<= 400 words) with the commit list and anything the lead must know.
+  and what the next agent should do. Your final message to the lead is a short summary
+  (<= 400 words) listing the paths you created and anything the lead must know.
