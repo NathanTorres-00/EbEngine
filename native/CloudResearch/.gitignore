@@ -1,0 +1,7 @@
+out/
+**/out/
+build/
+**/build/
+node_modules/
+__pycache__/
+*.pyc
